@@ -168,18 +168,8 @@
           "maximum": 86400
         },
         "track_dependency_pins": {
-          "description": "Also track the revisions of this source that active workspaces pin; these carry the compatible-view freshness targets.",
+          "description": "Also track the revisions of this source that active workspaces pin (SPECIFICATION §8.1).",
           "type": "boolean"
-        },
-        "head_view": {
-          "description": "compatible: the discovery ref is held to the publication targets. discovery: it is published only on the coalescing interval (SPECIFICATION §8.1).",
-          "enum": ["compatible", "discovery"],
-          "default": "compatible"
-        },
-        "head_publish_interval_seconds": {
-          "description": "Coalescing interval for a discovery head. Required when head_view is discovery, not allowed otherwise.",
-          "type": "integer",
-          "minimum": 3600
         }
       }
     },

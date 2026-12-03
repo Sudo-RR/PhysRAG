@@ -159,20 +159,6 @@ def test_fixed_elaboration_ref_is_checked(document: dict[str, Any], source: dict
     assert [location for location, _ in problems_in(document)] == ["sources[0].elaboration_ref.ref"]
 
 
-def test_discovery_head_needs_an_interval(document: dict[str, Any], source: dict[str, Any]) -> None:
-    source["update"]["head_view"] = "discovery"
-    assert [location for location, _ in problems_in(document)] == ["sources[0].update"]
-
-
-def test_interval_applies_only_to_discovery_heads(
-    document: dict[str, Any], source: dict[str, Any]
-) -> None:
-    source["update"]["head_publish_interval_seconds"] = 86400
-    assert [location for location, _ in problems_in(document)] == [
-        "sources[0].update.head_publish_interval_seconds"
-    ]
-
-
 def test_audited_execution_requires_source_only_head_tag_selector_and_policy(
     document: dict[str, Any], audited_source: dict[str, Any]
 ) -> None:

@@ -32,11 +32,7 @@ sources:
     documents: ['docs/**/*.md']
     dependency_policy: manifest_locked
     licence: {spdx: Apache-2.0}
-    update:
-      poll_seconds: 300
-      track_dependency_pins: true        # pins of active workspaces: compatible view, §8.4 targets
-      head_view: discovery               # unpinned master: discovery only (§8.1)
-      head_publish_interval_seconds: 86400
+    update: {poll_seconds: 300, track_dependency_pins: true}
     trust: {source: approved, execution: isolated}
 
   - id: tauceti

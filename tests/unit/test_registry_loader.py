@@ -19,10 +19,10 @@ from physrag.registry.models import (
     Execution,
     FixedRef,
     HeadHandling,
-    HeadView,
     PolicyTagSelector,
     Registry,
     Tier,
+    UpdatePolicy,
 )
 
 
@@ -59,7 +59,7 @@ def test_committed_registry_matches_the_specification(committed_registry: Path) 
         ("PhyslibAlpha", Tier.ALPHA),
         ("QuantumInfo", Tier.ALPHA),
     ]
-    assert by_id["mathlib"].update.head_view is HeadView.DISCOVERY
+    assert by_id["mathlib"].update == UpdatePolicy(poll_seconds=300, track_dependency_pins=True)
 
     tauceti = by_id["tauceti"]
     assert tauceti.trust.head is HeadHandling.SOURCE_ONLY
@@ -85,8 +85,6 @@ def test_minimal_source_gets_documented_defaults(document: dict[str, Any]) -> No
     assert parsed.enabled is True
     assert parsed.documents == ()
     assert parsed.elaboration_ref is None
-    assert parsed.update.head_view is HeadView.COMPATIBLE
-    assert parsed.update.head_publish_interval_seconds is None
     assert parsed.trust.head is HeadHandling.ELABORATE
     assert parsed.trust.policy_url is None
 
@@ -95,7 +93,6 @@ def test_loader_defaults_match_schema_defaults(document: dict[str, Any]) -> None
     properties = load_schema()["$defs"]
     (parsed,) = parse(document).sources
     assert properties["source"]["properties"]["enabled"]["default"] == parsed.enabled
-    assert properties["update"]["properties"]["head_view"]["default"] == parsed.update.head_view
     assert properties["trust"]["properties"]["head"]["default"] == parsed.trust.head
 
 

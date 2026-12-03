@@ -11,7 +11,6 @@ from physrag.registry.models import (
     Execution,
     FixedRef,
     HeadHandling,
-    HeadView,
     PolicyTagSelector,
     Registry,
     Source,
@@ -106,23 +105,6 @@ def _source_problems(source: Source, allowed_hosts: Collection[str], where: str)
         seen_modules.add(root.module)
     for index, pattern in enumerate(source.documents):
         problems += path_glob_problems(pattern, f"{where}.documents[{index}]")
-
-    update = source.update
-    interval_set = update.head_publish_interval_seconds is not None
-    if update.head_view is HeadView.DISCOVERY and not interval_set:
-        problems.append(
-            Problem(
-                f"{where}.update",
-                "head_publish_interval_seconds is required when head_view is discovery",
-            )
-        )
-    if update.head_view is HeadView.COMPATIBLE and interval_set:
-        problems.append(
-            Problem(
-                f"{where}.update.head_publish_interval_seconds",
-                "applies only when head_view is discovery",
-            )
-        )
 
     trust = source.trust
     if trust.policy_url is not None:

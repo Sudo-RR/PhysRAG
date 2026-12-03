@@ -54,7 +54,7 @@ No general-purpose frontend; no autonomous theorem-proving swarm; no mandatory p
 | Source ID | Repository | Tracked reference | Corpus scope | Default policy |
 |---|---|---|---|---|
 | `physlib` | [Physlib](https://github.com/leanprover-community/physlib.git) | `refs/heads/master` | `Physlib`, `PhyslibAlpha`, `QuantumInfo`; API maps; relevant docs | Classify reviewed vs Alpha separately; do not silently treat Alpha as stable |
-| `mathlib` | [Mathlib4](https://github.com/leanprover-community/mathlib4.git) | `refs/heads/master` and exact dependency pins | `Mathlib`; optional Archive and Counterexamples separate, disabled by default | Prioritise exact compatible revisions (pins of active workspaces) over branch head; unpinned `master` is discovery-only by default (§8.1) |
+| `mathlib` | [Mathlib4](https://github.com/leanprover-community/mathlib4.git) | `refs/heads/master` and exact dependency pins | `Mathlib`; optional Archive and Counterexamples separate, disabled by default | Prioritise exact compatible revision over branch head |
 | `tauceti` | [Tau Ceti](https://github.com/TauCetiProject/TauCeti.git) | `refs/heads/main` for source discovery; approved audited tags for elaboration | `TauCeti.*` modules; relevant documentation | Untrusted external reference by default; no implicit dependency or executable import |
 
 Additional source types MUST support public Git repositories, pinned revisions and private repositories only in an explicitly isolated, authorised deployment. Frontier itself should be onboarded when its authorised read endpoint and dependency manifest are available; its repository is not presumed to be the meta-repository. GitHub is the initial transport, not an architectural dependency of the core data model.
@@ -141,11 +141,7 @@ sources:
     roots: [{module: Mathlib, tier: reviewed}]
     documents: ['docs/**/*.md']
     dependency_policy: manifest_locked
-    update:
-      poll_seconds: 300
-      track_dependency_pins: true       # pins of active workspaces: compatible view, §8.4 SLOs
-      head_view: discovery              # unpinned master: discovery only (§8.1)
-      head_publish_interval_seconds: 86400
+    update: {poll_seconds: 300, track_dependency_pins: true}
     trust: {source: approved, execution: isolated}
   - id: tauceti
     url: https://github.com/TauCetiProject/TauCeti.git
@@ -330,7 +326,6 @@ Provide an Arena context-pack generator that takes a goal and resolved environme
 
 - A durable scheduler MUST reconcile configured refs every five minutes by default (configurable). Webhooks MAY trigger immediate jobs when authorised, but polling is mandatory because PhysRAG does not own external repositories. GitHub Actions can run CI and trigger reconciliation; a production worker/scheduler owns the freshness target. Scheduled GitHub workflows alone are not a reliable freshness guarantee.
 - Track observed head, queued target, building target, last published revision, approved/audited target and last error separately per source/ref. Track all dependency pins demanded by active supported workspaces, not just upstream heads.
-- Pins and heads carry different freshness obligations. A revision pinned by an active supported workspace (e.g. the Mathlib revision in Physlib's manifest) is a compatible-view target and subject to the §8.4 publication SLOs. A branch head that no active workspace pins (e.g. Mathlib `master`) is a discovery-view target: detect changes on the normal poll, but publish at a configurable coalescing interval (default daily) and report its lag separately; it is exempt from the ordinary-publication target and the 2-hour backlog alert. Moving a head under those SLOs requires an ADR that budgets the build compute.
 - Extraction and indexing job identity is `(source, commit, package closure, extractor/schema/model versions, policy version)`, so a dependency shared by several environments is extracted once; environment publication job identity is `(environment, input revision set, index/policy versions)`; deduplicate jobs, use durable leases, heartbeat, retries with backoff/jitter, max attempts and a dead-letter queue. Jobs MUST be idempotent; worker crashes and replays must not create duplicate records or publish partial indices.
 - Coalesce rapid consecutive commits by indexing the latest approved target after the running job finishes; do not promise a separate snapshot for every transient head. Support explicit historical commit indexing and reproducible benchmark snapshots. Never starve a requested pinned environment.
 - Limit concurrent workers per source, reserve resources for query serving, and enforce CPU, RAM, disk and time budgets. Rate-limit GitHub calls, use Git fetch/conditional requests, and respect upstream limits.
@@ -371,10 +366,10 @@ These are release requirements to validate on declared hardware, not claims of c
 | Metric | Production v1 target |
 |---|---|
 | Ref-change detection | p95 ≤ 10 min; p99 ≤ 20 min with upstream reachable |
-| Ordinary incremental publication | Compatible-view targets: p95 ≤ 60 min after eligible change detection, for ≤ 20 touched source modules with unchanged toolchain/manifest and ≤ 200 impacted modules |
+| Ordinary incremental publication | p95 ≤ 60 min after eligible change detection, for ≤ 20 touched source modules with unchanged toolchain/manifest and ≤ 200 impacted modules |
 | Larger changes / toolchain bump | p95 ≤ 24 h; explicit degraded freshness, no partial compatible snapshot |
 | No-op updates | Zero new embedding calls, no unnecessary builds or alias changes |
-| Backlog | Alert if an ordinary eligible compatible-view revision is unpublished for > 2 h or a major rebuild > 24 h; alert if a discovery-only head is older than 2 × its coalescing interval |
+| Backlog | Alert if ordinary eligible revision unpublished for > 2 h or major rebuild > 24 h |
 | Reconciliation | Daily inventory/manifest integrity checks; weekly incremental-versus-clean audit on sampled historical changes |
 
 Report exceptions, upstream outages and security-audit lag independently; do not hide them by resetting the freshness clock. The service must remain usable on its last known good snapshot during updates. If the requested environment is absent, fail closed in compatible mode and offer explicit discovery mode, never silent substitution.
@@ -594,6 +589,6 @@ Read this document and `AGENTS.md` before writing code. Work in small independen
 
 As of 3 December 2026, the PhysRAG repository contains an initial README and Apache-2.0 licence. The specification is a proposed contract, not a claim that the pipeline exists. Repository metadata, source configurations and Tau Ceti policy were inspected; no extraction, model benchmark, security audit, live deployment or integration test has been run for PhysRAG.
 
-The chosen primary stack, 5-minute polling, compatibility modes, response limits, benchmark sample sizes, release thresholds, reference hardware and retention/SLO policies are engineering proposals requiring maintainer ratification. The deployment host, operating budget, authentication approach, approved model licence, supported Lean version matrix, long-term artifact storage owner, lexical engine and vector index for the snapshot bundle, whether prebuilt upstream build caches are trusted, the coalescing interval for unpinned heads, and the policy for any Tau Ceti benchmark exception remain open. Establish ADRs for these before production deployment; do not use open decisions as a reason to build unsafe defaults. Historical model comparisons may require substantial compute; secure a budget before the release evaluation. If provider usage is restricted, use approved alternatives and report any limitation. No performance or upstream acceptance claim is permitted until measured evidence exists.
+The chosen primary stack, 5-minute polling, compatibility modes, response limits, benchmark sample sizes, release thresholds, reference hardware and retention/SLO policies are engineering proposals requiring maintainer ratification. The deployment host, operating budget, authentication approach, approved model licence, supported Lean version matrix, long-term artifact storage owner, lexical engine and vector index for the snapshot bundle, whether prebuilt upstream build caches are trusted, and the policy for any Tau Ceti benchmark exception remain open. Establish ADRs for these before production deployment; do not use open decisions as a reason to build unsafe defaults. Historical model comparisons may require substantial compute; secure a budget before the release evaluation. If provider usage is restricted, use approved alternatives and report any limitation. No performance or upstream acceptance claim is permitted until measured evidence exists.
 
 **Success is a reliable, continuously updated mathematical retrieval product used by agents to produce better, reusable code—not a demonstration that a vector database can search Lean files.**

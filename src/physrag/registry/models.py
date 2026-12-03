@@ -20,11 +20,6 @@ class DependencyPolicy(StrEnum):
     MANIFEST_LOCKED = "manifest_locked"
 
 
-class HeadView(StrEnum):
-    COMPATIBLE = "compatible"
-    DISCOVERY = "discovery"
-
-
 class SourceTrust(StrEnum):
     APPROVED = "approved"
     EXTERNAL = "external"
@@ -72,8 +67,6 @@ class Licence:
 class UpdatePolicy:
     poll_seconds: int
     track_dependency_pins: bool
-    head_view: HeadView
-    head_publish_interval_seconds: int | None
 
 
 @dataclass(frozen=True, slots=True)

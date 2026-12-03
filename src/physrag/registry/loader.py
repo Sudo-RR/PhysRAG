@@ -25,7 +25,6 @@ from physrag.registry.models import (
     Execution,
     FixedRef,
     HeadHandling,
-    HeadView,
     Licence,
     PolicyTagSelector,
     Registry,
@@ -155,8 +154,6 @@ def _source(raw: Mapping[str, Any]) -> Source:
         update=UpdatePolicy(
             poll_seconds=update["poll_seconds"],
             track_dependency_pins=update["track_dependency_pins"],
-            head_view=HeadView(update.get("head_view", HeadView.COMPATIBLE)),
-            head_publish_interval_seconds=update.get("head_publish_interval_seconds"),
         ),
         trust=TrustPolicy(
             source=SourceTrust(trust["source"]),
