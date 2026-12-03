@@ -57,7 +57,7 @@ def test_committed_registry_matches_the_specification(committed_registry: Path) 
     assert [(root.module, root.tier) for root in physlib.roots] == [
         ("Physlib", Tier.REVIEWED),
         ("PhyslibAlpha", Tier.ALPHA),
-        ("QuantumInfo", Tier.LIBRARY),
+        ("QuantumInfo", Tier.ALPHA),
     ]
     assert by_id["mathlib"].update.head_view is HeadView.DISCOVERY
 

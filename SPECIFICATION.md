@@ -129,7 +129,7 @@ sources:
     roots:
       - {module: Physlib, tier: reviewed}
       - {module: PhyslibAlpha, tier: alpha}
-      - {module: QuantumInfo, tier: library}
+      - {module: QuantumInfo, tier: alpha}
     documents: ['**/API-map.md', 'docs/**/*.md']
     dependency_policy: manifest_locked
     update: {poll_seconds: 300, track_dependency_pins: true}

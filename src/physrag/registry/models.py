@@ -9,7 +9,6 @@ from enum import StrEnum
 class Tier(StrEnum):
     REVIEWED = "reviewed"
     ALPHA = "alpha"
-    LIBRARY = "library"
     EXTERNAL = "external"
 
 

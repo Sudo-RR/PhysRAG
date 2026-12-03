@@ -134,7 +134,7 @@
         },
         "tier": {
           "description": "Review status of the library's declarations. Search treats tiers differently but never as proof of correctness.",
-          "enum": ["reviewed", "alpha", "library", "external"]
+          "enum": ["reviewed", "alpha", "external"]
         }
       }
     },
