@@ -238,3 +238,11 @@ def test_exception_summarises_problem_count(document: dict[str, Any]) -> None:
     document["schema_version"] = 2
     with pytest.raises(RegistryInvalid, match=r"^1 problem\(s\) in the source registry$"):
         parse(document)
+
+
+def test_subdirectory_is_loaded(document: dict[str, Any], source: dict[str, Any]) -> None:
+    assert parse(document).sources[0].subdirectory is None
+    source["subdirectory"] = "projects/lean"
+    assert parse(document).sources[0].subdirectory == "projects/lean"
+    source["subdirectory"] = "/absolute"
+    assert [location for location, _ in problems_in(document)] == ["sources[0].subdirectory"]

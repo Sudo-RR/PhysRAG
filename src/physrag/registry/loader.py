@@ -146,6 +146,7 @@ def _source(raw: Mapping[str, Any]) -> Source:
         url=raw["url"],
         ref=raw["ref"],
         elaboration_ref=_elaboration_ref(raw.get("elaboration_ref")),
+        subdirectory=raw.get("subdirectory"),
         adapter=Adapter(raw["adapter"]),
         roots=tuple(Root(module=root["module"], tier=Tier(root["tier"])) for root in raw["roots"]),
         documents=tuple(raw.get("documents", ())),

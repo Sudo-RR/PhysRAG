@@ -31,14 +31,14 @@ def source() -> dict[str, Any]:
 
 @pytest.fixture
 def audited_source() -> dict[str, Any]:
-    """A minimal valid external source built only from audited tags."""
+    """A minimal valid external source built only from audited tags (Tau Ceti's policy)."""
     return {
         "id": "external",
-        "url": "https://github.com/example/External.git",
+        "url": "https://github.com/TauCetiProject/TauCeti.git",
         "ref": "refs/heads/main",
-        "elaboration_ref": {"select": "policy_eligible_tags", "policy": "example_security"},
+        "elaboration_ref": {"select": "policy_eligible_tags", "policy": "tauceti_security"},
         "adapter": "lean4_lake",
-        "roots": [{"module": "External", "tier": "external"}],
+        "roots": [{"module": "TauCeti", "tier": "external"}],
         "dependency_policy": "manifest_locked",
         "licence": {"spdx": "Apache-2.0"},
         "update": {"poll_seconds": 300, "track_dependency_pins": True},
@@ -46,7 +46,7 @@ def audited_source() -> dict[str, Any]:
             "source": "external",
             "head": "source_only",
             "execution": "audited_tags_only_isolated",
-            "policy_url": "https://github.com/example/External/blob/main/SECURITY.md",
+            "policy_url": "https://github.com/TauCetiProject/TauCeti/blob/main/SECURITY.md",
         },
     }
 
