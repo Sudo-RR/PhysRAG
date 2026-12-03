@@ -32,6 +32,8 @@ jobs:
         run: uv sync --locked
       - name: Doctor
         run: uv run --locked physrag doctor
+      - name: Source registry
+        run: uv run --locked physrag sources validate --config config/sources.yaml
       - name: Format
         run: uv run --locked ruff format --check
       - name: Lint

@@ -7,6 +7,7 @@ Instructions for agents, and people, working in this repository. [SPECIFICATION.
 ```bash
 uv sync --locked
 uv run physrag doctor
+uv run physrag sources validate --config config/sources.yaml
 uv run ruff format --check
 uv run ruff check
 uv run mypy

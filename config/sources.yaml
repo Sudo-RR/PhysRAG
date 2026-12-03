@@ -1,0 +1,54 @@
+# yaml-language-server: $schema=../src/physrag/registry/sources.schema.json
+#
+# PhysRAG source registry (SPECIFICATION §2.1, §4.1).
+# Adding a source and changing trust settings are human decisions (§9.2):
+# every change to this file needs independent review.
+# Check it with: uv run physrag sources validate --config config/sources.yaml
+
+schema_version: 1
+allowed_hosts: [github.com]
+
+sources:
+  - id: physlib
+    url: https://github.com/leanprover-community/physlib.git
+    ref: refs/heads/master
+    adapter: lean4_lake
+    roots:
+      - {module: Physlib, tier: reviewed}
+      - {module: PhyslibAlpha, tier: alpha}
+      - {module: QuantumInfo, tier: alpha}
+    documents: ['**/API-map.md', 'docs/**/*.md']
+    dependency_policy: manifest_locked
+    licence: {spdx: Apache-2.0}
+    update: {poll_seconds: 300, track_dependency_pins: true}
+    trust: {source: approved, execution: isolated}
+
+  - id: mathlib
+    url: https://github.com/leanprover-community/mathlib4.git
+    ref: refs/heads/master
+    adapter: lean4_lake
+    roots:
+      - {module: Mathlib, tier: reviewed}
+    documents: ['docs/**/*.md']
+    dependency_policy: manifest_locked
+    licence: {spdx: Apache-2.0}
+    update: {poll_seconds: 300, track_dependency_pins: true}
+    trust: {source: approved, execution: isolated}
+
+  - id: tauceti
+    url: https://github.com/TauCetiProject/TauCeti.git
+    ref: refs/heads/main                 # tracked as source text only
+    elaboration_ref:                     # only policy-eligible audited tags are built (§9.1)
+      select: policy_eligible_tags
+      policy: tauceti_security
+    adapter: lean4_lake
+    roots:
+      - {module: TauCeti, tier: external}
+    dependency_policy: manifest_locked
+    licence: {spdx: Apache-2.0}
+    update: {poll_seconds: 300, track_dependency_pins: true}
+    trust:
+      source: external
+      head: source_only
+      execution: audited_tags_only_isolated
+      policy_url: https://github.com/TauCetiProject/TauCeti/blob/main/SECURITY.md
