@@ -1,0 +1,52 @@
+name: Resolve
+
+# Resolves every registry source against its real remote (SPECIFICATION D01). It needs the
+# network, so it runs only when the resolver, the policies or the registry change, and on
+# demand. Git fetches objects; nothing from the repositories is checked out or run.
+
+on:
+  pull_request:
+    paths:
+      - "src/physrag/resolve/**"
+      - "src/physrag/policy/**"
+      - "src/physrag/registry/**"
+      - "src/physrag/api/cli.py"
+      - "config/sources.yaml"
+      - ".github/workflows/resolve.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: resolve-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  resolve:
+    name: Resolve sources
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          version: "0.13.12"
+      - name: Install locked dependencies
+        run: uv sync --locked
+      - name: Resolve
+        run: uv run --locked physrag sources resolve --cache-dir "$RUNNER_TEMP/physrag"
+      - name: Evidence
+        if: always()
+        run: |
+          {
+            echo '<details><summary>Resolution report (JSON)</summary>'
+            echo
+            echo '```json'
+            uv run --locked physrag sources resolve --json --cache-dir "$RUNNER_TEMP/physrag" || true
+            echo '```'
+            echo
+            echo '</details>'
+          } >> "$GITHUB_STEP_SUMMARY"

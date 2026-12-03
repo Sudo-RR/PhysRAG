@@ -83,6 +83,7 @@ class Source:
     url: str
     ref: str
     elaboration_ref: ElaborationRef | None
+    subdirectory: str | None
     adapter: Adapter
     roots: tuple[Root, ...]
     documents: tuple[str, ...]

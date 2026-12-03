@@ -7,6 +7,7 @@ from collections.abc import Collection
 from dataclasses import dataclass
 from urllib.parse import urlsplit
 
+from physrag.policy import POLICIES
 from physrag.registry.models import (
     Execution,
     FixedRef,
@@ -15,6 +16,7 @@ from physrag.registry.models import (
     Registry,
     Source,
 )
+from physrag.registry.urls import comparable_url
 
 _URL_PATH_SEGMENT = re.compile(r"^[A-Za-z0-9_.-]+$")
 
@@ -84,10 +86,15 @@ def path_glob_problems(pattern: str, location: str) -> list[Problem]:
     return []
 
 
-def _comparable_url(url: str) -> str:
-    parts = urlsplit(url)
-    path = parts.path.rstrip("/").removesuffix(".git").lower()
-    return f"{parts.hostname}{path}"
+def _policy_problems(source: Source, selector: PolicyTagSelector, where: str) -> list[Problem]:
+    location = f"{where}.elaboration_ref.policy"
+    policy = POLICIES.get(selector.policy)
+    if policy is None:
+        known = ", ".join(sorted(POLICIES))
+        return [Problem(location, f"unknown policy {selector.policy!r}; known policies: {known}")]
+    if policy.repository != comparable_url(source.url):
+        return [Problem(location, f"{selector.policy!r} applies only to {policy.repository}")]
+    return []
 
 
 def _source_problems(source: Source, allowed_hosts: Collection[str], where: str) -> list[Problem]:
@@ -103,8 +110,13 @@ def _source_problems(source: Source, allowed_hosts: Collection[str], where: str)
                 Problem(f"{where}.roots[{index}].module", f"{root.module!r} is listed twice")
             )
         seen_modules.add(root.module)
+    if source.subdirectory is not None:
+        problems += path_glob_problems(source.subdirectory, f"{where}.subdirectory")
     for index, pattern in enumerate(source.documents):
         problems += path_glob_problems(pattern, f"{where}.documents[{index}]")
+
+    if isinstance(source.elaboration_ref, PolicyTagSelector):
+        problems += _policy_problems(source, source.elaboration_ref, where)
 
     trust = source.trust
     if trust.policy_url is not None:
@@ -151,7 +163,7 @@ def check_registry(registry: Registry) -> list[Problem]:
         first_index_of_id.setdefault(source.id, index)
         problems += _source_problems(source, registry.allowed_hosts, where)
         if not any(problem.location == f"{where}.url" for problem in problems):
-            key = _comparable_url(source.url)
+            key = comparable_url(source.url)
             if key in first_index_of_url:
                 problems.append(
                     Problem(

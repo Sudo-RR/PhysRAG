@@ -16,6 +16,8 @@ uv run pytest
 
 Every check must pass before you open a pull request. CI runs the same commands on Linux and Windows.
 
+`uv run physrag sources resolve` needs the network. It fetches from the registry's remotes with Git and runs nothing from them. The Resolve workflow runs it on pull requests that change the resolver, the policy modules or the registry.
+
 ## How to work
 
 - Make small changes that can be tested on their own. Link each pull request to a deliverable ID (D01–D12) and the acceptance criterion it advances.

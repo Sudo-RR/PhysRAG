@@ -64,12 +64,13 @@ ban-relative-imports = "all"
 
 [tool.mypy]
 files = ["src", "tests"]
-mypy_path = "src"
+mypy_path = "src,tests"
 strict = true
 warn_unreachable = true
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+pythonpath = ["tests"]
 addopts = [
     "--import-mode=importlib",
     "--strict-config",

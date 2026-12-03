@@ -68,6 +68,12 @@
           "description": "What may be built and elaborated, when it differs from the discovery ref: a fixed ref, or tags chosen by a named policy module. Absent: the discovery ref.",
           "$ref": "#/$defs/elaborationRef"
         },
+        "subdirectory": {
+          "description": "Directory of the Lake project inside the repository, when it is not the root. A plain relative path.",
+          "type": "string",
+          "maxLength": 1024,
+          "pattern": "^[A-Za-z0-9_.-]+(/[A-Za-z0-9_.-]+)*$"
+        },
         "adapter": {
           "description": "Extraction adapter. lean4_lake reads standard Lake projects.",
           "enum": ["lean4_lake"]

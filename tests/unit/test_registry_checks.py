@@ -189,3 +189,34 @@ def test_policy_url_must_be_on_an_allowed_host(
     assert problems_in(document) == [
         ("sources[0].trust.policy_url", "host 'example.org' is not in allowed_hosts")
     ]
+
+
+def test_policy_must_be_known(document: dict[str, Any], audited_source: dict[str, Any]) -> None:
+    audited_source["elaboration_ref"]["policy"] = "made_up"
+    document["sources"] = [audited_source]
+    assert problems_in(document) == [
+        (
+            "sources[0].elaboration_ref.policy",
+            "unknown policy 'made_up'; known policies: tauceti_security",
+        )
+    ]
+
+
+def test_policy_applies_only_to_its_repository(
+    document: dict[str, Any], audited_source: dict[str, Any]
+) -> None:
+    audited_source["url"] = "https://github.com/example/Fork.git"
+    document["sources"] = [audited_source]
+    assert problems_in(document) == [
+        (
+            "sources[0].elaboration_ref.policy",
+            "'tauceti_security' applies only to github.com/taucetiproject/tauceti",
+        )
+    ]
+
+
+def test_subdirectory_stays_inside_the_repository(
+    document: dict[str, Any], source: dict[str, Any]
+) -> None:
+    source["subdirectory"] = "lean/../.."
+    assert [location for location, _ in problems_in(document)] == ["sources[0].subdirectory"]
