@@ -1,0 +1,212 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:physrag:schema:sources:1",
+  "title": "PhysRAG source registry",
+  "description": "Repositories PhysRAG may fetch and index (SPECIFICATION §4.1). This schema fixes the structure. Rules that need code or several fields at once (URL safety and host allowlist, unique IDs, trust consistency) are enforced by physrag.registry and reported by `physrag sources validate`. Changing trust settings is a human decision (SPECIFICATION §9.2).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "allowed_hosts", "sources"],
+  "properties": {
+    "schema_version": {
+      "description": "Version of this schema. Incompatible changes increase it.",
+      "const": 1
+    },
+    "allowed_hosts": {
+      "description": "The only hosts that source and policy URLs may point to: exact, lower-case host names.",
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "maxLength": 253,
+        "pattern": "^[a-z0-9]([a-z0-9-]*[a-z0-9])?(\\.[a-z0-9]([a-z0-9-]*[a-z0-9])?)+$"
+      }
+    },
+    "sources": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/source" }
+    }
+  },
+  "$defs": {
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "url",
+        "ref",
+        "adapter",
+        "roots",
+        "dependency_policy",
+        "licence",
+        "update",
+        "trust"
+      ],
+      "properties": {
+        "id": {
+          "description": "Canonical identity. It prefixes every logical ID from this source, so it is never renamed or reused.",
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_-]{0,62}$"
+        },
+        "enabled": {
+          "description": "Whether PhysRAG fetches and indexes this source.",
+          "type": "boolean",
+          "default": true
+        },
+        "url": {
+          "description": "HTTPS Git URL on an allowed host, with no credentials, port, query or fragment.",
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2048
+        },
+        "ref": {
+          "description": "Discovery ref: the branch, tag or full commit SHA tracked for new source text.",
+          "$ref": "#/$defs/gitRef"
+        },
+        "elaboration_ref": {
+          "description": "What may be built and elaborated, when it differs from the discovery ref: a fixed ref, or tags chosen by a named policy module. Absent: the discovery ref.",
+          "$ref": "#/$defs/elaborationRef"
+        },
+        "adapter": {
+          "description": "Extraction adapter. lean4_lake reads standard Lake projects.",
+          "enum": ["lean4_lake"]
+        },
+        "roots": {
+          "description": "Lean libraries to index, each with its review tier.",
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/root" }
+        },
+        "documents": {
+          "description": "Documentation files to index, as path globs relative to the repository root.",
+          "type": "array",
+          "uniqueItems": true,
+          "items": { "$ref": "#/$defs/pathGlob" }
+        },
+        "dependency_policy": {
+          "description": "manifest_locked: use the dependency revisions in lake-manifest.json exactly; never run `lake update`.",
+          "enum": ["manifest_locked"]
+        },
+        "licence": { "$ref": "#/$defs/licence" },
+        "update": { "$ref": "#/$defs/update" },
+        "trust": { "$ref": "#/$defs/trust" }
+      }
+    },
+    "gitRef": {
+      "type": "string",
+      "maxLength": 255,
+      "pattern": "^(refs/(heads|tags)/[A-Za-z0-9._/-]+|[0-9a-f]{40})$"
+    },
+    "elaborationRef": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["ref"],
+          "properties": { "ref": { "$ref": "#/$defs/gitRef" } }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["select", "policy"],
+          "properties": {
+            "select": { "const": "policy_eligible_tags" },
+            "policy": {
+              "description": "Name of the policy module that decides which tags are eligible.",
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9_]{0,62}$"
+            }
+          }
+        }
+      ]
+    },
+    "root": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["module", "tier"],
+      "properties": {
+        "module": {
+          "description": "Lean library name, as declared in the Lake configuration.",
+          "type": "string",
+          "maxLength": 255,
+          "pattern": "^[A-Za-z_][A-Za-z0-9_']*(\\.[A-Za-z_][A-Za-z0-9_']*)*$"
+        },
+        "tier": {
+          "description": "Review status of the library's declarations. Search treats tiers differently but never as proof of correctness.",
+          "enum": ["reviewed", "alpha", "library", "external"]
+        }
+      }
+    },
+    "pathGlob": {
+      "type": "string",
+      "maxLength": 1024,
+      "pattern": "^[A-Za-z0-9_.*?-]+(/[A-Za-z0-9_.*?-]+)*$"
+    },
+    "licence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["spdx"],
+      "properties": {
+        "spdx": {
+          "description": "SPDX licence expression approved for this source. Fetching must stop if the repository's licence differs.",
+          "type": "string",
+          "maxLength": 200,
+          "pattern": "^[A-Za-z0-9.+-]+( (AND|OR|WITH) [A-Za-z0-9.+-]+)*$"
+        }
+      }
+    },
+    "update": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["poll_seconds", "track_dependency_pins"],
+      "properties": {
+        "poll_seconds": {
+          "description": "How often to check the discovery ref (SPECIFICATION §8.1). At least 60 seconds, to respect upstream rate limits.",
+          "type": "integer",
+          "minimum": 60,
+          "maximum": 86400
+        },
+        "track_dependency_pins": {
+          "description": "Also track the revisions of this source that active workspaces pin; these carry the compatible-view freshness targets.",
+          "type": "boolean"
+        },
+        "head_view": {
+          "description": "compatible: the discovery ref is held to the publication targets. discovery: it is published only on the coalescing interval (SPECIFICATION §8.1).",
+          "enum": ["compatible", "discovery"],
+          "default": "compatible"
+        },
+        "head_publish_interval_seconds": {
+          "description": "Coalescing interval for a discovery head. Required when head_view is discovery, not allowed otherwise.",
+          "type": "integer",
+          "minimum": 3600
+        }
+      }
+    },
+    "trust": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["source", "execution"],
+      "properties": {
+        "source": {
+          "description": "approved: a maintained source whose code may be built in isolated workers. external: reference material only (SPECIFICATION §2.3).",
+          "enum": ["approved", "external"]
+        },
+        "head": {
+          "description": "elaborate: the discovery ref may be built. source_only: it is indexed as text only, never built or imported.",
+          "enum": ["elaborate", "source_only"],
+          "default": "elaborate"
+        },
+        "execution": {
+          "description": "isolated: builds run only in isolated workers. audited_tags_only_isolated: additionally, only policy-eligible audited tags are ever built.",
+          "enum": ["isolated", "audited_tags_only_isolated"]
+        },
+        "policy_url": {
+          "description": "The upstream security policy the trust settings follow.",
+          "type": "string",
+          "maxLength": 2048
+        }
+      }
+    }
+  }
+}

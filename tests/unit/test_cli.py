@@ -2,11 +2,14 @@ from __future__ import annotations
 
 import io
 import json
+from pathlib import Path
+from typing import Any
 
 import pytest
+import yaml
 
 from physrag import __version__
-from physrag.api.cli import main, render_doctor
+from physrag.api.cli import main, render_doctor, validate_sources
 from physrag.operations.doctor import CheckResult, DoctorReport, Status
 
 PASSING = DoctorReport(
@@ -71,3 +74,79 @@ def test_doctor_on_this_machine(capsys: pytest.CaptureFixture[str]) -> None:
     # Development and CI machines need git, so the real run passes.
     assert exit_code == 0
     assert report["ok"] is True
+
+
+# physrag sources validate
+
+
+def write_registry(tmp_path: Path, document: dict[str, Any]) -> Path:
+    path = tmp_path / "sources.yaml"
+    path.write_text(yaml.safe_dump(document), encoding="utf-8")
+    return path
+
+
+def test_committed_registry_validates(committed_registry: Path) -> None:
+    out = io.StringIO()
+    assert validate_sources(committed_registry, as_json=False, out=out) == 0
+    assert out.getvalue().endswith("valid, 3 source(s): physlib, mathlib, tauceti\n")
+
+
+def test_disabled_sources_are_marked(
+    tmp_path: Path, document: dict[str, Any], source: dict[str, Any]
+) -> None:
+    source["enabled"] = False
+    out = io.StringIO()
+    assert validate_sources(write_registry(tmp_path, document), as_json=False, out=out) == 0
+    assert out.getvalue().endswith("valid, 1 source(s): example (disabled)\n")
+
+
+def test_valid_registry_json(tmp_path: Path, document: dict[str, Any]) -> None:
+    path = write_registry(tmp_path, document)
+    out = io.StringIO()
+    assert validate_sources(path, as_json=True, out=out) == 0
+    assert json.loads(out.getvalue()) == {
+        "schema_version": 1,
+        "config": path.as_posix(),
+        "valid": True,
+        "sources": [{"id": "example", "enabled": True}],
+        "problems": [],
+    }
+
+
+def test_invalid_registry_lists_every_problem(
+    tmp_path: Path, document: dict[str, Any], source: dict[str, Any]
+) -> None:
+    source["url"] = "https://token@gitlab.com/example/Example.git"
+    path = write_registry(tmp_path, document)
+    out = io.StringIO()
+    assert validate_sources(path, as_json=False, out=out) == 1
+    assert out.getvalue().splitlines() == [
+        f"{path.as_posix()}: invalid",
+        "  sources[0].url: embedded credentials are not allowed",
+        "  sources[0].url: host 'gitlab.com' is not in allowed_hosts",
+        "2 problem(s).",
+    ]
+
+
+def test_invalid_registry_json(tmp_path: Path) -> None:
+    path = tmp_path / "absent.yaml"
+    out = io.StringIO()
+    assert validate_sources(path, as_json=True, out=out) == 1
+    report = json.loads(out.getvalue())
+    assert report["valid"] is False
+    assert report["sources"] == []
+    assert [problem["location"] for problem in report["problems"]] == ["(file)"]
+
+
+def test_sources_validate_through_main(
+    committed_registry: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    assert main(["sources", "validate", "--config", str(committed_registry), "--json"]) == 0
+    assert json.loads(capsys.readouterr().out)["valid"] is True
+
+
+def test_sources_needs_a_subcommand(capsys: pytest.CaptureFixture[str]) -> None:
+    with pytest.raises(SystemExit) as exit_info:
+        main(["sources"])
+    assert exit_info.value.code == 2
+    assert "SUBCOMMAND" in capsys.readouterr().err
