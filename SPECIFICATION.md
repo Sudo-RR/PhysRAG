@@ -54,7 +54,7 @@ No general-purpose frontend; no autonomous theorem-proving swarm; no mandatory p
 | Source ID | Repository | Tracked reference | Corpus scope | Default policy |
 |---|---|---|---|---|
 | `physlib` | [Physlib](https://github.com/leanprover-community/physlib.git) | `refs/heads/master` | `Physlib`, `PhyslibAlpha`, `QuantumInfo`; API maps; relevant docs | Classify reviewed vs Alpha separately; do not silently treat Alpha as stable |
-| `mathlib` | [Mathlib4](https://github.com/leanprover-community/mathlib4.git) | `refs/heads/master` and exact dependency pins | `Mathlib`; optional Archive and Counterexamples separate, disabled by default | Prioritise exact compatible revision over branch head |
+| `mathlib` | [Mathlib4](https://github.com/leanprover-community/mathlib4.git) | `refs/heads/master` and exact dependency pins | `Mathlib`; optional Archive and Counterexamples separate, disabled by default | Prioritise exact compatible revisions (pins of active workspaces) over branch head; unpinned `master` is discovery-only by default (§8.1) |
 | `tauceti` | [Tau Ceti](https://github.com/TauCetiProject/TauCeti.git) | `refs/heads/main` for source discovery; approved audited tags for elaboration | `TauCeti.*` modules; relevant documentation | Untrusted external reference by default; no implicit dependency or executable import |
 
 Additional source types MUST support public Git repositories, pinned revisions and private repositories only in an explicitly isolated, authorised deployment. Frontier itself should be onboarded when its authorised read endpoint and dependency manifest are available; its repository is not presumed to be the meta-repository. GitHub is the initial transport, not an architectural dependency of the core data model.
@@ -74,7 +74,7 @@ Maintain two separate views:
 1. **Compatible view (default):** the exact dependency graph of the consuming Lean workspace. Results carry `importability = compatible` only after membership in that exact verified environment and import-policy checks. Existing imports versus additional permitted imports must be distinguished. No unsupported fallback to the latest revision.
 2. **Discovery view (explicit opt-in):** latest approved source observations and indexed revisions, including external results from newer/incompatible environments. Results are marked `reference_only`, `requires_dependency`, `incompatible`, or `unknown`; never represented as directly usable. Source-only records are clearly identified and cannot claim verified signatures or proof status.
 
-Do not mix Mathlib revisions in one compatible environment. Index shared dependency revisions once physically but associate them with all relevant environment manifests. If Tau Ceti is not a dependency of the agent's project, its declarations remain reference material even when their Lean versions match. An agent may use them to guide a separately checked, attributed contribution; it must not silently add Tau Ceti to Physlib or Frontier.
+Do not mix Mathlib revisions in one compatible environment. Index shared dependency revisions once physically, keyed by their own package closure (§5.1), and associate them with all relevant environment manifests through an explicit membership relation. If Tau Ceti is not a dependency of the agent's project, its declarations remain reference material even when their Lean versions match. An agent may use them to guide a separately checked, attributed contribution; it must not silently add Tau Ceti to Physlib or Frontier.
 
 ## 3. Architecture and mandatory deliverables
 
@@ -141,11 +141,18 @@ sources:
     roots: [{module: Mathlib, tier: reviewed}]
     documents: ['docs/**/*.md']
     dependency_policy: manifest_locked
-    update: {poll_seconds: 300, track_dependency_pins: true}
+    update:
+      poll_seconds: 300
+      track_dependency_pins: true       # pins of active workspaces: compatible view, §8.4 SLOs
+      head_view: discovery              # unpinned master: discovery only (§8.1)
+      head_publish_interval_seconds: 86400
     trust: {source: approved, execution: isolated}
   - id: tauceti
     url: https://github.com/TauCetiProject/TauCeti.git
-    ref: refs/heads/main
+    ref: refs/heads/main               # discovery: source text only
+    elaboration_ref:                   # resolved and verified per §9.1; never main
+      select: policy_eligible_tags
+      policy: tauceti_security          # named policy module, not inline logic
     adapter: lean4_lake
     roots: [{module: TauCeti, discovery: lake_glob, tier: external}]
     dependency_policy: manifest_locked
@@ -157,7 +164,7 @@ sources:
       policy_url: https://github.com/TauCetiProject/TauCeti/blob/main/SECURITY.md
 ```
 
-The registry MUST support canonical identity, Git URL, ref/immutable pin, project subdirectory, module roots/globs, explicit includes/excludes, docs patterns, dependency handling, tier, licence policy, resource limits, update cadence and enabled state. Use secure URL allowlists and reject embedded credentials, local-path traversal, unsupported protocols and unapproved redirects. Adding a repository is an administrative action, not a public search tool.
+The registry MUST support canonical identity, Git URL, ref/immutable pin, separate discovery and elaboration refs (an elaboration ref may be a tag selector resolved by a named policy module; when absent, the discovery ref is also the elaboration ref), project subdirectory, module roots/globs, explicit includes/excludes, docs patterns, dependency handling, tier, licence policy, resource limits, update cadence and enabled state. Use secure URL allowlists and reject embedded credentials, local-path traversal, unsupported protocols and unapproved redirects. Adding a repository is an administrative action, not a public search tool.
 
 `lean4_lake` MUST discover standard Lake projects, including `.toml` and `.lean` configurations, multiple libraries, empty root modules and nested packages. Nonstandard build systems may need an adapter implementing a documented interface; arbitrary shell commands in configuration are prohibited. The standard adapter must not contain `if repo == ...` branches; specialised policies belong in configuration or explicit policy modules. Provide a conformance test kit for adapter authors.
 
@@ -200,10 +207,10 @@ API maps MUST preserve numbered declaration and literature references, resolve q
 schema_version: 1
 record_kind: declaration
 logical_id: <canonical-source-id>::<fully-qualified-name>
-revision_id: <logical-id + commit + environment fingerprint>
+revision_id: <logical-id + commit + package_closure_id>
 source_id: physlib
 commit_sha: <40-hex SHA>
-environment_id: <content-addressed manifest ID>
+package_closure_id: <content-addressed ID of the declaring package's resolved dependency closure + toolchain>
 lean_toolchain: <resolved toolchain>
 module: <defining Lean module>
 name: <fully qualified Lean Name>
@@ -232,7 +239,9 @@ content_hash: <canonical digest>
 representation_hash: <embedding input digest>
 ```
 
-This is a field contract, not a populated record. Publish JSON Schema and typed Python models with validation. Distinguish immutable revision IDs from logical identity (renames create new logical IDs; verified aliases are separate). Include environment and source identity in graph edges; never join by unqualified names. Preserve provenance when a declaration exists in several revisions; deduplicate identical content only as an optimisation. Normalise expressions for candidate matching using a versioned algorithm (e.g. alpha-renamed binders and canonical constant references), not by claiming mathematical equivalence.
+This is a field contract, not a populated record. Publish JSON Schema and typed Python models with validation. Distinguish immutable revision IDs from logical identity (renames create new logical IDs; verified aliases are separate).
+
+A declaration revision is identified by its declaring package's closure, not by any consuming workspace. `package_closure_id` covers the declaring package's commit, the resolved revision of every package it transitively depends on as resolved where it was built, and the toolchain. The same Mathlib commit built under the same closure therefore yields one record set whether it is reached from Physlib, Frontier or Tau Ceti; a workspace that overrides a transitive dependency produces a different closure ID and separate records. Membership of a revision in a consumer environment is a separate `environment_membership` relation (environment ID, revision ID, import availability, import-policy status). Compatibility (§2.3) is decided from that relation plus the import policy, never from the declaration record alone. Graph edges reference revision IDs, which carry source, commit and closure identity; never join by unqualified names. Preserve provenance when a declaration exists in several revisions; deduplicate identical content only as an optimisation. Normalise expressions for candidate matching using a versioned algorithm (e.g. alpha-renamed binders and canonical constant references), not by claiming mathematical equivalence.
 
 ### 5.2 Enrichment and embeddings
 
@@ -242,7 +251,9 @@ Mandatory baseline: embed a deterministic combination of name, signature, docstr
 
 ### 6.1 Deployment architecture
 
-Recommended initial production stack: Python 3.12 (locked dependencies), Lean 4 extraction binaries built per supported toolchain, Pydantic, FastAPI, PostgreSQL (metadata, durable jobs, FTS/BM25-compatible retrieval where implemented, graph edge tables), pgvector or a benchmark-qualified FAISS-based immutable vector index, an S3-compatible artifact store, and a containerised scheduler/worker/service. SQLite + FAISS MAY be the portable local snapshot backend. Use the same schema and query contract across deployments. Do not run both pgvector and FAISS in production simply for novelty. Use an ADR and benchmarks to choose one primary serving implementation. No Neo4j, orchestration framework or hosted LLM dependency is required initially. Provide a reproducible Docker Compose single-node deployment and a documented scalable worker deployment. Store large generated corpus data outside Git; publish signed/checksummed, immutable artifacts.
+Recommended initial production stack: Python 3.12 (locked dependencies), Lean 4 extraction binaries built per supported toolchain, Pydantic, FastAPI, PostgreSQL for mutable operational state only (source registry, durable jobs and leases, alias pointers, audit log, aggregate telemetry), an S3-compatible artifact store, and a containerised scheduler/worker/service.
+
+Search is served from the immutable snapshot bundle itself (§8.3): one embedded lexical engine with a specified, versioned tokenizer and BM25 scoring; one benchmark-qualified, memory-mappable approximate-nearest-neighbour vector index; and read-only metadata and graph tables, all versioned and checksummed together. Hosted, self-hosted and offline local deployments MUST load the same bundle format with the same engines and ranking code, so a benchmark result on one deployment holds for all of them; deployments differ in scale and operations, not in ranking. Choose the lexical engine and vector index by ADR and benchmark (candidates include SQLite FTS5 with a custom tokenizer or Tantivy, and FAISS or an equivalent index). Do not maintain a second serving implementation: PostgreSQL built-in full-text ranking is not BM25 and MUST NOT be used as an alternative lexical path, and mutable pgvector tables MUST NOT serve queries, because snapshot isolation would then depend on table versioning rather than immutable files. No Neo4j, orchestration framework or hosted LLM dependency is required initially. Provide a reproducible Docker Compose single-node deployment and a documented scalable worker deployment. Store large generated corpus data outside Git; publish signed/checksummed, immutable artifacts.
 
 ### 6.2 Required retrieval paths
 
@@ -319,7 +330,8 @@ Provide an Arena context-pack generator that takes a goal and resolved environme
 
 - A durable scheduler MUST reconcile configured refs every five minutes by default (configurable). Webhooks MAY trigger immediate jobs when authorised, but polling is mandatory because PhysRAG does not own external repositories. GitHub Actions can run CI and trigger reconciliation; a production worker/scheduler owns the freshness target. Scheduled GitHub workflows alone are not a reliable freshness guarantee.
 - Track observed head, queued target, building target, last published revision, approved/audited target and last error separately per source/ref. Track all dependency pins demanded by active supported workspaces, not just upstream heads.
-- Job identity is `(source, commit, environment, extractor/schema/model versions, policy version)`; deduplicate jobs, use durable leases, heartbeat, retries with backoff/jitter, max attempts and a dead-letter queue. Jobs MUST be idempotent; worker crashes and replays must not create duplicate records or publish partial indices.
+- Pins and heads carry different freshness obligations. A revision pinned by an active supported workspace (e.g. the Mathlib revision in Physlib's manifest) is a compatible-view target and subject to the §8.4 publication SLOs. A branch head that no active workspace pins (e.g. Mathlib `master`) is a discovery-view target: detect changes on the normal poll, but publish at a configurable coalescing interval (default daily) and report its lag separately; it is exempt from the ordinary-publication target and the 2-hour backlog alert. Moving a head under those SLOs requires an ADR that budgets the build compute.
+- Extraction and indexing job identity is `(source, commit, package closure, extractor/schema/model versions, policy version)`, so a dependency shared by several environments is extracted once; environment publication job identity is `(environment, input revision set, index/policy versions)`; deduplicate jobs, use durable leases, heartbeat, retries with backoff/jitter, max attempts and a dead-letter queue. Jobs MUST be idempotent; worker crashes and replays must not create duplicate records or publish partial indices.
 - Coalesce rapid consecutive commits by indexing the latest approved target after the running job finishes; do not promise a separate snapshot for every transient head. Support explicit historical commit indexing and reproducible benchmark snapshots. Never starve a requested pinned environment.
 - Limit concurrent workers per source, reserve resources for query serving, and enforce CPU, RAM, disk and time budgets. Rate-limit GitHub calls, use Git fetch/conditional requests, and respect upstream limits.
 
@@ -359,10 +371,10 @@ These are release requirements to validate on declared hardware, not claims of c
 | Metric | Production v1 target |
 |---|---|
 | Ref-change detection | p95 ≤ 10 min; p99 ≤ 20 min with upstream reachable |
-| Ordinary incremental publication | p95 ≤ 60 min after eligible change detection, for ≤ 20 touched source modules with unchanged toolchain/manifest and ≤ 200 impacted modules |
+| Ordinary incremental publication | Compatible-view targets: p95 ≤ 60 min after eligible change detection, for ≤ 20 touched source modules with unchanged toolchain/manifest and ≤ 200 impacted modules |
 | Larger changes / toolchain bump | p95 ≤ 24 h; explicit degraded freshness, no partial compatible snapshot |
 | No-op updates | Zero new embedding calls, no unnecessary builds or alias changes |
-| Backlog | Alert if ordinary eligible revision unpublished for > 2 h or major rebuild > 24 h |
+| Backlog | Alert if an ordinary eligible compatible-view revision is unpublished for > 2 h or a major rebuild > 24 h; alert if a discovery-only head is older than 2 × its coalescing interval |
 | Reconciliation | Daily inventory/manifest integrity checks; weekly incremental-versus-clean audit on sampled historical changes |
 
 Report exceptions, upstream outages and security-audit lag independently; do not hide them by resetting the freshness clock. The service must remain usable on its last known good snapshot during updates. If the requested environment is absent, fail closed in compatible mode and offer explicit discovery mode, never silent substitution.
@@ -375,6 +387,7 @@ Treat repositories, docstrings, API maps, generated descriptions, search queries
 
 - Separate network-enabled fetcher, isolated build/extraction worker, validator/publisher and read-only serving process. Fetcher has no deployment credentials; builds receive no GitHub/API secrets or host mounts. Use disposable microVMs or hardened sandboxed containers (non-root, no Docker socket, no privileged mode, read-only base image, dropped capabilities, network disabled, cgroups, strict filesystem isolation); stronger isolation for external sources. Document the residual risk and prove egress/secret isolation with tests.
 - Fetch dependencies and toolchains in a separate controlled step. Verify artifact checksums and trusted provenance before using caches. Repository scripts, hooks, submodules, symlinks, custom build steps and native artifacts are disabled or explicitly reviewed/allowlisted. Build only in isolated workers even for reviewed sources. Never execute an upstream CI workflow with production credentials.
+- Prebuilt upstream build outputs (for example Mathlib's `.olean` cache) are executable inputs: importing them can run the code they contain. Before Stage 2, decide by ADR whether they are used. If they are, record how each artifact is matched to its source commit and toolchain and what provenance is verified, fetch them only in the controlled fetch step (never through repository scripts such as `lake exe cache` running outside it), and compare against source builds on sampled revisions as part of the weekly audit. If they are not, size the reference hardware and §8.4 targets for building every dependency from source in the sandbox.
 - **Tau Ceti policy:** track main as source text only. No import, compilation, native artifact execution or claimed elaborated metadata from unaudited main. Resolve only tags allowed by the repository's security policy, verify their commit, required audit ancestry and nightly/toolchain conditions; reject moved or unverifiable tags. Apply dependency allowlists and sandboxing independently. If no eligible snapshot exists, retain last known safe snapshot and label main records `source_only`. Do not treat the upstream LLM source audit as certification. Record policy evidence in the manifest. Never automatically grant import eligibility to Tau Ceti merely because it has passed its own checks.
 - Separate source and generated text from instructions in every response. Escape structured data, validate schemas, sanitise logs, and test prompt-injection text in comments/docstrings. No retrieved text may change tool permissions, trigger network requests, run commands, access secrets or change registry policy. The public API exposes no arbitrary shell or repo registration operations. Apply auth/rate limits to hosted deployments; admin APIs isolated. Default no collection of private prompts or source contents; opt-in aggregate telemetry with retention limits.
 - Enforce strict repository identity, path traversal/symlink protections, size limits, bounded regex/type queries and query timeouts. Verify all artifacts before loading, prohibit unsafe pickle/model deserialization and pin images/dependencies/actions. Supply-chain scans, SBOM and dependency update review are mandatory. Test corrupted artifact, hostile repository and malicious query handling.
@@ -391,8 +404,10 @@ Agents are the primary maintainers and consumers, not trusted administrators. Hu
 Create a committed dataset manifest and reproducible generator, not a hand-picked demo. At minimum:
 
 - 1,200 held-out retrieval queries: at least 300 each from Physlib, Mathlib and Tau Ceti and 300 cross-library/edge/adversarial cases. Stratify by exact lookup, natural-language physics/mathematics, type patterns, premise retrieval, structure/instance discovery, API selection, duplicate candidates and deliberately absent/incompatible results. Include rare namespaces, overloads, Unicode, generated names, Alpha and deprecated declarations. Document per-stratum counts; every core mode has ≥ 100 held-out cases (cases may have multiple labels).
-- At least 150 historical agent tasks across the three repositories (≥ 50 physics tasks, ≥ 50 mathematical tasks and ≥ 50 Tau Ceti/external reuse tasks). Freeze each task at its pre-change parent revision and exact dependency graph. For retrieval of existing declarations, include only premises available at that revision. Never index the target answer, future PR text, new declaration or generated summaries derived from it. Use historical accepted implementations as one valid reference; allow alternative equivalent correct solutions. Keep benchmark data and ground truth out of the agent's visible workspace.
+- At least 150 historical agent tasks across the three repositories (≥ 50 physics tasks, ≥ 50 mathematical tasks and ≥ 50 Tau Ceti/external reuse tasks). Freeze each task at its pre-change parent revision and exact dependency graph. Every task must be buildable without breaking §9.1: a Tau Ceti/external reuse task is either a task in a repository that may be elaborated under policy (Physlib, Frontier, or a Tau Ceti audited snapshot) in which external material is relevant reference, or a Tau Ceti task whose frozen parent revision is a policy-eligible audited tag. A task whose parent is unaudited Tau Ceti `main` MUST NOT be built, elaborated or used for Lean-checked evaluation, unless a written, human-approved benchmark exception names the sandbox, network and artifact-handling controls and is recorded in the benchmark manifest; agents MUST NOT grant or widen such an exception (§9.2). Report how many candidate tasks this rule excluded. For retrieval of existing declarations, include only premises available at that revision. Never index the target answer, future PR text, new declaration or generated summaries derived from it. Use historical accepted implementations as one valid reference; allow alternative equivalent correct solutions. Keep benchmark data and ground truth out of the agent's visible workspace.
 - Use chronological train/development/test separation and prevent near-duplicate leakage across splits. Include held-out API families and manually adjudicated relevance judgments. For compatibility/adversarial cases use deterministic known truth. Existing external benchmark sets may be added with licence and leakage review; report separately. No tuning on held-out test results. Freeze manifests, query labels, model versions and seeds. Record any benchmark exclusions with rationale before results are inspected.
+- Relevance judgments MUST be pooled. For each test query, judge the union of the top 20 results from every system and ablation in §10.2, plus any labels obtained independently of all systems, so that no system is scored only against candidates another system produced. Pool and judge after the systems are frozen for evaluation; version later judgments and re-score every system against them. Unjudged results count as non-relevant; report each system's unjudged rate in its top 10, and extend judging before reporting if any system exceeds 10%.
+- Natural-language queries MUST come from text independent of the indexed representation: API-map prose, PR and issue descriptions, community questions, task statements, or authors who have not seen the target's docstring or signature. Queries produced by paraphrasing an indexed docstring or signature form a separate stratum and do not count toward Q05.
 
 ### 10.2 Baselines and ablations
 
@@ -400,7 +415,7 @@ Compare (A) grep/ripgrep + file reads and local Lean lookup, (B) lexical-only, (
 
 ### 10.3 Release acceptance gates
 
-All thresholds below are proposed contractual release gates; no benchmark has yet been executed. Adjustments require an explicit reviewed ADR and re-baselining, never a silent change. Use exact counts for integrity/security, Wilson or paired bootstrap intervals as appropriate for sampled quality metrics. Report macro and per-source/mode results; gates must not be satisfied by easy exact-name queries masking weak semantic retrieval.
+All thresholds below are proposed contractual release gates; no benchmark has yet been executed. Adjustments require an explicit reviewed ADR and re-baselining, never a silent change. The sampled quality thresholds in Q05–Q08 are provisional: ratify them by ADR before the first test-split evaluation, by reference to development-split results of baselines A and D (§10.2), not of PhysRAG's own components. The ratified values may be lower than those below only if the ADR shows why the stated values are unattainable. All other gates (Q01–Q04, Q09–Q14) are not provisional. Use exact counts for integrity/security, Wilson or paired bootstrap intervals as appropriate for sampled quality metrics. Report macro and per-source/mode results; gates must not be satisfied by easy exact-name queries masking weak semantic retrieval.
 
 | ID | Test / metric | Mandatory threshold |
 |---|---|---|
@@ -419,11 +434,13 @@ All thresholds below are proposed contractual release gates; no benchmark has ye
 | Q13 | Agent efficiency | §10.4 gates pass on physics tasks and overall; no hidden loss of scientific quality |
 | Q14 | Production readiness | Freshness, load, soak, backup/restore and fourth-repository tests pass |
 
-Definitions: Hit@k = fraction of queries with at least one labelled relevant result among top k; Recall@k = mean fraction of all labelled relevant results retrieved per query; MRR@k = mean reciprocal first relevant rank (zero if absent); nDCG@k = normalized discounted cumulative gain over graded labels. Use separate denominators for unanswerable queries, and report false-positive/false-compatibility rates. Correctly returning no results is not a hit on an answerable query.
+Definitions: Hit@k = fraction of queries with at least one labelled relevant result among top k; Recall@k = mean fraction of all labelled relevant results retrieved per query; MRR@k = mean reciprocal first relevant rank (zero if absent); nDCG@k = normalized discounted cumulative gain over graded labels. Use separate denominators for unanswerable queries, and report false-positive/false-compatibility rates. Correctly returning no results is not a hit on an answerable query. A query is *eligible* for a gate when its labelled relevant records exist, with every field the metric needs, in a snapshot the trust policy allows. For Tau Ceti, elaborated fields (checked signatures, premise edges) come only from audited snapshots, so queries whose answers exist only in unaudited `main` form a separate source-only stratum: report it, but do not count it toward Q05, Q06 or Q08 floors.
 
 ### 10.4 End-to-end agent experiments
 
 Use paired tasks with the same initial commit, instructions, model version, effort, budget, sandbox, review rubric and tools, except for retrieval availability. Compare baseline agent with file search and Lean tools versus enhanced agent with PhysRAG. Run ≥ 3 independent attempts per task per condition (≥ 900 attempts for 150 tasks); use identical predeclared budgets, seed where supported and randomized execution order. Record all attempts including failures, retries, setup, cached and uncached input, output and reasoning tokens where exposed, tool calls, context bytes, wall time, total indexing/amortised infrastructure cost and review effort. Provider usage units differ; report cost and token categories separately, not invented token counts. Publish model and hardware details; do not claim improvement for a provider whose usage cannot be measured.
+
+The task is the unit of analysis. Average attempts within each task and condition, then compute paired differences and confidence intervals across tasks (or use an equivalent clustered method); never treat attempts as independent samples. 150 tasks is a floor, not a sample size. Once Stage 3 search is available, and before the test task set is frozen, run a pilot on development-split tasks only to estimate the per-task variance of the paired acceptance difference and of tokens per accepted unit. From it, compute the number of tasks needed for each §10.4 gate to have at least 80% power on the overall set and on the physics subset, assuming no true difference in acceptance and the target 20% token reduction. State explicitly if the non-inferiority bound can only be met with an observed improvement at the planned size. The pilot may increase, never decrease, the task count by drawing more tasks under the frozen selection rules; record the calculation and the enlarged manifest as a new manifest version before any test-split run.
 
 A work unit counts as accepted only if it passes the pinned Lean build and target lint/axiom policy and independently passes semantic/API review against the intended mathematical task. Reviewers must be blinded to retrieval condition where practical; adjudicate disagreements and report them. Track duplicate definitions, unnecessary local lemmas, wrong imports, forbidden dependencies, generality, upstream suitability and human correction time. Failed attempts count in aggregate cost; unfinished output is not accepted. Define efficiency as accepted work units / total tokens, including failed runs, or cost per accepted work unit. Report actual acceptance into Alpha/Physlib separately when observed; benchmark review is a proxy, not actual upstream acceptance.
 
@@ -525,9 +542,9 @@ Stages are implementation dependencies, not permission to release incomplete fun
 
 | Stage | Deliverables | Exit evidence |
 |---|---|---|
-| 1 — Contracts and baselines | D01, D11 foundations; architecture ADRs, threat model, benchmark manifests | Real repo manifests resolved; baseline reproducible; test fixtures and CI green |
+| 1 — Contracts and baselines | D01, D11 foundations; architecture ADRs (including serving engines and upstream build-cache trust), threat model, benchmark manifests and frozen selection rules | Real repo manifests resolved; baseline reproducible; test fixtures and CI green |
 | 2 — Complete ingestion | D02, D03; all three corpora, compatible environments, safe Tau Ceti handling | Inventory reconciliation, exact-type/source samples, no unexplained omissions |
-| 3 — Search and context | D04, D05, D06; all modes and interfaces | Q01–Q09, interface parity, local agent consumes real results |
+| 3 — Search and context | D04, D05, D06; all modes and interfaces | Q05–Q08 thresholds ratified before test-split evaluation; Q01–Q09, interface parity, local agent consumes real results; agent-experiment pilot and power calculation |
 | 4 — Live pipeline | D07, D08, D10; durable jobs, indexing, publication, monitoring and recovery | Q10–Q12; fourth repo; simulated missed events and force-push; restore drill |
 | 5 — Product integration | D12, D09; Arena pack, Writer adapter, end-to-end benchmark and load/soak | Q13–Q14 and all SLO evidence; documentation and security review |
 | 6 — v1.0 release | All D01–D12 | Reproducible release bundle, accepted gate report, independent release approval |
@@ -577,6 +594,6 @@ Read this document and `AGENTS.md` before writing code. Work in small independen
 
 As of 3 December 2026, the PhysRAG repository contains an initial README and Apache-2.0 licence. The specification is a proposed contract, not a claim that the pipeline exists. Repository metadata, source configurations and Tau Ceti policy were inspected; no extraction, model benchmark, security audit, live deployment or integration test has been run for PhysRAG.
 
-The chosen primary stack, 5-minute polling, compatibility modes, response limits, benchmark sample sizes, release thresholds, reference hardware and retention/SLO policies are engineering proposals requiring maintainer ratification. The deployment host, operating budget, authentication approach, approved model licence, supported Lean version matrix and long-term artifact storage owner remain open. Establish ADRs for these before production deployment; do not use open decisions as a reason to build unsafe defaults. Historical model comparisons may require substantial compute; secure a budget before the release evaluation. If provider usage is restricted, use approved alternatives and report any limitation. No performance or upstream acceptance claim is permitted until measured evidence exists.
+The chosen primary stack, 5-minute polling, compatibility modes, response limits, benchmark sample sizes, release thresholds, reference hardware and retention/SLO policies are engineering proposals requiring maintainer ratification. The deployment host, operating budget, authentication approach, approved model licence, supported Lean version matrix, long-term artifact storage owner, lexical engine and vector index for the snapshot bundle, whether prebuilt upstream build caches are trusted, the coalescing interval for unpinned heads, and the policy for any Tau Ceti benchmark exception remain open. Establish ADRs for these before production deployment; do not use open decisions as a reason to build unsafe defaults. Historical model comparisons may require substantial compute; secure a budget before the release evaluation. If provider usage is restricted, use approved alternatives and report any limitation. No performance or upstream acceptance claim is permitted until measured evidence exists.
 
 **Success is a reliable, continuously updated mathematical retrieval product used by agents to produce better, reusable code—not a demonstration that a vector database can search Lean files.**
