@@ -1,6 +1,6 @@
 # ADR 0003: Serving engines for the snapshot bundle
 
-- **Status:** Proposed
+- **Status:** Accepted
 - **Date:** 2026-12-03
 - **Deciders:** PhysRAG maintainers
 - **Drafted by:** Claude (agent), for maintainer review
@@ -25,7 +25,7 @@ Then the choice is mechanical when the corpus exists, and nobody tunes the test 
 
 ## Decision
 
-Proposed: **choose the engines by the benchmark below, run on the Stage 2 corpus. Record the result in a new ADR that supersedes this one.** Until then, no code depends on a particular engine.
+**Choose the engines by the benchmark below, run on the Stage 2 corpus. Record the result in a new ADR that supersedes this one.** Until then, no code depends on a particular engine. The maintainer accepted this decision on 4 December 2026, in pull request 4: the requirements, candidates, benchmark and decision rule are fixed. The engines themselves are chosen later, by the benchmark.
 
 ### Hard requirements
 
