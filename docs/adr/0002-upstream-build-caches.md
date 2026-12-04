@@ -1,6 +1,6 @@
 # ADR 0002: Prebuilt upstream build caches
 
-- **Status:** Proposed
+- **Status:** Accepted
 - **Date:** 2026-12-03
 - **Deciders:** PhysRAG maintainers
 - **Drafted by:** Claude (agent), for maintainer review
@@ -51,7 +51,7 @@ Building from source also runs upstream code. Mathlib's tactics and other meta-c
 
 ## Decision
 
-Proposed: **PhysRAG does not use prebuilt upstream build outputs in v1.**
+**PhysRAG does not use prebuilt upstream build outputs in v1.** The maintainer accepted this decision on 4 December 2026, in pull request 4.
 
 - **Build from source.** Every module of every environment is built from source in the isolated worker (§9.1), from the exact commits the resolver pinned.
 - **Reuse only PhysRAG's own outputs.** These are stored in the artifact store and keyed by verified inputs (§8.2): toolchain, package closure, module path and source hash, the output hashes of its imports, and the builder image digest. Each is checksummed when written and verified before reuse.
@@ -65,7 +65,7 @@ Proposed: **PhysRAG does not use prebuilt upstream build outputs in v1.**
 
 ## Options considered
 
-**A. Build from source; reuse only PhysRAG's own outputs (proposed).**
+**A. Build from source; reuse only PhysRAG's own outputs (chosen).**
 - Every record's provenance rests on PhysRAG's own builder.
 - It costs build time and hardware, both of which Stage 2 measures.
 
@@ -76,13 +76,13 @@ Proposed: **PhysRAG does not use prebuilt upstream build outputs in v1.**
 - what was trusted is recorded in the snapshot manifest;
 - sampled revisions are rebuilt from source every week and compared.
 
-It would make cold starts and toolchain bumps much faster. Not proposed now, because:
+It would make cold starts and toolchain bumps much faster. Not chosen, because:
 - **No provenance to check.** Upstream offers nothing to verify beyond the input hash. The cache's own security notes put byte-identity out of scope.
 - **Only after the fact.** Weekly sampled rebuilds detect a bad artifact after it has been served.
 - **Build outputs may differ.** Byte-for-byte comparison may need reproducible builds that Lean does not guarantee. Stage 2 would have to show a workable comparison first.
 
 **C. Hybrid: caches for the discovery view only, source builds for compatible environments.**
-- Not proposed. Discovery records still carry signatures and types that agents read as fact, so the provenance problem moves rather than goes away.
+- Not chosen. Discovery records still carry signatures and types that agents read as fact, so the provenance problem moves rather than goes away.
 - It also means two build paths to secure and test.
 
 ## Consequences
