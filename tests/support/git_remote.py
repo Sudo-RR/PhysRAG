@@ -64,9 +64,15 @@ class LocalRemote:
         return git(*args, cwd=self.path, global_config=self.global_config, env=env, stdin=stdin)
 
     def commit(
-        self, files: Mapping[str, str | bytes | None] | None = None, message: str = "change"
+        self,
+        files: Mapping[str, str | bytes | None] | None = None,
+        message: str = "change",
+        *,
+        date: str | None = None,
+        author: str | None = None,
     ) -> str:
-        """Write (or, for None, delete) files, commit everything, and return the commit."""
+        """Write (or, for None, delete) files, commit everything, and return the commit.
+        ``date`` (ISO 8601) sets both author and committer dates; ``author`` the author's name."""
         for name, content in (files or {}).items():
             target = self.path / name
             if content is None:
@@ -74,8 +80,13 @@ class LocalRemote:
                 continue
             target.parent.mkdir(parents=True, exist_ok=True)
             target.write_bytes(content.encode() if isinstance(content, str) else content)
+        env: dict[str, str] = {}
+        if date is not None:
+            env.update(GIT_AUTHOR_DATE=date, GIT_COMMITTER_DATE=date)
+        if author is not None:
+            env["GIT_AUTHOR_NAME"] = author
         self.git("add", "--all")
-        self.git("commit", "--quiet", "--allow-empty", "-m", message)
+        self.git("commit", "--quiet", "--allow-empty", "-m", message, env=env)
         return self.head()
 
     def head(self) -> str:

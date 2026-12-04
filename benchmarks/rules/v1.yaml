@@ -1,0 +1,54 @@
+# yaml-language-server: $schema=../../src/physrag/benchmark/rules.schema.json
+#
+# Benchmark selection rules, version 1 (SPECIFICATION §10.1). benchmarks/README.md explains
+# each rule. Benchmark rules need independent human review (§9.2).
+#
+# Status "proposed" until a maintainer sets it to "frozen". Freeze before any evaluation
+# manifest is drawn. After that, never edit this file: write v2.yaml. Every manifest
+# records this file's SHA-256, so an edit shows up as a mismatch.
+
+schema_version: 1
+version: 1
+status: proposed
+seed: physrag-benchmark-v1
+
+# Chronological splits, by the UTC date a change landed on its branch.
+splits:
+  - {name: train, from: 2025-12-01, to: 2026-05-31}
+  - {name: development, from: 2026-06-01, to: 2026-08-31}
+  - {name: test, from: 2026-09-01, to: 2026-11-30}
+
+tasks:
+  # Which sources supply historical tasks, and the category each counts toward.
+  categories:
+    physlib: physics
+    mathlib: mathematics
+    tauceti: external
+
+  # Tasks drawn per category and split, in seeded order. Training tasks are not drawn.
+  draw:
+    train: 0
+    development: 50
+    test: 150
+
+  # A change to more Lean files than this under the source's roots is too broad.
+  max_lean_files: 10
+
+  # A change to any of these alters the toolchain or the dependency graph.
+  environment_files:
+    - lean-toolchain
+    - lake-manifest.json
+    - lakefile.toml
+    - lakefile.lean
+
+  # Changes by automated accounts.
+  exclude_authors:
+    - '\[bot\]$'
+
+  # Reverts, reapplied reverts and branch merges: each repeats or bundles other changes.
+  # Matched at the start of the subject, ignoring case.
+  exclude_subjects:
+    - 'Revert '
+    - 'Reapply '
+    - 'Merge branch '
+    - 'Merge remote-tracking branch '

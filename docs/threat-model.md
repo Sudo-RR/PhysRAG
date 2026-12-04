@@ -3,7 +3,7 @@
 PhysRAG reads repositories it does not control, builds them, and hands what it finds to agents that act on it. This document says what can go wrong at each step, which control in [SPECIFICATION §9.1](../SPECIFICATION.md#91-required-controls) answers it, and whether that control exists yet.
 
 **Status, 4 December 2026 (Stage 1).**
-- **What exists:** the source registry and its validator, `physrag sources resolve`, and CI.
+- **What exists:** the source registry and its validator, `physrag sources resolve`, the benchmark task generator and baseline A (`physrag benchmark`), and CI.
 - **What does not exist yet:** builders, extraction, publishing and serving. Their threats are listed so each stage is built against them.
 
 A control counts as **Built** only when a test shows it working, and that test is linked below. `tests/unit/test_threat_model.py` checks every link points to a real test.
@@ -51,7 +51,7 @@ flowchart LR
 
 | Boundary | What crosses it | Rule |
 | --- | --- | --- |
-| B1 | Upstream bytes enter the fetcher | Read as data. Nothing upstream runs here. In Stage 1, `physrag sources resolve` plays the fetcher. |
+| B1 | Upstream bytes enter the fetcher | Read as data. Nothing upstream runs here. In Stage 1, `physrag sources resolve` and `physrag benchmark` play the fetcher. |
 | B2 | Fetched sources enter the builder | The only place upstream code may run, and only in isolation. |
 | B3 | Build and extraction output leaves the builder | Untrusted data: it came out of a box that ran upstream code. |
 | B4 | Validated snapshots reach the server | Immutable, checksummed and signed. |
@@ -81,10 +81,11 @@ flowchart LR
 | T17 | Hostile queries | Planned |
 | T18 | Results shown as more trustworthy than they are | Planned |
 | T19 | Leaked queries | Planned |
-| T20 | Unreviewed changes to trust settings or gates | Open |
+| T20 | Unreviewed changes to trust settings or gates | Partly built |
 | T21 | Untrusted pull requests reaching CI credentials | Built |
 | T22 | Compromised PhysRAG dependency or CI action | Partly built |
-| T23 | Malformed or hostile registry entries | Built |
+| T23 | Malformed or hostile registry entries and benchmark files | Built |
+| T24 | Leaked or tuned benchmarks | Partly built |
 
 ## Threats
 
@@ -124,22 +125,23 @@ Status is one of:
 - **Boundary:** B1
 - **Threat:** content that attacks the machine fetching it: hooks, filters, submodules and LFS run on checkout; symbolic links point outside the repository; huge files exhaust memory; malformed Git objects target Git itself.
 - **Control:**
-  - Bare partial clones, never checked out.
+  - Bare clones, never checked out: partial clones for resolution and benchmark history, and full clones of single commits for baseline A.
   - `transfer.fsckObjects` checks every object received.
-  - Files are read from Git objects, regular files only, under size caps.
+  - Files are read from Git objects, regular files only, under size caps. Baseline A skips links, submodules, files over 4 MiB and paths with unprintable characters, and records each file it skips.
 - **Status:** Built
-- **Evidence:** `tests/unit/test_git.py::test_large_files_and_non_files_are_refused`, `tests/unit/test_resolver.py::test_oversized_and_linked_files_are_refused`
+- **Evidence:** `tests/unit/test_git.py::test_large_files_and_non_files_are_refused`, `tests/unit/test_resolver.py::test_oversized_and_linked_files_are_refused`, `tests/unit/test_baseline_a.py::test_the_corpus_records_what_was_read_and_skipped`
 
 ### T04: Hostile names and text reaching terminals and reports
 
 - **Boundary:** B1, and later B5
-- **Threat:** upstream text with terminal escape sequences or line breaks can rewrite what an operator sees, or forge a line such as `physlib: resolved`. The text can come from a package or library name, a manifest field or a Git error.
+- **Threat:** upstream text with terminal escape sequences, line breaks or bidirectional controls can rewrite what an operator sees, or forge a line such as `physlib: resolved`. The text can come from a package or library name, a manifest field, a commit subject, a file path, a declaration name or a Git error.
 - **Control:**
   - Upstream names are validated as whole strings.
   - Problem messages quote upstream values with `repr`, which escapes control characters.
   - Git's error output is stripped of control characters.
+  - Commit subjects, paths, declaration names and policy problems that benchmark files and output carry have every unprintable character replaced by a space, and are capped in length.
 - **Status:** Built
-- **Evidence:** `tests/unit/test_lake.py::test_malformed_lakefiles_are_rejected`, `tests/unit/test_lake.py::test_malformed_manifests_are_rejected`, `tests/unit/test_git.py::test_git_errors_never_carry_control_characters`
+- **Evidence:** `tests/unit/test_lake.py::test_malformed_lakefiles_are_rejected`, `tests/unit/test_lake.py::test_malformed_manifests_are_rejected`, `tests/unit/test_git.py::test_git_errors_never_carry_control_characters`, `tests/unit/test_benchmark_tasks.py::test_upstream_subjects_are_cleaned_and_wordless_ones_never_repeat`, `tests/unit/test_benchmark_tasks.py::test_policy_failures_stop_generation`, `tests/unit/test_baseline_a.py::test_upstream_names_are_cleaned`
 - **Note:** writing this model found two gaps, fixed in the same pull request:
   - `lakefile.toml` names were printed without validation.
   - Patterns written `^…$` accepted a trailing newline, because Python's `$` also matches before one.
@@ -183,10 +185,10 @@ Status is one of:
 - **Boundary:** B1
 - **Threat:** an enormous repository, a slow remote or a huge manifest stalls or exhausts the fetcher.
 - **Control:**
-  - **Built:** Git timeouts, size caps on every file read, a cap on locked packages, and partial clones that skip file contents until needed.
+  - **Built:** Git timeouts, size caps on every file read, a cap on locked packages, and partial clones that skip file contents until needed. Benchmark history is fetched only from the day before the benchmark window, and baseline A stops at 1 GiB of Lean files in one source.
   - **Stage 2:** per-source resource limits (§8.1).
 - **Status:** Partly built
-- **Evidence:** `tests/unit/test_git.py::test_timeouts_are_reported`, `tests/unit/test_lake.py::test_manifest_package_count_is_capped`
+- **Evidence:** `tests/unit/test_git.py::test_timeouts_are_reported`, `tests/unit/test_lake.py::test_manifest_package_count_is_capped`, `tests/unit/test_git.py::test_history_since_a_date_reaches_one_commit_further`, `tests/unit/test_baseline_a.py::test_runs_that_cannot_proceed_are_refused`
 
 ### T09: Code execution during builds
 
@@ -307,10 +309,22 @@ Status is one of:
 - **Boundary:** B6
 - **Threat:** a pull request from a person or an agent weakens a trust setting, a policy, a test gate or a security check, and lands without independent review.
 - **Control:**
-  - Changes to trust, policy and schemas need independent human review (pull request template, AGENTS.md), with no self-merge (§9.2).
+  - A repository ruleset protects `main`, with no one allowed to bypass it:
+    - every change goes through a pull request with one approving review;
+    - the `Checks (ubuntu-latest)` and `Checks (windows-latest)` CI jobs must pass;
+    - the branch cannot be deleted or force-pushed.
+
+    Read back with `gh api` on 4 December 2026.
+  - Agents push branches and open pull requests as the GitHub App `physrag[bot]`. GitHub does not let an author approve its own pull request, so every agent change needs a person's approval. The app cannot change workflow files; a person pushes those.
+  - Changes to trust, policy, schemas and benchmarks need independent human review (pull request template, AGENTS.md), with no self-merge (§9.2).
   - The registry validator refuses unknown policies and policies applied to the wrong repository.
-- **Status:** Open. `main` has no branch protection, so nothing enforces review: anyone with write access can push directly. The repository admin should require pull requests with an approving review and passing CI checks, and block force-pushes.
+- **Status:** Partly built. GitHub enforces the ruleset, but it lives in the repository's settings, outside this repository, and no test here checks it.
 - **Evidence:** `tests/unit/test_registry_checks.py::test_policy_must_be_known`, `tests/unit/test_registry_checks.py::test_policy_applies_only_to_its_repository`
+- **Residual:**
+  - **An approval survives later pushes.** The ruleset neither dismisses an approval when commits are pushed after it nor requires approval of the last push, so commits added after an approval can be merged unreviewed. Either setting closes this.
+  - **An admin can change the ruleset.** GitHub's audit log records it.
+  - **The maintainer's admin login stays signed in** on the machine where agents work. AGENTS.md forbids an agent from using it to approve, merge or push, but nothing enforces that.
+  - **The app's private key.** Whoever holds it can act as `physrag[bot]`, with the app's permissions.
 
 ### T21: Untrusted pull requests reaching CI credentials
 
@@ -333,18 +347,37 @@ Status is one of:
 - **Status:** Partly built
 - **Evidence:** `tests/unit/test_workflows.py::test_actions_are_pinned_by_commit`
 
-### T23: Malformed or hostile registry entries
+### T23: Malformed or hostile registry entries and benchmark files
 
 - **Boundary:** B6
-- **Threat:** a registry entry carries credentials in a URL, escapes the repository with a path, names an unknown policy, hides control characters, or uses YAML tricks such as aliases and duplicate keys.
-- **Control:**
-  - strict YAML with no aliases or duplicate keys;
+- **Threat:** a registry entry carries credentials in a URL, escapes the repository with a path, names an unknown policy, hides control characters, or uses YAML tricks such as aliases and duplicate keys. Benchmark rules, query sets and task manifests can carry the same tricks.
+- **Control:** one strict reader loads all of them:
+  - YAML with no aliases or duplicate keys, and dates kept as text;
+  - JSON with no duplicate keys and no `NaN`;
   - a size cap;
   - no control characters in any field;
   - the JSON Schema;
-  - cross-field checks on URLs, paths and policies.
+  - cross-field checks: URLs, paths and policies in the registry; splits, dates and patterns in the rules; IDs, ranks and splits in a manifest.
 - **Status:** Built
-- **Evidence:** `tests/unit/test_registry_loader.py::test_unsafe_or_malformed_yaml_is_rejected`, `tests/unit/test_registry_loader.py::test_control_characters_are_rejected_in_every_field`, `tests/unit/test_registry_checks.py::test_unsafe_urls_are_rejected`, `tests/unit/test_registry_checks.py::test_document_globs_cannot_leave_the_repository`
+- **Evidence:** `tests/unit/test_registry_loader.py::test_unsafe_or_malformed_yaml_is_rejected`, `tests/unit/test_registry_loader.py::test_control_characters_are_rejected_in_every_field`, `tests/unit/test_registry_checks.py::test_unsafe_urls_are_rejected`, `tests/unit/test_registry_checks.py::test_document_globs_cannot_leave_the_repository`, `tests/unit/test_documents.py::test_json_is_strict`, `tests/unit/test_benchmark_rules.py::test_cross_field_rules`, `tests/unit/test_benchmark_tasks.py::test_inconsistent_manifests_are_refused`
+
+### T24: Leaked or tuned benchmarks
+
+- **Boundary:** B6
+- **Threat:** the benchmark that gates a release stops measuring what it claims, and a weak release passes (§10.1, §10.3):
+  - tasks or queries are chosen or changed after results are seen;
+  - a test task, or a near duplicate of it, also sits in the training or development split;
+  - a model under test has already seen the test changes.
+- **Control:**
+  - **Built:**
+    - Selection rules are committed before any result exists. A manifest records the digest and status of the rules it was drawn under, and one drawn under proposed rules is labelled a draft. Only a maintainer freezes rules (§9.2).
+    - Splits follow the date each change landed, and cannot overlap.
+    - Tasks are drawn in a seeded order. Drawing more only adds tasks, and pinned heads reproduce a manifest byte for byte.
+    - A change whose subject repeats an earlier change's, in any source, is excluded, so a change landed twice cannot cross splits. Reverted changes are excluded.
+    - An exclusion after the draw is recorded with a reason and a date.
+  - **Not built:** near-duplicate checks for queries, pooled judging, recording model versions and training cutoffs, and the evaluation runner's check that a frozen manifest matches the committed rules.
+- **Status:** Partly built
+- **Evidence:** `tests/unit/test_benchmark_rules.py::test_committed_rules_are_valid_and_proposed`, `tests/unit/test_benchmark_tasks.py::test_each_commit_is_excluded_by_the_first_rule_it_fails`, `tests/unit/test_benchmark_tasks.py::test_drawing_more_extends_the_list`, `tests/unit/test_cli_benchmark.py::test_pinned_heads_reproduce_the_manifest_byte_for_byte`
 
 ## Keeping this current
 

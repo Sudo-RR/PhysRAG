@@ -1,0 +1,86 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:physrag:schema:benchmark-queries:1",
+  "title": "PhysRAG benchmark query set",
+  "description": "Retrieval queries for the benchmark (SPECIFICATION §10.1). A smoke set only checks that runners work and is never scored. An evaluation set belongs to one split and carries relevance labels. Cross-field rules (unique IDs, labels where required) are checked by physrag.benchmark.queries.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "id", "purpose", "queries"],
+  "properties": {
+    "schema_version": { "const": 1 },
+    "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]{0,62}$" },
+    "purpose": { "enum": ["smoke", "evaluation"] },
+    "split": { "enum": ["train", "development", "test"] },
+    "queries": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 10000,
+      "items": { "$ref": "#/$defs/query" }
+    }
+  },
+  "if": { "properties": { "purpose": { "const": "evaluation" } } },
+  "then": { "required": ["split"] },
+  "else": { "not": { "required": ["split"] } },
+  "$defs": {
+    "source_id": { "type": "string", "pattern": "^[a-z][a-z0-9_]{0,31}$" },
+    "query": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "text", "origin"],
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]{0,62}$" },
+        "text": { "type": "string", "minLength": 1, "maxLength": 2000 },
+        "origin": {
+          "description": "Where the text came from. Natural-language queries must come from text independent of the indexed representation; paraphrases of an indexed docstring or signature form their own stratum (§10.1).",
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 500
+        },
+        "sources": {
+          "description": "Sources to search. All of them when absent.",
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": { "$ref": "#/$defs/source_id" }
+        },
+        "strata": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "enum": [
+              "exact_lookup",
+              "natural_language",
+              "docstring_paraphrase",
+              "type_pattern",
+              "premise",
+              "structure_instance",
+              "api_selection",
+              "duplicate",
+              "absent_or_incompatible",
+              "cross_library"
+            ]
+          }
+        },
+        "answerable": {
+          "description": "false when no compatible result exists and the right answer is none.",
+          "type": "boolean"
+        },
+        "labels": {
+          "description": "Relevant declarations, graded 1 (related) to 3 (exactly right).",
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["source", "name", "grade"],
+            "properties": {
+              "source": { "$ref": "#/$defs/source_id" },
+              "name": { "type": "string", "minLength": 1, "maxLength": 1000 },
+              "grade": { "type": "integer", "minimum": 1, "maximum": 3 }
+            }
+          }
+        }
+      }
+    }
+  }
+}
