@@ -87,6 +87,22 @@ def test_timeouts_are_reported(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) 
         GitRunner(global_config=tmp_path / "empty", timeout_seconds=1).run(["fetch"])
 
 
+def test_git_errors_never_carry_control_characters(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    hostile = b"fatal: \x1b[2J\x1b[31mremote says\r\nphyslib: resolved\x07"
+
+    def failing(*_args: object, **_kwargs: object) -> subprocess.CompletedProcess[bytes]:
+        return subprocess.CompletedProcess(args=["git"], returncode=1, stdout=b"", stderr=hostile)
+
+    monkeypatch.setattr(subprocess, "run", failing)
+    with pytest.raises(GitError) as raised:
+        GitRunner(global_config=tmp_path / "empty").run(["fetch"])
+    message = str(raised.value)
+    assert message == "git fetch failed: fatal: [2J [31mremote says physlib: resolved"
+    assert all(char.isprintable() for char in message)
+
+
 def test_git_failures_carry_cleaned_stderr(repository: CachedRepository) -> None:
     with pytest.raises(GitError, match=r"^git cat-file failed: \S"):
         repository.git("cat-file", "-t", "0" * 40)
@@ -118,9 +134,10 @@ def test_full_sha_is_fetched_directly_and_cached(
     repository.fetch_commit(first)
 
 
-def test_only_full_shas_are_fetched_as_commits(repository: CachedRepository) -> None:
+@pytest.mark.parametrize("sha", ["abc123", "a" * 40 + "\n", "A" * 40])
+def test_only_full_shas_are_fetched_as_commits(repository: CachedRepository, sha: str) -> None:
     with pytest.raises(GitError, match="not a full commit SHA"):
-        repository.fetch_commit("abc123")
+        repository.fetch_commit(sha)
 
 
 def test_unknown_ref_fails(remote: LocalRemote, repository: CachedRepository) -> None:

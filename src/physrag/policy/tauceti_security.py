@@ -47,9 +47,9 @@ def _local(ref: str) -> str:
 
 
 def _kind(tag: str) -> TagKind:
-    if SNAPSHOT_TAG.match(tag):
+    if SNAPSHOT_TAG.fullmatch(tag):
         return TagKind.SNAPSHOT
-    if TOOLCHAIN_TAG.match(tag):
+    if TOOLCHAIN_TAG.fullmatch(tag):
         return TagKind.TOOLCHAIN
     return TagKind.OTHER
 
@@ -148,7 +148,7 @@ class AuditedTagPolicy:
         reasons: list[str] = []
         if kind is TagKind.OTHER:
             reasons.append("name is neither main-YYYY-MM-DD nor vX.Y.Z[-rcN]")
-        snapshot = SNAPSHOT_TAG.match(tag)
+        snapshot = SNAPSHOT_TAG.fullmatch(tag)
         if snapshot is not None and not _is_real_date(snapshot):
             reasons.append("names a date that does not exist")
         first_seen = ledger.first_seen(self.repository, tag)

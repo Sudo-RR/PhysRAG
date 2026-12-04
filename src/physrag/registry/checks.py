@@ -54,7 +54,7 @@ def url_problems(url: str, allowed_hosts: Collection[str], location: str) -> lis
         problems.append(Problem(location, "query strings and fragments are not allowed"))
     segments = parts.path.split("/")[1:]
     if not parts.path.startswith("/") or any(
-        segment in {".", ".."} or not _URL_PATH_SEGMENT.match(segment) for segment in segments
+        segment in {".", ".."} or not _URL_PATH_SEGMENT.fullmatch(segment) for segment in segments
     ):
         problems.append(
             Problem(

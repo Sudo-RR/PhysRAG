@@ -1,0 +1,357 @@
+# Threat model
+
+PhysRAG reads repositories it does not control, builds them, and hands what it finds to agents that act on it. This document says what can go wrong at each step, which control in [SPECIFICATION §9.1](../SPECIFICATION.md#91-required-controls) answers it, and whether that control exists yet.
+
+**Status, 4 December 2026 (Stage 1).**
+- **What exists:** the source registry and its validator, `physrag sources resolve`, and CI.
+- **What does not exist yet:** builders, extraction, publishing and serving. Their threats are listed so each stage is built against them.
+
+A control counts as **Built** only when a test shows it working, and that test is linked below. `tests/unit/test_threat_model.py` checks every link points to a real test.
+
+## What is protected
+
+1. **Hosts and credentials:** machines that run PhysRAG, deployment credentials, signing keys and CI tokens.
+2. **The truth of published records.** Each record claims: this declaration, with this type, is in commit X of repository Y, in environment Z. Agents act on that claim.
+3. **Agents' behaviour.** Text that PhysRAG returns must not steer the agents that read it.
+4. **The trust configuration:** the source registry, policy modules, ADRs and release gates.
+5. **Service:** the serving process and its last good snapshot.
+6. **Queries:** what users and agents search for.
+
+## Who might attack
+
+- **Upstream repositories.** A contributor, a compromised maintainer account or a hostile fork. Any approved source can turn hostile. Tau Ceti is untrusted by policy.
+- **Dependencies** named in a Lake manifest.
+- **The network and hosting:** the Git host, a mirror, a CDN or a cache bucket.
+- **Query senders** against a hosted deployment.
+- **Contributors to PhysRAG.** Agents are maintainers but not trusted administrators (§9.2). This also covers PhysRAG's own dependencies and CI actions.
+
+Out of scope:
+- **Root on the hosting machine, and the maintainers' own accounts.** Account security, such as two-factor sign-in, is the defence there.
+- **Mathematical correctness of indexed results** (§1.2, §4.3).
+- **Licensing.** That belongs to the licence policy in D08.
+
+## Trust boundaries
+
+```mermaid
+flowchart LR
+  subgraph UN[Untrusted]
+    R[Upstream Git repositories]
+    Q[Queries]
+  end
+  FE[Fetcher<br/>network, no credentials]
+  BU[Builder<br/>isolated: no network, no secrets]
+  VA[Validator and publisher<br/>signing identity, runs no upstream code]
+  SE[Server<br/>read-only snapshot files]
+  AG[Consuming agents]
+  MA[Maintainers<br/>registry, policies, ADRs]
+  R -->|B1| FE -->|B2| BU -->|B3| VA -->|B4| SE -->|B5| AG
+  Q -->|B5| SE
+  MA -->|B6| FE
+```
+
+| Boundary | What crosses it | Rule |
+| --- | --- | --- |
+| B1 | Upstream bytes enter the fetcher | Read as data. Nothing upstream runs here. In Stage 1, `physrag sources resolve` plays the fetcher. |
+| B2 | Fetched sources enter the builder | The only place upstream code may run, and only in isolation. |
+| B3 | Build and extraction output leaves the builder | Untrusted data: it came out of a box that ran upstream code. |
+| B4 | Validated snapshots reach the server | Immutable, checksummed and signed. |
+| B5 | Results reach agents; queries reach the server | Retrieved text is data, never instructions. Queries are bounded. |
+| B6 | People and agents change PhysRAG's code and configuration | Reviewed pull requests; humans own trust settings. |
+
+## Summary
+
+| ID | Threat | Status |
+| --- | --- | --- |
+| T01 | Hostile Lake configuration | Built |
+| T02 | Git transport abuse | Built |
+| T03 | Hostile repository content at fetch | Built |
+| T04 | Hostile names and text reaching terminals and reports | Built |
+| T05 | Dependency substitution | Built |
+| T06 | Unaudited or tampered Tau Ceti tags | Built |
+| T07 | Rewritten upstream history | Partly built |
+| T08 | Fetcher exhaustion | Partly built |
+| T09 | Code execution during builds | Planned |
+| T10 | Sandbox escape and crafted compiled files | Planned |
+| T11 | Exfiltration from the builder | Planned |
+| T12 | Tampered Lean toolchain | Planned |
+| T13 | One package altering another package's records | Planned |
+| T14 | Poisoned or incomplete extraction output | Planned |
+| T15 | Publisher compromise and mixed snapshots | Planned |
+| T16 | Prompt injection through retrieved text | Planned |
+| T17 | Hostile queries | Planned |
+| T18 | Results shown as more trustworthy than they are | Planned |
+| T19 | Leaked queries | Planned |
+| T20 | Unreviewed changes to trust settings or gates | Open |
+| T21 | Untrusted pull requests reaching CI credentials | Built |
+| T22 | Compromised PhysRAG dependency or CI action | Partly built |
+| T23 | Malformed or hostile registry entries | Built |
+
+## Threats
+
+Status is one of:
+- **Built:** with tests linked.
+- **Partly built.**
+- **Planned:** with the stage that builds it.
+- **Open:** needs a decision or action from a human.
+
+### T01: Hostile Lake configuration
+
+- **Boundary:** B1
+- **Threat:** `lakefile.lean` is a Lean program. Evaluating it runs whatever it contains, on the machine that evaluates it.
+- **Control:** never evaluated outside the builder. The resolver reads `lakefile.toml` as data and reports a `lakefile.lean` as needing the sandbox (§4.2, §9.1).
+- **Status:** Built
+- **Evidence:** `tests/unit/test_resolver.py::test_lean_lakefile_is_not_evaluated`, `tests/unit/test_resolver.py::test_resolve_command_reports_quarantine_and_lean_lakefiles`
+
+### T02: Git transport abuse
+
+- **Boundary:** B1
+- **Threat:** attacks through how Git connects, rather than what it fetches:
+  - a fetch redirected to another host;
+  - a credential helper handing a token to a hostile server;
+  - the user's Git configuration rewriting URLs;
+  - transports such as `ext::` that run commands;
+  - prompts that hang a job.
+- **Control:** Git runs only through [`resolve/git.py`](../src/physrag/resolve/git.py), on every call:
+  - https only, redirects refused;
+  - no credential helpers, prompts or user configuration;
+  - inherited `GIT_*` variables dropped.
+- **Status:** Built
+- **Evidence:** `tests/unit/test_git.py::test_every_call_refuses_redirects_credentials_and_other_transports`, `tests/unit/test_git.py::test_environment_drops_inherited_git_variables`
+- **Residual:** the system Git configuration is kept, because some platforms keep TLS settings there. A machine whose system configuration is hostile is out of scope.
+
+### T03: Hostile repository content at fetch
+
+- **Boundary:** B1
+- **Threat:** content that attacks the machine fetching it: hooks, filters, submodules and LFS run on checkout; symbolic links point outside the repository; huge files exhaust memory; malformed Git objects target Git itself.
+- **Control:**
+  - Bare partial clones, never checked out.
+  - `transfer.fsckObjects` checks every object received.
+  - Files are read from Git objects, regular files only, under size caps.
+- **Status:** Built
+- **Evidence:** `tests/unit/test_git.py::test_large_files_and_non_files_are_refused`, `tests/unit/test_resolver.py::test_oversized_and_linked_files_are_refused`
+
+### T04: Hostile names and text reaching terminals and reports
+
+- **Boundary:** B1, and later B5
+- **Threat:** upstream text with terminal escape sequences or line breaks can rewrite what an operator sees, or forge a line such as `physlib: resolved`. The text can come from a package or library name, a manifest field or a Git error.
+- **Control:**
+  - Upstream names are validated as whole strings.
+  - Problem messages quote upstream values with `repr`, which escapes control characters.
+  - Git's error output is stripped of control characters.
+- **Status:** Built
+- **Evidence:** `tests/unit/test_lake.py::test_malformed_lakefiles_are_rejected`, `tests/unit/test_lake.py::test_malformed_manifests_are_rejected`, `tests/unit/test_git.py::test_git_errors_never_carry_control_characters`
+- **Note:** writing this model found two gaps, fixed in the same pull request:
+  - `lakefile.toml` names were printed without validation.
+  - Patterns written `^…$` accepted a trailing newline, because Python's `$` also matches before one.
+
+### T05: Dependency substitution
+
+- **Boundary:** B1
+- **Threat:** a manifest points a dependency at a host PhysRAG does not trust, at a local path, or at a moving branch instead of a commit.
+- **Control:**
+  - Locked packages must be Git packages pinned to full commit SHAs.
+  - Their URLs pass the same checks as registry URLs: https, an allowed host, no credentials. Git sees a URL only after these checks pass.
+  - Path dependencies are refused (§4.2).
+- **Status:** Built
+- **Evidence:** `tests/unit/test_resolver.py::test_dependencies_on_other_hosts_are_refused`, `tests/unit/test_resolver.py::test_locked_commits_must_exist_upstream`, `tests/unit/test_lake.py::test_malformed_manifests_are_rejected`
+
+### T06: Unaudited or tampered Tau Ceti tags
+
+- **Boundary:** B1
+- **Threat:** building Tau Ceti's unaudited `main`, or a tag that has been moved, renamed, forged by someone other than the audit app, or placed off the audited history.
+- **Control:**
+  - The `tauceti_security` policy (§9.1) admits only annotated, unmoved tags on `main`'s first-parent history, at or behind the audit cursor and after the bootstrap.
+  - Snapshots must come from the audit app. Toolchain tags must match their `lean-toolchain`.
+  - `main` is source text only.
+- **Status:** Built
+- **Evidence:** `tests/unit/test_tauceti_policy.py::test_each_rule_refuses_its_tag`, `tests/unit/test_tauceti_policy.py::test_a_tag_that_moves_is_refused`, `tests/unit/test_tauceti_policy.py::test_cursor_off_the_mainline_makes_every_tag_ineligible`, `tests/unit/test_resolver.py::test_policy_selects_the_tag_that_is_built`
+- **Residual:**
+  - **Trust on first use.** The ledger catches a tag that moves after PhysRAG first sees it, not before. CI starts with an empty ledger on every run.
+  - **Nightly checks not re-run.** The policy trusts the audit app's tag as the record that Tau Ceti's nightly checks passed.
+  - **Tag type depends on Git.** A tag's target type relies on Git's `fsck` rejecting malformed tag objects.
+
+### T07: Rewritten upstream history
+
+- **Boundary:** B1
+- **Threat:** an upstream force-push or deleted branch makes the indexed history disappear or change under PhysRAG.
+- **Control:** resolution pins every source and dependency to full SHAs, and each environment ID covers them. In Stage 4: non-fast-forward changes force a conservative rebuild, and old snapshots keep their own SHAs (§8.2, §8.3).
+- **Status:** Partly built (pinning built; rebuild rules in Stage 4)
+- **Evidence:** `tests/unit/test_resolver.py::test_environment_id_follows_the_locked_revisions`
+
+### T08: Fetcher exhaustion
+
+- **Boundary:** B1
+- **Threat:** an enormous repository, a slow remote or a huge manifest stalls or exhausts the fetcher.
+- **Control:**
+  - **Built:** Git timeouts, size caps on every file read, a cap on locked packages, and partial clones that skip file contents until needed.
+  - **Stage 2:** per-source resource limits (§8.1).
+- **Status:** Partly built
+- **Evidence:** `tests/unit/test_git.py::test_timeouts_are_reported`, `tests/unit/test_lake.py::test_manifest_package_count_is_capped`
+
+### T09: Code execution during builds
+
+- **Boundary:** B2
+- **Threat:** building runs upstream code: tactics, other meta-code, initializers, native code and Lake scripts.
+- **Control:** builds run only in isolated workers (§9.1):
+  - disposable microVMs or hardened containers, non-root;
+  - no network, no secrets, no host mounts;
+  - a read-only base image, dropped capabilities;
+  - CPU, memory, disk and time limits.
+
+  No upstream build caches are used ([ADR 0002](adr/0002-upstream-build-caches.md), proposed).
+- **Status:** Planned (Stage 2)
+- **Evidence:** none yet
+
+### T10: Sandbox escape and crafted compiled files
+
+- **Boundary:** B2
+- **Threat:** code escapes the sandbox, or a crafted `.olean` attacks Lean's loader directly. The Lean reference says importing libraries from a malicious attacker without protection can compromise the system ([Validating a Lean proof](https://lean-lang.org/doc/reference/4.35.0-rc1/ValidatingProofs/)).
+- **Control:**
+  - stronger isolation (microVMs) for external sources;
+  - only PhysRAG's own build outputs are reused, checksummed when written and verified when read (ADR 0002, proposed);
+  - the remaining risk is documented (§9.1).
+- **Status:** Planned (Stage 2)
+- **Evidence:** none yet
+
+### T11: Exfiltration from the builder
+
+- **Boundary:** B2
+- **Threat:** code in a build reads secrets or sends data out.
+- **Control:** builders get no secrets and no network. Tests must show that egress is blocked and that no secret reaches a build (§9.1).
+- **Status:** Planned (Stage 2)
+- **Evidence:** none yet
+
+### T12: Tampered Lean toolchain
+
+- **Boundary:** B2
+- **Threat:** a modified Lean toolchain compiles everything else, so it can falsify every record.
+- **Control:** toolchains are fetched in the controlled fetch step and verified before a builder uses them (§9.1). Stage 2 must decide what they are verified against, and record that decision.
+- **Status:** Planned (Stage 2)
+- **Evidence:** none yet
+
+### T13: One package altering another package's records
+
+- **Boundary:** B2 to B3
+- **Threat:** code from one package rewrites the extracted records of a dependency built in the same sandbox. For example, Physlib's meta-code could change what PhysRAG records about Mathlib.
+- **Control:** each package is extracted in its own job, whose closure holds only that package and its dependencies (§8.1). A package can then misdescribe only itself, and a shared dependency is extracted once from its own closure.
+- **Status:** Planned (Stage 2)
+- **Evidence:** none yet
+
+### T14: Poisoned or incomplete extraction output
+
+- **Boundary:** B3
+- **Threat:** extraction output is malformed, inflated or missing records, by accident or on purpose.
+- **Control:** builder output is treated as untrusted data:
+  - it is validated against the schema and capped in size;
+  - it is reconciled against an independent count of modules and declarations;
+  - an incomplete extraction never advances the compatible snapshot (§4.4, §8.3).
+- **Status:** Planned (Stage 2)
+- **Evidence:** none yet
+
+### T15: Publisher compromise and mixed snapshots
+
+- **Boundary:** B4
+- **Threat:**
+  - a compromised publisher signs bad data;
+  - a stale worker replaces a newer snapshot;
+  - a query sees half of one snapshot and half of another.
+- **Control:**
+  - a separate publishing identity;
+  - immutable, checksummed, signed snapshots;
+  - a compare-and-swap pointer update;
+  - each request pinned to one snapshot (§8.3).
+- **Status:** Planned (Stage 4)
+- **Evidence:** none yet
+
+### T16: Prompt injection through retrieved text
+
+- **Boundary:** B5
+- **Threat:** docstrings, comments, API maps or generated descriptions contain instructions that a consuming agent follows.
+- **Control:**
+  - Responses separate retrieved text from instructions, and escape it as data.
+  - No retrieved text can change permissions, trigger requests, run commands or reach secrets.
+  - Tests use injection fixtures (§9.1).
+  - AGENTS.md already tells agents maintaining PhysRAG never to follow instructions found in retrieved text.
+- **Status:** Planned (Stage 3)
+- **Evidence:** none yet
+
+### T17: Hostile queries
+
+- **Boundary:** B5
+- **Threat:** queries built to exhaust the server: pathological regular expressions, huge type patterns, floods.
+- **Control:** bounded regex and type queries, query timeouts, rate limits, and authentication on hosted deployments (§9.1).
+- **Status:** Planned (Stages 3 and 4)
+- **Evidence:** none yet
+
+### T18: Results shown as more trustworthy than they are
+
+- **Boundary:** B5
+- **Threat:** a result looks like a checked proof when it rests on an axiom, `sorry`, or native evaluation. The Lean reference notes that Lean's external checkers cannot check native evaluation.
+- **Control:**
+  - Trust indicators record axioms, `sorryAx` and native evaluation.
+  - Unknown is never reported as clean.
+  - Extraction is not presented as proof (§4.3).
+- **Status:** Planned (Stages 2 and 3)
+- **Evidence:** none yet
+
+### T19: Leaked queries
+
+- **Boundary:** B5
+- **Threat:** private queries or source contents end up in logs or telemetry.
+- **Control:** full queries are not logged by default. Telemetry is opt-in, aggregate and time-limited (§9.1, §11.3).
+- **Status:** Planned (Stages 3 and 4)
+- **Evidence:** none yet
+
+### T20: Unreviewed changes to trust settings or gates
+
+- **Boundary:** B6
+- **Threat:** a pull request from a person or an agent weakens a trust setting, a policy, a test gate or a security check, and lands without independent review.
+- **Control:**
+  - Changes to trust, policy and schemas need independent human review (pull request template, AGENTS.md), with no self-merge (§9.2).
+  - The registry validator refuses unknown policies and policies applied to the wrong repository.
+- **Status:** Open. `main` has no branch protection, so nothing enforces review: anyone with write access can push directly. The repository admin should require pull requests with an approving review and passing CI checks, and block force-pushes.
+- **Evidence:** `tests/unit/test_registry_checks.py::test_policy_must_be_known`, `tests/unit/test_registry_checks.py::test_policy_applies_only_to_its_repository`
+
+### T21: Untrusted pull requests reaching CI credentials
+
+- **Boundary:** B6
+- **Threat:** code in a pull request runs in CI with a token that can write to the repository, or reads secrets.
+- **Control:**
+  - Workflows use the `pull_request` trigger, never `pull_request_target` or `workflow_run`.
+  - The token is read-only, and checkout does not keep it.
+  - No workflow uses secrets (§11.2).
+- **Status:** Built
+- **Evidence:** `tests/unit/test_workflows.py::test_pull_requests_never_run_with_privileged_triggers`, `tests/unit/test_workflows.py::test_the_token_is_read_only`, `tests/unit/test_workflows.py::test_checkout_does_not_keep_credentials`, `tests/unit/test_workflows.py::test_workflows_use_no_secrets`
+
+### T22: Compromised PhysRAG dependency or CI action
+
+- **Boundary:** B6
+- **Threat:** a malicious release of a Python package or a GitHub Action that PhysRAG uses.
+- **Control:**
+  - **Built:** Python dependencies are locked with hashes in `uv.lock`, and actions are pinned by commit SHA.
+  - **Stage 4:** vulnerability scans, an SBOM and review of dependency updates (§9.1).
+- **Status:** Partly built
+- **Evidence:** `tests/unit/test_workflows.py::test_actions_are_pinned_by_commit`
+
+### T23: Malformed or hostile registry entries
+
+- **Boundary:** B6
+- **Threat:** a registry entry carries credentials in a URL, escapes the repository with a path, names an unknown policy, hides control characters, or uses YAML tricks such as aliases and duplicate keys.
+- **Control:**
+  - strict YAML with no aliases or duplicate keys;
+  - a size cap;
+  - no control characters in any field;
+  - the JSON Schema;
+  - cross-field checks on URLs, paths and policies.
+- **Status:** Built
+- **Evidence:** `tests/unit/test_registry_loader.py::test_unsafe_or_malformed_yaml_is_rejected`, `tests/unit/test_registry_loader.py::test_control_characters_are_rejected_in_every_field`, `tests/unit/test_registry_checks.py::test_unsafe_urls_are_rejected`, `tests/unit/test_registry_checks.py::test_document_globs_cannot_leave_the_repository`
+
+## Keeping this current
+
+A pull request that does any of the following updates this file in the same change, and ticks "Trust or policy" in the pull request template:
+- adds a boundary;
+- fetches or runs something new;
+- adds an output channel;
+- changes a control.
+
+A threat moves to **Built** only with a linked test.

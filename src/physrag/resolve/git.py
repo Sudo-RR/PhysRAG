@@ -179,7 +179,7 @@ class CachedRepository:
 
     def resolve_ref(self, ref: str, *, history: bool = False) -> str:
         """Fetch a branch, tag or full SHA and return the commit it names."""
-        if COMMIT_SHA.match(ref):
+        if COMMIT_SHA.fullmatch(ref):
             self.fetch_commit(ref, history=history)
             return ref
         local = _LOCAL_PREFIX + ref.removeprefix("refs/")
@@ -187,7 +187,7 @@ class CachedRepository:
         return self.peel(local)
 
     def fetch_commit(self, sha: str, *, history: bool = False) -> None:
-        if not COMMIT_SHA.match(sha):
+        if not COMMIT_SHA.fullmatch(sha):
             raise GitError(f"{sha!r} is not a full commit SHA")
         if not self.contains(sha):
             self.fetch([f"+{sha}:{_LOCAL_PREFIX}pins/{sha}"], history=history)

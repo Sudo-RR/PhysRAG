@@ -50,6 +50,7 @@ def test_malformed_toolchains_are_rejected(data: bytes) -> None:
         ("/abs", False),
         ("a\\b", False),
         ("", False),
+        ("lib\n", False),
     ],
 )
 def test_relative_paths(path: str, ok: bool) -> None:
@@ -89,6 +90,11 @@ def test_lakefile_without_dependencies() -> None:
     assert not parse_lakefile_toml(b'name = "Solo"\n[[lean_lib]]\nname = "Solo"\n').has_requires
 
 
+def test_library_names_may_be_any_lean_module_name() -> None:
+    data = 'name = "Solo"\n[[lean_lib]]\nname = "Physik.Größe\'"\n'.encode()
+    assert parse_lakefile_toml(data).libraries == ("Physik.Größe'",)
+
+
 @pytest.mark.parametrize(
     ("data", "message"),
     [
@@ -98,6 +104,13 @@ def test_lakefile_without_dependencies() -> None:
         (b"name = 'X'\nlean_lib = 'X'\n", "must be a list of tables"),
         (b"name = 'X'\n[[require]]\nname = 'dep'\npath = '../dep'\n", "local path"),
         (b"\xff", "not valid UTF-8"),
+        # Names reach terminals: no escape sequences, line breaks or invented syntax.
+        (b'name = "X\\u001b[2J"\n', "not a Lake package name"),
+        (b'name = "X\\n"\n', "not a Lake package name"),
+        (b'name = "X"\n[[lean_lib]]\nname = "A\\nok: resolved"\n', "not a Lean module name"),
+        (b'name = "X"\n[[lean_lib]]\nname = "A.1b"\n', "not a Lean module name"),
+        (b'name = "X"\n[[lean_lib]]\nname = "\\u00abescaped\\u00bb"\n', "not a Lean module name"),
+        (b'name = "X"\n[[lean_lib]]\nname = "' + b"A" * 256 + b'"\n', "not a Lean module name"),
     ],
 )
 def test_malformed_lakefiles_are_rejected(data: bytes, message: str) -> None:
@@ -159,6 +172,11 @@ def _broken(**changes: object) -> bytes:
         (b'{"version": "1.1.0", "version": "1.2.0", "packages": []}', "duplicate key"),
         (json.dumps({"version": "1.1.0", "packages": [1]}).encode(), "must be an object"),
         (_broken(name="bad/name"), "Lake package name"),
+        # Python's $ also matches before a final newline; whole-string matching refuses these.
+        (_broken(name="dep\n"), "Lake package name"),
+        (_broken(rev=SHA + "\n"), "full commit SHA"),
+        (_broken(subDir="lib\n"), "subDir must be"),
+        (manifest([], version="1.1.0\n").encode(), "not supported"),
         (_broken(type="path", dir="../outside"), "type 'path'"),
         (_broken(url=""), "url must be"),
         (_broken(rev="main"), "full commit SHA"),

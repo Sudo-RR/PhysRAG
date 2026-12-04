@@ -23,6 +23,10 @@ _TOOLCHAIN: Final = re.compile(
 )
 _MANIFEST_VERSION: Final = re.compile(r"^1\.[0-9]+\.[0-9]+$")
 _PACKAGE_NAME: Final = re.compile(r"^[A-Za-z_][A-Za-z0-9_.'-]{0,127}$")
+# A Lean module name: dotted identifiers of letters, digits, _ ' ! ?, not starting with a
+# digit. Escaped «names» are refused rather than guessed at.
+_MODULE_NAME: Final = re.compile(r"[^\W\d][\w'!?]*(?:\.[^\W\d][\w'!?]*)*")
+_MODULE_NAME_MAX: Final = 255
 _COMMIT_SHA: Final = re.compile(r"^[0-9a-f]{40}$")
 _RELATIVE_PATH: Final = re.compile(r"^[A-Za-z0-9_.-]+(/[A-Za-z0-9_.-]+)*$")
 
@@ -41,14 +45,14 @@ def _decode(data: bytes, what: str) -> str:
 def parse_toolchain(data: bytes) -> str:
     """The toolchain named by ``lean-toolchain``, e.g. ``leanprover/lean4:v4.36.0``."""
     lines = _decode(data, "lean-toolchain").strip().splitlines()
-    if len(lines) != 1 or not _TOOLCHAIN.match(lines[0].strip()):
+    if len(lines) != 1 or not _TOOLCHAIN.fullmatch(lines[0].strip()):
         raise LakeFormatError("lean-toolchain must be one line of the form owner/repo:version")
     return lines[0].strip()
 
 
 def is_relative_path(path: str) -> bool:
     """A plain relative path inside the repository: no '.', '..', leading '/' or backslash."""
-    return bool(_RELATIVE_PATH.match(path)) and all(
+    return bool(_RELATIVE_PATH.fullmatch(path)) and all(
         part not in {".", ".."} for part in path.split("/")
     )
 
@@ -74,14 +78,21 @@ def parse_lakefile_toml(data: bytes) -> Lakefile:
         document = tomllib.loads(_decode(data, "lakefile.toml"))
     except tomllib.TOMLDecodeError as error:
         raise LakeFormatError(f"lakefile.toml is not valid TOML: {error}") from None
+    # Names are checked, not just present: they reach reports and terminals.
     name = document.get("name")
     if not isinstance(name, str) or not name:
         raise LakeFormatError("lakefile.toml: the package name is missing")
+    if not _PACKAGE_NAME.fullmatch(name):
+        raise LakeFormatError(f"lakefile.toml: package name {name!r} is not a Lake package name")
     libraries = []
     for library in _tables(document, "lean_lib"):
         library_name = library.get("name")
         if not isinstance(library_name, str) or not library_name:
             raise LakeFormatError("lakefile.toml: a [[lean_lib]] has no name")
+        if len(library_name) > _MODULE_NAME_MAX or not _MODULE_NAME.fullmatch(library_name):
+            raise LakeFormatError(
+                f"lakefile.toml: [[lean_lib]] name {library_name!r} is not a Lean module name"
+            )
         libraries.append(library_name)
     requires = _tables(document, "require")
     for require in requires:
@@ -133,7 +144,7 @@ def _package(entry: object, index: int) -> LockedPackage:
     if not isinstance(entry, dict):
         raise LakeFormatError(f"{where} must be an object")
     name = entry.get("name")
-    if not isinstance(name, str) or not _PACKAGE_NAME.match(name):
+    if not isinstance(name, str) or not _PACKAGE_NAME.fullmatch(name):
         raise LakeFormatError(f"{where}: name must be a Lake package name")
     where = f"lake-manifest.json: package {name!r}"
     if entry.get("type") != "git":
@@ -144,7 +155,7 @@ def _package(entry: object, index: int) -> LockedPackage:
     url, rev = entry.get("url"), entry.get("rev")
     if not isinstance(url, str) or not url:
         raise LakeFormatError(f"{where}: url must be a non-empty string")
-    if not isinstance(rev, str) or not _COMMIT_SHA.match(rev):
+    if not isinstance(rev, str) or not _COMMIT_SHA.fullmatch(rev):
         raise LakeFormatError(f"{where}: rev must be a full commit SHA")
     sub_dir = _optional_string(entry, "subDir", where)
     if sub_dir is not None and not is_relative_path(sub_dir):
@@ -175,7 +186,7 @@ def parse_manifest(data: bytes) -> Manifest:
     if not isinstance(document, dict):
         raise LakeFormatError("lake-manifest.json must be an object")
     version = document.get("version")
-    if not isinstance(version, str) or not _MANIFEST_VERSION.match(version):
+    if not isinstance(version, str) or not _MANIFEST_VERSION.fullmatch(version):
         raise LakeFormatError(
             f"lake-manifest.json version {version!r} is not supported; expected 1.x.y"
         )

@@ -8,6 +8,7 @@ errors, and every problem found is reported, not just the first.
 from __future__ import annotations
 
 import json
+import unicodedata
 from collections.abc import Iterable, Mapping
 from functools import cache
 from importlib.resources import files
@@ -120,6 +121,26 @@ def _parse_yaml(text: str) -> object:
         loader.dispose()
 
 
+def _control_character_problems(node: object, path: tuple[str | int, ...] = ()) -> list[Problem]:
+    """No registry field needs a control character, and JSON Schema patterns cannot be
+    trusted to refuse one: under Python's ``re``, ``$`` also matches before a final newline."""
+    if isinstance(node, str):
+        if any(unicodedata.category(char) == "Cc" for char in node):
+            return [Problem(_location(path), "contains a control character, such as a newline")]
+        return []
+    if isinstance(node, dict):
+        children: Iterable[tuple[str | int, object]] = node.items()
+    elif isinstance(node, list):
+        children = enumerate(node)
+    else:
+        return []
+    return [
+        problem
+        for key, child in children
+        for problem in _control_character_problems(child, (*path, key))
+    ]
+
+
 def _schema_problems(document: object) -> list[Problem]:
     errors = sorted(
         _validator().iter_errors(document),
@@ -172,7 +193,7 @@ def parse_registry(text: str) -> Registry:
         document = _parse_yaml(text)
     except yaml.YAMLError as error:
         raise RegistryInvalid([_yaml_problem(error)]) from None
-    problems = _schema_problems(document)
+    problems = _control_character_problems(document) + _schema_problems(document)
     if problems:
         raise RegistryInvalid(problems)
     raw = cast("Mapping[str, Any]", document)
