@@ -141,6 +141,32 @@ def test_empty_document_is_not_a_registry() -> None:
 # Schema problems
 
 
+def test_control_characters_are_rejected_in_every_field(
+    document: dict[str, Any], source: dict[str, Any]
+) -> None:
+    # Each of these passes its schema pattern, because Python's $ matches before a final "\n".
+    source.update(id=source["id"] + "\n", ref=source["ref"] + "\n", subdirectory="Lib\n")
+    source["roots"][0]["module"] += "\n"
+    source["documents"] = ["docs/*.md\n"]
+    assert sorted(problems_in(document)) == [
+        (location, "contains a control character, such as a newline")
+        for location in (
+            "sources[0].documents[0]",
+            "sources[0].id",
+            "sources[0].ref",
+            "sources[0].roots[0].module",
+            "sources[0].subdirectory",
+        )
+    ]
+
+
+def test_a_control_character_that_breaks_the_schema_is_reported_twice(
+    document: dict[str, Any], source: dict[str, Any]
+) -> None:
+    source["id"] += "\x1b[2J"
+    assert [location for location, _ in problems_in(document)] == ["sources[0].id"] * 2
+
+
 def test_unknown_fields_are_rejected(document: dict[str, Any], source: dict[str, Any]) -> None:
     source["trusted"] = True
     ((location, message),) = problems_in(document)
