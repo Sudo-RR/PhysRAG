@@ -2,8 +2,8 @@
 
 PhysRAG reads repositories it does not control, builds them, and hands what it finds to agents that act on it. This document says what can go wrong at each step, which control in [SPECIFICATION §9.1](../SPECIFICATION.md#91-required-controls) answers it, and whether that control exists yet.
 
-**Status, 4 December 2026 (Stage 1).**
-- **What exists:** the source registry and its validator, `physrag sources resolve`, the benchmark task generator and baseline A (`physrag benchmark`), and CI.
+**Status, 5 December 2026 (Stage 1).**
+- **What exists:** the source registry and its validator, `physrag sources resolve`, the benchmark task generator and baseline A (`physrag benchmark`), the dense retrieval prototype (`physrag dense`), and CI.
 - **What does not exist yet:** builders, extraction, publishing and serving. Their threats are listed so each stage is built against them.
 
 A control counts as **Built** only when a test shows it working, and that test is linked below. `tests/unit/test_threat_model.py` checks every link points to a real test.
@@ -51,7 +51,7 @@ flowchart LR
 
 | Boundary | What crosses it | Rule |
 | --- | --- | --- |
-| B1 | Upstream bytes enter the fetcher | Read as data. Nothing upstream runs here. In Stage 1, `physrag sources resolve` and `physrag benchmark` play the fetcher. |
+| B1 | Upstream bytes enter the fetcher | Read as data. Nothing upstream runs here. In Stage 1, `physrag sources resolve`, `physrag benchmark` and `physrag dense` play the fetcher. |
 | B2 | Fetched sources enter the builder | The only place upstream code may run, and only in isolation. |
 | B3 | Build and extraction output leaves the builder | Untrusted data: it came out of a box that ran upstream code. |
 | B4 | Validated snapshots reach the server | Immutable, checksummed and signed. |
@@ -86,6 +86,7 @@ flowchart LR
 | T22 | Compromised PhysRAG dependency or CI action | Partly built |
 | T23 | Malformed or hostile registry entries and benchmark files | Built |
 | T24 | Leaked or tuned benchmarks | Partly built |
+| T25 | Tampered or substituted model and index files | Partly built |
 
 ## Threats
 
@@ -380,6 +381,27 @@ Status is one of:
   - **Not built:** near-duplicate checks for queries, pooled judging, recording model versions and training cutoffs, a check that each reuse label predates every result, a second labeller for reuse labels, and the evaluation runner's check that a frozen manifest matches the committed rules.
 - **Status:** Partly built
 - **Evidence:** `tests/unit/test_benchmark_rules.py::test_committed_rules_are_valid_and_proposed`, `tests/unit/test_benchmark_tasks.py::test_each_commit_is_excluded_by_the_first_rule_it_fails`, `tests/unit/test_benchmark_tasks.py::test_drawing_more_extends_the_list`, `tests/unit/test_cli_benchmark.py::test_pinned_heads_reproduce_the_manifest_byte_for_byte`, `tests/unit/test_benchmark_reuse.py::test_set_aside_tasks_leave_their_own_category`, `tests/unit/test_benchmark_reuse.py::test_the_reuse_draw_stops_at_the_first_unlabelled_task`, `tests/unit/test_benchmark_reuse.py::test_labels_are_followed_in_order`, `tests/unit/test_benchmark_reuse.py::test_labels_that_name_no_labellable_task_are_reported`
+
+### T25: Tampered or substituted model and index files
+
+- **Boundary:** B1
+- **Threat:** the dense prototype (`physrag dense`) downloads embedding models from the Hugging Face hub and keeps indexes on disk. A model file can be swapped on the hub, on a CDN or in the local cache:
+  - a pickled checkpoint runs code when it is loaded;
+  - an ONNX graph names external data files, to read files from disk into the model;
+  - a download never ends and fills the disk;
+  - changed weights steer rankings, for example by putting a chosen declaration first for some queries.
+
+  An index file can also be swapped, to run code when it is opened or to return results that no model produced.
+- **Control:**
+  - **Built:**
+    - A model is admitted only as files pinned in `src/physrag/dense/models.py`: a full revision of its repository, and the size and SHA-256 of an ONNX graph and a `tokenizer.json`. No pickle, no Python from the model's repository and no remote code.
+    - Downloads use HTTPS and follow redirects only to HTTPS. A download stops as soon as it passes its pinned size, and it is moved into place only once its digest matches.
+    - Each load reads the file, checks its digest, and builds the tokenizer and the ONNX session from those same bytes. A file changed after the check is never used, and a graph loaded from bytes cannot pull in external data files. Only ONNX Runtime's CPU provider runs.
+    - An index records the model's fingerprint, and search refuses an index built with a model this version does not pin.
+    - An index is opened with `allow_pickle=False`, strict JSON and size caps, and its shape, row count and source rows are checked against its manifest. `--verify` also checks both files' digests.
+  - **Not built:** a check that a model's weights are benign. A pinned digest fixes which weights run, not what they do; the evaluation harness (Stage 3) measures ranking quality on held-out tasks. A signed index is Stage 3 work under T15.
+- **Status:** Partly built
+- **Evidence:** `tests/unit/test_dense_models.py::test_every_model_is_pinned_to_checked_files`, `tests/unit/test_dense_models.py::test_wrong_downloads_are_refused_and_never_kept`, `tests/unit/test_dense_models.py::test_read_verified_checks_size_and_digest`, `tests/unit/test_dense_models.py::test_only_https_is_opened_or_followed`, `tests/unit/test_dense_embed.py::test_load_builds_from_checked_bytes_on_the_cpu`, `tests/unit/test_cli_dense.py::test_search_reports_index_and_model_errors`, `tests/unit/test_dense_index.py::test_damaged_indexes_are_refused`, `tests/unit/test_dense_index.py::test_verify_catches_changed_files`
 
 ## Keeping this current
 

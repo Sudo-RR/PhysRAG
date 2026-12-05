@@ -6,7 +6,7 @@ from typing import Any
 import pytest
 import yaml
 
-from physrag.benchmark import baseline_a
+from physrag.benchmark import lean_files
 from physrag.benchmark.baseline_a import (
     MAX_TERMS,
     BaselineError,
@@ -305,9 +305,9 @@ def test_a_rerun_reproduces_the_digest(corpus: Corpus, report: dict[str, Any]) -
 def test_small_read_batches_change_nothing(
     corpus: Corpus, report: dict[str, Any], monkeypatch: pytest.MonkeyPatch
 ) -> None:
-    monkeypatch.setattr(baseline_a, "_READ_BATCH_BYTES", 1)
+    monkeypatch.setattr(lean_files, "READ_BATCH_BYTES", 1)
     assert run(corpus)["digest"] == report["digest"]
-    assert list(baseline_a._batches([])) == []
+    assert list(lean_files._batches([], 1)) == []
 
 
 def test_pins_choose_the_commit(corpus: Corpus, report: dict[str, Any]) -> None:

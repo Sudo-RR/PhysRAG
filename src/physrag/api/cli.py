@@ -24,6 +24,7 @@ from physrag.benchmark.tasks import (
     buildable_commits,
     generate_tasks,
 )
+from physrag.dense.models import DEFAULT_BATCH, DEFAULT_MAX_TOKENS, MODELS
 from physrag.operations.doctor import DoctorReport, run_checks
 from physrag.policy import POLICIES
 from physrag.policy.base import TagPolicy
@@ -143,7 +144,96 @@ def build_parser() -> argparse.ArgumentParser:
             default=DEFAULT_CACHE,
             help="where fetched Git objects and the tag ledger are kept (default: %(default)s)",
         )
+    _add_dense(commands)
     return parser
+
+
+def _positive(value: str) -> int:
+    number = int(value)
+    if number < 1:
+        raise argparse.ArgumentTypeError(f"expected a positive whole number, not {value}")
+    return number
+
+
+def _add_dense(commands: argparse._SubParsersAction[argparse.ArgumentParser]) -> None:
+    dense = commands.add_parser(
+        "dense",
+        help="dense retrieval prototype: pinned embedding models (needs the dense extra)",
+    )
+    dense_commands = dense.add_subparsers(dest="dense_command", required=True, metavar="SUBCOMMAND")
+    models = sorted(MODELS)
+    fetch = dense_commands.add_parser(
+        "fetch", help="download a pinned model's files and check their SHA-256"
+    )
+    fetch.add_argument(
+        "--model", action="append", required=True, choices=models, help="model (repeatable)"
+    )
+    index = dense_commands.add_parser(
+        "index", help="embed every declaration under the sources' roots, at pinned commits"
+    )
+    index.add_argument("--model", required=True, choices=models)
+    index.add_argument("--out", type=Path, required=True, help="index directory to create")
+    index.add_argument(
+        "--source",
+        action="append",
+        metavar="ID",
+        help="index only this source (repeatable; default: every enabled source)",
+    )
+    index.add_argument(
+        "--at",
+        action="append",
+        default=[],
+        metavar="ID=COMMIT",
+        help="read this source at this full commit SHA instead of its tracked ref (repeatable)",
+    )
+    index.add_argument(
+        "--config", type=Path, default=DEFAULT_REGISTRY, help="registry file (default: %(default)s)"
+    )
+    index.add_argument(
+        "--max-tokens",
+        type=_positive,
+        default=DEFAULT_MAX_TOKENS,
+        help="tokens kept per declaration (default: %(default)s)",
+    )
+    index.add_argument(
+        "--batch-size",
+        type=_positive,
+        default=DEFAULT_BATCH,
+        help="declarations per model call (default: %(default)s)",
+    )
+    index.add_argument(
+        "--sample",
+        type=_positive,
+        metavar="N",
+        help="embed a seeded sample of at most N declarations from each source, to measure "
+        "a model without embedding everything (default: all)",
+    )
+    search = dense_commands.add_parser("search", help="search an index for a text or a query set")
+    search.add_argument("--index", type=Path, required=True, help="index directory")
+    wanted = search.add_mutually_exclusive_group(required=True)
+    wanted.add_argument("--text", help="search for this text and print the hits")
+    wanted.add_argument("--queries", type=Path, help="run this query set (YAML); needs --out")
+    search.add_argument("--out", type=Path, help="where to write the query set's report")
+    search.add_argument(
+        "--source", action="append", metavar="ID", help="with --text: only this source"
+    )
+    search.add_argument(
+        "-k", type=_positive, default=DEFAULT_K, help="results per query (default: %(default)s)"
+    )
+    search.add_argument(
+        "--verify", action="store_true", help="check the index files' digests before searching"
+    )
+    for command in (index, search):
+        command.add_argument(
+            "--threads", type=_positive, help="CPU threads for the model (default: all)"
+        )
+    for command in (fetch, index, search):
+        command.add_argument(
+            "--cache-dir",
+            type=Path,
+            default=DEFAULT_CACHE,
+            help="where models and fetched Git objects are kept (default: %(default)s)",
+        )
 
 
 def _write_json(document: object, out: TextIO) -> None:
@@ -510,6 +600,84 @@ def benchmark_baseline_a(
     return 0
 
 
+def dense_command(
+    args: argparse.Namespace,
+    out: TextIO,
+    *,
+    protocols: tuple[str, ...] = ("https",),
+    url_map: Mapping[str, str] | None = None,
+) -> int:
+    """Run a ``physrag dense`` subcommand. ``protocols`` and ``url_map`` are for tests."""
+    try:
+        from physrag.dense import commands as dense  # needs the dense extra
+    except ImportError as error:
+        out.write(
+            f"physrag dense needs the dense extra; {error.name} is missing. "
+            "Install it with: uv sync --extra dense\n"
+        )
+        return 2
+    if args.dense_command == "fetch":
+        return dense.fetch_models(args.model, cache_dir=args.cache_dir, out=out)
+    if args.dense_command == "index":
+        try:
+            registry = load_registry(args.config)
+        except RegistryInvalid as invalid:
+            return _report_problems(args.config.as_posix(), invalid.problems, out)
+        pins = _pins(args.at, out)
+        if pins is None:
+            return 2
+        enabled = [source for source in registry.sources if source.enabled]
+        unknown = sorted(set(args.source or ()) - {source.id for source in enabled})
+        if unknown:
+            out.write(f"--source {', '.join(unknown)}: no enabled source has that ID\n")
+            return 2
+        return dense.build_index(
+            args.model,
+            [source for source in enabled if not args.source or source.id in args.source],
+            args.out,
+            pins=pins,
+            max_tokens=args.max_tokens,
+            batch_size=args.batch_size,
+            threads=args.threads,
+            cache_dir=args.cache_dir,
+            out=out,
+            sample=args.sample,
+            protocols=protocols,
+            url_map=url_map,
+        )
+    if args.text is not None:
+        if args.out is not None:
+            out.write("--out goes with --queries; --text prints its hits\n")
+            return 2
+        return dense.search_text(
+            args.index,
+            args.text,
+            k=args.k,
+            sources=args.source,
+            verify=args.verify,
+            threads=args.threads,
+            cache_dir=args.cache_dir,
+            out=out,
+        )
+    if args.out is None or args.source is not None:
+        out.write("--queries needs --out, and takes its sources from each query\n")
+        return 2
+    try:
+        query_set = load_query_set(args.queries)
+    except QuerySetInvalid as invalid:
+        return _report_problems(args.queries.as_posix(), invalid.problems, out)
+    return dense.run_queries(
+        args.index,
+        query_set,
+        args.out,
+        k=args.k,
+        verify=args.verify,
+        threads=args.threads,
+        cache_dir=args.cache_dir,
+        out=out,
+    )
+
+
 def main(argv: Sequence[str] | None = None) -> int:
     args = build_parser().parse_args(argv)
     if args.command == "doctor":
@@ -546,4 +714,6 @@ def main(argv: Sequence[str] | None = None) -> int:
             cache_dir=args.cache_dir,
             out=sys.stdout,
         )
+    if args.command == "dense":
+        return dense_command(args, sys.stdout)
     raise AssertionError(f"unhandled command: {args.command}")  # pragma: no cover

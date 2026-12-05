@@ -28,15 +28,16 @@ import heapq
 import platform
 import re
 import time
-from collections.abc import Iterator, Mapping, Sequence
+from collections.abc import Mapping, Sequence
 from dataclasses import dataclass, field
 from itertools import accumulate, chain
 from typing import Final
 
-from physrag.benchmark.common import canonical_json, clean, digest, root_module
+from physrag.benchmark.common import canonical_json, clean, digest
+from physrag.benchmark.lean_files import CorpusTooLarge, LeanFiles
 from physrag.benchmark.queries import Query, QuerySet
 from physrag.registry.models import Source
-from physrag.resolve.git import CachedRepository, RemoteCache, TreeFile
+from physrag.resolve.git import CachedRepository, RemoteCache
 
 BASELINE: Final = {"id": "A", "name": "grep-and-read", "version": 1}
 REPORT_SCHEMA_VERSION: Final = 1
@@ -44,8 +45,6 @@ DEFAULT_K: Final = 20
 MAX_TERMS: Final = 16
 MAX_FILE_BYTES: Final = 4 * 1024 * 1024
 MAX_SOURCE_BYTES: Final = 1024 * 1024 * 1024
-_READ_BATCH_BYTES: Final = 64 * 1024 * 1024
-_REGULAR_FILE_MODES: Final = frozenset({"100644", "100755"})
 _STOP_WORD_TEXT: Final = (
     "a an and any are as at be by for from has have how if in into is it its of on or "
     "that the their there these this those to under was what when where which with"
@@ -264,19 +263,6 @@ class _Corpus:
         }
 
 
-def _batches(entries: Sequence[TreeFile]) -> Iterator[list[TreeFile]]:
-    batch: list[TreeFile] = []
-    size = 0
-    for entry in entries:
-        if batch and size + (entry.size or 0) > _READ_BATCH_BYTES:
-            yield batch
-            batch, size = [], 0
-        batch.append(entry)
-        size += entry.size or 0
-    if batch:
-        yield batch
-
-
 def _load(
     source: Source,
     repository: CachedRepository,
@@ -285,41 +271,22 @@ def _load(
     max_file_bytes: int,
     max_source_bytes: int,
 ) -> _Corpus:
-    corpus = _Corpus(source, commit, repository.tree(commit))
-    wanted: list[TreeFile] = []
-    for entry in repository.list_files(commit):
-        if root_module(source, entry.path) is None:
-            continue
-        reason = None
-        if entry.kind != "blob" or entry.mode not in _REGULAR_FILE_MODES:
-            reason = "not a regular file; links are never followed"
-        elif not entry.path.isprintable():
-            reason = "its path has unprintable characters"
-        elif entry.size is None or entry.size > max_file_bytes:
-            reason = f"larger than {max_file_bytes} bytes"
-        if reason is None:
-            wanted.append(entry)
-        else:
-            corpus.skipped.append((clean(entry.path, 300), reason))
-    total = sum(entry.size or 0 for entry in wanted)
-    if total > max_source_bytes:
-        raise BaselineError(
-            f"{source.id}: {total} bytes of Lean files under the roots; the limit is "
-            f"{max_source_bytes}"
+    try:
+        files = LeanFiles(
+            source,
+            repository,
+            commit,
+            max_file_bytes=max_file_bytes,
+            max_source_bytes=max_source_bytes,
         )
-    for batch in _batches(wanted):
-        objects = repository.read_objects([entry.object_id for entry in batch])
-        for entry in batch:
-            data = objects[entry.object_id][1]
-            try:
-                text = data.decode("utf-8")
-            except UnicodeDecodeError:
-                corpus.skipped.append((clean(entry.path, 300), "not valid UTF-8"))
-                continue
-            indexed = _index_file(entry.path, text)
-            corpus.files.append(indexed)
-            corpus.bytes += len(data)
-            corpus.declarations += len(indexed.declarations)
+    except CorpusTooLarge as error:
+        raise BaselineError(str(error)) from error
+    corpus = _Corpus(source, commit, files.tree, skipped=files.skipped)
+    for path, text, size in files.read():
+        indexed = _index_file(path, text)
+        corpus.files.append(indexed)
+        corpus.bytes += size
+        corpus.declarations += len(indexed.declarations)
     return corpus
 
 

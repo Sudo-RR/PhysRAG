@@ -1,0 +1,153 @@
+"""Text to unit vectors, with a pinned model on ONNX Runtime's CPU provider.
+
+Texts are tokenized by the model's own ``tokenizer.json``, truncated to ``max_tokens``,
+and run in batches of similar length so little is spent on padding. The first output,
+the last hidden state, is pooled (the first token's state, or the mean over real tokens)
+and scaled to unit length, so a dot product is the cosine similarity.
+"""
+
+from __future__ import annotations
+
+import importlib
+from collections.abc import Callable, Sequence
+from pathlib import Path
+from typing import Any, Final, Protocol
+
+import numpy as np
+from numpy.typing import NDArray
+from tokenizers import Tokenizer
+
+from physrag.dense.models import (
+    DEFAULT_BATCH,
+    EmbeddingModel,
+    ModelError,
+    local_path,
+    read_verified,
+)
+
+_INPUTS: Final = frozenset({"input_ids", "attention_mask", "token_type_ids"})
+
+type Vectors = NDArray[np.float32]
+
+
+class Session(Protocol):
+    """The part of ``onnxruntime.InferenceSession`` the embedder uses."""
+
+    def get_inputs(self) -> Sequence[Any]: ...
+
+    def run(
+        self, output_names: None, input_feed: dict[str, NDArray[np.int64]]
+    ) -> Sequence[NDArray[Any]]: ...
+
+
+class Embedder:
+    def __init__(
+        self,
+        model: EmbeddingModel,
+        tokenizer: Tokenizer,
+        session: Session,
+        *,
+        max_tokens: int,
+        batch_size: int = DEFAULT_BATCH,
+    ) -> None:
+        if not 1 <= max_tokens <= model.max_tokens:
+            raise ModelError(f"max_tokens must be between 1 and {model.max_tokens}")
+        if batch_size < 1:
+            raise ModelError("batch_size must be at least 1")
+        pad_id = tokenizer.token_to_id(model.pad_token)
+        if pad_id is None:
+            raise ModelError(f"{model.id}: the tokenizer has no {model.pad_token!r} token")
+        names = [str(node.name) for node in session.get_inputs()]
+        unexpected = sorted(set(names) - _INPUTS)
+        if unexpected or not {"input_ids", "attention_mask"} <= set(names):
+            raise ModelError(f"{model.id}: unexpected model inputs {sorted(names)}")
+        tokenizer.enable_truncation(max_tokens)
+        tokenizer.enable_padding(pad_id=pad_id, pad_token=model.pad_token)
+        self.model = model
+        self.max_tokens = max_tokens
+        self.batch_size = batch_size
+        self._tokenizer = tokenizer
+        self._session = session
+        self._inputs = names
+
+    def embed(
+        self,
+        texts: Sequence[str],
+        *,
+        query: bool = False,
+        out: Vectors | None = None,
+        progress: Callable[[int], None] | None = None,
+    ) -> Vectors:
+        """One unit vector per text, in order, written into ``out`` if given. Queries get
+        the model's query prefix and documents its document prefix. ``progress`` is told
+        how many texts each finished batch held."""
+        prefix = self.model.query_prefix if query else self.model.document_prefix
+        shape = (len(texts), self.model.dimensions)
+        if out is None:
+            out = np.empty(shape, dtype=np.float32)
+        elif out.shape != shape or out.dtype != np.float32:
+            raise ModelError(f"out must be float32 with shape {shape}")
+        order = sorted(range(len(texts)), key=lambda index: (len(texts[index]), index))
+        for start in range(0, len(order), self.batch_size):
+            batch = order[start : start + self.batch_size]
+            out[batch] = self._embed_batch([prefix + texts[index] for index in batch])
+            if progress:
+                progress(len(batch))
+        return out
+
+    def _embed_batch(self, texts: list[str]) -> Vectors:
+        encodings = self._tokenizer.encode_batch(texts)
+        ids = np.array([encoding.ids for encoding in encodings], dtype=np.int64)
+        mask = np.array([encoding.attention_mask for encoding in encodings], dtype=np.int64)
+        feeds = {
+            "input_ids": ids,
+            "attention_mask": mask,
+            "token_type_ids": np.array([encoding.type_ids for encoding in encodings], np.int64),
+        }
+        hidden = self._session.run(None, {name: feeds[name] for name in self._inputs})[0]
+        if hidden.shape != (*ids.shape, self.model.dimensions):
+            raise ModelError(
+                f"{self.model.id}: the model returned shape {hidden.shape}; expected "
+                f"{(*ids.shape, self.model.dimensions)}"
+            )
+        states = hidden.astype(np.float32, copy=False)
+        pooled: NDArray[Any]
+        if self.model.pooling == "cls":
+            pooled = states[:, 0, :]
+        else:
+            weights = mask[:, :, None].astype(np.float32)
+            pooled = (states * weights).sum(axis=1) / np.maximum(weights.sum(axis=1), 1.0)
+        norms = np.linalg.norm(pooled, axis=1, keepdims=True)
+        result: Vectors = (pooled / np.maximum(norms, 1e-12)).astype(np.float32)
+        return result
+
+
+def _onnxruntime() -> Any:
+    """ONNX Runtime ships no type information, so it is imported untyped."""
+    return importlib.import_module("onnxruntime")
+
+
+def load(
+    model: EmbeddingModel,
+    models_dir: Path,
+    *,
+    max_tokens: int,
+    batch_size: int = DEFAULT_BATCH,
+    threads: int | None = None,
+) -> Embedder:
+    """The model's embedder, from files checked against their pinned digests. Both are
+    built from the checked bytes, so a file changed after the check is never used, and a
+    graph cannot pull in external data files from disk."""
+    tokenizer_bytes = read_verified(local_path(models_dir, model, model.tokenizer), model.tokenizer)
+    graph = read_verified(local_path(models_dir, model, model.onnx), model.onnx)
+    tokenizer = Tokenizer.from_str(tokenizer_bytes.decode("utf-8"))
+    runtime = _onnxruntime()
+    options = runtime.SessionOptions()
+    options.graph_optimization_level = runtime.GraphOptimizationLevel.ORT_ENABLE_ALL
+    if threads is not None:
+        options.intra_op_num_threads = threads
+    session = runtime.InferenceSession(
+        graph, sess_options=options, providers=["CPUExecutionProvider"]
+    )
+    del graph
+    return Embedder(model, tokenizer, session, max_tokens=max_tokens, batch_size=batch_size)
