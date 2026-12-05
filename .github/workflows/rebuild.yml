@@ -1,0 +1,98 @@
+name: Rebuild
+
+# Keeps the lookup's index current (ADR 0005, decision 4; docs/lookup.md). Once a day, and
+# on demand, `physrag dense update` resolves each source's tracked ref. If one moved, it
+# reads the declarations again, embeds only texts the last index lacks, checks the new
+# index and switches to it. The store is kept in the Actions cache between runs.
+#
+# Git fetches objects; nothing from the repositories is checked out or run. The model's
+# files are fetched over HTTPS and checked against the digests pinned in
+# src/physrag/dense/models.py, whether they come from the hub or the cache.
+
+on:
+  schedule:
+    - cron: "17 4 * * *"
+  workflow_dispatch:
+    inputs:
+      sources:
+        description: "Sources to index, separated by spaces"
+        type: string
+        default: "physlib mathlib"
+
+permissions:
+  contents: read
+
+# Runs queue rather than cancel: a cancelled run would throw its work away.
+concurrency:
+  group: rebuild
+  cancel-in-progress: false
+
+jobs:
+  rebuild:
+    name: Rebuild the lookup index
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          version: "0.13.12"
+      - name: Install locked dependencies
+        run: uv sync --locked --no-dev --extra dense
+      - name: Model files from the cache
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ${{ runner.temp }}/physrag/models
+          key: models-${{ hashFiles('src/physrag/dense/models.py') }}
+      - name: Fetch and check the model
+        run: >-
+          uv run --locked --no-dev --extra dense
+          physrag dense fetch --model bge-small-en-v1.5 --cache-dir "$RUNNER_TEMP/physrag"
+      - name: Last index from the cache
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ${{ runner.temp }}/store
+          key: lookup-index-${{ github.run_id }}
+          restore-keys: lookup-index-
+      - name: Update
+        env:
+          SOURCES: ${{ inputs.sources || 'physlib mathlib' }}
+        run: |
+          read -ra chosen <<< "$SOURCES"
+          if [ "${#chosen[@]}" -eq 0 ]; then echo "name at least one source" >&2; exit 1; fi
+          options=()
+          for source in "${chosen[@]}"; do options+=(--source "$source"); done
+          uv run --locked --no-dev --extra dense physrag dense update \
+            --store "$RUNNER_TEMP/store" "${options[@]}" --keep 1 \
+            --report "$RUNNER_TEMP/update.json" --cache-dir "$RUNNER_TEMP/physrag"
+      - name: Outcome
+        id: outcome
+        run: echo "status=$(jq -r .status "$RUNNER_TEMP/update.json")" >> "$GITHUB_OUTPUT"
+      - name: Keep the new index for the next run
+        if: steps.outcome.outputs.status == 'updated'
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ${{ runner.temp }}/store
+          key: lookup-index-${{ github.run_id }}
+      - name: Upload the new index
+        if: steps.outcome.outputs.status == 'updated'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: lookup-index
+          path: ${{ runner.temp }}/store
+          retention-days: 3
+          if-no-files-found: error
+      - name: Summary
+        if: always()
+        run: |
+          {
+            echo '<details><summary>Update report (JSON)</summary>'
+            echo
+            echo '```json'
+            cat "$RUNNER_TEMP/update.json" 2>/dev/null || echo '{"status": "failed"}'
+            echo '```'
+            echo
+            echo '</details>'
+          } >> "$GITHUB_STEP_SUMMARY"
