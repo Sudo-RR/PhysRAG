@@ -2,7 +2,8 @@
 
 Groundwork for D09 ([SPECIFICATION §10](../SPECIFICATION.md#10-benchmark-and-testing-specification)): the selection rules, the formats that record a benchmark, a generator that lists candidate historical tasks, and baseline A.
 
-**Status, 4 December 2026.**
+**Status, 5 December 2026.**
+- **The evaluation program is proposed for dropping.** [ADR 0005](../docs/adr/0005-tiered-lookup.md) (proposed) narrows PhysRAG to a tiered lookup and drops the datasets, labelling, comparisons and gates of §10. External reuse labelling has stopped. The tools below stay, unused by the plan, and nothing new is built here.
 - **The rules are proposed, not frozen.** Nothing drawn under them may be used for evaluation. Freezing them is a maintainer's decision (§9.2); agents may not freeze rules or record exclusions ([AGENTS.md](../AGENTS.md)).
 - **No task manifest is committed.** The first one is drawn and committed after the rules are frozen.
 - **There are no evaluation queries yet.** [queries/smoke.yaml](queries/smoke.yaml) only checks that the runners work, and is never scored.
