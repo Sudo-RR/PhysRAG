@@ -1,0 +1,31 @@
+# The order in which `physrag lookup` shows each library's hits (ADR 0005, decision 1).
+# Every root of every enabled source in sources.yaml belongs to exactly one library.
+# Checked against the registry, and against src/physrag/lookup/lookup.schema.json,
+# whenever a lookup runs.
+
+schema_version: 1
+
+libraries:
+  - id: physlib
+    name: Physlib
+    roots:
+      - {source: physlib, module: Physlib}
+  - id: physlib-alpha
+    name: Physlib Alpha
+    roots:
+      - {source: physlib, module: PhyslibAlpha}
+      - {source: physlib, module: QuantumInfo}
+  - id: mathlib
+    name: Mathlib
+    roots:
+      - {source: mathlib, module: Mathlib}
+  - id: tauceti
+    name: Tau Ceti
+    roots:
+      - {source: tauceti, module: TauCeti}
+
+# Shown first when the caller says the question is mathematics; the rest keep their order.
+mathematics_first: mathlib
+
+# Hits per library unless the caller asks for another number (at most 50).
+per_library: 5

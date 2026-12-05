@@ -38,6 +38,16 @@ uv run physrag benchmark baseline-a --queries benchmarks/queries/smoke.yaml --ou
 
 The first lists candidate historical tasks from the sources' Git history and draws them under the selection rules in [benchmarks/rules](benchmarks/rules/v1.yaml). The second runs baseline A, grep and read, on pinned commits, and prints a digest that a rerun must reproduce. Both use Git only. The rules are proposed, not frozen, so nothing drawn under them is for evaluation yet. [benchmarks/README.md](benchmarks/README.md) explains the rules and the formats, and how the external category is filled out with Physlib tasks that a person labels as reusing Tau Ceti material.
 
+## Lookup
+
+```bash
+uv run physrag lookup "Poisson bracket" --index runs/dense/bge-small
+uv run physrag lookup ClassicalMechanics.poissonBracket --index runs/dense/bge-small
+uv run physrag lookup "inner product space" --maths --json --index runs/dense/bge-small
+```
+
+Finds a declaration by its full name or in words, in an index built by `physrag dense index` below. The answer groups the best hits by library, in the order of [config/lookup.yaml](config/lookup.yaml): Physlib, then Physlib Alpha, then Mathlib, then Tau Ceti. `--maths` puts Mathlib first. A full name answers at once, from every library that has it, without loading the model. `--json` gives agents the same answer, with each hit's library, source, commit, path and line. [docs/lookup.md](docs/lookup.md) describes the rules, the output and the measurements.
+
 ## Dense retrieval prototype
 
 ```bash

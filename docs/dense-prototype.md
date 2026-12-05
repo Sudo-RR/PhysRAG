@@ -2,6 +2,8 @@
 
 `physrag dense` embeds every declaration in the indexed sources with a pinned model and searches the vectors exactly. It exists to measure candidate models for the text slot of [ADR 0004](adr/0004-retrieval-models.md) (proposed): their speed, their size, and later their quality on the development split. It is not the search service, and its results are not evaluation results.
 
+[`physrag lookup`](lookup.md) searches the same index, with its hits grouped by library.
+
 ## How it works
 
 1. **Read.** The Lean files under each source's roots are read from Git objects at a pinned commit, by the same reader as baseline A (`src/physrag/benchmark/lean_files.py`). Nothing is checked out, built or run.
