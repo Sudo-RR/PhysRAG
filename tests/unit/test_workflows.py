@@ -73,3 +73,7 @@ def test_scheduled_workflows_run_only_on_their_schedule_or_by_hand(path: Path) -
     # Runs queue: a cancelled update would throw its work away.
     assert workflow["concurrency"]["cancel-in-progress"] is False
     assert all(0 < job["timeout-minutes"] <= 360 for job in workflow["jobs"].values())
+
+
+def test_the_rebuild_is_scheduled() -> None:
+    assert [path.name for path in SCHEDULED] == ["rebuild.yml"]
