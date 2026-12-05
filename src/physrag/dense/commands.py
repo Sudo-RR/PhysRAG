@@ -149,18 +149,31 @@ def _latency(seconds: Sequence[float]) -> dict[str, float]:
     }
 
 
+def index_model(index: DenseIndex) -> EmbeddingModel:
+    """The model the index was built with, if this version pins exactly that model."""
+    model = MODELS.get(str(index.manifest["model"]["id"]))
+    if model is None or model.fingerprint() != index.manifest["model"]:
+        raise ModelError(f"{index.path.as_posix()} was built with a model this version lacks")
+    return model
+
+
+def query_embedder(
+    index: DenseIndex, model: EmbeddingModel, *, threads: int | None, cache_dir: Path
+) -> Embedder:
+    """An embedder for queries against the index, one query per call."""
+    max_tokens = int(index.manifest["parameters"]["max_tokens"])
+    return load_embedder(model, cache_dir / MODELS_CACHE, max_tokens, 1, threads)
+
+
 def _open_index(
     index_dir: Path, *, verify: bool, threads: int | None, cache_dir: Path
 ) -> tuple[DenseIndex, Embedder, float, float]:
     started = time.perf_counter()
     index = DenseIndex(index_dir, verify=verify)
     opened = time.perf_counter() - started
-    model = MODELS.get(str(index.manifest["model"]["id"]))
-    if model is None or model.fingerprint() != index.manifest["model"]:
-        raise ModelError(f"{index_dir.as_posix()} was built with a model this version lacks")
+    model = index_model(index)
     started = time.perf_counter()
-    max_tokens = int(index.manifest["parameters"]["max_tokens"])
-    embedder = load_embedder(model, cache_dir / MODELS_CACHE, max_tokens, 1, threads)
+    embedder = query_embedder(index, model, threads=threads, cache_dir=cache_dir)
     return index, embedder, opened, time.perf_counter() - started
 
 

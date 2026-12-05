@@ -102,6 +102,21 @@ def test_queries_can_be_limited_to_sources(built: tuple[Path, dict[str, Any]]) -
     assert found[3] == []
 
 
+def test_queries_can_be_limited_to_row_spans(built: tuple[Path, dict[str, Any]]) -> None:
+    index = DenseIndex(built[0])
+    query = tiny_embedder().embed(["Poisson bracket"], query=True)
+    everything = index.search(query, 5)[0]
+    assert index.search_spans(query, 5, [(0, 5)]) == [everything]
+    # Spans, in any order, are searched as one set of rows.
+    found = index.search_spans(query, 5, [(3, 5), (0, 1)])[0]
+    assert [hit.row for hit in found] == [hit.row for hit in everything if hit.row in {0, 3, 4}]
+    assert index.search_spans(query, 5, [(2, 2)]) == [[]]
+    assert index.search_spans(query, 5, []) == [[]]
+
+
+SPANS_REFUSED = "spans must lie within the index and not overlap"
+
+
 @pytest.mark.parametrize(
     ("call", "message"),
     [
@@ -110,6 +125,12 @@ def test_queries_can_be_limited_to_sources(built: tuple[Path, dict[str, Any]]) -
         (lambda index, q: index.search(q[:, :3], 1), "queries must have shape"),
         (lambda index, q: index.search(q[0], 1), "queries must have shape"),
         (lambda index, q: index.search(q, 1, sources=[]), "one source limit per query"),
+        (lambda index, q: index.search_spans(q, 0, [(0, 1)]), "k must be between 1 and 1000"),
+        (lambda index, q: index.search_spans(q[0], 1, [(0, 1)]), "queries must have shape"),
+        (lambda index, q: index.search_spans(q, 1, [(0, 6)]), SPANS_REFUSED),
+        (lambda index, q: index.search_spans(q, 1, [(-1, 2)]), SPANS_REFUSED),
+        (lambda index, q: index.search_spans(q, 1, [(3, 2)]), SPANS_REFUSED),
+        (lambda index, q: index.search_spans(q, 1, [(2, 4), (0, 3)]), SPANS_REFUSED),
     ],
 )
 def test_bad_searches_are_refused(

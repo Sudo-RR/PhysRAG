@@ -1,0 +1,73 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:physrag:schema:lookup-order:1",
+  "title": "PhysRAG lookup order",
+  "description": "The libraries a lookup groups its hits into, in the order it shows them (ADR 0005, decision 1). Each library is one or more roots of the source registry. Cross-field rules (unique IDs, each registered root in exactly one library, roots that exist in the registry) are checked by physrag.lookup.order.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "libraries", "mathematics_first", "per_library"],
+  "properties": {
+    "schema_version": { "const": 1 },
+    "libraries": {
+      "description": "The libraries, in the order a lookup shows them.",
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 20,
+      "items": { "$ref": "#/$defs/library" }
+    },
+    "mathematics_first": {
+      "description": "The library shown first when the caller says the question is mathematics. The others keep their order.",
+      "$ref": "#/$defs/id"
+    },
+    "per_library": {
+      "description": "Hits shown from each library unless the caller asks for another number.",
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 50
+    }
+  },
+  "$defs": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9-]{0,31}$"
+    },
+    "library": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "name", "roots"],
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "name": {
+          "description": "The name shown to people and agents.",
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9 .'-]*$"
+        },
+        "roots": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 20,
+          "items": { "$ref": "#/$defs/root" }
+        }
+      }
+    },
+    "root": {
+      "description": "A root of a source in the registry.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["source", "module"],
+      "properties": {
+        "source": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_-]{0,62}$"
+        },
+        "module": {
+          "type": "string",
+          "maxLength": 255,
+          "pattern": "^[A-Za-z_][A-Za-z0-9_']*(\\.[A-Za-z_][A-Za-z0-9_']*)*$"
+        }
+      }
+    }
+  }
+}

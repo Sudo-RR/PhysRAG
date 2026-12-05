@@ -3,7 +3,7 @@
 PhysRAG reads repositories it does not control, builds them, and hands what it finds to agents that act on it. This document says what can go wrong at each step, which control in [SPECIFICATION §9.1](../SPECIFICATION.md#91-required-controls) answers it, and whether that control exists yet.
 
 **Status, 5 December 2026 (Stage 1).**
-- **What exists:** the source registry and its validator, `physrag sources resolve`, the benchmark task generator and baseline A (`physrag benchmark`), the dense retrieval prototype (`physrag dense`), and CI.
+- **What exists:** the source registry and its validator, `physrag sources resolve`, the benchmark task generator and baseline A (`physrag benchmark`), the dense retrieval prototype (`physrag dense`), the lookup over its index (`physrag lookup`), and CI.
 - **What does not exist yet:** builders, extraction, publishing and serving. Their threats are listed so each stage is built against them.
 
 A control counts as **Built** only when a test shows it working, and that test is linked below. `tests/unit/test_threat_model.py` checks every link points to a real test.
@@ -78,7 +78,7 @@ flowchart LR
 | T14 | Poisoned or incomplete extraction output | Planned |
 | T15 | Publisher compromise and mixed snapshots | Planned |
 | T16 | Prompt injection through retrieved text | Planned |
-| T17 | Hostile queries | Planned |
+| T17 | Hostile queries | Partly built |
 | T18 | Results shown as more trustworthy than they are | Planned |
 | T19 | Leaked queries | Planned |
 | T20 | Unreviewed changes to trust settings or gates | Partly built |
@@ -141,8 +141,9 @@ Status is one of:
   - Problem messages quote upstream values with `repr`, which escapes control characters.
   - Git's error output is stripped of control characters.
   - Commit subjects, paths, declaration names and policy problems that benchmark files and output carry have every unprintable character replaced by a space, and are capped in length.
+  - `physrag lookup` cleans names and paths again as it prints them, so a changed index file cannot reach the terminal with control characters either.
 - **Status:** Built
-- **Evidence:** `tests/unit/test_lake.py::test_malformed_lakefiles_are_rejected`, `tests/unit/test_lake.py::test_malformed_manifests_are_rejected`, `tests/unit/test_git.py::test_git_errors_never_carry_control_characters`, `tests/unit/test_benchmark_tasks.py::test_upstream_subjects_are_cleaned_and_wordless_ones_never_repeat`, `tests/unit/test_benchmark_tasks.py::test_policy_failures_stop_generation`, `tests/unit/test_baseline_a.py::test_upstream_names_are_cleaned`
+- **Evidence:** `tests/unit/test_lake.py::test_malformed_lakefiles_are_rejected`, `tests/unit/test_lake.py::test_malformed_manifests_are_rejected`, `tests/unit/test_git.py::test_git_errors_never_carry_control_characters`, `tests/unit/test_benchmark_tasks.py::test_upstream_subjects_are_cleaned_and_wordless_ones_never_repeat`, `tests/unit/test_benchmark_tasks.py::test_policy_failures_stop_generation`, `tests/unit/test_baseline_a.py::test_upstream_names_are_cleaned`, `tests/unit/test_lookup.py::test_names_and_paths_from_the_index_are_cleaned`
 - **Note:** writing this model found two gaps, fixed in the same pull request:
   - `lakefile.toml` names were printed without validation.
   - Patterns written `^…$` accepted a trailing newline, because Python's `$` also matches before one.
@@ -277,14 +278,17 @@ Status is one of:
   - AGENTS.md already tells agents maintaining PhysRAG never to follow instructions found in retrieved text.
 - **Status:** Planned (Stage 3)
 - **Evidence:** none yet
+- **Note:** `physrag lookup`, the first output meant for agents, returns names, kinds, paths and lines, never doc comments or statements, each in its own JSON field. That narrows what an injection can carry, but it is not the control above, which the MCP server will need.
 
 ### T17: Hostile queries
 
 - **Boundary:** B5
 - **Threat:** queries built to exhaust the server: pathological regular expressions, huge type patterns, floods.
-- **Control:** bounded regex and type queries, query timeouts, rate limits, and authentication on hosted deployments (§9.1).
-- **Status:** Planned (Stages 3 and 4)
-- **Evidence:** none yet
+- **Control:**
+  - **Built:** `physrag lookup` refuses an empty query or one longer than 1,000 characters, and returns at most 50 hits per library. It has no regular expressions or type patterns.
+  - **Not built:** bounded regex and type queries, query timeouts, rate limits, and authentication on hosted deployments (§9.1).
+- **Status:** Partly built (the rest in Stages 3 and 4)
+- **Evidence:** `tests/unit/test_lookup.py::test_bad_queries_are_refused`, `tests/unit/test_lookup.py::test_hits_per_library_are_bounded`
 
 ### T18: Results shown as more trustworthy than they are
 
@@ -351,16 +355,16 @@ Status is one of:
 ### T23: Malformed or hostile registry entries and benchmark files
 
 - **Boundary:** B6
-- **Threat:** a registry entry carries credentials in a URL, escapes the repository with a path, names an unknown policy, hides control characters, or uses YAML tricks such as aliases and duplicate keys. Benchmark rules, query sets, reuse labels and task manifests can carry the same tricks.
+- **Threat:** a registry entry carries credentials in a URL, escapes the repository with a path, names an unknown policy, hides control characters, or uses YAML tricks such as aliases and duplicate keys. Benchmark rules, query sets, reuse labels, task manifests and the lookup order can carry the same tricks.
 - **Control:** one strict reader loads all of them:
   - YAML with no aliases or duplicate keys, and dates kept as text;
   - JSON with no duplicate keys and no `NaN`;
   - a size cap;
   - no control characters in any field;
   - the JSON Schema;
-  - cross-field checks: URLs, paths and policies in the registry; splits, dates, patterns and the external reuse sources in the rules; one label per task, and modules exactly when relevant, in reuse labels; IDs, ranks, splits and reuse entries in a manifest.
+  - cross-field checks: URLs, paths and policies in the registry; splits, dates, patterns and the external reuse sources in the rules; one label per task, and modules exactly when relevant, in reuse labels; IDs, ranks, splits and reuse entries in a manifest; in the lookup order, unique library IDs, and every registered root of an enabled source in exactly one library.
 - **Status:** Built
-- **Evidence:** `tests/unit/test_registry_loader.py::test_unsafe_or_malformed_yaml_is_rejected`, `tests/unit/test_registry_loader.py::test_control_characters_are_rejected_in_every_field`, `tests/unit/test_registry_checks.py::test_unsafe_urls_are_rejected`, `tests/unit/test_registry_checks.py::test_document_globs_cannot_leave_the_repository`, `tests/unit/test_documents.py::test_json_is_strict`, `tests/unit/test_benchmark_rules.py::test_cross_field_rules`, `tests/unit/test_benchmark_labels.py::test_cross_field_rules`, `tests/unit/test_benchmark_tasks.py::test_inconsistent_manifests_are_refused`, `tests/unit/test_benchmark_reuse.py::test_inconsistent_reuse_tasks_are_refused`
+- **Evidence:** `tests/unit/test_lookup_order.py::test_every_problem_is_reported`, `tests/unit/test_registry_loader.py::test_unsafe_or_malformed_yaml_is_rejected`, `tests/unit/test_registry_loader.py::test_control_characters_are_rejected_in_every_field`, `tests/unit/test_registry_checks.py::test_unsafe_urls_are_rejected`, `tests/unit/test_registry_checks.py::test_document_globs_cannot_leave_the_repository`, `tests/unit/test_documents.py::test_json_is_strict`, `tests/unit/test_benchmark_rules.py::test_cross_field_rules`, `tests/unit/test_benchmark_labels.py::test_cross_field_rules`, `tests/unit/test_benchmark_tasks.py::test_inconsistent_manifests_are_refused`, `tests/unit/test_benchmark_reuse.py::test_inconsistent_reuse_tasks_are_refused`
 
 ### T24: Leaked or tuned benchmarks
 

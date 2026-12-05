@@ -325,10 +325,7 @@ class DenseIndex:
     ) -> list[list[Hit]]:
         """The best ``k`` rows for each query vector, best first. ``sources[i]`` limits
         query ``i`` to those sources; None searches every source."""
-        if not 1 <= k <= MAX_K:
-            raise DenseIndexError(f"k must be between 1 and {MAX_K}")
-        if queries.ndim != 2 or queries.shape[1] != self.vectors.shape[1]:
-            raise DenseIndexError(f"queries must have shape (n, {self.vectors.shape[1]})")
+        self._check(queries, k)
         limits = list(sources) if sources is not None else [None] * len(queries)
         if len(limits) != len(queries):
             raise DenseIndexError("give one source limit per query")
@@ -345,6 +342,26 @@ class DenseIndex:
             hits = self._scan(queries[members], k, spans)
             found.update(zip(members, hits, strict=True))
         return [found[index] for index in range(len(queries))]
+
+    def search_spans(
+        self, queries: Vectors, k: int, spans: Sequence[tuple[int, int]]
+    ) -> list[list[Hit]]:
+        """The best ``k`` rows for each query vector among the rows ``low`` to ``high - 1``
+        of each span, best first. Spans must not overlap."""
+        self._check(queries, k)
+        ordered = sorted(spans)
+        end = 0
+        for low, high in ordered:
+            if not end <= low <= high <= len(self.rows):
+                raise DenseIndexError("spans must lie within the index and not overlap")
+            end = high
+        return self._scan(queries, k, ordered)
+
+    def _check(self, queries: Vectors, k: int) -> None:
+        if not 1 <= k <= MAX_K:
+            raise DenseIndexError(f"k must be between 1 and {MAX_K}")
+        if queries.ndim != 2 or queries.shape[1] != self.vectors.shape[1]:
+            raise DenseIndexError(f"queries must have shape (n, {self.vectors.shape[1]})")
 
     def _scan(self, queries: Vectors, k: int, spans: Sequence[tuple[int, int]]) -> list[list[Hit]]:
         rows: list[list[NDArray[np.intp]]] = [[] for _ in range(len(queries))]

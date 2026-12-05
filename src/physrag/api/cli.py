@@ -25,6 +25,7 @@ from physrag.benchmark.tasks import (
     generate_tasks,
 )
 from physrag.dense.models import DEFAULT_BATCH, DEFAULT_MAX_TOKENS, MODELS
+from physrag.lookup.order import MAX_PER_LIBRARY, OrderInvalid, load_order
 from physrag.operations.doctor import DoctorReport, run_checks
 from physrag.policy import POLICIES
 from physrag.policy.base import TagPolicy
@@ -36,6 +37,7 @@ from physrag.resolve.resolver import ResolutionReport, ResolvedSource, Resolver,
 
 REPORT_SCHEMA_VERSION: Final = 1
 DEFAULT_REGISTRY: Final = Path("config/sources.yaml")
+DEFAULT_ORDER: Final = Path("config/lookup.yaml")
 DEFAULT_CACHE: Final = Path(".cache/physrag")
 DEFAULT_RULES: Final = Path("benchmarks/rules/v1.yaml")
 DEFAULT_LABELS: Final = Path("benchmarks/labels/external-reuse.yaml")
@@ -145,6 +147,7 @@ def build_parser() -> argparse.ArgumentParser:
             help="where fetched Git objects and the tag ledger are kept (default: %(default)s)",
         )
     _add_dense(commands)
+    _add_lookup(commands)
     return parser
 
 
@@ -153,6 +156,61 @@ def _positive(value: str) -> int:
     if number < 1:
         raise argparse.ArgumentTypeError(f"expected a positive whole number, not {value}")
     return number
+
+
+def _per_library(value: str) -> int:
+    number = _positive(value)
+    if number > MAX_PER_LIBRARY:
+        raise argparse.ArgumentTypeError(f"at most {MAX_PER_LIBRARY} hits per library")
+    return number
+
+
+def _add_lookup(commands: argparse._SubParsersAction[argparse.ArgumentParser]) -> None:
+    lookup = commands.add_parser(
+        "lookup",
+        help="look a declaration up by its full name or in words, with hits grouped by "
+        "library in the lookup order (needs the dense extra)",
+    )
+    lookup.add_argument("text", help="a declaration's full name, or words describing it")
+    lookup.add_argument(
+        "--index", type=Path, required=True, help="index directory, from physrag dense index"
+    )
+    lookup.add_argument(
+        "--maths",
+        "--math",
+        dest="mathematics",
+        action="store_true",
+        help="a mathematics question: show the order's mathematics library (Mathlib) first",
+    )
+    lookup.add_argument(
+        "-k",
+        "--per-library",
+        type=_per_library,
+        metavar="N",
+        help=f"hits per library, at most {MAX_PER_LIBRARY} (default: the order's)",
+    )
+    lookup.add_argument("--json", action="store_true", help="print a machine-readable answer")
+    lookup.add_argument(
+        "--order",
+        type=Path,
+        default=DEFAULT_ORDER,
+        help="lookup order file (default: %(default)s)",
+    )
+    lookup.add_argument(
+        "--config", type=Path, default=DEFAULT_REGISTRY, help="registry file (default: %(default)s)"
+    )
+    lookup.add_argument(
+        "--verify", action="store_true", help="check the index files' digests before searching"
+    )
+    lookup.add_argument(
+        "--threads", type=_positive, help="CPU threads for the model (default: all)"
+    )
+    lookup.add_argument(
+        "--cache-dir",
+        type=Path,
+        default=DEFAULT_CACHE,
+        help="where models are kept (default: %(default)s)",
+    )
 
 
 def _add_dense(commands: argparse._SubParsersAction[argparse.ArgumentParser]) -> None:
@@ -678,6 +736,39 @@ def dense_command(
     )
 
 
+def lookup_command(args: argparse.Namespace, out: TextIO) -> int:
+    """Run ``physrag lookup``."""
+    try:
+        from physrag.lookup import commands as lookup  # needs the dense extra
+    except ImportError as error:
+        out.write(
+            f"physrag lookup needs the dense extra; {error.name} is missing. "
+            "Install it with: uv sync --extra dense\n"
+        )
+        return 2
+    try:
+        registry = load_registry(args.config)
+    except RegistryInvalid as invalid:
+        return _report_problems(args.config.as_posix(), invalid.problems, out)
+    try:
+        order = load_order(args.order, registry)
+    except OrderInvalid as invalid:
+        return _report_problems(args.order.as_posix(), invalid.problems, out)
+    return lookup.run_lookup(
+        args.index,
+        args.text,
+        order=order,
+        sources=registry.sources,
+        mathematics=args.mathematics,
+        per_library=args.per_library,
+        verify=args.verify,
+        threads=args.threads,
+        cache_dir=args.cache_dir,
+        as_json=args.json,
+        out=out,
+    )
+
+
 def main(argv: Sequence[str] | None = None) -> int:
     args = build_parser().parse_args(argv)
     if args.command == "doctor":
@@ -716,4 +807,6 @@ def main(argv: Sequence[str] | None = None) -> int:
         )
     if args.command == "dense":
         return dense_command(args, sys.stdout)
+    if args.command == "lookup":
+        return lookup_command(args, sys.stdout)
     raise AssertionError(f"unhandled command: {args.command}")  # pragma: no cover
