@@ -1,0 +1,303 @@
+"""``physrag dense``: fetch a pinned model, build an index, search it.
+
+Imported only when a ``dense`` command runs, so the rest of the CLI works without the
+``dense`` extra.
+"""
+
+from __future__ import annotations
+
+import json
+import math
+import time
+from collections.abc import Callable, Collection, Mapping, Sequence
+from pathlib import Path
+from typing import Any, Final, TextIO
+
+from physrag.benchmark.common import canonical_json, clean, digest
+from physrag.benchmark.queries import QuerySet
+from physrag.dense import embed
+from physrag.dense.embed import Embedder
+from physrag.dense.index import DenseIndex, DenseIndexError, build, measurements
+from physrag.dense.models import MODELS, EmbeddingModel, ModelError, ModelFile, fetch, open_https
+from physrag.registry.models import Source
+from physrag.resolve.git import GitError, RemoteCache
+
+REPORT_SCHEMA_VERSION: Final = 1
+MODELS_CACHE: Final = "models"
+SNAPSHOT_CACHE: Final = "snapshots"
+_PROGRESS_STEPS: Final = 20
+
+
+def load_embedder(
+    model: EmbeddingModel, models_dir: Path, max_tokens: int, batch_size: int, threads: int | None
+) -> Embedder:
+    """The model's embedder. Tests replace this to run without the model's files."""
+    return embed.load(
+        model, models_dir, max_tokens=max_tokens, batch_size=batch_size, threads=threads
+    )
+
+
+def fetch_models(model_ids: Sequence[str], *, cache_dir: Path, out: TextIO) -> int:
+    """Fetch each named model's pinned files, checking every one."""
+    models_dir = cache_dir / MODELS_CACHE
+
+    def report(file: ModelFile, status: str) -> None:
+        out.write(f"  {file.path}: {status}, {file.size} bytes, sha256 {file.sha256[:12]}…\n")
+
+    for model_id in model_ids:
+        model = MODELS[model_id]
+        out.write(f"{model.id} ({model.licence}) at {model.repository}@{model.revision[:12]}\n")
+        try:
+            directory = fetch(model, models_dir, opener=open_https, progress=report)
+        except (ModelError, OSError) as error:
+            out.write(f"error: {error}\n")
+            return 1
+        out.write(f"  in {directory.as_posix()}\n")
+    return 0
+
+
+def _progress(out: TextIO) -> Callable[[int, int], None]:
+    started = time.perf_counter()
+    shown = 0
+
+    def report(done: int, total: int) -> None:
+        nonlocal shown
+        step = math.floor(done * _PROGRESS_STEPS / total)
+        if step > shown:
+            shown = step
+            rate = done / max(time.perf_counter() - started, 1e-9)
+            out.write(f"  embedded {done} of {total} ({rate:.1f} per second)\n")
+            out.flush()
+
+    return report
+
+
+def build_index(
+    model_id: str,
+    sources: Sequence[Source],
+    out_dir: Path,
+    *,
+    pins: Mapping[str, str],
+    max_tokens: int,
+    batch_size: int,
+    threads: int | None,
+    cache_dir: Path,
+    out: TextIO,
+    sample: int | None = None,
+    protocols: tuple[str, ...] = ("https",),
+    url_map: Mapping[str, str] | None = None,
+) -> int:
+    """Embed the sources' declarations with the model and write an index. With ``sample``,
+    embed at most that many declarations from each source, chosen by a fixed seed, to
+    measure a model without embedding everything. ``protocols`` and ``url_map`` are for
+    tests."""
+    model = MODELS[model_id]
+    try:
+        embedder = load_embedder(model, cache_dir / MODELS_CACHE, max_tokens, batch_size, threads)
+    except ModelError as error:
+        out.write(f"error: {error}\n")
+        return 1
+    cache = RemoteCache(
+        cache_dir / SNAPSHOT_CACHE, protocols=protocols, url_map=dict(url_map or {}), partial=False
+    )
+    out.write(f"Indexing {', '.join(source.id for source in sources)} with {model.id}.\n")
+    try:
+        manifest = build(
+            embedder,
+            sources,
+            cache,
+            out_dir,
+            commits=pins,
+            sample=sample,
+            progress=_progress(out),
+        )
+    except (GitError, DenseIndexError, ModelError) as error:
+        out.write(f"error: {error}\n")
+        return 1
+    for corpus in manifest["corpus"]:
+        low, high = corpus["rows"]
+        found = corpus["declarations"]
+        counted = f"{found} declaration(s)"
+        if high - low != found:
+            counted += f", {high - low} sampled"
+        out.write(
+            f"{corpus['source']}: {corpus['commit'][:12]}, {corpus['files']} file(s), "
+            f"{counted}, {len(corpus['skipped'])} skipped\n"
+        )
+    taken = manifest["measurements"]
+    out.write(
+        f"Wrote {out_dir.as_posix()}: {manifest['count']} vectors of {model.dimensions} "
+        f"dimensions, {taken['bytes']['vectors.npy']} bytes, embedded in "
+        f"{taken['embed_seconds']} s.\ndigest {manifest['digest']}\n"
+    )
+    return 0
+
+
+def _percentile(values: Sequence[float], share: float) -> float:
+    """Nearest-rank percentile."""
+    ordered = sorted(values)
+    return ordered[max(math.ceil(share * len(ordered)) - 1, 0)]
+
+
+def _latency(seconds: Sequence[float]) -> dict[str, float]:
+    """Nearest-rank percentiles, in milliseconds. A query set has at least one query."""
+    milliseconds = [value * 1000 for value in seconds]
+    return {
+        "p50": round(_percentile(milliseconds, 0.5), 2),
+        "p95": round(_percentile(milliseconds, 0.95), 2),
+        "max": round(max(milliseconds), 2),
+    }
+
+
+def _open_index(
+    index_dir: Path, *, verify: bool, threads: int | None, cache_dir: Path
+) -> tuple[DenseIndex, Embedder, float, float]:
+    started = time.perf_counter()
+    index = DenseIndex(index_dir, verify=verify)
+    opened = time.perf_counter() - started
+    model = MODELS.get(str(index.manifest["model"]["id"]))
+    if model is None or model.fingerprint() != index.manifest["model"]:
+        raise ModelError(f"{index_dir.as_posix()} was built with a model this version lacks")
+    started = time.perf_counter()
+    max_tokens = int(index.manifest["parameters"]["max_tokens"])
+    embedder = load_embedder(model, cache_dir / MODELS_CACHE, max_tokens, 1, threads)
+    return index, embedder, opened, time.perf_counter() - started
+
+
+def _hit_json(index: DenseIndex, rank: int, row: int, score: float) -> dict[str, Any]:
+    source, path, line, kind, name = index.rows[row]
+    return {
+        "rank": rank,
+        "source": source,
+        "path": path,
+        "line": line,
+        "kind": kind,
+        "name": name,
+        "score": round(score, 4),
+    }
+
+
+def search_text(
+    index_dir: Path,
+    text: str,
+    *,
+    k: int,
+    sources: Collection[str] | None,
+    verify: bool,
+    threads: int | None,
+    cache_dir: Path,
+    out: TextIO,
+) -> int:
+    """Search the index for one text and print the hits."""
+    try:
+        index, embedder, _, _ = _open_index(
+            index_dir, verify=verify, threads=threads, cache_dir=cache_dir
+        )
+        unknown = sorted(set(sources or ()) - set(index.ranges))
+        if unknown:
+            raise DenseIndexError(f"--source {', '.join(unknown)}: not in this index")
+        hits = index.search(embedder.embed([text], query=True), k, sources=[sources])[0]
+    except (DenseIndexError, ModelError) as error:
+        out.write(f"error: {error}\n")
+        return 1
+    for rank, hit in enumerate(hits, start=1):
+        found = _hit_json(index, rank, hit.row, hit.score)
+        out.write(
+            f"{rank:>3}  {hit.score:.4f}  {found['source']}  {found['kind']} "
+            f"{clean(str(found['name']))}  {clean(str(found['path']), 300)}:{found['line']}\n"
+        )
+    if not hits:
+        out.write("No results.\n")
+    return 0
+
+
+def run_queries(
+    index_dir: Path,
+    query_set: QuerySet,
+    out_path: Path,
+    *,
+    k: int,
+    verify: bool,
+    threads: int | None,
+    cache_dir: Path,
+    out: TextIO,
+) -> int:
+    """Run a query set against the index, one query at a time so each is timed as an
+    agent would see it, and write a report shaped like baseline A's."""
+    try:
+        index, embedder, open_seconds, model_seconds = _open_index(
+            index_dir, verify=verify, threads=threads, cache_dir=cache_dir
+        )
+        embed_times: list[float] = []
+        scan_times: list[float] = []
+        results: list[dict[str, Any]] = []
+        for query in query_set.queries:
+            started = time.perf_counter()
+            vector = embedder.embed([query.text], query=True)
+            embedded = time.perf_counter()
+            hits = index.search(vector, k, sources=[query.sources])[0]
+            embed_times.append(embedded - started)
+            scan_times.append(time.perf_counter() - embedded)
+            results.append(
+                {
+                    "query": query.id,
+                    "hits": [
+                        _hit_json(index, rank, hit.row, hit.score)
+                        for rank, hit in enumerate(hits, start=1)
+                    ],
+                }
+            )
+    except (DenseIndexError, ModelError) as error:
+        out.write(f"error: {error}\n")
+        return 1
+    manifest = index.manifest
+    core: dict[str, object] = {
+        "schema_version": REPORT_SCHEMA_VERSION,
+        "kind": "dense-run",
+        "index": {
+            "digest": manifest["digest"],
+            "model": manifest["model"]["id"],
+            "representation": manifest["representation"],
+            "count": manifest["count"],
+            "sample": manifest["parameters"].get("sample"),
+            "corpus": [
+                {"source": corpus["source"], "commit": corpus["commit"]}
+                for corpus in manifest["corpus"]
+            ],
+        },
+        "parameters": {"k": k},
+        "queries": {
+            "id": query_set.id,
+            "purpose": query_set.purpose,
+            "split": query_set.split,
+            "digest": query_set.digest,
+            "count": len(query_set.queries),
+        },
+        "results": results,
+    }
+    totals = [first + second for first, second in zip(embed_times, scan_times, strict=True)]
+    latency = _latency(totals)
+    report = {
+        **core,
+        "digest": digest(canonical_json(core)),
+        "measurements": measurements(
+            open_seconds=round(open_seconds, 3),
+            model_load_seconds=round(model_seconds, 3),
+            verified=verify,
+            latency_ms=latency,
+            embed_ms=_latency(embed_times),
+            scan_ms=_latency(scan_times),
+        ),
+    }
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    with out_path.open("w", encoding="utf-8", newline="\n") as handle:
+        handle.write(json.dumps(report, indent=2, sort_keys=True, ensure_ascii=False) + "\n")
+    out.write(
+        f"Ran {len(query_set.queries)} {query_set.purpose} query(s) against "
+        f"{manifest['count']} vectors ({manifest['model']['id']}); wrote "
+        f"{out_path.as_posix()}.\n"
+        f"Opened in {open_seconds:.2f} s; model loaded in {model_seconds:.2f} s.\n"
+    )
+    out.write(f"Latency per query: p50 {latency['p50']} ms, p95 {latency['p95']} ms.\n")
+    out.write(f"digest {report['digest']}\n")
+    return 0

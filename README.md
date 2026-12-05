@@ -2,7 +2,7 @@
 
 Versioned, agent-first retrieval infrastructure for formalised mathematics and physics: Physlib, Mathlib and other approved Lean repositories.
 
-**Status:** pre-alpha, in Stage 1 of the [specification](SPECIFICATION.md). There is no search service yet. The repository holds the development scaffold, the `physrag doctor` environment check, the source registry ([config/sources.yaml](config/sources.yaml)) with its validator, `physrag sources resolve`, the [benchmark groundwork](benchmarks/README.md), architecture decision records in [docs/adr](docs/adr/README.md), and the [threat model](docs/threat-model.md).
+**Status:** pre-alpha, in Stage 1 of the [specification](SPECIFICATION.md). There is no search service yet. The repository holds the development scaffold, the `physrag doctor` environment check, the source registry ([config/sources.yaml](config/sources.yaml)) with its validator, `physrag sources resolve`, the [benchmark groundwork](benchmarks/README.md), a [dense retrieval prototype](docs/dense-prototype.md), architecture decision records in [docs/adr](docs/adr/README.md), and the [threat model](docs/threat-model.md).
 
 ## Development
 
@@ -35,6 +35,17 @@ uv run physrag benchmark baseline-a --queries benchmarks/queries/smoke.yaml --ou
 ```
 
 The first lists candidate historical tasks from the sources' Git history and draws them under the selection rules in [benchmarks/rules](benchmarks/rules/v1.yaml). The second runs baseline A, grep and read, on pinned commits, and prints a digest that a rerun must reproduce. Both use Git only. The rules are proposed, not frozen, so nothing drawn under them is for evaluation yet. [benchmarks/README.md](benchmarks/README.md) explains the rules and the formats, and how the external category is filled out with Physlib tasks that a person labels as reusing Tau Ceti material.
+
+## Dense retrieval prototype
+
+```bash
+uv run physrag dense fetch --model bge-small-en-v1.5
+uv run physrag dense index --model bge-small-en-v1.5 --source physlib --out runs/dense/bge-small
+uv run physrag dense search --index runs/dense/bge-small --text "Poisson bracket"
+uv run physrag dense search --index runs/dense/bge-small --queries benchmarks/queries/smoke.yaml --out runs/dense-bge-small.json
+```
+
+A prototype for measuring embedding models before one is chosen. `fetch` downloads a model's ONNX graph and tokenizer at a pinned revision and checks each file's SHA-256; nothing from the model's repository runs. `index` reads the declarations under the sources' roots at pinned commits, as baseline A does, and embeds a short text for each on the CPU; `--sample N` embeds a seeded sample of at most N declarations per source, to time a model on a large source without embedding all of it. `search` compares the query with every vector, so its results are exact. Models are kept in `.cache/physrag/models` and indexes in `runs/`; neither is committed. The commands need the `dense` extra (`uv sync --extra dense`), which the development environment already has. [docs/dense-prototype.md](docs/dense-prototype.md) describes the design and the measurements so far.
 
 Agents working on this repository: read [AGENTS.md](AGENTS.md) first.
 

@@ -1,0 +1,377 @@
+"""An exact-scan dense index: every declaration's vector, compared with every query.
+
+An index is a directory of three files:
+
+- ``vectors.npy``: one float32 unit vector per declaration, in NumPy's format;
+- ``records.json``: each row's source, path, line, kind and name;
+- ``manifest.json``: the model's fingerprint, the representation, each source's commit
+  and its rows, the SHA-256 of the other two files, and measurements.
+
+Rows are grouped by source, so a query limited to some sources scans only their rows.
+Search is a matrix product over blocks of rows read from a memory map: exact, with no
+approximation to tune, so it is the reference a faster index is measured against. Ties
+go to the lower row, so results are deterministic for a given machine and libraries.
+"""
+
+from __future__ import annotations
+
+import hashlib
+import json
+import os
+import platform
+import shutil
+import time
+import traceback
+from collections.abc import Callable, Collection, Mapping, Sequence
+from dataclasses import dataclass
+from pathlib import Path
+from typing import Any, Final
+
+import numpy as np
+from numpy.typing import NDArray
+
+from physrag.benchmark.common import canonical_json, digest
+from physrag.benchmark.lean_files import CorpusTooLarge, LeanFiles
+from physrag.dense.embed import Embedder, Vectors
+from physrag.dense.records import REPRESENTATION, Record, records
+from physrag.documents import DocumentInvalid, parse_json, read_text
+from physrag.registry.models import Source
+from physrag.resolve.git import RemoteCache
+
+SCHEMA_VERSION: Final = 1
+MAX_FILE_BYTES: Final = 4 * 1024 * 1024
+MAX_SOURCE_BYTES: Final = 1024 * 1024 * 1024
+MAX_K: Final = 1000
+BLOCK_ROWS: Final = 65_536
+SAMPLE_SEED: Final = "physrag-dense-sample-1"
+VECTORS: Final = "vectors.npy"
+RECORDS: Final = "records.json"
+MANIFEST: Final = "manifest.json"
+_HASH_CHUNK: Final = 8 * 1024 * 1024
+_MAX_MANIFEST_BYTES: Final = 16 * 1024 * 1024
+_MAX_RECORDS_BYTES: Final = 512 * 1024 * 1024
+
+
+class DenseIndexError(Exception):
+    """The index cannot be built, opened or searched as asked."""
+
+
+@dataclass(frozen=True, slots=True)
+class Hit:
+    row: int
+    score: float
+
+
+def _sha256(path: Path) -> str:
+    hasher = hashlib.sha256()
+    with path.open("rb") as handle:
+        while chunk := handle.read(_HASH_CHUNK):
+            hasher.update(chunk)
+    return f"sha256:{hasher.hexdigest()}"
+
+
+def measurements(**values: object) -> dict[str, object]:
+    """Timings and sizes, with the machine they were taken on."""
+    return {
+        **values,
+        "python": platform.python_version(),
+        "platform": platform.platform(terse=True),
+        "cpus": os.cpu_count(),
+    }
+
+
+def _sample_key(record: Record) -> str:
+    """A declaration's place in the seeded sample order. It depends only on the seed and
+    the declaration's source, path and line, as the task draw's order does."""
+    key = f"{SAMPLE_SEED}\0{record.source}\0{record.path}\0{record.line}"
+    return hashlib.sha256(key.encode()).hexdigest()
+
+
+def _read_corpus(
+    source: Source,
+    cache: RemoteCache,
+    ref: str,
+    rows: list[Record],
+    *,
+    sample: int | None,
+    max_file_bytes: int,
+    max_source_bytes: int,
+) -> dict[str, object]:
+    repository = cache.repository(source.url)
+    commit = repository.resolve_ref(ref)
+    try:
+        files = LeanFiles(
+            source,
+            repository,
+            commit,
+            max_file_bytes=max_file_bytes,
+            max_source_bytes=max_source_bytes,
+        )
+    except CorpusTooLarge as error:
+        raise DenseIndexError(str(error)) from error
+    found: list[Record] = []
+    file_count = byte_count = 0
+    for path, text, size in files.read():
+        found.extend(records(source, path, text))
+        file_count += 1
+        byte_count += size
+    first = len(rows)
+    if sample is not None and len(found) > sample:
+        ranked = sorted(range(len(found)), key=lambda index: _sample_key(found[index]))
+        rows.extend(found[index] for index in sorted(ranked[:sample]))
+    else:
+        rows.extend(found)
+    return {
+        "source": source.id,
+        "url": source.url,
+        "commit": commit,
+        "tree": files.tree,
+        "roots": [root.module for root in source.roots],
+        "files": file_count,
+        "bytes": byte_count,
+        "declarations": len(found),
+        "rows": [first, len(rows)],
+        "skipped": [{"path": path, "reason": reason} for path, reason in files.skipped],
+    }
+
+
+def _write_vectors(
+    embedder: Embedder,
+    texts: Sequence[str],
+    path: Path,
+    progress: Callable[[int, int], None] | None,
+) -> float:
+    """Embed the texts into a NumPy file through a memory map, and return the seconds it
+    took. On failure the map is released before the error leaves, because Windows cannot
+    delete a file that is still mapped."""
+    shape = (len(texts), embedder.model.dimensions)
+    mapped = np.lib.format.open_memmap(path, mode="w+", dtype=np.float32, shape=shape)
+    done = 0
+
+    def advance(count: int) -> None:
+        nonlocal done
+        done += count
+        if progress:
+            progress(done, len(texts))
+
+    started = time.perf_counter()
+    try:
+        embedder.embed(texts, out=mapped, progress=advance)
+        mapped.flush()
+    except BaseException as error:
+        del mapped
+        traceback.clear_frames(error.__traceback__)
+        raise
+    return time.perf_counter() - started
+
+
+def build(
+    embedder: Embedder,
+    sources: Sequence[Source],
+    cache: RemoteCache,
+    out_dir: Path,
+    *,
+    commits: Mapping[str, str] | None = None,
+    sample: int | None = None,
+    max_file_bytes: int = MAX_FILE_BYTES,
+    max_source_bytes: int = MAX_SOURCE_BYTES,
+    progress: Callable[[int, int], None] | None = None,
+) -> dict[str, Any]:
+    """Embed every declaration under the sources' roots and write the index to
+    ``out_dir``, which must not exist. It is written beside it first and moved into place
+    when complete. ``sample`` keeps a seeded random sample of at most that many
+    declarations from each source, in their order, to measure a model without embedding
+    everything. ``progress`` is told how many declarations are done, of how many."""
+    if out_dir.exists():
+        raise DenseIndexError(f"{out_dir.as_posix()} already exists")
+    if sample is not None and sample < 1:
+        raise DenseIndexError("sample must be at least 1")
+    commits = commits or {}
+    unknown = sorted(set(commits) - {source.id for source in sources})
+    if unknown:
+        raise DenseIndexError(f"pins name sources that are not indexed: {unknown}")
+
+    started = time.perf_counter()
+    rows: list[Record] = []
+    corpora = [
+        _read_corpus(
+            source,
+            cache,
+            commits.get(source.id, source.ref),
+            rows,
+            sample=sample,
+            max_file_bytes=max_file_bytes,
+            max_source_bytes=max_source_bytes,
+        )
+        for source in sources
+    ]
+    read_seconds = time.perf_counter() - started
+
+    partial = out_dir.with_name(out_dir.name + ".partial")
+    shutil.rmtree(partial, ignore_errors=True)
+    partial.mkdir(parents=True)
+    try:
+        records_bytes = canonical_json(
+            {"schema_version": SCHEMA_VERSION, "rows": [row.to_json() for row in rows]}
+        )
+        (partial / RECORDS).write_bytes(records_bytes)
+        texts = [row.text() for row in rows]
+        del rows
+        embed_seconds = _write_vectors(embedder, texts, partial / VECTORS, progress)
+        core: dict[str, Any] = {
+            "schema_version": SCHEMA_VERSION,
+            "kind": "dense-index",
+            "model": embedder.model.fingerprint(),
+            "representation": dict(REPRESENTATION),
+            "parameters": {
+                "max_tokens": embedder.max_tokens,
+                "max_file_bytes": max_file_bytes,
+                "sample": None if sample is None else {"per_source": sample, "seed": SAMPLE_SEED},
+            },
+            "corpus": corpora,
+            "count": len(texts),
+            "files": {VECTORS: _sha256(partial / VECTORS), RECORDS: digest(records_bytes)},
+        }
+        manifest = {
+            **core,
+            "digest": digest(canonical_json(core)),
+            "measurements": measurements(
+                read_seconds=round(read_seconds, 3),
+                embed_seconds=round(embed_seconds, 3),
+                per_second=round(len(texts) / embed_seconds, 1) if texts else None,
+                batch_size=embedder.batch_size,
+                bytes={
+                    VECTORS: (partial / VECTORS).stat().st_size,
+                    RECORDS: len(records_bytes),
+                },
+            ),
+        }
+        text = json.dumps(manifest, indent=2, sort_keys=True, ensure_ascii=False) + "\n"
+        (partial / MANIFEST).write_bytes(text.encode())
+        partial.rename(out_dir)
+    except BaseException:
+        shutil.rmtree(partial, ignore_errors=True)
+        raise
+    return manifest
+
+
+def _source_ranges(manifest: dict[str, Any], count: int) -> dict[str, tuple[int, int]]:
+    """Each source's rows, checked to run in order and cover the index exactly."""
+    ranges: dict[str, tuple[int, int]] = {}
+    expected = 0
+    for corpus in manifest["corpus"]:
+        low, high = (int(bound) for bound in corpus["rows"])
+        if low != expected or high < low or corpus["source"] in ranges:
+            raise ValueError("source rows overlap or leave gaps")
+        ranges[str(corpus["source"])] = (low, high)
+        expected = high
+    if expected != count:
+        raise ValueError(f"source rows cover {expected} of {count} rows")
+    return ranges
+
+
+class DenseIndex:
+    """An index opened for search. The vectors stay on disk, memory-mapped read-only."""
+
+    def __init__(self, path: Path, *, verify: bool = False) -> None:
+        """Open the index at ``path``. Its shape, row count and source rows are always
+        checked against the manifest; with ``verify``, so are the digests of both files."""
+        shown = path.as_posix()
+        try:
+            manifest = parse_json(read_text(path / MANIFEST, _MAX_MANIFEST_BYTES), "manifest")
+            records_text = read_text(path / RECORDS, _MAX_RECORDS_BYTES, "records")
+            rows = parse_json(records_text, "records")
+            vectors = np.load(path / VECTORS, mmap_mode="r", allow_pickle=False)
+            if not isinstance(manifest, dict) or not isinstance(rows, dict):
+                raise TypeError("expected JSON objects")
+            if manifest.get("schema_version") != SCHEMA_VERSION or manifest.get("kind") != (
+                "dense-index"
+            ):
+                raise ValueError(f"not a version {SCHEMA_VERSION} dense index")
+            count = int(manifest["count"])
+            dimensions = int(manifest["model"]["dimensions"])
+            table = rows["rows"]
+            if vectors.dtype != np.float32 or vectors.shape != (count, dimensions):
+                raise ValueError(
+                    f"vectors are {vectors.dtype} {vectors.shape}; the manifest says "
+                    f"float32 {(count, dimensions)}"
+                )
+            if not isinstance(table, list) or len(table) != count:
+                raise ValueError(f"the records do not hold {count} rows")
+            ranges = _source_ranges(manifest, count)
+        except DocumentInvalid as invalid:
+            problems = "; ".join(problem.message for problem in invalid.problems)
+            raise DenseIndexError(f"{shown} is not a readable index: {problems}") from invalid
+        except (OSError, ValueError, KeyError, TypeError) as error:
+            raise DenseIndexError(f"{shown} is not a readable index: {error}") from error
+        if verify:
+            expected = manifest["files"]
+            if digest(records_text.encode()) != expected[RECORDS] or (
+                _sha256(path / VECTORS) != expected[VECTORS]
+            ):
+                raise DenseIndexError(f"{shown}: files do not match the manifest's digests")
+        self.path = path
+        self.manifest: dict[str, Any] = manifest
+        self.rows: list[list[Any]] = table
+        self.vectors: NDArray[np.float32] = vectors
+        self.ranges = ranges
+
+    def search(
+        self,
+        queries: Vectors,
+        k: int,
+        *,
+        sources: Sequence[Collection[str] | None] | None = None,
+    ) -> list[list[Hit]]:
+        """The best ``k`` rows for each query vector, best first. ``sources[i]`` limits
+        query ``i`` to those sources; None searches every source."""
+        if not 1 <= k <= MAX_K:
+            raise DenseIndexError(f"k must be between 1 and {MAX_K}")
+        if queries.ndim != 2 or queries.shape[1] != self.vectors.shape[1]:
+            raise DenseIndexError(f"queries must have shape (n, {self.vectors.shape[1]})")
+        limits = list(sources) if sources is not None else [None] * len(queries)
+        if len(limits) != len(queries):
+            raise DenseIndexError("give one source limit per query")
+        groups: dict[frozenset[str] | None, list[int]] = {}
+        for index, limit in enumerate(limits):
+            groups.setdefault(None if limit is None else frozenset(limit), []).append(index)
+        found: dict[int, list[Hit]] = {}
+        for limit, members in groups.items():
+            spans = (
+                [(0, len(self.rows))]
+                if limit is None
+                else sorted(self.ranges[source] for source in limit if source in self.ranges)
+            )
+            hits = self._scan(queries[members], k, spans)
+            found.update(zip(members, hits, strict=True))
+        return [found[index] for index in range(len(queries))]
+
+    def _scan(self, queries: Vectors, k: int, spans: Sequence[tuple[int, int]]) -> list[list[Hit]]:
+        rows: list[list[NDArray[np.intp]]] = [[] for _ in range(len(queries))]
+        scores: list[list[NDArray[np.float32]]] = [[] for _ in range(len(queries))]
+        for low, high in spans:
+            for start in range(low, high, BLOCK_ROWS):
+                block = np.asarray(self.vectors[start : min(start + BLOCK_ROWS, high)])
+                products = block @ queries.T
+                for column in range(len(queries)):
+                    column_scores = products[:, column]
+                    if len(column_scores) > k:
+                        # Every row tied with the k-th best is kept, so the final order,
+                        # which breaks ties by row, never depends on the partition.
+                        cut = len(column_scores) - k
+                        threshold = np.partition(column_scores, cut)[cut]
+                        chosen = np.flatnonzero(column_scores >= threshold)
+                    else:
+                        chosen = np.arange(len(column_scores))
+                    rows[column].append(chosen + start)
+                    scores[column].append(column_scores[chosen])
+        results: list[list[Hit]] = []
+        for column in range(len(queries)):
+            if not rows[column]:
+                results.append([])
+                continue
+            candidate_rows = np.concatenate(rows[column])
+            candidate_scores = np.concatenate(scores[column])
+            order = np.lexsort((candidate_rows, -candidate_scores))[:k]
+            results.append([Hit(int(candidate_rows[i]), float(candidate_scores[i])) for i in order])
+        return results
