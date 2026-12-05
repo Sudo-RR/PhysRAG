@@ -185,10 +185,10 @@ Status is one of:
 - **Boundary:** B1
 - **Threat:** an enormous repository, a slow remote or a huge manifest stalls or exhausts the fetcher.
 - **Control:**
-  - **Built:** Git timeouts, size caps on every file read, a cap on locked packages, and partial clones that skip file contents until needed. Benchmark history is fetched only from the day before the benchmark window, and baseline A stops at 1 GiB of Lean files in one source.
+  - **Built:** Git timeouts, size caps on every file read, a cap on locked packages, and partial clones that skip file contents until needed. Benchmark history is fetched only from the day before the benchmark window. The one exception is the external reuse reference: its whole history is fetched, but as commits only, with no trees or file contents. Baseline A stops at 1 GiB of Lean files in one source.
   - **Stage 2:** per-source resource limits (§8.1).
 - **Status:** Partly built
-- **Evidence:** `tests/unit/test_git.py::test_timeouts_are_reported`, `tests/unit/test_lake.py::test_manifest_package_count_is_capped`, `tests/unit/test_git.py::test_history_since_a_date_reaches_one_commit_further`, `tests/unit/test_baseline_a.py::test_runs_that_cannot_proceed_are_refused`
+- **Evidence:** `tests/unit/test_git.py::test_timeouts_are_reported`, `tests/unit/test_lake.py::test_manifest_package_count_is_capped`, `tests/unit/test_git.py::test_history_since_a_date_reaches_one_commit_further`, `tests/unit/test_git.py::test_whole_history_deepens_a_shallow_clone_even_for_a_held_commit`, `tests/unit/test_baseline_a.py::test_runs_that_cannot_proceed_are_refused`
 
 ### T09: Code execution during builds
 
@@ -350,22 +350,23 @@ Status is one of:
 ### T23: Malformed or hostile registry entries and benchmark files
 
 - **Boundary:** B6
-- **Threat:** a registry entry carries credentials in a URL, escapes the repository with a path, names an unknown policy, hides control characters, or uses YAML tricks such as aliases and duplicate keys. Benchmark rules, query sets and task manifests can carry the same tricks.
+- **Threat:** a registry entry carries credentials in a URL, escapes the repository with a path, names an unknown policy, hides control characters, or uses YAML tricks such as aliases and duplicate keys. Benchmark rules, query sets, reuse labels and task manifests can carry the same tricks.
 - **Control:** one strict reader loads all of them:
   - YAML with no aliases or duplicate keys, and dates kept as text;
   - JSON with no duplicate keys and no `NaN`;
   - a size cap;
   - no control characters in any field;
   - the JSON Schema;
-  - cross-field checks: URLs, paths and policies in the registry; splits, dates and patterns in the rules; IDs, ranks and splits in a manifest.
+  - cross-field checks: URLs, paths and policies in the registry; splits, dates, patterns and the external reuse sources in the rules; one label per task, and modules exactly when relevant, in reuse labels; IDs, ranks, splits and reuse entries in a manifest.
 - **Status:** Built
-- **Evidence:** `tests/unit/test_registry_loader.py::test_unsafe_or_malformed_yaml_is_rejected`, `tests/unit/test_registry_loader.py::test_control_characters_are_rejected_in_every_field`, `tests/unit/test_registry_checks.py::test_unsafe_urls_are_rejected`, `tests/unit/test_registry_checks.py::test_document_globs_cannot_leave_the_repository`, `tests/unit/test_documents.py::test_json_is_strict`, `tests/unit/test_benchmark_rules.py::test_cross_field_rules`, `tests/unit/test_benchmark_tasks.py::test_inconsistent_manifests_are_refused`
+- **Evidence:** `tests/unit/test_registry_loader.py::test_unsafe_or_malformed_yaml_is_rejected`, `tests/unit/test_registry_loader.py::test_control_characters_are_rejected_in_every_field`, `tests/unit/test_registry_checks.py::test_unsafe_urls_are_rejected`, `tests/unit/test_registry_checks.py::test_document_globs_cannot_leave_the_repository`, `tests/unit/test_documents.py::test_json_is_strict`, `tests/unit/test_benchmark_rules.py::test_cross_field_rules`, `tests/unit/test_benchmark_labels.py::test_cross_field_rules`, `tests/unit/test_benchmark_tasks.py::test_inconsistent_manifests_are_refused`, `tests/unit/test_benchmark_reuse.py::test_inconsistent_reuse_tasks_are_refused`
 
 ### T24: Leaked or tuned benchmarks
 
 - **Boundary:** B6
 - **Threat:** the benchmark that gates a release stops measuring what it claims, and a weak release passes (§10.1, §10.3):
   - tasks or queries are chosen or changed after results are seen;
+  - external reuse labels are chosen to suit a result: a task that does badly is left unlabelled or labelled not relevant;
   - a test task, or a near duplicate of it, also sits in the training or development split;
   - a model under test has already seen the test changes.
 - **Control:**
@@ -375,9 +376,10 @@ Status is one of:
     - Tasks are drawn in a seeded order. Drawing more only adds tasks, and pinned heads reproduce a manifest byte for byte.
     - A change whose subject repeats an earlier change's, in any source, is excluded, so a change landed twice cannot cross splits. Reverted changes are excluded.
     - An exclusion after the draw is recorded with a reason and a date.
-  - **Not built:** near-duplicate checks for queries, pooled judging, recording model versions and training cutoffs, and the evaluation runner's check that a frozen manifest matches the committed rules.
+    - External reuse candidates are a seeded share of Physlib's eligible tasks, set aside from the physics draw, so the share is fixed before any label exists. They are drawn in seeded order, and the draw stops at the first one with no label. A task cannot be skipped by leaving it unlabelled, and labelling ahead of the queue changes nothing until the gap is filled. Every label, relevant or not, records who labelled it and when. A label that names no labellable task is reported.
+  - **Not built:** near-duplicate checks for queries, pooled judging, recording model versions and training cutoffs, a check that each reuse label predates every result, a second labeller for reuse labels, and the evaluation runner's check that a frozen manifest matches the committed rules.
 - **Status:** Partly built
-- **Evidence:** `tests/unit/test_benchmark_rules.py::test_committed_rules_are_valid_and_proposed`, `tests/unit/test_benchmark_tasks.py::test_each_commit_is_excluded_by_the_first_rule_it_fails`, `tests/unit/test_benchmark_tasks.py::test_drawing_more_extends_the_list`, `tests/unit/test_cli_benchmark.py::test_pinned_heads_reproduce_the_manifest_byte_for_byte`
+- **Evidence:** `tests/unit/test_benchmark_rules.py::test_committed_rules_are_valid_and_proposed`, `tests/unit/test_benchmark_tasks.py::test_each_commit_is_excluded_by_the_first_rule_it_fails`, `tests/unit/test_benchmark_tasks.py::test_drawing_more_extends_the_list`, `tests/unit/test_cli_benchmark.py::test_pinned_heads_reproduce_the_manifest_byte_for_byte`, `tests/unit/test_benchmark_reuse.py::test_set_aside_tasks_leave_their_own_category`, `tests/unit/test_benchmark_reuse.py::test_the_reuse_draw_stops_at_the_first_unlabelled_task`, `tests/unit/test_benchmark_reuse.py::test_labels_are_followed_in_order`, `tests/unit/test_benchmark_reuse.py::test_labels_that_name_no_labellable_task_are_reported`
 
 ## Keeping this current
 

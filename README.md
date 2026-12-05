@@ -34,7 +34,7 @@ uv run physrag benchmark tasks --out runs/tasks.json
 uv run physrag benchmark baseline-a --queries benchmarks/queries/smoke.yaml --out runs/baseline-a.json
 ```
 
-The first lists candidate historical tasks from the sources' Git history and draws them under the selection rules in [benchmarks/rules](benchmarks/rules/v1.yaml). The second runs baseline A, grep and read, on pinned commits, and prints a digest that a rerun must reproduce. Both use Git only. The rules are proposed, not frozen, so nothing drawn under them is for evaluation yet. [benchmarks/README.md](benchmarks/README.md) explains the rules, the formats and a shortfall in external tasks that needs a maintainer's decision.
+The first lists candidate historical tasks from the sources' Git history and draws them under the selection rules in [benchmarks/rules](benchmarks/rules/v1.yaml). The second runs baseline A, grep and read, on pinned commits, and prints a digest that a rerun must reproduce. Both use Git only. The rules are proposed, not frozen, so nothing drawn under them is for evaluation yet. [benchmarks/README.md](benchmarks/README.md) explains the rules and the formats, and how the external category is filled out with Physlib tasks that a person labels as reusing Tau Ceti material.
 
 Agents working on this repository: read [AGENTS.md](AGENTS.md) first.
 

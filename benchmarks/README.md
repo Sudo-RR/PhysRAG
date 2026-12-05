@@ -6,13 +6,14 @@ Groundwork for D09 ([SPECIFICATION §10](../SPECIFICATION.md#10-benchmark-and-te
 - **The rules are proposed, not frozen.** Nothing drawn under them may be used for evaluation. Freezing them is a maintainer's decision (§9.2); agents may not freeze rules or record exclusions ([AGENTS.md](../AGENTS.md)).
 - **No task manifest is committed.** The first one is drawn and committed after the rules are frozen.
 - **There are no evaluation queries yet.** [queries/smoke.yaml](queries/smoke.yaml) only checks that the runners work, and is never scored.
-- **The external category is short of tasks.** See [Finding: too few external tasks](#finding-too-few-external-tasks).
+- **The external category waits for labels.** Tau Ceti alone supplies 4 tasks. The rest are to come from Physlib tasks that reuse Tau Ceti material, which a person labels. The tooling exists; [labels/external-reuse.yaml](labels/external-reuse.yaml) is empty, and who labels is not yet decided. See [External reuse tasks](#external-reuse-tasks).
 
 | Path | What it is |
 | --- | --- |
 | [rules/v1.yaml](rules/v1.yaml) | Selection rules, version 1 (proposed) |
+| [labels/external-reuse.yaml](labels/external-reuse.yaml) | External reuse labels (none yet) |
 | [queries/smoke.yaml](queries/smoke.yaml) | Seven smoke queries |
-| [rules.schema.json](../src/physrag/benchmark/rules.schema.json), [tasks.schema.json](../src/physrag/benchmark/tasks.schema.json), [queries.schema.json](../src/physrag/benchmark/queries.schema.json) | The formats |
+| [rules.schema.json](../src/physrag/benchmark/rules.schema.json), [labels.schema.json](../src/physrag/benchmark/labels.schema.json), [tasks.schema.json](../src/physrag/benchmark/tasks.schema.json), [queries.schema.json](../src/physrag/benchmark/queries.schema.json) | The formats |
 | `physrag benchmark tasks` | Lists candidate tasks from Git history and draws them |
 | `physrag benchmark baseline-a` | Runs baseline A on pinned commits |
 
@@ -23,7 +24,7 @@ uv run physrag benchmark tasks --out runs/tasks.json
 uv run physrag benchmark baseline-a --queries benchmarks/queries/smoke.yaml --out runs/baseline-a.json
 ```
 
-Both commands use Git only. They read commits, trees and Lean files as data, and never check out, build or run anything from the repositories. They share `.cache/physrag` with `physrag sources resolve`; choose another place with `--cache-dir`.
+Both commands use Git only. They read commits, trees and Lean files as data, and never check out, build or run anything from the repositories. They share `.cache/physrag` with `physrag sources resolve`; choose another place with `--cache-dir`. `benchmark tasks` reads the external reuse labels from [labels/external-reuse.yaml](labels/external-reuse.yaml); choose another file with `--labels`.
 
 **Reproducing a run.** Each report records the commit it read from every source. Pass those commits back with `--at`, once per source:
 
@@ -36,11 +37,11 @@ uv run physrag benchmark baseline-a --queries benchmarks/queries/smoke.yaml --ou
 
 The same commits and the same rules give a byte-identical task manifest. Baseline A prints a digest of its inputs and results, and `--expect` fails the run unless it reproduces a digest from an earlier report. The digest leaves out timings and the machine.
 
-**Cost,** measured on one Windows machine on 4 December 2026:
+**Cost,** measured on one Windows machine on 4 and 5 December 2026:
 
 | Command | Cache it fills | First run | Repeat run | Peak memory |
 | --- | --- | --- | --- | --- |
-| `benchmark tasks` | About 330 MB: history since the day before the first split, and Tau Ceti's tags for its policy | 159 s | 35 s | 130 MiB |
+| `benchmark tasks` | About 350 MB: history since the day before the first split, Tau Ceti's whole commit history as the external reuse reference, and Tau Ceti's tags for its policy | 122 s | 73 s | 139 MiB |
 | `benchmark baseline-a`, all three sources | About 230 MB: one full commit of each source | not measured | 66 s | 1.2 GiB |
 
 ## Selection rules
@@ -81,9 +82,11 @@ For a source whose head is source text only, the commits PhysRAG may build come 
 
 ### Drawing
 
-Each source counts toward one category: Physlib toward physics, Mathlib toward mathematics, Tau Ceti toward external. In each category and split, the eligible candidates are ordered by SHA-256 of the seed, the source ID and the commit, and the first `draw[split]` are taken: 50 development and 150 test tasks per category, and no training tasks. Training changes stay available as history.
+Each source counts toward one category: Physlib toward physics, Mathlib toward mathematics, Tau Ceti toward external. In each category and split, the eligible candidates are ordered by SHA-256 of the seed, the source ID and the commit, and the first ones are taken. `draw` sets how many: 50 development and 150 test tasks, and no training tasks. Training changes stay available as history. `draw_by_category` overrides it for one category: the external category draws 10 development and 50 test tasks, the least §10.1 allows.
 
 The order does not depend on how many are drawn, so drawing more later only adds tasks to the end of the list.
+
+Half of Physlib's eligible tasks are set aside for external reuse labelling, and are not drawn for physics. See the next section.
 
 ### Exclusions after the draw
 
@@ -95,11 +98,11 @@ These parts of §10.1 need a decision before the rules are frozen:
 
 - **Freezing each task's dependency graph.** The manifest names each task's parent commit. Resolving the parent's toolchain and locked dependencies, as `physrag sources resolve` does for a head, waits for the builders of Stage 2.
 - **Model versions and training cutoffs.** The test split ends on 30 November 2026. A model whose training data reaches past 1 September 2026 may have seen test changes. Which models may be evaluated, and how their cutoffs are recorded, is not yet set.
-- **External tasks.** See the finding below.
+- **Who labels external reuse tasks.** See below.
 
-## Finding: too few external tasks
+## External reuse tasks
 
-§10.1 asks for at least 50 Tau Ceti or external reuse tasks. A live run of the generator on 4 December 2026 found 4.
+§10.1 asks for at least 50 Tau Ceti or external reuse tasks. A live run of the generator on 4 December 2026 found 4 Tau Ceti tasks.
 
 | Source | Commits in the splits | Eligible (train, development, test) | Main exclusions |
 | --- | ---: | --- | --- |
@@ -109,11 +112,47 @@ These parts of §10.1 need a decision before the rules are frozen:
 
 Tau Ceti's policy admitted 9 commits as buildable. §10.1 lets a Tau Ceti task start only from a policy-eligible audited tag, so almost every Tau Ceti change is excluded. That is the rule working as written, not a fault in the generator.
 
-§10.1 allows a second kind of external reuse task: a task in a repository that may be elaborated, such as Physlib, in which external material is relevant reference. Identifying those needs a judgement about each task, which history alone cannot make. The choices are for maintainers:
+§10.1 allows a second kind of external reuse task: a task in a repository that may be elaborated, such as Physlib, in which external material is relevant reference. The maintainers chose this route: label Physlib tasks in which Tau Ceti material is relevant. Only a person can judge that, so the rules fix everything else in advance.
 
-1. **Define and label external reuse tasks in Physlib** (or another repository that may be elaborated), and record them in the manifest. This stays inside §10.1.
-2. **Wait for more audited Tau Ceti tags.** At the current rate this will not reach 50 within the windows above.
-3. **A written, human-approved benchmark exception** for unaudited Tau Ceti `main`, naming the sandbox, network and artifact controls, recorded in the manifest. Agents may not grant or widen one (§9.2).
+### How the candidates are chosen
+
+The `external_reuse` section of the rules names the category (external), the sources whose tasks may be labelled (Physlib), the reference (Tau Ceti) and a share (50%).
+
+1. **Set aside.** Each eligible Physlib task is set aside if the SHA-256 of the seed, `set-aside`, the source and the commit falls in the lowest 50% of its range. This depends only on the seed and the commit. A set-aside task is never drawn for physics, so a task cannot count twice.
+2. **Reference commit.** For each set-aside task, the generator finds the Tau Ceti commit to read: the first one, walking back along Tau Ceti's first-parent history from its head, whose committer date is no later than the task's parent's. That is Tau Ceti as it stood when the change was started. A task whose parent is older than Tau Ceti's first commit, 2 June 2026, has no reference and cannot be labelled. That rules out every training task.
+3. **Buildable reference.** The newest commit at or before the reference commit that PhysRAG may build: for Tau Ceti, an audited tag its policy admits. It may be none.
+4. **Draw.** The external category is drawn in seeded order from Tau Ceti's own eligible tasks and the set-aside Physlib tasks together. A Tau Ceti task is drawn. A Physlib task labelled relevant is drawn; one labelled not relevant is passed over. **The draw stops at the first Physlib task with no label.**
+
+Because the draw stops at the first gap, a task cannot be skipped by leaving it unlabelled. A task labelled ahead of the queue changes nothing until every task before it is labelled.
+
+### Labelling
+
+`physrag benchmark tasks` reports, for each split, how many tasks were drawn and how many wait. The manifest's `external_reuse.splits[].next` lists the next 25 tasks to label, in order, each with its commit, parent and subject and the Tau Ceti reference commit to read. For each, in order:
+
+1. Read the Physlib change: the commit against its parent.
+2. Read Tau Ceti at the reference commit. Read it as text, in a browser or a checkout that nothing builds or runs: Tau Ceti `main` is untrusted (§9.1).
+3. Decide whether Tau Ceti, at that commit, holds material relevant to the change: definitions, lemmas or proofs that someone making the change could reasonably reuse or adapt.
+4. Add a label to [labels/external-reuse.yaml](labels/external-reuse.yaml), relevant or not:
+
+```yaml
+labels:
+  - task: physlib-0123456789ab        # as the queue gives it
+    relevant: true
+    modules: [TauCeti.Some.Module]   # the modules that hold the material; [] when not relevant
+    note: Why, in a sentence or two.
+    labelled_by: Name
+    labelled_on: 2026-12-04
+```
+
+Then run `physrag benchmark tasks` again. Label every task looked at, including the ones that are not relevant, and label before any result is inspected. A label that names no set-aside task with a reference is reported as unused. Labels are benchmark data: a change to them needs independent human review (§9.2).
+
+**Who labels is not yet decided.** A run on 5 December 2026 set aside 128 development and 194 test tasks. Filling 10 and 50 takes as many labels as it takes to find that many relevant ones.
+
+### Other routes
+
+These were not chosen, but remain open:
+- **Wait for more audited Tau Ceti tags.** At the current rate this will not reach 50 within the windows above.
+- **A written, human-approved benchmark exception** for unaudited Tau Ceti `main`, naming the sandbox, network and artifact controls, recorded in the manifest. Agents may not grant or widen one (§9.2).
 
 ## Task manifest format
 
@@ -122,11 +161,12 @@ Tau Ceti's policy admitted 9 commits as buildable. §10.1 lets a Tau Ceti task s
 - `generator`: the PhysRAG version.
 - `rules`: version, status and digest of the rules file.
 - `splits`: the splits as drawn.
-- `sources`: for each source, its URL, ref, the head commit read, the number of commits in the splits, eligible counts per split, excluded counts per reason, and, for a source-only source, the commits it may build.
-- `tasks`: the drawn tasks. Each has an ID (the source and the commit's first 12 digits), its source, category, split and rank, the commit, its parent, the time it landed, the pull request number if the subject names one, the subject, the roots it touches, and how many Lean files it added, modified and deleted.
+- `sources`: for each source, its URL, ref, the head commit read, the number of commits in the splits, eligible counts per split, how many of those were set aside for external reuse labelling, excluded counts per reason, and, for a source-only source, the commits it may build.
+- `tasks`: the drawn tasks. Each has an ID (the source and the commit's first 12 digits), its source, category, split and rank, the commit, its parent, the time it landed, the pull request number if the subject names one, the subject, the roots it touches, and how many Lean files it added, modified and deleted. An external reuse task also has `reuse`: the reference, the reference commit, the buildable reference and the modules its label names.
 - `exclusions`: tasks ruled out after the draw.
+- `external_reuse`: null, or the rules' external reuse section with the reference head read, the labels file's digest, and, per split, how many tasks were wanted, drawn, set aside, without a reference, labelled and relevant, and the next tasks to label. `unused_labels` lists labels that name no set-aside task with a reference.
 
-Subjects come from upstream. Every unprintable character in them, such as an escape sequence or a bidirectional control, is replaced by a space, and they are cut to 200 characters. A loaded manifest is refused if a task repeats an ID, names a source, category or split the manifest lacks, landed outside its split, or breaks the rank sequence.
+Subjects come from upstream. Every unprintable character in them, such as an escape sequence or a bidirectional control, is replaced by a space, and they are cut to 200 characters. A loaded manifest is refused if a task repeats an ID, names a source, category or split the manifest lacks, landed outside its split, or breaks the rank sequence, or if a reuse task does not match the manifest's `external_reuse` section.
 
 ## Queries
 

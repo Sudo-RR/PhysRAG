@@ -1,0 +1,18 @@
+# yaml-language-server: $schema=../../src/physrag/benchmark/labels.schema.json
+#
+# External reuse labels (SPECIFICATION §10.1). benchmarks/README.md explains how to label.
+# Label the tasks in the order `physrag benchmark tasks` lists them under
+# external_reuse.splits[].next, and record every one looked at, relevant or not. Labels are
+# benchmark data: they need independent human review (§9.2).
+#
+# Each label:
+#   - task: physlib-0123456789ab
+#     relevant: true
+#     modules: [TauCeti.Some.Module]
+#     note: Why, in a sentence or two.
+#     labelled_by: Name
+#     labelled_on: 2026-12-04
+
+schema_version: 1
+reference: tauceti
+labels: []

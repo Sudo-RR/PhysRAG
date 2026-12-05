@@ -19,16 +19,26 @@ A candidate is excluded for the first of these reasons that applies:
   duplicate could leak one task into another split.
 
 What remains is eligible. In each category and split, eligible tasks are ordered by the
-SHA-256 of the rules' seed, the source and the commit, and the first ``draw[split]`` are
-drawn. Drawing more later extends the list and changes nothing already drawn.
+SHA-256 of the rules' seed, the source and the commit, and the first ``draw_for(category,
+split)`` are drawn. Drawing more later extends the list and changes nothing already drawn.
+
+When the rules have an ``external_reuse`` section, a seeded share of the eligible tasks of
+its sources (Physlib) is set aside: drawn neither for their own category nor at all unless a
+person labels them. Each set-aside task gets a reference commit, the newest commit of the
+reference source (Tau Ceti) landed no later than the task's parent. The reuse category is
+drawn in seeded order from its own sources' tasks and the set-aside ones together; a
+set-aside task labelled relevant is drawn, one labelled not relevant is passed over, and the
+first one with no label stops the draw. The manifest lists the tasks that wait for a label.
 
 Only Git runs here, and it reads commits and trees: never file contents, never upstream code.
 """
 
 from __future__ import annotations
 
+import bisect
 import datetime
 import hashlib
+import itertools
 import re
 from collections.abc import Iterator, Mapping, Sequence
 from dataclasses import dataclass, field
@@ -38,14 +48,15 @@ from typing import Any, Final, cast
 
 from physrag import __version__
 from physrag.benchmark.common import clean, root_module, validator
-from physrag.benchmark.rules import Rules, Split
+from physrag.benchmark.labels import ReuseLabel, ReuseLabels
+from physrag.benchmark.rules import ExternalReuse, Rules, Split
 from physrag.documents import DocumentInvalid, check_document, parse_json, read_text
 from physrag.policy import POLICIES
 from physrag.policy.base import TagPolicy
 from physrag.registry.checks import Problem
 from physrag.registry.models import FixedRef, HeadHandling, PolicyTagSelector, Registry, Source
 from physrag.registry.urls import comparable_url
-from physrag.resolve.git import CommitInfo, RemoteCache
+from physrag.resolve.git import CachedRepository, CommitInfo, RemoteCache
 from physrag.resolve.ledger import TagLedger
 
 KIND: Final = "historical-task-candidates"
@@ -53,7 +64,10 @@ MANIFEST_SCHEMA_VERSION: Final = 1
 SCHEMA: Final = "tasks.schema.json"
 WHAT: Final = "task manifest"
 MAX_MANIFEST_BYTES: Final = 16 * 1024 * 1024
+# How many tasks waiting for a label the manifest lists, per split.
+QUEUE_LENGTH: Final = 25
 _CHUNK: Final = 2000
+_NO_PARENT: Final = datetime.datetime.min.replace(tzinfo=datetime.UTC)
 _PULL_REQUEST: Final = re.compile(r"\(#([0-9]{1,7})\)$|^Merge pull request #([0-9]{1,7})\b")
 _PULL_REQUEST_SUFFIX: Final = re.compile(r"(?:\s*\(#[0-9]+\))+\s*$")
 _REVERT_SUBJECT: Final = re.compile(r'Revert "(.*)"', re.IGNORECASE)
@@ -92,6 +106,24 @@ class BuildableCommit:
 
 
 @dataclass(frozen=True, slots=True)
+class Reuse:
+    """The label that makes a task from another category an external reuse task."""
+
+    reference: str
+    reference_commit: str
+    buildable_reference: str | None
+    modules: tuple[str, ...]
+
+    def to_json(self) -> dict[str, object]:
+        return {
+            "reference": self.reference,
+            "reference_commit": self.reference_commit,
+            "buildable_reference": self.buildable_reference,
+            "modules": list(self.modules),
+        }
+
+
+@dataclass(frozen=True, slots=True)
 class Task:
     id: str
     source: str
@@ -107,6 +139,7 @@ class Task:
     added: int
     modified: int
     deleted: int
+    reuse: Reuse | None = None
 
     def to_json(self) -> dict[str, object]:
         return {
@@ -122,6 +155,83 @@ class Task:
             "subject": self.subject,
             "roots": list(self.roots),
             "lean_files": {"added": self.added, "modified": self.modified, "deleted": self.deleted},
+            "reuse": None if self.reuse is None else self.reuse.to_json(),
+        }
+
+
+@dataclass(frozen=True, slots=True)
+class LabellingCandidate:
+    """A set-aside task waiting for a label, with the reference commit a labeller reads."""
+
+    task: str
+    commit: str
+    parent: str
+    landed: str
+    subject: str
+    roots: tuple[str, ...]
+    reference_commit: str
+    buildable_reference: str | None
+
+    def to_json(self) -> dict[str, object]:
+        return {
+            "task": self.task,
+            "commit": self.commit,
+            "parent": self.parent,
+            "landed": self.landed,
+            "subject": self.subject,
+            "roots": list(self.roots),
+            "reference_commit": self.reference_commit,
+            "buildable_reference": self.buildable_reference,
+        }
+
+
+@dataclass(frozen=True, slots=True)
+class LabellingStatus:
+    """How far labelling has got in one split of the external reuse category."""
+
+    split: str
+    wanted: int
+    drawn: int
+    set_aside: int
+    without_reference: int
+    labelled: int
+    relevant: int
+    next: tuple[LabellingCandidate, ...]
+
+    def to_json(self) -> dict[str, object]:
+        return {
+            "split": self.split,
+            "wanted": self.wanted,
+            "drawn": self.drawn,
+            "set_aside": self.set_aside,
+            "without_reference": self.without_reference,
+            "labelled": self.labelled,
+            "relevant": self.relevant,
+            "next": [candidate.to_json() for candidate in self.next],
+        }
+
+
+@dataclass(frozen=True, slots=True)
+class ExternalReuseSummary:
+    category: str
+    sources: tuple[str, ...]
+    reference: str
+    reference_head: str
+    set_aside_percent: int
+    labels: str | None
+    splits: tuple[LabellingStatus, ...]
+    unused_labels: tuple[str, ...]
+
+    def to_json(self) -> dict[str, object]:
+        return {
+            "category": self.category,
+            "sources": list(self.sources),
+            "reference": self.reference,
+            "reference_head": self.reference_head,
+            "set_aside_percent": self.set_aside_percent,
+            "labels": self.labels,
+            "splits": [status.to_json() for status in self.splits],
+            "unused_labels": list(self.unused_labels),
         }
 
 
@@ -135,6 +245,7 @@ class SourceSummary:
     buildable_parents: tuple[BuildableCommit, ...] | None
     commits: int
     eligible: Mapping[str, int]
+    set_aside: Mapping[str, int]
     excluded: Mapping[str, int]
 
     def to_json(self) -> dict[str, object]:
@@ -151,6 +262,7 @@ class SourceSummary:
             ),
             "commits": self.commits,
             "eligible": dict(self.eligible),
+            "set_aside": dict(self.set_aside),
             "excluded": dict(self.excluded),
         }
 
@@ -177,6 +289,7 @@ class TaskManifest:
     sources: tuple[SourceSummary, ...]
     tasks: tuple[Task, ...]
     exclusions: tuple[RecordedExclusion, ...] = ()
+    external_reuse: ExternalReuseSummary | None = None
 
     def to_json(self) -> dict[str, object]:
         return {
@@ -192,6 +305,9 @@ class TaskManifest:
             "sources": [source.to_json() for source in self.sources],
             "tasks": [task.to_json() for task in self.tasks],
             "exclusions": [exclusion.to_json() for exclusion in self.exclusions],
+            "external_reuse": (
+                None if self.external_reuse is None else self.external_reuse.to_json()
+            ),
         }
 
 
@@ -210,6 +326,13 @@ def pull_request(subject: str) -> int | None:
 
 def order_key(seed: str, source: str, commit: str) -> str:
     return hashlib.sha256(f"{seed}\0{source}\0{commit}".encode()).hexdigest()
+
+
+def is_set_aside(seed: str, source: str, commit: str, percent: int) -> bool:
+    """Whether the rules set this candidate aside for external reuse labelling. It depends
+    on nothing but the seed and the commit: not on the heads read or the numbers drawn."""
+    digest = hashlib.sha256(f"{seed}\0set-aside\0{source}\0{commit}".encode()).digest()
+    return int.from_bytes(digest[:4]) * 100 < percent * 2**32
 
 
 def buildable_commits(
@@ -252,11 +375,17 @@ class _Candidate:
     split: str
     info: CommitInfo
     position: int
+    parent_committed: datetime.datetime = _NO_PARENT
     roots: tuple[str, ...] = ()
     added: int = 0
     modified: int = 0
     deleted: int = 0
     exclusion: Exclusion | None = None
+    set_aside: bool = False
+
+    @property
+    def task_id(self) -> str:
+        return f"{self.source.id}-{self.info.id[:12]}"
 
 
 @dataclass(slots=True)
@@ -268,9 +397,68 @@ class _SourceHistory:
     candidates: list[_Candidate] = field(default_factory=list)
 
 
+@dataclass(frozen=True, slots=True)
+class _Reference:
+    """The reference source's first-parent history, newest first, ready for lookups."""
+
+    head: str
+    commits: list[str]
+    # Minus the oldest committer time seen so far: never decreasing, so it can be bisected.
+    floors: list[int]
+    # Positions of the commits PhysRAG may build, oldest last; None when any may be built.
+    buildable: list[int] | None
+
+    def commit_for(self, moment: datetime.datetime) -> int | None:
+        """The position of the newest commit landed no later than ``moment``: the first,
+        walking back, whose committer date is no later. None when there is none."""
+        index = bisect.bisect_left(self.floors, -int(moment.timestamp()))
+        return index if index < len(self.commits) else None
+
+    def buildable_at(self, index: int) -> str | None:
+        """The newest buildable commit at or before position ``index`` in history."""
+        if self.buildable is None:
+            return self.commits[index]
+        found = bisect.bisect_left(self.buildable, index)
+        return self.commits[self.buildable[found]] if found < len(self.buildable) else None
+
+
 def _chunks[T](items: Sequence[T]) -> Iterator[Sequence[T]]:
     for start in range(0, len(items), _CHUNK):
         yield items[start : start + _CHUNK]
+
+
+def _read_history(repository: CachedRepository, head: str) -> list[CommitInfo]:
+    """The commits on ``head``'s first-parent chain, newest first, as far as fetched."""
+    history = repository.first_parent_history(head)
+    return [info for chunk in _chunks(history) for info in repository.read_commits(chunk)]
+
+
+def _allowed(
+    source: Source, buildable: Mapping[str, tuple[BuildableCommit, ...]] | None
+) -> tuple[BuildableCommit, ...] | None:
+    if source.trust.head is HeadHandling.SOURCE_ONLY:
+        return (buildable or {}).get(source.id, ())
+    return None
+
+
+def _reference(
+    repository: CachedRepository, head_ref: str, buildable: tuple[BuildableCommit, ...] | None
+) -> _Reference:
+    head = repository.fetch_history(head_ref)
+    infos = _read_history(repository, head)
+    commits = [info.id for info in infos]
+    stamps = (int(info.committed.timestamp()) for info in infos)
+    positions = {commit: index for index, commit in enumerate(commits)}
+    return _Reference(
+        head=head,
+        commits=commits,
+        floors=[-oldest for oldest in itertools.accumulate(stamps, min)],
+        buildable=(
+            None
+            if buildable is None
+            else sorted(positions[c.commit] for c in buildable if c.commit in positions)
+        ),
+    )
 
 
 def _classify(
@@ -322,14 +510,16 @@ def _walk(
 ) -> _SourceHistory:
     repository = cache.repository(source.url)
     head = repository.fetch_history_since(head_ref, rules.start)
-    history = repository.first_parent_history(head)
-    infos = [info for chunk in _chunks(history) for info in repository.read_commits(chunk)]
+    oldest_first = _read_history(repository, head)[::-1]
     walked = _SourceHistory(source, rules.tasks.categories[source.id], head, buildable)
-    for position, info in enumerate(reversed(infos)):
+    for position, info in enumerate(oldest_first):
         split = rules.split_for(info.committed.date())
         if split is not None:
+            # A first-parent chain: the commit before a candidate is its first parent. The
+            # oldest commit fetched lands before every split, unless it is a root commit.
+            parent = oldest_first[position - 1].committed if position else _NO_PARENT
             walked.candidates.append(
-                _Candidate(index, source, walked.category, split.name, info, position)
+                _Candidate(index, source, walked.category, split.name, info, position, parent)
             )
 
     pairs = [(c.info.id, c.info.parents[0]) for c in walked.candidates if c.info.parents]
@@ -355,25 +545,133 @@ def _walk(
     return walked
 
 
-def _task(candidate: _Candidate, rank: int) -> Task:
+def _landed(info: CommitInfo) -> str:
+    return info.committed.isoformat(timespec="seconds").replace("+00:00", "Z")
+
+
+def _task(candidate: _Candidate, category: str, rank: int, reuse: Reuse | None) -> Task:
     info = candidate.info
     subject = clean(info.subject)
     return Task(
-        id=f"{candidate.source.id}-{info.id[:12]}",
+        id=candidate.task_id,
         source=candidate.source.id,
-        category=candidate.category,
+        category=category,
         split=candidate.split,
         rank=rank,
         commit=info.id,
         parent=info.parents[0],
-        landed=info.committed.isoformat(timespec="seconds").replace("+00:00", "Z"),
+        landed=_landed(info),
         pull_request=pull_request(subject),
         subject=subject,
         roots=candidate.roots,
         added=candidate.added,
         modified=candidate.modified,
         deleted=candidate.deleted,
+        reuse=reuse,
     )
+
+
+@dataclass(slots=True)
+class _Labelling:
+    """Draws the external reuse category of one split and records how far labelling got."""
+
+    rules: ExternalReuse
+    reference: _Reference
+    labels: Mapping[str, ReuseLabel]
+    labellable: set[str] = field(default_factory=set)
+
+    def draw(
+        self, split: str, group: list[_Candidate], wanted: int
+    ) -> tuple[list[tuple[_Candidate, Reuse | None]], LabellingStatus]:
+        """Walk the group in seeded order. A task of the category's own sources is drawn; a
+        set-aside task is drawn only if labelled relevant. Drawing stops at the first
+        set-aside task with no label, so no label can be left out to suit a result."""
+        drawn: list[tuple[_Candidate, Reuse | None]] = []
+        queue: list[LabellingCandidate] = []
+        set_aside = without_reference = labelled = relevant = 0
+        stopped = False
+        for candidate in group:
+            full = stopped or len(drawn) >= wanted
+            if not candidate.set_aside:
+                if not full:
+                    drawn.append((candidate, None))
+                continue
+            set_aside += 1
+            index = self.reference.commit_for(candidate.parent_committed)
+            if index is None:
+                without_reference += 1
+                continue
+            self.labellable.add(candidate.task_id)
+            label = self.labels.get(candidate.task_id)
+            if label is None:
+                stopped = stopped or not full
+                if stopped and len(queue) < QUEUE_LENGTH:
+                    queue.append(self._queued(candidate, index))
+                continue
+            labelled += 1
+            relevant += label.relevant
+            if label.relevant and not full:
+                drawn.append((candidate, self._reuse(index, label)))
+        status = LabellingStatus(
+            split=split,
+            wanted=wanted,
+            drawn=len(drawn),
+            set_aside=set_aside,
+            without_reference=without_reference,
+            labelled=labelled,
+            relevant=relevant,
+            next=tuple(queue),
+        )
+        return drawn, status
+
+    def _reuse(self, index: int, label: ReuseLabel) -> Reuse:
+        return Reuse(
+            reference=self.rules.reference,
+            reference_commit=self.reference.commits[index],
+            buildable_reference=self.reference.buildable_at(index),
+            modules=label.modules,
+        )
+
+    def _queued(self, candidate: _Candidate, index: int) -> LabellingCandidate:
+        info = candidate.info
+        return LabellingCandidate(
+            task=candidate.task_id,
+            commit=info.id,
+            parent=info.parents[0],
+            landed=_landed(info),
+            subject=clean(info.subject),
+            roots=candidate.roots,
+            reference_commit=self.reference.commits[index],
+            buildable_reference=self.reference.buildable_at(index),
+        )
+
+
+def _check_sources(rules: Rules, registry: Registry, heads: Mapping[str, str]) -> dict[str, Source]:
+    by_id = {source.id: source for source in registry.sources}
+    used = set(rules.tasks.categories)
+    if rules.tasks.external_reuse is not None:
+        used.add(rules.tasks.external_reuse.reference)
+    unknown = sorted(used - set(by_id))
+    if unknown:
+        raise TaskGenerationError(f"the rules name sources the registry lacks: {unknown}")
+    disabled = sorted(source for source in used if not by_id[source].enabled)
+    if disabled:
+        raise TaskGenerationError(f"the rules name disabled sources: {disabled}")
+    unpinned = sorted(set(heads) - used)
+    if unpinned:
+        raise TaskGenerationError(f"pins name sources the rules do not use: {unpinned}")
+    return by_id
+
+
+def _check_labels(reuse: ExternalReuse | None, labels: ReuseLabels | None) -> None:
+    if labels is None:
+        return
+    if reuse is None:
+        raise TaskGenerationError("labels were given, but the rules have no external_reuse")
+    if labels.reference != reuse.reference:
+        raise TaskGenerationError(
+            f"the labels judge {labels.reference} material, the rules {reuse.reference}"
+        )
 
 
 def generate_tasks(
@@ -383,31 +681,24 @@ def generate_tasks(
     *,
     heads: Mapping[str, str] | None = None,
     buildable: Mapping[str, tuple[BuildableCommit, ...]] | None = None,
+    labels: ReuseLabels | None = None,
 ) -> TaskManifest:
     """List and draw candidate tasks. ``cache`` must be used for nothing else, because the
     history fetch makes its clones shallow. ``heads`` pins a source to a commit or ref
     instead of its tracked ref. ``buildable`` gives each source-only source the commits it
-    may build (see :func:`buildable_commits`); a source missing from it may build none."""
+    may build (see :func:`buildable_commits`); a source missing from it may build none.
+    ``labels`` are the external reuse labels, when the rules have an external_reuse
+    section; without them, drawing that category stops at the first set-aside task."""
     heads = heads or {}
-    by_id = {source.id: source for source in registry.sources}
-    unknown = sorted(set(rules.tasks.categories) - set(by_id))
-    if unknown:
-        raise TaskGenerationError(f"the rules name sources the registry lacks: {unknown}")
-    disabled = sorted(s for s in rules.tasks.categories if not by_id[s].enabled)
-    if disabled:
-        raise TaskGenerationError(f"the rules name disabled sources: {disabled}")
-    unpinned = sorted(set(heads) - set(rules.tasks.categories))
-    if unpinned:
-        raise TaskGenerationError(f"pins name sources the rules do not use: {unpinned}")
+    by_id = _check_sources(rules, registry, heads)
+    reuse = rules.tasks.external_reuse
+    _check_labels(reuse, labels)
 
     sources = [source for source in registry.sources if source.id in rules.tasks.categories]
     walks = []
     for index, source in enumerate(sources):
-        allowed = None
-        if source.trust.head is HeadHandling.SOURCE_ONLY:
-            allowed = (buildable or {}).get(source.id, ())
         head_ref = heads.get(source.id, source.ref)
-        walks.append(_walk(index, source, rules, cache, head_ref, allowed))
+        walks.append(_walk(index, source, rules, cache, head_ref, _allowed(source, buildable)))
 
     remaining = sorted(
         (c for walk in walks for c in walk.candidates if c.exclusion is None),
@@ -421,29 +712,62 @@ def generate_tasks(
         elif subject:
             seen.add(subject)
 
+    labelling = None
+    if reuse is not None:
+        for candidate in remaining:
+            if candidate.exclusion is None and candidate.source.id in reuse.sources:
+                candidate.set_aside = is_set_aside(
+                    rules.seed, candidate.source.id, candidate.info.id, reuse.set_aside_percent
+                )
+        # The reference is read at the head its own walk used, if it was walked, so the two
+        # agree even if its branch moves in between.
+        walked = {walk.source.id: walk.head for walk in walks}
+        reference = by_id[reuse.reference]
+        head_ref = walked.get(reference.id, heads.get(reference.id, reference.ref))
+        repository = cache.repository(reference.url)
+        labelling = _Labelling(
+            reuse,
+            _reference(repository, head_ref, _allowed(reference, buildable)),
+            {} if labels is None else labels.by_task(),
+        )
+
     groups: dict[tuple[str, str], list[_Candidate]] = {}
     for candidate in remaining:
         if candidate.exclusion is None:
-            groups.setdefault((candidate.category, candidate.split), []).append(candidate)
-    categories = list(dict.fromkeys(rules.tasks.categories.values()))
+            category = candidate.category
+            if reuse is not None and candidate.set_aside:
+                category = reuse.category
+            groups.setdefault((category, candidate.split), []).append(candidate)
     split_names = [split.name for split in rules.splits]
     tasks = []
-    for category in categories:
+    statuses = []
+    for category in rules.tasks.drawn_categories:
         for split in split_names:
             group = sorted(
                 groups.get((category, split), []),
                 key=lambda c: order_key(rules.seed, c.source.id, c.info.id),
             )
-            drawn = group[: rules.tasks.draw[split]]
-            tasks += [_task(candidate, rank) for rank, candidate in enumerate(drawn, start=1)]
+            wanted = rules.tasks.draw_for(category, split)
+            drawn: list[tuple[_Candidate, Reuse | None]]
+            if labelling is not None and category == labelling.rules.category:
+                drawn, status = labelling.draw(split, group, wanted)
+                statuses.append(status)
+            else:
+                drawn = [(candidate, None) for candidate in group[:wanted]]
+            tasks += [
+                _task(candidate, category, rank, reuse_label)
+                for rank, (candidate, reuse_label) in enumerate(drawn, start=1)
+            ]
 
     summaries = []
     for walk in walks:
         eligible = dict.fromkeys(split_names, 0)
+        set_aside = dict.fromkeys(split_names, 0)
         excluded = dict.fromkeys((str(reason) for reason in Exclusion), 0)
         for candidate in walk.candidates:
             if candidate.exclusion is None:
                 eligible[candidate.split] += 1
+                set_aside[candidate.split] += candidate.set_aside
             else:
                 excluded[candidate.exclusion] += 1
         summaries.append(
@@ -456,8 +780,23 @@ def generate_tasks(
                 buildable_parents=walk.buildable,
                 commits=len(walk.candidates),
                 eligible=eligible,
+                set_aside=set_aside,
                 excluded=excluded,
             )
+        )
+    external = None
+    if labelling is not None:
+        external = ExternalReuseSummary(
+            category=labelling.rules.category,
+            sources=labelling.rules.sources,
+            reference=labelling.rules.reference,
+            reference_head=labelling.reference.head,
+            set_aside_percent=labelling.rules.set_aside_percent,
+            labels=None if labels is None else labels.digest,
+            splits=tuple(statuses),
+            unused_labels=tuple(
+                task for task in labelling.labels if task not in labelling.labellable
+            ),
         )
     return TaskManifest(
         generator=f"physrag {__version__}",
@@ -467,6 +806,58 @@ def generate_tasks(
         splits=rules.splits,
         sources=tuple(summaries),
         tasks=tuple(tasks),
+        external_reuse=external,
+    )
+
+
+def _queued(raw: Mapping[str, Any]) -> LabellingCandidate:
+    return LabellingCandidate(
+        task=raw["task"],
+        commit=raw["commit"],
+        parent=raw["parent"],
+        landed=raw["landed"],
+        subject=raw["subject"],
+        roots=tuple(raw["roots"]),
+        reference_commit=raw["reference_commit"],
+        buildable_reference=raw["buildable_reference"],
+    )
+
+
+def _external(raw: Mapping[str, Any] | None) -> ExternalReuseSummary | None:
+    if raw is None:
+        return None
+    return ExternalReuseSummary(
+        category=raw["category"],
+        sources=tuple(raw["sources"]),
+        reference=raw["reference"],
+        reference_head=raw["reference_head"],
+        set_aside_percent=raw["set_aside_percent"],
+        labels=raw["labels"],
+        splits=tuple(
+            LabellingStatus(
+                split=status["split"],
+                wanted=status["wanted"],
+                drawn=status["drawn"],
+                set_aside=status["set_aside"],
+                without_reference=status["without_reference"],
+                labelled=status["labelled"],
+                relevant=status["relevant"],
+                next=tuple(_queued(entry) for entry in status["next"]),
+            )
+            for status in raw["splits"]
+        ),
+        unused_labels=tuple(raw["unused_labels"]),
+    )
+
+
+def _reuse(raw: Mapping[str, Any] | None) -> Reuse | None:
+    if raw is None:
+        return None
+    return Reuse(
+        reference=raw["reference"],
+        reference_commit=raw["reference_commit"],
+        buildable_reference=raw["buildable_reference"],
+        modules=tuple(raw["modules"]),
     )
 
 
@@ -501,6 +892,7 @@ def _manifest(raw: Mapping[str, Any]) -> TaskManifest:
                 ),
                 commits=source["commits"],
                 eligible=dict(source["eligible"]),
+                set_aside=dict(source["set_aside"]),
                 excluded=dict(source["excluded"]),
             )
             for source in raw["sources"]
@@ -521,6 +913,7 @@ def _manifest(raw: Mapping[str, Any]) -> TaskManifest:
                 added=task["lean_files"]["added"],
                 modified=task["lean_files"]["modified"],
                 deleted=task["lean_files"]["deleted"],
+                reuse=_reuse(task["reuse"]),
             )
             for task in raw["tasks"]
         ),
@@ -528,6 +921,7 @@ def _manifest(raw: Mapping[str, Any]) -> TaskManifest:
             RecordedExclusion(entry["task"], entry["reason"], entry["recorded"])
             for entry in raw["exclusions"]
         ),
+        external_reuse=_external(raw["external_reuse"]),
     )
 
 
@@ -543,6 +937,21 @@ def _split_problems(task: Task, split: Split | None, where: str) -> list[Problem
     return []
 
 
+def _category_problems(
+    task: Task, source: SourceSummary | None, external: ExternalReuseSummary | None, where: str
+) -> list[Problem]:
+    if source is None or (task.reuse is None and source.category != task.category):
+        return [Problem(where, "names a source or category the manifest lacks")]
+    if task.reuse is not None and (
+        external is None
+        or task.source not in external.sources
+        or task.category != external.category
+        or task.reuse.reference != external.reference
+    ):
+        return [Problem(f"{where}.reuse", "does not match the manifest's external_reuse")]
+    return []
+
+
 def _consistency_problems(manifest: TaskManifest) -> list[Problem]:
     problems = []
     sources = {source.id: source for source in manifest.sources}
@@ -554,9 +963,9 @@ def _consistency_problems(manifest: TaskManifest) -> list[Problem]:
         if task.id in ids:
             problems.append(Problem(where, f"repeats task ID {task.id}"))
         ids.add(task.id)
-        source = sources.get(task.source)
-        if source is None or source.category != task.category:
-            problems.append(Problem(where, "names a source or category the manifest lacks"))
+        problems.extend(
+            _category_problems(task, sources.get(task.source), manifest.external_reuse, where)
+        )
         problems.extend(_split_problems(task, splits.get(task.split), where))
         if task.id != f"{task.source}-{task.commit[:12]}":
             problems.append(

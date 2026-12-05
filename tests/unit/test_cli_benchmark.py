@@ -216,6 +216,75 @@ def test_tasks_report_invalid_inputs(bench: Bench, tmp_path: Path) -> None:
     assert output.splitlines()[1].startswith("  status: ")
 
 
+def reuse_inputs(bench: Bench, tmp_path: Path, *labels: dict[str, Any]) -> tuple[Path, Path]:
+    document = bench.rules_document()
+    document["tasks"]["external_reuse"] = {
+        "category": "external",
+        "sources": ["example"],
+        "reference": "external",
+        "set_aside_percent": 99,
+    }
+    rules = tmp_path / "reuse-rules.yaml"
+    rules.write_text(yaml.safe_dump(document), encoding="utf-8")
+    path = tmp_path / "labels.yaml"
+    raw = {"schema_version": 1, "reference": "external", "labels": list(labels)}
+    path.write_text(yaml.safe_dump(raw), encoding="utf-8")
+    return rules, path
+
+
+def test_tasks_report_external_reuse_labelling(bench: Bench, tmp_path: Path) -> None:
+    unknown = {
+        "task": "example-000000000000",
+        "relevant": False,
+        "modules": [],
+        "note": "Not a set-aside task.",
+        "labelled_by": "Tester",
+        "labelled_on": "2026-12-04",
+    }
+    rules, labels = reuse_inputs(bench, tmp_path, unknown)
+    out_path = tmp_path / "tasks.json"
+    code, output = bench.tasks(out_path, rules=rules, labels_path=labels)
+    assert code == 0, output
+    manifest = load_task_manifest(out_path)
+    assert manifest.external_reuse is not None
+    statuses = {status.split: status for status in manifest.external_reuse.splits}
+    # Both example tasks are set aside. feat: b's parent predates the reference; feat: c's
+    # does not, so it waits for a label.
+    assert dict(manifest.sources[0].set_aside) == {"train": 0, "development": 1, "test": 1}
+    queued = statuses["test"].next[0].task
+    assert output.splitlines()[1:] == [
+        "  eligible   train 0, development 1, test 1",
+        "  set aside  train 0, development 1, test 1, for external reuse labelling",
+        "  excluded   none",
+        output.splitlines()[4],
+        "  eligible   train 0, development 0, test 0",
+        "  excluded   no_parent 1, unaudited_parent 1",
+        "  buildable  1 commit(s) may be built",
+        "external: set-aside example tasks labelled as reusing external "
+        f"(head {bench.external_head[:12]})",
+        "  train: drew 0 of 0; 0 set aside, 0 without a reference, 0 labelled, 0 relevant",
+        "  development: drew 0 of 2; 1 set aside, 1 without a reference, 0 labelled, 0 relevant",
+        "  test: drew 0 of 3; 1 set aside, 0 without a reference, 0 labelled, 0 relevant",
+        f"    stopped at {queued}, which needs a label (1 listed in the manifest)",
+        "  warning: no set-aside task with a reference is example-000000000000; its label is "
+        "unused",
+        f"Wrote 0 task(s) to {out_path.as_posix()} (rules v1, proposed: a draft, not for "
+        "evaluation).",
+    ]
+    assert manifest.external_reuse.labels is not None
+
+
+def test_tasks_report_invalid_labels(bench: Bench, tmp_path: Path) -> None:
+    rules, labels = reuse_inputs(bench, tmp_path)
+    labels.write_text("schema_version: 2\n", encoding="utf-8")
+    code, output = bench.tasks(tmp_path / "tasks.json", rules=rules, labels_path=labels)
+    assert code == 1
+    assert output.splitlines()[0] == f"{labels.as_posix()}: invalid"
+    assert not (tmp_path / "tasks.json").exists()
+    # Rules without an external_reuse section never read the labels.
+    assert bench.tasks(tmp_path / "plain.json", labels_path=labels)[0] == 0
+
+
 def test_tasks_refuse_a_corrupt_ledger(bench: Bench, tmp_path: Path) -> None:
     (tmp_path / "cache").mkdir()
     (tmp_path / "cache" / "tag-ledger.json").write_text("[]", encoding="utf-8")

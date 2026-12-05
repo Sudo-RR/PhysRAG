@@ -10,7 +10,7 @@ from __future__ import annotations
 import datetime
 import re
 from collections.abc import Mapping
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from enum import StrEnum
 from pathlib import Path
 from typing import Any, Final, cast
@@ -49,6 +49,18 @@ class Split:
 
 
 @dataclass(frozen=True, slots=True)
+class ExternalReuse:
+    """Tasks from ``sources`` that a person labels as reusing ``reference`` material count
+    toward ``category`` (§10.1). ``set_aside_percent`` of their eligible tasks, chosen by
+    seeded hash, are set aside for labelling."""
+
+    category: str
+    sources: tuple[str, ...]
+    reference: str
+    set_aside_percent: int
+
+
+@dataclass(frozen=True, slots=True)
 class TaskRules:
     categories: Mapping[str, str]
     draw: Mapping[str, int]
@@ -56,6 +68,19 @@ class TaskRules:
     environment_files: tuple[str, ...]
     exclude_authors: tuple[re.Pattern[str], ...]
     exclude_subjects: tuple[re.Pattern[str], ...]
+    draw_by_category: Mapping[str, Mapping[str, int]] = field(default_factory=dict)
+    external_reuse: ExternalReuse | None = None
+
+    @property
+    def drawn_categories(self) -> list[str]:
+        """Every category tasks are drawn for, in the order the rules first name them."""
+        names = list(dict.fromkeys(self.categories.values()))
+        if self.external_reuse is not None and self.external_reuse.category not in names:
+            names.append(self.external_reuse.category)
+        return names
+
+    def draw_for(self, category: str, split: str) -> int:
+        return self.draw_by_category.get(category, {}).get(split, self.draw[split])
 
 
 @dataclass(frozen=True, slots=True)
@@ -95,6 +120,45 @@ def _patterns(
     return tuple(compiled)
 
 
+def _external_reuse(tasks: Mapping[str, Any], problems: list[Problem]) -> ExternalReuse | None:
+    raw = tasks.get("external_reuse")
+    if raw is None:
+        return None
+    for index, source in enumerate(raw["sources"]):
+        where = f"tasks.external_reuse.sources[{index}]"
+        own = tasks["categories"].get(source)
+        if own is None:
+            problems.append(Problem(where, "is not a source in tasks.categories"))
+        elif own == raw["category"]:
+            problems.append(Problem(where, f"already counts toward {own}"))
+    if raw["reference"] in raw["sources"]:
+        problems.append(Problem("tasks.external_reuse.reference", "is also one of its sources"))
+    return ExternalReuse(
+        category=raw["category"],
+        sources=tuple(raw["sources"]),
+        reference=raw["reference"],
+        set_aside_percent=raw["set_aside_percent"],
+    )
+
+
+def _check_draw_by_category(
+    tasks: Mapping[str, Any],
+    names: list[str],
+    reuse: ExternalReuse | None,
+    problems: list[Problem],
+) -> None:
+    categories = set(tasks["categories"].values())
+    if reuse is not None:
+        categories.add(reuse.category)
+    for category, by_split in tasks.get("draw_by_category", {}).items():
+        where = f"tasks.draw_by_category.{category}"
+        if category not in categories:
+            problems.append(Problem(where, "names a category no task counts toward"))
+        for name in by_split:
+            if name not in names:
+                problems.append(Problem(f"{where}.{name}", "names a split the rules do not have"))
+
+
 def parse_rules(text: str) -> Rules:
     """Parse and check rules text; raise :class:`RulesInvalid` listing every problem."""
     try:
@@ -128,6 +192,8 @@ def parse_rules(text: str) -> Rules:
     for name in tasks["draw"]:
         if name not in names:
             problems.append(Problem(f"tasks.draw.{name}", "names a split the rules do not have"))
+    reuse = _external_reuse(tasks, problems)
+    _check_draw_by_category(tasks, names, reuse, problems)
     task_rules = TaskRules(
         categories=dict(tasks["categories"]),
         draw={name: tasks["draw"].get(name, 0) for name in names},
@@ -137,6 +203,11 @@ def parse_rules(text: str) -> Rules:
         exclude_subjects=_patterns(
             tasks["exclude_subjects"], "tasks.exclude_subjects", re.IGNORECASE, problems
         ),
+        draw_by_category={
+            category: dict(by_split)
+            for category, by_split in tasks.get("draw_by_category", {}).items()
+        },
+        external_reuse=reuse,
     )
     if problems:
         raise RulesInvalid(problems)

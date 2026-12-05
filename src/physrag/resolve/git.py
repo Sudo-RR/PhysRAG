@@ -59,6 +59,13 @@ def _printable(text: str) -> str:
     return " ".join(cleaned.split())[:_STDERR_LIMIT]
 
 
+def _local_ref(ref: str) -> str:
+    """Where a fetch of ``ref`` (a ref or a full SHA) is kept in the cache."""
+    if COMMIT_SHA.fullmatch(ref):
+        return f"{_LOCAL_PREFIX}pins/{ref}"
+    return _LOCAL_PREFIX + ref.removeprefix("refs/")
+
+
 @dataclass(frozen=True, slots=True)
 class GitRunner:
     """Runs Git with the fixed, hardened configuration described in the module docstring."""
@@ -260,6 +267,14 @@ class CachedRepository:
         self.fetch([f"+{ref}:{local}"], history=history)
         return self.peel(local)
 
+    def fetch_history(self, ref: str) -> str:
+        """Fetch every commit of the history of ``ref`` (a ref or a full SHA), with no trees
+        or file contents until read, and return the commit it names. Unlike
+        :meth:`resolve_ref`, it fetches a SHA the clone already holds: the clone may be
+        shallow, and only a fetch deepens it."""
+        self.fetch([f"+{ref}:{_local_ref(ref)}"], history=True)
+        return self.peel(_local_ref(ref))
+
     def fetch_commit(self, sha: str, *, history: bool = False) -> None:
         if not COMMIT_SHA.fullmatch(sha):
             raise GitError(f"{sha!r} is not a full commit SHA")
@@ -319,8 +334,7 @@ class CachedRepository:
         ``since``, which would cut the full history other callers rely on."""
         if not self.partial:
             raise GitError("history is fetched into a partial clone")
-        pinned = COMMIT_SHA.fullmatch(ref)
-        local = _LOCAL_PREFIX + (f"pins/{ref}" if pinned else ref.removeprefix("refs/"))
+        local = _local_ref(ref)
         args = ["fetch", "--quiet", "--no-tags", "--no-recurse-submodules", "--no-write-fetch-head"]
         args.append("--filter=blob:none")
         # A day early: Git reads the date in local time, and the walk filters by UTC date.
