@@ -71,7 +71,7 @@ The order is a setting, with this as the default, so it can change without code.
 
 - **Exact names,** from the declaration records.
 - **Words,** with one text embedding model, the text slot of [ADR 0004](0004-retrieval-models.md). Lexical search (BM25) joins it by reciprocal rank fusion once [ADR 0003](0003-serving-engines.md)'s lexical engine is chosen.
-- **The model** is the maintainer's choice from the prototype's measurements. No measure of quality exists, so the choice rests on cost. This record proposes bge-small-en-v1.5: it embeds 4 to 5 times faster than jina-embeddings-v2-base-code, its index is half the size, and its queries took half the time.
+- **The model** is the maintainer's choice from the prototype's measurements. No measure of quality exists, so the choice rests on cost. This record proposes bge-small-en-v1.5: it embeds 4 to 5 times faster than jina-embeddings-v2-base-code, its index is half the size, and its queries took half the time. On 5 December 2026 the maintainer chose bge-small-en-v1.5 for the lookup and the rebuild of decision 4.
 
 ### 3. Declarations come from source text first
 

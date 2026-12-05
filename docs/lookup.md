@@ -1,16 +1,18 @@
 # Lookup
 
-`physrag lookup` finds a declaration by its full name or in words. It shows the best hits from each library in a set order: Physlib, then Physlib Alpha, then Mathlib, then Tau Ceti. It is the first piece of [ADR 0005](adr/0005-tiered-lookup.md), which is proposed, and it searches the [dense prototype](dense-prototype.md)'s index.
+`physrag lookup` finds a declaration by its full name or in words. It shows the best hits from each library in a set order: Physlib, then Physlib Alpha, then Mathlib, then Tau Ceti. It searches the [dense prototype](dense-prototype.md)'s index, and `physrag dense update` keeps that index current. Both come from [ADR 0005](adr/0005-tiered-lookup.md), which is proposed.
 
 ## Use
 
 ```bash
 uv run physrag dense fetch --model bge-small-en-v1.5
-uv run physrag dense index --model bge-small-en-v1.5 --source physlib --source mathlib --out runs/dense/bge-small
-uv run physrag lookup "Poisson bracket" --index runs/dense/bge-small
-uv run physrag lookup ClassicalMechanics.poissonBracket --index runs/dense/bge-small
-uv run physrag lookup "inner product space" --maths --json --index runs/dense/bge-small
+uv run physrag dense update --store runs/lookup --source physlib --source mathlib
+uv run physrag lookup "Poisson bracket" --index runs/lookup
+uv run physrag lookup ClassicalMechanics.poissonBracket --index runs/lookup
+uv run physrag lookup "inner product space" --maths --json --index runs/lookup
 ```
+
+`--index` takes a store made by `physrag dense update`, and reads its live index, or an index directory made by `physrag dense index`.
 
 | Option | Meaning |
 | --- | --- |
@@ -76,6 +78,53 @@ It also names the library a mathematics question puts first, `mathlib`, and the 
 
 A lookup also checks that every row of the index falls under some library's root. An index built from a different registry is refused, not half-searched.
 
+## Keeping it current
+
+`physrag dense update` keeps a store's live index current (ADR 0005, decision 4). It embeds with bge-small-en-v1.5, which the maintainer chose on 5 December 2026, unless `--model` names another model.
+
+```bash
+uv run physrag dense update --store runs/lookup --source physlib --source mathlib --report runs/update.json
+uv run physrag dense rollback --store runs/lookup
+```
+
+An update runs in five steps:
+1. **Check.** Each source's tracked ref, or the commit `--at` pins, is resolved to a commit. If the live index holds the whole of those sources at those commits, with the same roots, model and token limit, the update stops there: "Up to date".
+2. **Rebuild.** Otherwise every declaration is read again from source text. A text the live index already holds, found by the SHA-256 of the text, gets its vector copied; only the rest are embedded. Vectors are copied only from an index made with the same model, representation and token limit.
+3. **Check the new index.** It is written beside the live one, opened with every file's digest checked, and checked against the lookup order: every row must fall in some library.
+4. **Switch.** `current.json` names the live index and the one before it. It is replaced in one step, so a reader sees the old index or the new one, never a mix. An update that stops early, or a new index that fails its check, leaves the live index as it was.
+5. **Prune.** `--keep 2`, the default, keeps the previous index, so `physrag dense rollback` can switch back to it. `--keep 1` keeps only the live one.
+
+A store looks like this:
+
+```text
+runs/lookup/
+  current.json              {"schema_version": 1, "current": ..., "previous": ...}
+  20261205T193000123456Z/   an index, named for the moment it was made (UTC)
+  20261206T041700654321Z/
+```
+
+`physrag lookup --index` and `physrag dense search --index` read a store's live index.
+
+Only one update runs at a time. An update holds `update.lock` while it runs. A lock left by an update that was killed must be deleted by hand, once no update is running.
+
+**An update gives the same index as a clean build.** With one text per model call, the default, each text's vector does not depend on the others. So an update writes the same files as a clean build of the same commits. The tests check this on a small corpus (`tests/unit/test_dense_update.py`). On all of Physlib, the prototype found batches of 32 gave byte-identical vectors too ([docs/dense-prototype.md](dense-prototype.md#measurements)).
+
+`--report` writes the outcome as JSON: `status` (`current` or `updated`), the live `index`, each source's `commits` now and `before`, `count`, `embedded`, `reused`, the indexes `pruned`, and `seconds`.
+
+### The scheduled rebuild
+
+[.github/workflows/rebuild.yml](../.github/workflows/rebuild.yml) runs the update on GitHub every day at 04:17 UTC, and on demand from the Actions tab:
+- **Sources:** Physlib and Mathlib. Tau Ceti waits until an index of it has been built and timed. A run started by hand can name other sources.
+- **Storage:** the store is kept in the Actions cache between runs, one cache entry per run that made a new index. The run keeps one index (`--keep 1`). Older entries stay in the cache until GitHub evicts them: by default, after 7 days unused or once the repository's caches pass 10 GB.
+- **Download:** a run that makes a new index also uploads the store as the artifact `lookup-index`, kept for 3 days, to search locally.
+- **Report:** the run's summary shows the update report.
+- **Controls:** its token can only read the repository, and it uses no secrets. Nothing from the indexed repositories is checked out or run (threats T21, T25).
+
+Its limits:
+- **It has not run yet.** The prototype's estimate for embedding Physlib and Mathlib is 2.3 hours on a laptop, and a run stops after 340 minutes, under GitHub's 6-hour limit for a job. If the first run cannot finish, start one by hand with `physlib` alone. The next run then embeds only Mathlib.
+- **GitHub turns off scheduled workflows** in a public repository after 60 days without activity in it.
+- **Where the index is served from** is still to be decided (ADR 0005, next work 4).
+
 ## Output
 
 The text output is for people. `--json` gives agents the same answer:
@@ -95,7 +144,7 @@ A hit carries a declaration's name, kind and place, never its doc comment or sta
 ## Limits
 
 - **Declarations from source text.** As in baseline A, declarations made by macros or `variable` binders are missing, and names come from `namespace` blocks, not elaboration. Extraction from elaborated environments is deferred (ADR 0005, decision 3).
-- **Tau Ceti is not indexed yet,** so its group says "no declarations in this index". `physrag dense index` without `--source` would include it, read as source text as its policy allows, but no index of it has been built or timed yet. The prototype's estimate for Physlib and Mathlib together is 2.3 hours with bge-small.
+- **Tau Ceti is not indexed yet,** so its group says "no declarations in this index". `physrag dense index` or `physrag dense update` without `--source` would include it, read as source text as its policy allows, but no index of it has been built or timed yet. The scheduled rebuild leaves it out for now.
 - **No measure of quality.** With no labelled queries, nothing measures whether the right declarations come first.
 - **Bounds:** a query of at most 1,000 characters, and at most 50 hits per library (T17).
 - **One query per run.** The MCP server, next in ADR 0005, will keep the index open between queries.

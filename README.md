@@ -41,12 +41,13 @@ The first lists candidate historical tasks from the sources' Git history and dra
 ## Lookup
 
 ```bash
-uv run physrag lookup "Poisson bracket" --index runs/dense/bge-small
-uv run physrag lookup ClassicalMechanics.poissonBracket --index runs/dense/bge-small
-uv run physrag lookup "inner product space" --maths --json --index runs/dense/bge-small
+uv run physrag dense update --store runs/lookup --source physlib --source mathlib
+uv run physrag lookup "Poisson bracket" --index runs/lookup
+uv run physrag lookup ClassicalMechanics.poissonBracket --index runs/lookup
+uv run physrag lookup "inner product space" --maths --json --index runs/lookup
 ```
 
-Finds a declaration by its full name or in words, in an index built by `physrag dense index` below. The answer groups the best hits by library, in the order of [config/lookup.yaml](config/lookup.yaml): Physlib, then Physlib Alpha, then Mathlib, then Tau Ceti. `--maths` puts Mathlib first. A full name answers at once, from every library that has it, without loading the model. `--json` gives agents the same answer, with each hit's library, source, commit, path and line. [docs/lookup.md](docs/lookup.md) describes the rules, the output and the measurements.
+`dense update` keeps a store's index current: when a source's tracked ref moves, it reads the declarations again, embeds only texts the last index lacks, and switches to the new index in one step, keeping the previous one for `physrag dense rollback`. A workflow runs it on GitHub every day. `lookup` finds a declaration by its full name or in words, in that store or in an index built by `physrag dense index` below. The answer groups the best hits by library, in the order of [config/lookup.yaml](config/lookup.yaml): Physlib, then Physlib Alpha, then Mathlib, then Tau Ceti. `--maths` puts Mathlib first. A full name answers at once, from every library that has it, without loading the model. `--json` gives agents the same answer, with each hit's library, source, commit, path and line. [docs/lookup.md](docs/lookup.md) describes the rules, the output and the measurements.
 
 ## Dense retrieval prototype
 

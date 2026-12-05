@@ -16,7 +16,10 @@ import physrag.dense
 from physrag.api.cli import build_parser, dense_command, main
 from physrag.dense import commands, embed
 from physrag.dense.embed import Embedder
-from physrag.dense.models import MODELS, EmbeddingModel, ModelError
+from physrag.dense.index import DenseIndex, DenseIndexError
+from physrag.dense.models import LOOKUP_MODEL, MODELS, EmbeddingModel, ModelError
+from physrag.dense.store import IndexStore, Pointer
+from physrag.lookup.order import Library, LibraryRoot, LookupOrder
 from physrag.registry.urls import comparable_url
 from support.benchmark import registry_document, source_entry
 from support.dense import (
@@ -30,6 +33,16 @@ from support.dense import (
 )
 
 Loaded = tuple[str, int, int, int | None]
+ORDER = {
+    "schema_version": 1,
+    "libraries": [
+        {"id": "example", "name": "Example", "roots": [{"source": "example", "module": "Example"}]},
+        {"id": "second", "name": "Second", "roots": [{"source": "second", "module": "Second"}]},
+    ],
+    "mathematics_first": "second",
+    "per_library": 2,
+}
+ENERGY = "/-- Rest energy. -/\ndef energy : Nat := 1\n"
 
 
 class Dense:
@@ -45,6 +58,8 @@ class Dense:
             source_entry("second", SECOND_URL, "Second"),
         )
         self.config.write_text(yaml.safe_dump(document), encoding="utf-8")
+        self.order = root / "lookup.yaml"
+        self.order.write_text(yaml.safe_dump(ORDER), encoding="utf-8")
         self.model = write_model_files(root / "pinned")
         monkeypatch.setitem(MODELS, self.model.id, self.model)
         self.loaded: list[Loaded] = []
@@ -82,6 +97,28 @@ class Dense:
 
     def search(self, index: Path, *extra: str) -> tuple[int, str]:
         return self.run("search", "--index", str(index), *extra)
+
+    def update(self, store: Path, *extra: str) -> tuple[int, str]:
+        config, order = str(self.config), str(self.order)
+        return self.run(
+            "update",
+            "--model",
+            "tiny-test",
+            "--store",
+            str(store),
+            "--config",
+            config,
+            "--order",
+            order,
+            *extra,
+        )
+
+    def rollback(self, store: Path) -> tuple[int, str]:
+        out = io.StringIO()
+        code = dense_command(
+            build_parser().parse_args(["dense", "rollback", "--store", str(store)]), out
+        )
+        return code, out.getvalue()
 
     def queries(self, *queries: dict[str, Any]) -> Path:
         path = self.root / "queries.yaml"
@@ -345,6 +382,159 @@ def test_search_reports_index_and_model_errors(
     monkeypatch.delitem(MODELS, "tiny-test")
     assert dense.search(indexed, "--text", "x") == lacking
     assert not Path(out).exists()
+
+
+# --- update and rollback -----------------------------------------------------------------
+
+
+def pointer_of(store: Path) -> Pointer:
+    pointer = IndexStore(store).pointer()
+    assert pointer is not None
+    return pointer
+
+
+def shown(output: str) -> list[str]:
+    """The lines after the first, without progress."""
+    return [line for line in output.splitlines()[1:] if not line.startswith("  embedded ")]
+
+
+def test_update_builds_a_store_and_keeps_it_current(dense: Dense) -> None:
+    store = dense.root / "store"
+    report = dense.root / "reports" / "update.json"
+    code, output = dense.update(store, "--report", str(report))
+    assert code == 0, output
+    example, second = dense.sources.example.head()[:12], dense.sources.second.head()[:12]
+    first = pointer_of(store)
+    assert output.splitlines()[0] == f"Updating {store.as_posix()} with tiny-test: example, second."
+    lines = shown(output)
+    assert lines[:2] == [f"  example: new, at {example}", f"  second: new, at {second}"]
+    assert lines[2].startswith(
+        f"Updated: {first.current} is live, with 5 rows: 5 embedded, 0 reused from the last "
+        "index, in "
+    )
+    assert len(lines) == 3
+    document = json.loads(report.read_text(encoding="utf-8"))
+    assert (document["status"], document["index"], document["count"]) == (
+        "updated",
+        first.current,
+        5,
+    )
+
+    assert dense.update(store) == (
+        0,
+        f"Updating {store.as_posix()} with tiny-test: example, second.\n"
+        f"  example: at {example}\n"
+        f"  second: at {second}\n"
+        f"Up to date: {first.current} is live, with 5 rows.\n",
+    )
+
+    moved = dense.sources.example.commit({"Example/Energy.lean": ENERGY})
+    code, output = dense.update(store, "--keep", "1")
+    assert code == 0, output
+    latest = pointer_of(store)
+    lines = shown(output)
+    assert lines[:2] == [f"  example: {example} -> {moved[:12]}", f"  second: at {second}"]
+    assert lines[2].startswith(
+        f"Updated: {latest.current} is live, with 6 rows: 1 embedded, 5 reused from the last "
+        "index, in "
+    )
+    assert lines[3:] == [f"Removed {first.current}."]
+    assert dense.loaded == [("tiny-test", 512, 1, None)] * 3
+
+    # Search reads the store's live index.
+    code, output = dense.search(store, "--text", "energy", "-k", "1")
+    assert code == 0, output
+    assert output.endswith("example  def energy  Example/Energy.lean:2\n")
+    # With one index kept, there is none to switch back to.
+    assert dense.rollback(store) == (1, f"error: the previous index {first.current} is gone\n")
+
+
+def test_update_can_name_sources_and_pins(dense: Dense) -> None:
+    store = dense.root / "store"
+    head = dense.sources.example.head()
+    dense.sources.example.commit({"Example/Energy.lean": ENERGY})
+    code, output = dense.update(store, "--source", "example", "--at", f"example={head}")
+    assert code == 0, output
+    assert shown(output)[0] == f"  example: new, at {head[:12]}"
+    live = DenseIndex(store / pointer_of(store).current)
+    assert [(corpus["source"], corpus["commit"]) for corpus in live.manifest["corpus"]] == [
+        ("example", head)
+    ]
+
+
+def test_rollback_switches_back_to_the_previous_index(dense: Dense) -> None:
+    store = dense.root / "store"
+    assert dense.rollback(store) == (
+        1,
+        f"error: {store.as_posix()} has no previous index to switch back to\n",
+    )
+    assert dense.update(store)[0] == 0
+    first = pointer_of(store)
+    dense.sources.example.commit({"Example/Energy.lean": ENERGY})
+    assert dense.update(store)[0] == 0
+    second = pointer_of(store)
+    assert dense.rollback(store) == (
+        0,
+        f"Switched back: {first.current} is live; {second.current} is the previous.\n",
+    )
+    code, output = dense.search(store, "--text", "energy", "-k", "5")
+    assert code == 0, output
+    assert "Energy.lean" not in output
+
+
+def test_update_reports_what_stops_it(dense: Dense, monkeypatch: pytest.MonkeyPatch) -> None:
+    store = dense.root / "store"
+    missing = dense.root / "missing.yaml"
+    code, output = dense.update(store, "--order", str(missing))
+    assert (code, output.splitlines()[0]) == (1, f"{missing.as_posix()}: invalid")
+    code, output = dense.update(store, "--at", "example=main")
+    assert (code, output.startswith("--at 'example=main': expected ID=COMMIT")) == (2, True)
+    code, output = dense.update(store, "--at", f"example={'0' * 40}")
+    assert (code, output.splitlines()[-1].startswith("error: ")) == (1, True)
+    with IndexStore(store).locked():
+        code, output = dense.update(store)
+    lock = (store / "update.lock").as_posix()
+    assert (code, output.splitlines()[-1].startswith(f"error: {lock} exists")) == (1, True)
+    assert not (store / "current.json").exists()
+
+    def unavailable(*_: object) -> Embedder:
+        raise ModelError("model.onnx is missing; fetch the model first")
+
+    monkeypatch.setattr(commands, "load_embedder", unavailable)
+    assert dense.update(store) == (1, "error: model.onnx is missing; fetch the model first\n")
+
+
+def test_a_damaged_store_is_an_error_to_search(dense: Dense) -> None:
+    store = dense.root / "store"
+    assert dense.update(store)[0] == 0
+    (store / "current.json").write_text("{", encoding="utf-8")
+    unreadable = f"error: {(store / 'current.json').as_posix()} is not readable"
+    code, output = dense.search(store, "--text", "x")
+    assert (code, output.startswith(unreadable)) == (1, True)
+    queries = str(dense.queries({"text": "space"}))
+    code, output = dense.search(store, "--queries", queries, "--out", str(dense.root / "o.json"))
+    assert (code, output.startswith(unreadable)) == (1, True)
+
+
+def test_a_new_index_must_fit_the_lookup_order(dense: Dense, indexed: Path) -> None:
+    both = LookupOrder(
+        (
+            Library("example", "Example", (LibraryRoot("example", "Example"),)),
+            Library("second", "Second", (LibraryRoot("second", "Second"),)),
+        ),
+        "second",
+        2,
+    )
+    sources = dense.sources.sources
+    commands._fits(both, sources)(DenseIndex(indexed))
+    with pytest.raises(DenseIndexError, match=r"does not fit the lookup order: .*second"):
+        commands._fits(both, sources[:1])(DenseIndex(indexed))
+
+
+def test_update_defaults_to_the_lookup_model() -> None:
+    args = build_parser().parse_args(["dense", "update", "--store", "s"])
+    assert (args.model, args.keep, args.batch_size) == (LOOKUP_MODEL, 2, 1)
+    assert LOOKUP_MODEL in MODELS
 
 
 # --- helpers -----------------------------------------------------------------------------

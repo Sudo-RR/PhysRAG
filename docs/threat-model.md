@@ -3,7 +3,7 @@
 PhysRAG reads repositories it does not control, builds them, and hands what it finds to agents that act on it. This document says what can go wrong at each step, which control in [SPECIFICATION §9.1](../SPECIFICATION.md#91-required-controls) answers it, and whether that control exists yet.
 
 **Status, 5 December 2026 (Stage 1).**
-- **What exists:** the source registry and its validator, `physrag sources resolve`, the benchmark task generator and baseline A (`physrag benchmark`), the dense retrieval prototype (`physrag dense`), the lookup over its index (`physrag lookup`), and CI.
+- **What exists:** the source registry and its validator, `physrag sources resolve`, the benchmark task generator and baseline A (`physrag benchmark`), the dense retrieval prototype (`physrag dense`), the lookup over its index (`physrag lookup`), the update that keeps that index current (`physrag dense update`, run daily by a GitHub workflow), and CI.
 - **What does not exist yet:** builders, extraction, publishing and serving. Their threats are listed so each stage is built against them.
 
 A control counts as **Built** only when a test shows it working, and that test is linked below. `tests/unit/test_threat_model.py` checks every link points to a real test.
@@ -51,7 +51,7 @@ flowchart LR
 
 | Boundary | What crosses it | Rule |
 | --- | --- | --- |
-| B1 | Upstream bytes enter the fetcher | Read as data. Nothing upstream runs here. In Stage 1, `physrag sources resolve`, `physrag benchmark` and `physrag dense` play the fetcher. |
+| B1 | Upstream bytes enter the fetcher | Read as data. Nothing upstream runs here. In Stage 1, `physrag sources resolve`, `physrag benchmark` and `physrag dense` play the fetcher; `physrag dense update` also runs as a scheduled GitHub workflow. |
 | B2 | Fetched sources enter the builder | The only place upstream code may run, and only in isolation. |
 | B3 | Build and extraction output leaves the builder | Untrusted data: it came out of a box that ran upstream code. |
 | B4 | Validated snapshots reach the server | Immutable, checksummed and signed. |
@@ -76,7 +76,7 @@ flowchart LR
 | T12 | Tampered Lean toolchain | Planned |
 | T13 | One package altering another package's records | Planned |
 | T14 | Poisoned or incomplete extraction output | Planned |
-| T15 | Publisher compromise and mixed snapshots | Planned |
+| T15 | Publisher compromise and mixed snapshots | Partly built |
 | T16 | Prompt injection through retrieved text | Planned |
 | T17 | Hostile queries | Partly built |
 | T18 | Results shown as more trustworthy than they are | Planned |
@@ -187,10 +187,10 @@ Status is one of:
 - **Boundary:** B1
 - **Threat:** an enormous repository, a slow remote or a huge manifest stalls or exhausts the fetcher.
 - **Control:**
-  - **Built:** Git timeouts, size caps on every file read, a cap on locked packages, and partial clones that skip file contents until needed. Benchmark history is fetched only from the day before the benchmark window. The one exception is the external reuse reference: its whole history is fetched, but as commits only, with no trees or file contents. Baseline A stops at 1 GiB of Lean files in one source.
+  - **Built:** Git timeouts, size caps on every file read, a cap on locked packages, and partial clones that skip file contents until needed. Benchmark history is fetched only from the day before the benchmark window. The one exception is the external reuse reference: its whole history is fetched, but as commits only, with no trees or file contents. Baseline A and the dense index stop at 1 GiB of Lean files in one source. The scheduled rebuild stops after 340 minutes, and its runs queue rather than overlap.
   - **Stage 2:** per-source resource limits (§8.1).
 - **Status:** Partly built
-- **Evidence:** `tests/unit/test_git.py::test_timeouts_are_reported`, `tests/unit/test_lake.py::test_manifest_package_count_is_capped`, `tests/unit/test_git.py::test_history_since_a_date_reaches_one_commit_further`, `tests/unit/test_git.py::test_whole_history_deepens_a_shallow_clone_even_for_a_held_commit`, `tests/unit/test_baseline_a.py::test_runs_that_cannot_proceed_are_refused`
+- **Evidence:** `tests/unit/test_workflows.py::test_scheduled_workflows_run_only_on_their_schedule_or_by_hand`, `tests/unit/test_git.py::test_timeouts_are_reported`, `tests/unit/test_lake.py::test_manifest_package_count_is_capped`, `tests/unit/test_git.py::test_history_since_a_date_reaches_one_commit_further`, `tests/unit/test_git.py::test_whole_history_deepens_a_shallow_clone_even_for_a_held_commit`, `tests/unit/test_baseline_a.py::test_runs_that_cannot_proceed_are_refused`
 
 ### T09: Code execution during builds
 
@@ -260,12 +260,17 @@ Status is one of:
   - a stale worker replaces a newer snapshot;
   - a query sees half of one snapshot and half of another.
 - **Control:**
-  - a separate publishing identity;
-  - immutable, checksummed, signed snapshots;
-  - a compare-and-swap pointer update;
-  - each request pinned to one snapshot (§8.3).
-- **Status:** Planned (Stage 4)
-- **Evidence:** none yet
+  - **Built, for the lookup's index store:**
+    - A new index is written beside the live one, opened with every file's digest checked, and checked against the lookup order before it goes live. An update that stops early, or an index that fails its check, leaves the live index in place.
+    - `current.json`, which names the live index, is replaced in one step (`os.replace`), so a reader opens the old index or the new one, never a mix. Each lookup opens one index and answers from it alone.
+    - One update runs at a time, under a lock file.
+  - **Stage 4:**
+    - a separate publishing identity;
+    - immutable, checksummed, signed snapshots;
+    - a compare-and-swap pointer update;
+    - each request pinned to one snapshot (§8.3).
+- **Status:** Partly built (the index store; signed snapshots and a separate publisher in Stage 4)
+- **Evidence:** `tests/unit/test_dense_store.py::test_publishing_switches_the_live_index_and_keeps_the_previous`, `tests/unit/test_dense_store.py::test_one_update_holds_the_lock_at_a_time`, `tests/unit/test_dense_update.py::test_a_refused_index_never_goes_live`, `tests/unit/test_dense_update.py::test_an_interrupted_update_leaves_the_live_index`, `tests/unit/test_dense_update.py::test_a_running_update_blocks_another`
 
 ### T16: Prompt injection through retrieved text
 
@@ -339,8 +344,9 @@ Status is one of:
   - Workflows use the `pull_request` trigger, never `pull_request_target` or `workflow_run`.
   - The token is read-only, and checkout does not keep it.
   - No workflow uses secrets (§11.2).
+  - A scheduled workflow, such as the rebuild of the lookup's index, runs only on its schedule or by hand, never for a pull request or a push, so it runs only merged code. The Actions cache it reads can be written only by runs on the default branch: GitHub scopes a pull request's cache entries to that pull request.
 - **Status:** Built
-- **Evidence:** `tests/unit/test_workflows.py::test_pull_requests_never_run_with_privileged_triggers`, `tests/unit/test_workflows.py::test_the_token_is_read_only`, `tests/unit/test_workflows.py::test_checkout_does_not_keep_credentials`, `tests/unit/test_workflows.py::test_workflows_use_no_secrets`
+- **Evidence:** `tests/unit/test_workflows.py::test_scheduled_workflows_run_only_on_their_schedule_or_by_hand`, `tests/unit/test_workflows.py::test_pull_requests_never_run_with_privileged_triggers`, `tests/unit/test_workflows.py::test_the_token_is_read_only`, `tests/unit/test_workflows.py::test_checkout_does_not_keep_credentials`, `tests/unit/test_workflows.py::test_workflows_use_no_secrets`
 
 ### T22: Compromised PhysRAG dependency or CI action
 
@@ -402,10 +408,13 @@ Status is one of:
     - Downloads use HTTPS and follow redirects only to HTTPS. A download stops as soon as it passes its pinned size, and it is moved into place only once its digest matches.
     - Each load reads the file, checks its digest, and builds the tokenizer and the ONNX session from those same bytes. A file changed after the check is never used, and a graph loaded from bytes cannot pull in external data files. Only ONNX Runtime's CPU provider runs.
     - An index records the model's fingerprint, and search refuses an index built with a model this version does not pin.
-    - An index is opened with `allow_pickle=False`, strict JSON and size caps, and its shape, row count and source rows are checked against its manifest. `--verify` also checks both files' digests.
+    - An index is opened with `allow_pickle=False`, strict JSON and size caps, and its shape, row count and source rows are checked against its manifest. `--verify` also checks the digests of its vectors, text digests and records.
+    - `physrag dense update` opens the live index and the new one with every digest checked, and copies vectors only from an index made with the same model, representation and token limit.
+    - A store's `current.json` is read with strict JSON and a size cap, and may only name directories in the store, by the store's own naming pattern.
+    - In the scheduled rebuild, model files restored from the Actions cache are checked against their pinned digests, as a download is. A store restored from the cache is checked against its own manifest, which shows it is whole but not who made it; only runs on the default branch can write that cache (T21).
   - **Not built:** a check that a model's weights are benign. A pinned digest fixes which weights run, not what they do; the evaluation harness (Stage 3) measures ranking quality on held-out tasks. A signed index is Stage 3 work under T15.
 - **Status:** Partly built
-- **Evidence:** `tests/unit/test_dense_models.py::test_every_model_is_pinned_to_checked_files`, `tests/unit/test_dense_models.py::test_wrong_downloads_are_refused_and_never_kept`, `tests/unit/test_dense_models.py::test_read_verified_checks_size_and_digest`, `tests/unit/test_dense_models.py::test_only_https_is_opened_or_followed`, `tests/unit/test_dense_embed.py::test_load_builds_from_checked_bytes_on_the_cpu`, `tests/unit/test_cli_dense.py::test_search_reports_index_and_model_errors`, `tests/unit/test_dense_index.py::test_damaged_indexes_are_refused`, `tests/unit/test_dense_index.py::test_verify_catches_changed_files`
+- **Evidence:** `tests/unit/test_dense_models.py::test_every_model_is_pinned_to_checked_files`, `tests/unit/test_dense_models.py::test_wrong_downloads_are_refused_and_never_kept`, `tests/unit/test_dense_models.py::test_read_verified_checks_size_and_digest`, `tests/unit/test_dense_models.py::test_only_https_is_opened_or_followed`, `tests/unit/test_dense_embed.py::test_load_builds_from_checked_bytes_on_the_cpu`, `tests/unit/test_cli_dense.py::test_search_reports_index_and_model_errors`, `tests/unit/test_dense_index.py::test_damaged_indexes_are_refused`, `tests/unit/test_dense_index.py::test_verify_catches_changed_files`, `tests/unit/test_dense_index.py::test_vectors_from_another_model_or_setting_are_not_reused`, `tests/unit/test_dense_update.py::test_a_damaged_live_index_stops_the_update`, `tests/unit/test_dense_store.py::test_a_damaged_pointer_is_refused`
 
 ## Keeping this current
 

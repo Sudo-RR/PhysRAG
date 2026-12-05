@@ -6,6 +6,7 @@ Imported only when a ``dense`` command runs, so the rest of the CLI works withou
 
 from __future__ import annotations
 
+import datetime
 import json
 import math
 import time
@@ -19,6 +20,10 @@ from physrag.dense import embed
 from physrag.dense.embed import Embedder
 from physrag.dense.index import DenseIndex, DenseIndexError, build, measurements
 from physrag.dense.models import MODELS, EmbeddingModel, ModelError, ModelFile, fetch, open_https
+from physrag.dense.store import IndexStore, StoreError, live_index
+from physrag.dense.update import update
+from physrag.lookup.engine import Lookup, LookupFailed
+from physrag.lookup.order import LookupOrder
 from physrag.registry.models import Source
 from physrag.resolve.git import GitError, RemoteCache
 
@@ -133,6 +138,108 @@ def build_index(
     return 0
 
 
+def _fits(order: LookupOrder, sources: Sequence[Source]) -> Callable[[DenseIndex], None]:
+    """A check that every row of a new index falls in a library of the lookup order."""
+
+    def check(index: DenseIndex) -> None:
+        try:
+            Lookup(index, order, sources)
+        except LookupFailed as error:
+            raise DenseIndexError(f"the new index does not fit the lookup order: {error}") from None
+
+    return check
+
+
+def _now() -> datetime.datetime:
+    return datetime.datetime.now(datetime.UTC)
+
+
+def update_store(
+    model_id: str,
+    sources: Sequence[Source],
+    store_dir: Path,
+    *,
+    order: LookupOrder,
+    registered: Sequence[Source],
+    pins: Mapping[str, str],
+    keep: int,
+    max_tokens: int,
+    batch_size: int,
+    threads: int | None,
+    cache_dir: Path,
+    report: Path | None,
+    out: TextIO,
+    now: Callable[[], datetime.datetime] = _now,
+    protocols: tuple[str, ...] = ("https",),
+    url_map: Mapping[str, str] | None = None,
+) -> int:
+    """Bring the store's live index up to date with the sources (ADR 0005, decision 4).
+    A new index goes live only if every row fits the lookup order of the ``registered``
+    sources. ``now``, ``protocols`` and ``url_map`` are for tests."""
+    model = MODELS[model_id]
+    try:
+        embedder = load_embedder(model, cache_dir / MODELS_CACHE, max_tokens, batch_size, threads)
+    except ModelError as error:
+        out.write(f"error: {error}\n")
+        return 1
+    cache = RemoteCache(
+        cache_dir / SNAPSHOT_CACHE, protocols=protocols, url_map=dict(url_map or {}), partial=False
+    )
+    out.write(
+        f"Updating {store_dir.as_posix()} with {model.id}: "
+        f"{', '.join(source.id for source in sources)}.\n"
+    )
+    try:
+        result = update(
+            IndexStore(store_dir),
+            embedder,
+            sources,
+            cache,
+            pins=pins,
+            keep=keep,
+            check=_fits(order, registered),
+            now=now,
+            progress=_progress(out),
+        )
+    except (GitError, DenseIndexError, ModelError, StoreError) as error:
+        out.write(f"error: {error}\n")
+        return 1
+    for source_id, commit in result.commits.items():
+        before = result.before.get(source_id)
+        if before == commit:
+            out.write(f"  {source_id}: at {commit[:12]}\n")
+        elif before is None:
+            out.write(f"  {source_id}: new, at {commit[:12]}\n")
+        else:
+            out.write(f"  {source_id}: {before[:12]} -> {commit[:12]}\n")
+    if result.status == "current":
+        out.write(f"Up to date: {result.index.name} is live, with {result.count} rows.\n")
+    else:
+        out.write(
+            f"Updated: {result.index.name} is live, with {result.count} rows: "
+            f"{result.embedded} embedded, {result.reused} reused from the last index, in "
+            f"{result.seconds:.1f} s.\n"
+        )
+    for name in result.pruned:
+        out.write(f"Removed {name}.\n")
+    if report is not None:
+        report.parent.mkdir(parents=True, exist_ok=True)
+        with report.open("w", encoding="utf-8", newline="\n") as handle:
+            handle.write(json.dumps(result.to_json(), indent=2, sort_keys=True) + "\n")
+    return 0
+
+
+def roll_back(store_dir: Path, *, out: TextIO) -> int:
+    """Make the store's previous index live again."""
+    try:
+        pointer = IndexStore(store_dir).roll_back()
+    except StoreError as error:
+        out.write(f"error: {error}\n")
+        return 1
+    out.write(f"Switched back: {pointer.current} is live; {pointer.previous} is the previous.\n")
+    return 0
+
+
 def _percentile(values: Sequence[float], share: float) -> float:
     """Nearest-rank percentile."""
     ordered = sorted(values)
@@ -169,7 +276,7 @@ def _open_index(
     index_dir: Path, *, verify: bool, threads: int | None, cache_dir: Path
 ) -> tuple[DenseIndex, Embedder, float, float]:
     started = time.perf_counter()
-    index = DenseIndex(index_dir, verify=verify)
+    index = DenseIndex(live_index(index_dir), verify=verify)
     opened = time.perf_counter() - started
     model = index_model(index)
     started = time.perf_counter()
@@ -210,7 +317,7 @@ def search_text(
         if unknown:
             raise DenseIndexError(f"--source {', '.join(unknown)}: not in this index")
         hits = index.search(embedder.embed([text], query=True), k, sources=[sources])[0]
-    except (DenseIndexError, ModelError) as error:
+    except (DenseIndexError, ModelError, StoreError) as error:
         out.write(f"error: {error}\n")
         return 1
     for rank, hit in enumerate(hits, start=1):
@@ -260,7 +367,7 @@ def run_queries(
                     ],
                 }
             )
-    except (DenseIndexError, ModelError) as error:
+    except (DenseIndexError, ModelError, StoreError) as error:
         out.write(f"error: {error}\n")
         return 1
     manifest = index.manifest
