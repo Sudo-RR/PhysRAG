@@ -24,13 +24,14 @@ from physrag.benchmark.tasks import (
     buildable_commits,
     generate_tasks,
 )
-from physrag.dense.models import DEFAULT_BATCH, DEFAULT_MAX_TOKENS, MODELS
+from physrag.dense.models import DEFAULT_BATCH, DEFAULT_MAX_TOKENS, LOOKUP_MODEL, MODELS
 from physrag.lookup.order import MAX_PER_LIBRARY, OrderInvalid, load_order
 from physrag.operations.doctor import DoctorReport, run_checks
 from physrag.policy import POLICIES
 from physrag.policy.base import TagPolicy
 from physrag.registry.checks import Problem
 from physrag.registry.loader import RegistryInvalid, load_registry
+from physrag.registry.models import Registry, Source
 from physrag.resolve.git import GitError, RemoteCache
 from physrag.resolve.ledger import LedgerCorrupt, TagLedger
 from physrag.resolve.resolver import ResolutionReport, ResolvedSource, Resolver, Status
@@ -173,7 +174,10 @@ def _add_lookup(commands: argparse._SubParsersAction[argparse.ArgumentParser]) -
     )
     lookup.add_argument("text", help="a declaration's full name, or words describing it")
     lookup.add_argument(
-        "--index", type=Path, required=True, help="index directory, from physrag dense index"
+        "--index",
+        type=Path,
+        required=True,
+        help="index directory from physrag dense index, or a store from physrag dense update",
     )
     lookup.add_argument(
         "--maths",
@@ -231,34 +235,69 @@ def _add_dense(commands: argparse._SubParsersAction[argparse.ArgumentParser]) ->
     )
     index.add_argument("--model", required=True, choices=models)
     index.add_argument("--out", type=Path, required=True, help="index directory to create")
-    index.add_argument(
-        "--source",
-        action="append",
-        metavar="ID",
-        help="index only this source (repeatable; default: every enabled source)",
+    update = dense_commands.add_parser(
+        "update",
+        help="keep a store's live index current: rebuild it if a source's tracked ref moved, "
+        "embedding only new texts, and switch to it in one step",
     )
-    index.add_argument(
-        "--at",
-        action="append",
-        default=[],
-        metavar="ID=COMMIT",
-        help="read this source at this full commit SHA instead of its tracked ref (repeatable)",
+    update.add_argument(
+        "--store", type=Path, required=True, help="store directory (created if missing)"
     )
-    index.add_argument(
-        "--config", type=Path, default=DEFAULT_REGISTRY, help="registry file (default: %(default)s)"
+    update.add_argument(
+        "--model",
+        default=LOOKUP_MODEL,
+        choices=models,
+        help="model (default: %(default)s, the lookup's)",
     )
-    index.add_argument(
-        "--max-tokens",
+    update.add_argument(
+        "--order",
+        type=Path,
+        default=DEFAULT_ORDER,
+        help="lookup order a new index must fit (default: %(default)s)",
+    )
+    update.add_argument(
+        "--keep",
         type=_positive,
-        default=DEFAULT_MAX_TOKENS,
-        help="tokens kept per declaration (default: %(default)s)",
+        default=2,
+        help="indexes kept: 1 keeps only the live one, 2 also the previous (default: %(default)s)",
     )
-    index.add_argument(
-        "--batch-size",
-        type=_positive,
-        default=DEFAULT_BATCH,
-        help="declarations per model call (default: %(default)s)",
+    update.add_argument("--report", type=Path, help="also write the outcome as JSON here")
+    for command in (index, update):
+        command.add_argument(
+            "--source",
+            action="append",
+            metavar="ID",
+            help="index only this source (repeatable; default: every enabled source)",
+        )
+        command.add_argument(
+            "--at",
+            action="append",
+            default=[],
+            metavar="ID=COMMIT",
+            help="read this source at this full commit SHA instead of its tracked ref (repeatable)",
+        )
+        command.add_argument(
+            "--config",
+            type=Path,
+            default=DEFAULT_REGISTRY,
+            help="registry file (default: %(default)s)",
+        )
+        command.add_argument(
+            "--max-tokens",
+            type=_positive,
+            default=DEFAULT_MAX_TOKENS,
+            help="tokens kept per declaration (default: %(default)s)",
+        )
+        command.add_argument(
+            "--batch-size",
+            type=_positive,
+            default=DEFAULT_BATCH,
+            help="declarations per model call (default: %(default)s)",
+        )
+    rollback = dense_commands.add_parser(
+        "rollback", help="make a store's previous index live again"
     )
+    rollback.add_argument("--store", type=Path, required=True, help="store directory")
     index.add_argument(
         "--sample",
         type=_positive,
@@ -267,7 +306,9 @@ def _add_dense(commands: argparse._SubParsersAction[argparse.ArgumentParser]) ->
         "a model without embedding everything (default: all)",
     )
     search = dense_commands.add_parser("search", help="search an index for a text or a query set")
-    search.add_argument("--index", type=Path, required=True, help="index directory")
+    search.add_argument(
+        "--index", type=Path, required=True, help="index directory, or a store for its live index"
+    )
     wanted = search.add_mutually_exclusive_group(required=True)
     wanted.add_argument("--text", help="search for this text and print the hits")
     wanted.add_argument("--queries", type=Path, help="run this query set (YAML); needs --out")
@@ -281,11 +322,11 @@ def _add_dense(commands: argparse._SubParsersAction[argparse.ArgumentParser]) ->
     search.add_argument(
         "--verify", action="store_true", help="check the index files' digests before searching"
     )
-    for command in (index, search):
+    for command in (index, update, search):
         command.add_argument(
             "--threads", type=_positive, help="CPU threads for the model (default: all)"
         )
-    for command in (fetch, index, search):
+    for command in (fetch, index, update, search):
         command.add_argument(
             "--cache-dir",
             type=Path,
@@ -658,6 +699,27 @@ def benchmark_baseline_a(
     return 0
 
 
+def _index_inputs(
+    args: argparse.Namespace, out: TextIO
+) -> tuple[Registry, list[Source], dict[str, str]] | int:
+    """The registry, the enabled sources chosen with ``--source``, and the ``--at`` pins,
+    or an exit code after reporting what is wrong."""
+    try:
+        registry = load_registry(args.config)
+    except RegistryInvalid as invalid:
+        return _report_problems(args.config.as_posix(), invalid.problems, out)
+    pins = _pins(args.at, out)
+    if pins is None:
+        return 2
+    enabled = [source for source in registry.sources if source.enabled]
+    unknown = sorted(set(args.source or ()) - {source.id for source in enabled})
+    if unknown:
+        out.write(f"--source {', '.join(unknown)}: no enabled source has that ID\n")
+        return 2
+    chosen = [source for source in enabled if not args.source or source.id in args.source]
+    return registry, chosen, pins
+
+
 def dense_command(
     args: argparse.Namespace,
     out: TextIO,
@@ -676,30 +738,46 @@ def dense_command(
         return 2
     if args.dense_command == "fetch":
         return dense.fetch_models(args.model, cache_dir=args.cache_dir, out=out)
-    if args.dense_command == "index":
+    if args.dense_command == "rollback":
+        return dense.roll_back(args.store, out=out)
+    if args.dense_command in {"index", "update"}:
+        inputs = _index_inputs(args, out)
+        if isinstance(inputs, int):
+            return inputs
+        registry, chosen, pins = inputs
+        if args.dense_command == "index":
+            return dense.build_index(
+                args.model,
+                chosen,
+                args.out,
+                pins=pins,
+                max_tokens=args.max_tokens,
+                batch_size=args.batch_size,
+                threads=args.threads,
+                cache_dir=args.cache_dir,
+                out=out,
+                sample=args.sample,
+                protocols=protocols,
+                url_map=url_map,
+            )
         try:
-            registry = load_registry(args.config)
-        except RegistryInvalid as invalid:
-            return _report_problems(args.config.as_posix(), invalid.problems, out)
-        pins = _pins(args.at, out)
-        if pins is None:
-            return 2
-        enabled = [source for source in registry.sources if source.enabled]
-        unknown = sorted(set(args.source or ()) - {source.id for source in enabled})
-        if unknown:
-            out.write(f"--source {', '.join(unknown)}: no enabled source has that ID\n")
-            return 2
-        return dense.build_index(
+            order = load_order(args.order, registry)
+        except OrderInvalid as invalid:
+            return _report_problems(args.order.as_posix(), invalid.problems, out)
+        return dense.update_store(
             args.model,
-            [source for source in enabled if not args.source or source.id in args.source],
-            args.out,
+            chosen,
+            args.store,
+            order=order,
+            registered=registry.sources,
             pins=pins,
+            keep=args.keep,
             max_tokens=args.max_tokens,
             batch_size=args.batch_size,
             threads=args.threads,
             cache_dir=args.cache_dir,
+            report=args.report,
             out=out,
-            sample=args.sample,
             protocols=protocols,
             url_map=url_map,
         )

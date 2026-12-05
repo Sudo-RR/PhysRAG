@@ -16,6 +16,7 @@ from physrag.dense.commands import index_model, query_embedder
 from physrag.dense.embed import Vectors
 from physrag.dense.index import DenseIndex, DenseIndexError
 from physrag.dense.models import ModelError
+from physrag.dense.store import StoreError, live_index
 from physrag.lookup.engine import Answer, Lookup, LookupFailed, answer_json
 from physrag.lookup.order import LookupOrder
 from physrag.registry.models import Source
@@ -65,7 +66,7 @@ def run_lookup(
     """Look the text up in the index and print the answer. The model is loaded only for a
     search in words."""
     try:
-        index = DenseIndex(index_dir, verify=verify)
+        index = DenseIndex(live_index(index_dir), verify=verify)
         model = index_model(index)
         lookup = Lookup(index, order, sources)
 
@@ -74,7 +75,7 @@ def run_lookup(
             return embedder.embed([query], query=True)
 
         answer = lookup.find(text, mathematics=mathematics, per_library=per_library, embed=embed)
-    except (DenseIndexError, ModelError, LookupFailed) as error:
+    except (DenseIndexError, ModelError, LookupFailed, StoreError) as error:
         out.write(f"error: {error}\n")
         return 1
     if as_json:

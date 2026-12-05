@@ -22,6 +22,9 @@ from typing import IO, Final, Literal
 from urllib.request import Request
 
 HUB: Final = "https://huggingface.co"
+LOOKUP_MODEL: Final = "bge-small-en-v1.5"
+"""The model the lookup's index is kept current with: the maintainer's choice on
+5 December 2026, on cost (ADR 0005, decision 2)."""
 DEFAULT_MAX_TOKENS: Final = 512
 DEFAULT_BATCH: Final = 1
 """Texts per model call. On a laptop CPU, one at a time embedded Physlib 19% faster than

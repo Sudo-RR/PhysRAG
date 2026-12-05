@@ -1,16 +1,21 @@
 """An exact-scan dense index: every declaration's vector, compared with every query.
 
-An index is a directory of three files:
+An index is a directory of four files:
 
 - ``vectors.npy``: one float32 unit vector per declaration, in NumPy's format;
+- ``text-digests.npy``: the SHA-256 of each declaration's text, 32 bytes per row;
 - ``records.json``: each row's source, path, line, kind and name;
 - ``manifest.json``: the model's fingerprint, the representation, each source's commit
-  and its rows, the SHA-256 of the other two files, and measurements.
+  and its rows, the SHA-256 of the other three files, and measurements.
 
 Rows are grouped by source, so a query limited to some sources scans only their rows.
 Search is a matrix product over blocks of rows read from a memory map: exact, with no
 approximation to tune, so it is the reference a faster index is measured against. Ties
 go to the lower row, so results are deterministic for a given machine and libraries.
+
+A build given an earlier index built with the same model, representation and token limit
+copies the vector of every text that index already holds, found by its digest, and embeds
+only the rest (ADR 0005, decision 4).
 """
 
 from __future__ import annotations
@@ -38,15 +43,18 @@ from physrag.documents import DocumentInvalid, parse_json, read_text
 from physrag.registry.models import Source
 from physrag.resolve.git import RemoteCache
 
-SCHEMA_VERSION: Final = 1
+SCHEMA_VERSION: Final = 2
 MAX_FILE_BYTES: Final = 4 * 1024 * 1024
 MAX_SOURCE_BYTES: Final = 1024 * 1024 * 1024
 MAX_K: Final = 1000
 BLOCK_ROWS: Final = 65_536
+EMBED_CHUNK: Final = 4096
 SAMPLE_SEED: Final = "physrag-dense-sample-1"
 VECTORS: Final = "vectors.npy"
+DIGESTS: Final = "text-digests.npy"
 RECORDS: Final = "records.json"
 MANIFEST: Final = "manifest.json"
+DIGEST_BYTES: Final = 32
 _HASH_CHUNK: Final = 8 * 1024 * 1024
 _MAX_MANIFEST_BYTES: Final = 16 * 1024 * 1024
 _MAX_RECORDS_BYTES: Final = 512 * 1024 * 1024
@@ -135,28 +143,69 @@ def _read_corpus(
     }
 
 
+def text_digests(texts: Sequence[str]) -> NDArray[np.uint8]:
+    """The SHA-256 of each text's UTF-8 bytes, one row of 32 bytes per text."""
+    joined = b"".join(hashlib.sha256(text.encode()).digest() for text in texts)
+    return np.frombuffer(joined, dtype=np.uint8).reshape(len(texts), DIGEST_BYTES)
+
+
+def reusable(previous: DenseIndex, embedder: Embedder) -> bool:
+    """Whether the earlier index's vectors are what ``embedder`` would make of the same
+    texts: same model, representation and token limit."""
+    manifest = previous.manifest
+    return bool(
+        manifest["model"] == embedder.model.fingerprint()
+        and manifest["representation"] == REPRESENTATION
+        and manifest["parameters"]["max_tokens"] == embedder.max_tokens
+    )
+
+
+def _reuse_map(digests: NDArray[np.uint8], previous: DenseIndex | None) -> dict[int, int]:
+    """For each row whose text the earlier index holds, the earlier index's row."""
+    if previous is None:
+        return {}
+    known: dict[bytes, int] = {}
+    for row, digest_row in enumerate(previous.digests):
+        known.setdefault(digest_row.tobytes(), row)
+    found = ((row, known.get(digest_row.tobytes())) for row, digest_row in enumerate(digests))
+    return {row: old for row, old in found if old is not None}
+
+
 def _write_vectors(
     embedder: Embedder,
     texts: Sequence[str],
     path: Path,
     progress: Callable[[int, int], None] | None,
+    reuse: Mapping[int, int],
+    previous: NDArray[np.float32],
 ) -> float:
-    """Embed the texts into a NumPy file through a memory map, and return the seconds it
-    took. On failure the map is released before the error leaves, because Windows cannot
-    delete a file that is still mapped."""
+    """Write one vector per text into a NumPy file through a memory map: copied from
+    ``previous`` for the rows in ``reuse``, embedded for the rest. Return the seconds it
+    took. Texts are embedded in chunks of whole batches. On failure the map is released
+    before the error leaves, because Windows cannot delete a file that is still mapped."""
     shape = (len(texts), embedder.model.dimensions)
     mapped = np.lib.format.open_memmap(path, mode="w+", dtype=np.float32, shape=shape)
+    missing = [row for row in range(len(texts)) if row not in reuse]
     done = 0
 
     def advance(count: int) -> None:
         nonlocal done
         done += count
         if progress:
-            progress(done, len(texts))
+            progress(done, len(missing))
 
     started = time.perf_counter()
     try:
-        embedder.embed(texts, out=mapped, progress=advance)
+        if reuse:
+            new_rows = np.fromiter(reuse.keys(), dtype=np.intp, count=len(reuse))
+            old_rows = np.fromiter(reuse.values(), dtype=np.intp, count=len(reuse))
+            for start in range(0, len(new_rows), BLOCK_ROWS):
+                end = start + BLOCK_ROWS
+                mapped[new_rows[start:end]] = previous[old_rows[start:end]]
+        step = embedder.batch_size * max(1, EMBED_CHUNK // embedder.batch_size)
+        for start in range(0, len(missing), step):
+            rows = missing[start : start + step]
+            mapped[rows] = embedder.embed([texts[row] for row in rows], progress=advance)
         mapped.flush()
     except BaseException as error:
         del mapped
@@ -176,12 +225,14 @@ def build(
     max_file_bytes: int = MAX_FILE_BYTES,
     max_source_bytes: int = MAX_SOURCE_BYTES,
     progress: Callable[[int, int], None] | None = None,
+    previous: DenseIndex | None = None,
 ) -> dict[str, Any]:
     """Embed every declaration under the sources' roots and write the index to
     ``out_dir``, which must not exist. It is written beside it first and moved into place
     when complete. ``sample`` keeps a seeded random sample of at most that many
     declarations from each source, in their order, to measure a model without embedding
-    everything. ``progress`` is told how many declarations are done, of how many."""
+    everything. ``progress`` is told how many declarations are embedded, of how many need
+    it. If ``previous`` is :func:`reusable`, each text it holds is copied, not embedded."""
     if out_dir.exists():
         raise DenseIndexError(f"{out_dir.as_posix()} already exists")
     if sample is not None and sample < 1:
@@ -217,7 +268,14 @@ def build(
         (partial / RECORDS).write_bytes(records_bytes)
         texts = [row.text() for row in rows]
         del rows
-        embed_seconds = _write_vectors(embedder, texts, partial / VECTORS, progress)
+        digests = text_digests(texts)
+        np.save(partial / DIGESTS, digests, allow_pickle=False)
+        donor = previous if previous is not None and reusable(previous, embedder) else None
+        reuse = _reuse_map(digests, donor)
+        dimensions = embedder.model.dimensions
+        earlier = donor.vectors if donor is not None else np.empty((0, dimensions), np.float32)
+        embed_seconds = _write_vectors(embedder, texts, partial / VECTORS, progress, reuse, earlier)
+        embedded = len(texts) - len(reuse)
         core: dict[str, Any] = {
             "schema_version": SCHEMA_VERSION,
             "kind": "dense-index",
@@ -230,7 +288,11 @@ def build(
             },
             "corpus": corpora,
             "count": len(texts),
-            "files": {VECTORS: _sha256(partial / VECTORS), RECORDS: digest(records_bytes)},
+            "files": {
+                VECTORS: _sha256(partial / VECTORS),
+                DIGESTS: _sha256(partial / DIGESTS),
+                RECORDS: digest(records_bytes),
+            },
         }
         manifest = {
             **core,
@@ -238,10 +300,14 @@ def build(
             "measurements": measurements(
                 read_seconds=round(read_seconds, 3),
                 embed_seconds=round(embed_seconds, 3),
-                per_second=round(len(texts) / embed_seconds, 1) if texts else None,
+                embedded=embedded,
+                reused=len(reuse),
+                reused_from=None if donor is None else donor.manifest["digest"],
+                per_second=round(embedded / embed_seconds, 1) if embedded else None,
                 batch_size=embedder.batch_size,
                 bytes={
                     VECTORS: (partial / VECTORS).stat().st_size,
+                    DIGESTS: (partial / DIGESTS).stat().st_size,
                     RECORDS: len(records_bytes),
                 },
             ),
@@ -275,19 +341,24 @@ class DenseIndex:
 
     def __init__(self, path: Path, *, verify: bool = False) -> None:
         """Open the index at ``path``. Its shape, row count and source rows are always
-        checked against the manifest; with ``verify``, so are the digests of both files."""
+        checked against the manifest; with ``verify``, so are the digests of its files."""
         shown = path.as_posix()
         try:
             manifest = parse_json(read_text(path / MANIFEST, _MAX_MANIFEST_BYTES), "manifest")
-            records_text = read_text(path / RECORDS, _MAX_RECORDS_BYTES, "records")
-            rows = parse_json(records_text, "records")
-            vectors = np.load(path / VECTORS, mmap_mode="r", allow_pickle=False)
-            if not isinstance(manifest, dict) or not isinstance(rows, dict):
-                raise TypeError("expected JSON objects")
+            if not isinstance(manifest, dict):
+                raise TypeError("expected a JSON object")
             if manifest.get("schema_version") != SCHEMA_VERSION or manifest.get("kind") != (
                 "dense-index"
             ):
-                raise ValueError(f"not a version {SCHEMA_VERSION} dense index")
+                raise ValueError(
+                    f"not a version {SCHEMA_VERSION} dense index; build it again with this version"
+                )
+            records_text = read_text(path / RECORDS, _MAX_RECORDS_BYTES, "records")
+            rows = parse_json(records_text, "records")
+            vectors = np.load(path / VECTORS, mmap_mode="r", allow_pickle=False)
+            digests = np.load(path / DIGESTS, mmap_mode="r", allow_pickle=False)
+            if not isinstance(rows, dict):
+                raise TypeError("expected JSON objects")
             count = int(manifest["count"])
             dimensions = int(manifest["model"]["dimensions"])
             table = rows["rows"]
@@ -296,24 +367,28 @@ class DenseIndex:
                     f"vectors are {vectors.dtype} {vectors.shape}; the manifest says "
                     f"float32 {(count, dimensions)}"
                 )
+            if digests.dtype != np.uint8 or digests.shape != (count, DIGEST_BYTES):
+                raise ValueError(f"text digests are {digests.dtype} {digests.shape}")
             if not isinstance(table, list) or len(table) != count:
                 raise ValueError(f"the records do not hold {count} rows")
             ranges = _source_ranges(manifest, count)
+            expected = {name: str(manifest["files"][name]) for name in (RECORDS, VECTORS, DIGESTS)}
         except DocumentInvalid as invalid:
             problems = "; ".join(problem.message for problem in invalid.problems)
             raise DenseIndexError(f"{shown} is not a readable index: {problems}") from invalid
         except (OSError, ValueError, KeyError, TypeError) as error:
             raise DenseIndexError(f"{shown} is not a readable index: {error}") from error
-        if verify:
-            expected = manifest["files"]
-            if digest(records_text.encode()) != expected[RECORDS] or (
-                _sha256(path / VECTORS) != expected[VECTORS]
-            ):
-                raise DenseIndexError(f"{shown}: files do not match the manifest's digests")
+        if verify and (
+            digest(records_text.encode()) != expected[RECORDS]
+            or _sha256(path / VECTORS) != expected[VECTORS]
+            or _sha256(path / DIGESTS) != expected[DIGESTS]
+        ):
+            raise DenseIndexError(f"{shown}: files do not match the manifest's digests")
         self.path = path
         self.manifest: dict[str, Any] = manifest
         self.rows: list[list[Any]] = table
         self.vectors: NDArray[np.float32] = vectors
+        self.digests: NDArray[np.uint8] = digests
         self.ranges = ranges
 
     def search(

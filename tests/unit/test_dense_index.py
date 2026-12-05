@@ -12,7 +12,15 @@ import pytest
 
 from physrag.dense import index as dense_index
 from physrag.dense.embed import Embedder
-from physrag.dense.index import DenseIndex, DenseIndexError, Hit, build
+from physrag.dense.index import (
+    DenseIndex,
+    DenseIndexError,
+    Hit,
+    build,
+    reusable,
+    text_digests,
+)
+from physrag.dense.records import Record, records
 from support.dense import DIMENSIONS, DenseSources, tiny_embedder
 
 
@@ -38,6 +46,7 @@ def test_the_manifest_records_model_sources_and_files(
     assert sorted(item.name for item in path.iterdir()) == [
         "manifest.json",
         "records.json",
+        "text-digests.npy",
         "vectors.npy",
     ]
     assert json.loads((path / "manifest.json").read_text(encoding="utf-8")) == manifest
@@ -56,13 +65,18 @@ def test_the_manifest_records_model_sources_and_files(
     assert example["skipped"] == [{"path": "Example/Latin1.lean", "reason": "not valid UTF-8"}]
     assert (second["rows"], second["files"], second["skipped"]) == ([5, 5], 1, [])
     assert second["declarations"] == 0
-    for name in ("vectors.npy", "records.json"):
+    for name in ("vectors.npy", "text-digests.npy", "records.json"):
         expected = "sha256:" + hashlib.sha256((path / name).read_bytes()).hexdigest()
         assert manifest["files"][name] == expected
     assert manifest["digest"].startswith("sha256:")
     taken = manifest["measurements"]
     assert taken["bytes"]["vectors.npy"] == (path / "vectors.npy").stat().st_size
     assert {"read_seconds", "embed_seconds", "per_second", "batch_size", "cpus"} <= set(taken)
+    assert (taken["embedded"], taken["reused"], taken["reused_from"]) == (5, 0, None)
+    index = DenseIndex(path, verify=True)
+    texts = [record.text() for record in example_records(corpus)]
+    assert np.array_equal(index.digests, text_digests(texts))
+    assert index.digests[0].tobytes() == hashlib.sha256(texts[0].encode()).digest()
 
 
 def test_search_ranks_by_similarity(built: tuple[Path, dict[str, Any]]) -> None:
@@ -224,11 +238,25 @@ def rewrite(path: Path, change: Callable[[dict[str, Any]], object]) -> None:
     [
         (lambda p: (p / "manifest.json").unlink(), "cannot be read"),
         (lambda p: (p / "vectors.npy").unlink(), "is not a readable index"),
-        (lambda p: (p / "manifest.json").write_text("[]"), "expected JSON objects"),
+        (lambda p: (p / "text-digests.npy").unlink(), "is not a readable index"),
+        (
+            lambda p: np.save(p / "text-digests.npy", np.zeros((5, 31), np.uint8)),
+            "text digests are uint8",
+        ),
+        (
+            lambda p: np.save(p / "text-digests.npy", np.zeros((5, 32), np.int8)),
+            "text digests are int8",
+        ),
+        (
+            lambda p: rewrite(p / "manifest.json", lambda d: d["files"].pop("text-digests.npy")),
+            "'text-digests.npy'",
+        ),
+        (lambda p: (p / "manifest.json").write_text("[]"), "expected a JSON object"),
+        (lambda p: (p / "records.json").write_text("[]"), "expected JSON objects"),
         (lambda p: (p / "manifest.json").write_text('{"a": 1, "a": 2}'), "duplicate key"),
         (
             lambda p: rewrite(p / "manifest.json", lambda d: d.update(kind="other")),
-            "not a version 1 dense index",
+            "not a version 2 dense index",
         ),
         (
             lambda p: rewrite(p / "manifest.json", lambda d: d.update(count=4)),
@@ -281,11 +309,131 @@ def test_damaged_indexes_are_refused(
         DenseIndex(path)
 
 
-def test_verify_catches_changed_files(built: tuple[Path, dict[str, Any]], tmp_path: Path) -> None:
+@pytest.mark.parametrize("name", ["vectors.npy", "text-digests.npy"])
+def test_verify_catches_changed_files(
+    built: tuple[Path, dict[str, Any]], tmp_path: Path, name: str
+) -> None:
     path = edited(built, tmp_path)
-    vectors = np.load(path / "vectors.npy")
-    vectors[0, 0] += 0.5
-    np.save(path / "vectors.npy", vectors)
+    array = np.load(path / name)
+    array[0, 0] += 1
+    np.save(path / name, array)
     DenseIndex(path)
     with pytest.raises(DenseIndexError, match="files do not match the manifest's digests"):
         DenseIndex(path, verify=True)
+
+
+# --- reuse -------------------------------------------------------------------------------
+
+
+def example_records(corpus: DenseSources) -> list[Record]:
+    text = (corpus.example.path / "Example" / "Mechanics.lean").read_text(encoding="utf-8")
+    twins = (corpus.example.path / "Example" / "Twins.lean").read_text(encoding="utf-8")
+    source = corpus.sources[0]
+    return [
+        *records(source, "Example/Mechanics.lean", text),
+        *records(source, "Example/Twins.lean", twins),
+    ]
+
+
+def test_a_build_copies_the_vectors_an_earlier_index_holds(
+    corpus: DenseSources,
+    built: tuple[Path, dict[str, Any]],
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    earlier = DenseIndex(built[0], verify=True)
+    counted: list[tuple[int, int]] = []
+
+    def refuse(*_: object, **__: object) -> None:
+        raise AssertionError("nothing should be embedded")
+
+    monkeypatch.setattr(Embedder, "embed", refuse)
+    manifest = build(
+        tiny_embedder(),
+        corpus.sources,
+        corpus.cache(),
+        tmp_path / "again",
+        previous=earlier,
+        progress=lambda done, total: counted.append((done, total)),
+    )
+    taken = manifest["measurements"]
+    assert (taken["embedded"], taken["reused"]) == (0, 5)
+    assert taken["reused_from"] == built[1]["digest"]
+    assert taken["per_second"] is None
+    assert counted == []
+    # Copied vectors make the same files as embedding them again.
+    assert manifest["files"] == built[1]["files"]
+    assert manifest["digest"] == built[1]["digest"]
+
+
+def test_only_texts_the_earlier_index_lacks_are_embedded(
+    corpus: DenseSources,
+    built: tuple[Path, dict[str, Any]],
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    earlier = DenseIndex(built[0])
+    # Keep the rows of three texts only; the other two must be embedded.
+    kept = edited(built, tmp_path)
+    digests = np.array(earlier.digests)
+    digests[[1, 3]] = 0
+    np.save(kept / "text-digests.npy", digests)
+    partial = DenseIndex(kept)
+    embedded: list[str] = []
+    original = Embedder.embed
+
+    def spy(self: Embedder, texts: Any, **options: Any) -> Any:
+        embedded.extend(texts)
+        return original(self, texts, **options)
+
+    monkeypatch.setattr(Embedder, "embed", spy)
+    monkeypatch.setattr(dense_index, "EMBED_CHUNK", 1)
+    progress: list[tuple[int, int]] = []
+    manifest = build(
+        tiny_embedder(batch_size=1),
+        corpus.sources,
+        corpus.cache(),
+        tmp_path / "again",
+        previous=partial,
+        progress=lambda done, total: progress.append((done, total)),
+    )
+    texts = [record.text() for record in example_records(corpus)]
+    assert sorted(embedded) == sorted([texts[1], texts[3]])
+    assert progress == [(1, 2), (2, 2)]
+    assert (manifest["measurements"]["embedded"], manifest["measurements"]["reused"]) == (2, 3)
+    assert manifest["files"] == built[1]["files"]
+
+
+@pytest.mark.parametrize(
+    "change",
+    [
+        lambda d: d["parameters"].update(max_tokens=32),
+        lambda d: d["model"].update(revision="1" * 40),
+        lambda d: d["representation"].update(version=2),
+    ],
+)
+def test_vectors_from_another_model_or_setting_are_not_reused(
+    corpus: DenseSources,
+    built: tuple[Path, dict[str, Any]],
+    tmp_path: Path,
+    change: Callable[[dict[str, Any]], object],
+) -> None:
+    other = edited(built, tmp_path)
+    rewrite(other / "manifest.json", change)
+    earlier = DenseIndex(other)
+    assert not reusable(earlier, tiny_embedder())
+    manifest = build(
+        tiny_embedder(), corpus.sources, corpus.cache(), tmp_path / "again", previous=earlier
+    )
+    taken = manifest["measurements"]
+    assert (taken["embedded"], taken["reused"], taken["reused_from"]) == (5, 0, None)
+    assert manifest["files"] == built[1]["files"]
+
+
+def test_text_digests_are_sha256_of_utf8() -> None:
+    found = text_digests(["a", "é", ""])
+    assert found.dtype == np.uint8
+    assert found.shape == (3, 32)
+    for row, text in zip(found, ["a", "é", ""], strict=True):
+        assert row.tobytes() == hashlib.sha256(text.encode()).digest()
+    assert text_digests([]).shape == (0, 32)

@@ -17,7 +17,7 @@
 
    Doc comments and statements are each cut to 1,500 characters, and the tokenizer keeps at most `--max-tokens` tokens (default 512).
 4. **Embed.** The model's own tokenizer and ONNX graph run on ONNX Runtime's CPU provider, shortest text first, one text per call unless `--batch-size` says otherwise (see [Measurements](#measurements)). The last hidden state is pooled (the first token's state, or the mean over real tokens, as the model specifies) and scaled to unit length.
-5. **Index.** The vectors go to `vectors.npy` (float32), the rows' source, path, line, kind and name to `records.json`, and a `manifest.json` records the model's fingerprint, the representation, each source's commit and rows, the files' SHA-256 and the measurements.
+5. **Index.** The vectors go to `vectors.npy` (float32), the SHA-256 of each row's text to `text-digests.npy`, the rows' source, path, line, kind and name to `records.json`, and a `manifest.json` records the model's fingerprint, the representation, each source's commit and rows, the files' SHA-256 and the measurements. This is index format version 2. The text digests let [`physrag dense update`](lookup.md#keeping-it-current) copy the vectors of texts an earlier index already holds. An index made before them, version 1, must be built again.
 6. **Search.** The query gets the model's query prefix, is embedded the same way, and is compared with every row by a matrix product over a read-only memory map. There is no approximation: this is the exact reference a faster index will be measured against. Ties go to the lower row.
 
 ## Models

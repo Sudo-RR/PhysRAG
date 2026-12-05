@@ -60,3 +60,16 @@ def test_checkout_does_not_keep_credentials(path: Path) -> None:
 @pytest.mark.parametrize("path", WORKFLOWS, ids=lambda path: path.name)
 def test_workflows_use_no_secrets(path: Path) -> None:
     assert "secrets." not in path.read_text(encoding="utf-8")
+
+
+SCHEDULED = [path for path in WORKFLOWS if "schedule" in load(path)[True]]
+
+
+@pytest.mark.parametrize("path", SCHEDULED, ids=lambda path: path.name)
+def test_scheduled_workflows_run_only_on_their_schedule_or_by_hand(path: Path) -> None:
+    workflow = load(path)
+    # No pull request or push starts one, so no change can run before it is merged.
+    assert set(workflow[True]) <= {"schedule", "workflow_dispatch"}
+    # Runs queue: a cancelled update would throw its work away.
+    assert workflow["concurrency"]["cancel-in-progress"] is False
+    assert all(0 < job["timeout-minutes"] <= 360 for job in workflow["jobs"].values())

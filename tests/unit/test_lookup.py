@@ -17,6 +17,7 @@ from physrag.dense import commands as dense_commands
 from physrag.dense.embed import Embedder, Vectors
 from physrag.dense.index import DenseIndex, build
 from physrag.dense.models import MODELS, EmbeddingModel
+from physrag.dense.store import IndexStore
 from physrag.lookup.engine import Lookup, LookupFailed
 from physrag.lookup.order import Library, LibraryRoot, LookupOrder
 from physrag.registry.loader import parse_registry
@@ -347,6 +348,21 @@ def test_an_unreadable_index_or_unknown_model_is_an_error(
         1,
         f"error: {world.index.as_posix()} was built with a model this version lacks\n",
     )
+
+
+def test_a_store_is_read_through_its_live_index(
+    lookup: Runner, world: World, tmp_path: Path
+) -> None:
+    store = IndexStore(tmp_path / "store")
+    store.root.mkdir()
+    name = "20261205T193000000000Z"
+    shutil.copytree(world.index, store.root / name)
+    store.publish(name)
+    assert lookup.run("Mechanics.boost", index=store.root) == lookup.run("Mechanics.boost")
+    (store.root / "current.json").write_text("{", encoding="utf-8")
+    code, output = lookup.run("x", index=store.root)
+    assert code == 1
+    assert output.startswith(f"error: {(store.root / 'current.json').as_posix()} is not readable")
 
 
 def order_of(*core_roots: str) -> LookupOrder:
