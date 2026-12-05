@@ -20,6 +20,7 @@ Until an ADR is accepted, code may follow it, but nothing irreversible may depen
 | [0002](0002-upstream-build-caches.md) | Prebuilt upstream build caches | Proposed |
 | [0003](0003-serving-engines.md) | Serving engines for the snapshot bundle | Accepted |
 | [0004](0004-retrieval-models.md) | Retrieval models and the declaration graph | Proposed |
+| [0005](0005-tiered-lookup.md) | A tiered lookup, kept current | Proposed |
 
 `tests/unit/test_adrs.py` checks that this table matches the files.
 
