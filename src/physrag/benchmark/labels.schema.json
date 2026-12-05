@@ -1,0 +1,63 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:physrag:schema:benchmark-reuse-labels:1",
+  "title": "PhysRAG external reuse labels",
+  "description": "A person's judgement, for each task set aside by the benchmark rules' external_reuse section, of whether the reference source held material relevant to it before the task's parent (SPECIFICATION §10.1). Every candidate looked at is recorded, relevant or not. Explained in benchmarks/README.md. Cross-field rules (one label per task, modules exactly when relevant) are checked by physrag.benchmark.labels.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "reference", "labels"],
+  "properties": {
+    "schema_version": { "const": 1 },
+    "reference": {
+      "description": "The source whose material was looked for. Must match the rules.",
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]{0,31}$"
+    },
+    "labels": {
+      "type": "array",
+      "maxItems": 10000,
+      "items": { "$ref": "#/$defs/label" }
+    }
+  },
+  "$defs": {
+    "label": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["task", "relevant", "modules", "note", "labelled_by", "labelled_on"],
+      "properties": {
+        "task": {
+          "description": "The task ID, as the generator's labelling queue gives it.",
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_]{0,31}-[0-9a-f]{12}$"
+        },
+        "relevant": {
+          "description": "true if the reference, at the queue's reference_commit, holds material relevant to the task.",
+          "type": "boolean"
+        },
+        "modules": {
+          "description": "The reference modules that hold the material. Empty when not relevant.",
+          "type": "array",
+          "maxItems": 50,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "maxLength": 300,
+            "pattern": "^[A-Za-z_][A-Za-z0-9_']*(\\.[A-Za-z_][A-Za-z0-9_']*)*$"
+          }
+        },
+        "note": {
+          "description": "Why, in a sentence or two.",
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1000
+        },
+        "labelled_by": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "labelled_on": {
+          "description": "The date of the judgement. It must come before any result is inspected.",
+          "type": "string",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+        }
+      }
+    }
+  }
+}

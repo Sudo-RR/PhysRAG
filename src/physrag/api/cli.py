@@ -13,10 +13,12 @@ from typing import Final, TextIO
 
 from physrag import __version__
 from physrag.benchmark.baseline_a import DEFAULT_K, BaselineError, run_baseline_a
+from physrag.benchmark.labels import LabelsInvalid, load_labels
 from physrag.benchmark.queries import QuerySetInvalid, load_query_set
 from physrag.benchmark.rules import RulesInvalid, load_rules
 from physrag.benchmark.tasks import (
     BuildableCommit,
+    ExternalReuseSummary,
     TaskGenerationError,
     TaskManifest,
     buildable_commits,
@@ -35,6 +37,7 @@ REPORT_SCHEMA_VERSION: Final = 1
 DEFAULT_REGISTRY: Final = Path("config/sources.yaml")
 DEFAULT_CACHE: Final = Path(".cache/physrag")
 DEFAULT_RULES: Final = Path("benchmarks/rules/v1.yaml")
+DEFAULT_LABELS: Final = Path("benchmarks/labels/external-reuse.yaml")
 LEDGER_FILE: Final = "tag-ledger.json"
 HISTORY_CACHE: Final = "history"
 SNAPSHOT_CACHE: Final = "snapshots"
@@ -94,6 +97,12 @@ def build_parser() -> argparse.ArgumentParser:
     )
     tasks.add_argument(
         "--rules", type=Path, default=DEFAULT_RULES, help="selection rules (default: %(default)s)"
+    )
+    tasks.add_argument(
+        "--labels",
+        type=Path,
+        default=DEFAULT_LABELS,
+        help="external reuse labels, read if the rules use them (default: %(default)s)",
     )
     baseline = benchmark_commands.add_parser(
         "baseline-a", help="run baseline A, grep and read, on pinned commits"
@@ -323,6 +332,26 @@ def _write_report(document: object, path: Path) -> None:
         _write_json(document, handle)
 
 
+def _render_reuse(external: ExternalReuseSummary, out: TextIO) -> None:
+    out.write(
+        f"{external.category}: set-aside {', '.join(external.sources)} tasks labelled as "
+        f"reusing {external.reference} (head {external.reference_head[:12]})\n"
+    )
+    for status in external.splits:
+        out.write(
+            f"  {status.split}: drew {status.drawn} of {status.wanted}; "
+            f"{status.set_aside} set aside, {status.without_reference} without a reference, "
+            f"{status.labelled} labelled, {status.relevant} relevant\n"
+        )
+        if status.next:
+            out.write(
+                f"    stopped at {status.next[0].task}, which needs a label "
+                f"({len(status.next)} listed in the manifest)\n"
+            )
+    for task in external.unused_labels:
+        out.write(f"  warning: no set-aside task with a reference is {task}; its label is unused\n")
+
+
 def _render_tasks(manifest: TaskManifest, path: Path, out: TextIO) -> None:
     for source in manifest.sources:
         out.write(
@@ -331,12 +360,17 @@ def _render_tasks(manifest: TaskManifest, path: Path, out: TextIO) -> None:
         )
         eligible = ", ".join(f"{split} {count}" for split, count in source.eligible.items())
         out.write(f"  eligible   {eligible}\n")
+        if any(source.set_aside.values()):
+            set_aside = ", ".join(f"{split} {count}" for split, count in source.set_aside.items())
+            out.write(f"  set aside  {set_aside}, for external reuse labelling\n")
         excluded = ", ".join(
             f"{reason} {count}" for reason, count in source.excluded.items() if count
         )
         out.write(f"  excluded   {excluded or 'none'}\n")
         if source.buildable_parents is not None:
             out.write(f"  buildable  {len(source.buildable_parents)} commit(s) may be built\n")
+    if manifest.external_reuse is not None:
+        _render_reuse(manifest.external_reuse, out)
     status = manifest.rules_status
     use = "may be used for evaluation" if status == "frozen" else "a draft, not for evaluation"
     out.write(
@@ -353,12 +387,14 @@ def benchmark_tasks(
     at: Sequence[str],
     cache_dir: Path,
     out: TextIO,
+    labels_path: Path = DEFAULT_LABELS,
     protocols: tuple[str, ...] = ("https",),
     url_map: Mapping[str, str] | None = None,
     policies: Mapping[str, TagPolicy] | None = None,
 ) -> int:
-    """List and draw candidate tasks. ``protocols``, ``url_map`` and ``policies`` let tests
-    point registry URLs at local repositories; the command line never sets them."""
+    """List and draw candidate tasks. The labels are read only when the rules have an
+    external_reuse section. ``protocols``, ``url_map`` and ``policies`` let tests point
+    registry URLs at local repositories; the command line never sets them."""
     try:
         registry = load_registry(config)
     except RegistryInvalid as invalid:
@@ -367,6 +403,13 @@ def benchmark_tasks(
         rules = load_rules(rules_path)
     except RulesInvalid as invalid:
         return _report_problems(rules_path.as_posix(), invalid.problems, out)
+    reuse = rules.tasks.external_reuse
+    labels = None
+    if reuse is not None:
+        try:
+            labels = load_labels(labels_path)
+        except LabelsInvalid as invalid:
+            return _report_problems(labels_path.as_posix(), invalid.problems, out)
     pins = _pins(at, out)
     if pins is None:
         return 2
@@ -379,15 +422,18 @@ def benchmark_tasks(
     cache = RemoteCache(cache_dir, protocols=protocols, url_map=url_map)
     history = RemoteCache(cache_dir / HISTORY_CACHE, protocols=protocols, url_map=url_map)
     try:
+        used = set(rules.tasks.categories) | ({reuse.reference} if reuse else set())
         buildable: dict[str, tuple[BuildableCommit, ...]] = {}
         for source in registry.sources:
-            if source.id in rules.tasks.categories and source.enabled:
+            if source.id in used and source.enabled:
                 commits = buildable_commits(
                     source, cache, ledger, POLICIES if policies is None else policies
                 )
                 if commits is not None:
                     buildable[source.id] = commits
-        manifest = generate_tasks(rules, registry, history, heads=pins, buildable=buildable)
+        manifest = generate_tasks(
+            rules, registry, history, heads=pins, buildable=buildable, labels=labels
+        )
     except (GitError, TaskGenerationError) as error:
         out.write(f"error: {error}\n")
         return 1
@@ -486,6 +532,7 @@ def main(argv: Sequence[str] | None = None) -> int:
             at=args.at,
             cache_dir=args.cache_dir,
             out=sys.stdout,
+            labels_path=args.labels,
         )
     if args.command == "benchmark" and args.benchmark_command == "baseline-a":
         return benchmark_baseline_a(

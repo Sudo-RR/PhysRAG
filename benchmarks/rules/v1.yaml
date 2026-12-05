@@ -31,6 +31,24 @@ tasks:
     development: 50
     test: 150
 
+  # Categories drawn in other numbers. Tau Ceti alone lands too few changes for 150
+  # external tasks, so the external category draws fewer, filled out by labelled reuse.
+  draw_by_category:
+    external:
+      development: 10
+      test: 50
+
+  # External reuse (SPECIFICATION §10.1): half of Physlib's eligible tasks, chosen by seeded
+  # hash, are set aside. A person labels each, in the order the generator lists them, as
+  # having relevant Tau Ceti material at the reference commit or not. Those labelled
+  # relevant count toward the external category. The labels are in
+  # benchmarks/labels/external-reuse.yaml.
+  external_reuse:
+    category: external
+    sources: [physlib]
+    reference: tauceti
+    set_aside_percent: 50
+
   # A change to more Lean files than this under the source's roots is too broad.
   max_lean_files: 10
 

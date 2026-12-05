@@ -11,6 +11,7 @@ from jsonschema import Draft202012Validator
 from physrag.benchmark.common import load_schema, text_digest
 from physrag.benchmark.rules import (
     MAX_RULES_BYTES,
+    ExternalReuse,
     RulesInvalid,
     RulesStatus,
     load_rules,
@@ -45,6 +46,9 @@ def test_committed_rules_are_valid_and_proposed() -> None:
         "tauceti": "external",
     }
     assert rules.digest == text_digest(COMMITTED.read_text(encoding="utf-8"))
+    assert rules.tasks.external_reuse == ExternalReuse("external", ("physlib",), "tauceti", 50)
+    assert [rules.tasks.draw_for("external", name) for name in ("development", "test")] == [10, 50]
+    assert [rules.tasks.draw_for("physics", name) for name in ("development", "test")] == [50, 150]
 
 
 def test_rules_are_parsed() -> None:
@@ -55,6 +59,35 @@ def test_rules_are_parsed() -> None:
     assert rules.split_for(datetime.date(2026, 4, 1)) is None
     assert rules.tasks.exclude_subjects[0].match("revert something")
     assert rules.tasks.exclude_authors[0].search("dependabot[bot]")
+
+
+def with_reuse(document: dict[str, Any], **changes: Any) -> None:
+    document["tasks"]["categories"]["other"] = "external"
+    document["tasks"]["external_reuse"] = {
+        "category": "external",
+        "sources": ["example"],
+        "reference": "other",
+        "set_aside_percent": 50,
+        **changes,
+    }
+
+
+def test_external_reuse_and_draws_by_category_are_parsed() -> None:
+    document = rules_document()
+    with_reuse(document, category="mathematics")
+    document["tasks"]["draw_by_category"] = {"mathematics": {"test": 1}, "external": {"train": 4}}
+    tasks = parse_rules(yaml.safe_dump(document)).tasks
+    assert tasks.external_reuse == ExternalReuse("mathematics", ("example",), "other", 50)
+    # A reuse category that none of the sources counts toward is drawn last.
+    assert tasks.drawn_categories == ["physics", "external", "mathematics"]
+    assert (
+        tasks.draw_for("mathematics", "test"),
+        tasks.draw_for("mathematics", "development"),
+    ) == (1, 2)
+    assert tasks.draw_for("external", "train") == 4
+    plain = parse_rules(yaml.safe_dump(rules_document())).tasks
+    assert (plain.external_reuse, plain.draw_by_category) == (None, {})
+    assert plain.drawn_categories == ["physics"]
 
 
 def test_the_digest_ignores_line_endings() -> None:
@@ -100,6 +133,31 @@ def test_splits_may_leave_a_gap_but_not_overlap() -> None:
             lambda d: d["tasks"]["exclude_subjects"].append("(unclosed"),
             [("tasks.exclude_subjects[2]", "is not a regular expression: ")],
         ),
+        (
+            lambda d: with_reuse(d, sources=["absent", "other"], reference="example"),
+            [
+                ("tasks.external_reuse.sources[0]", "is not a source in tasks.categories"),
+                ("tasks.external_reuse.sources[1]", "already counts toward external"),
+            ],
+        ),
+        (
+            lambda d: with_reuse(d, category="physics", reference="example"),
+            [
+                ("tasks.external_reuse.sources[0]", "already counts toward physics"),
+                ("tasks.external_reuse.reference", "is also one of its sources"),
+            ],
+        ),
+        (
+            lambda d: d["tasks"].update(draw_by_category={"mathematics": {"test": 1}}),
+            [("tasks.draw_by_category.mathematics", "names a category no task counts toward")],
+        ),
+        (
+            lambda d: (
+                d.update(splits=d["splits"][:2]),
+                d["tasks"].update(draw={}, draw_by_category={"physics": {"test": 1}}),
+            ),
+            [("tasks.draw_by_category.physics.test", "names a split the rules do not have")],
+        ),
     ],
 )
 def test_cross_field_rules(change: Any, expected: list[tuple[str, str]]) -> None:
@@ -134,6 +192,16 @@ def test_rules_may_omit_a_split() -> None:
         (lambda d: d["tasks"]["draw"].update(dev=1), "tasks.draw"),
         (lambda d: d["tasks"]["environment_files"].append("../x"), "tasks.environment_files[2]"),
         (lambda d: d["tasks"].update(extra=True), "tasks"),
+        (lambda d: with_reuse(d, set_aside_percent=100), "tasks.external_reuse.set_aside_percent"),
+        (lambda d: with_reuse(d, sources=[]), "tasks.external_reuse.sources"),
+        (
+            lambda d: d["tasks"].update(draw_by_category={"chemistry": {"test": 1}}),
+            "tasks.draw_by_category",
+        ),
+        (
+            lambda d: d["tasks"].update(draw_by_category={"physics": {}}),
+            "tasks.draw_by_category.physics",
+        ),
     ],
 )
 def test_schema_violations_name_the_field(change: Any, location: str) -> None:

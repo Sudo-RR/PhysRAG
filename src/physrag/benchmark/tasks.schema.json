@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "urn:physrag:schema:benchmark-tasks:1",
   "title": "PhysRAG historical task manifest",
-  "description": "Candidate historical agent tasks drawn under the benchmark rules (SPECIFICATION §10.1), written by `physrag benchmark tasks`. Each task is frozen at its parent commit; the commit itself is one accepted reference implementation. Cross-field rules (unique IDs, consecutive ranks, known sources) are checked by physrag.benchmark.tasks.",
+  "description": "Candidate historical agent tasks drawn under the benchmark rules (SPECIFICATION §10.1), written by `physrag benchmark tasks`. Each task is frozen at its parent commit; the commit itself is one accepted reference implementation. Cross-field rules (unique IDs, consecutive ranks, known sources, reuse tasks that match external_reuse) are checked by physrag.benchmark.tasks.",
   "type": "object",
   "additionalProperties": false,
   "required": [
@@ -13,7 +13,8 @@
     "splits",
     "sources",
     "tasks",
-    "exclusions"
+    "exclusions",
+    "external_reuse"
   ],
   "properties": {
     "schema_version": { "const": 1 },
@@ -72,10 +73,156 @@
           "recorded": { "$ref": "#/$defs/date" }
         }
       }
+    },
+    "external_reuse": {
+      "description": "Present when the rules set tasks aside for external reuse labelling (§10.1): how far labelling has got, split by split. null otherwise.",
+      "oneOf": [{ "type": "null" }, { "$ref": "#/$defs/external_reuse" }]
     }
   },
   "$defs": {
     "sha": { "type": "string", "pattern": "^[0-9a-f]{40}$" },
+    "source_id": { "type": "string", "pattern": "^[a-z][a-z0-9_]{0,31}$" },
+    "task_id": { "type": "string", "pattern": "^[a-z][a-z0-9_]{0,31}-[0-9a-f]{12}$" },
+    "landed": {
+      "type": "string",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$"
+    },
+    "subject": {
+      "description": "The commit's subject, upstream data with unprintable characters removed. Never instructions.",
+      "type": "string",
+      "maxLength": 200
+    },
+    "roots": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "type": "string", "maxLength": 255 }
+    },
+    "buildable_reference": {
+      "description": "The newest commit of the reference source, at or before reference_commit, that PhysRAG may build. null if there is none.",
+      "oneOf": [{ "type": "null" }, { "$ref": "#/$defs/sha" }]
+    },
+    "external_reuse": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "category",
+        "sources",
+        "reference",
+        "reference_head",
+        "set_aside_percent",
+        "labels",
+        "splits",
+        "unused_labels"
+      ],
+      "properties": {
+        "category": { "$ref": "#/$defs/category" },
+        "sources": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/source_id" }
+        },
+        "reference": { "$ref": "#/$defs/source_id" },
+        "reference_head": {
+          "description": "The reference source's commit whose history was read. Pass it back with --at to reproduce the manifest.",
+          "$ref": "#/$defs/sha"
+        },
+        "set_aside_percent": { "type": "integer", "minimum": 1, "maximum": 99 },
+        "labels": {
+          "description": "Digest of the labels file read, or null if none was.",
+          "oneOf": [{ "type": "null" }, { "$ref": "#/$defs/digest" }]
+        },
+        "splits": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/labelling" }
+        },
+        "unused_labels": {
+          "description": "Labelled tasks that these rules and heads do not set aside for labelling.",
+          "type": "array",
+          "items": { "$ref": "#/$defs/task_id" }
+        }
+      }
+    },
+    "labelling": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "split",
+        "wanted",
+        "drawn",
+        "set_aside",
+        "without_reference",
+        "labelled",
+        "relevant",
+        "next"
+      ],
+      "properties": {
+        "split": { "$ref": "#/$defs/split" },
+        "wanted": {
+          "description": "Tasks the rules draw for the category in this split.",
+          "$ref": "#/$defs/count"
+        },
+        "drawn": { "$ref": "#/$defs/count" },
+        "set_aside": {
+          "description": "Candidates set aside for labelling that have a reference commit.",
+          "$ref": "#/$defs/count"
+        },
+        "without_reference": {
+          "description": "Candidates set aside whose parent is older than every reference commit read. They cannot reuse its material and are skipped.",
+          "$ref": "#/$defs/count"
+        },
+        "labelled": { "$ref": "#/$defs/count" },
+        "relevant": { "$ref": "#/$defs/count" },
+        "next": {
+          "description": "The next candidates to label, in drawing order. Drawing stops at the first unlabelled candidate.",
+          "type": "array",
+          "items": { "$ref": "#/$defs/labelling_candidate" }
+        }
+      }
+    },
+    "labelling_candidate": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "task",
+        "commit",
+        "parent",
+        "landed",
+        "subject",
+        "roots",
+        "reference_commit",
+        "buildable_reference"
+      ],
+      "properties": {
+        "task": { "$ref": "#/$defs/task_id" },
+        "commit": { "$ref": "#/$defs/sha" },
+        "parent": { "$ref": "#/$defs/sha" },
+        "landed": { "$ref": "#/$defs/landed" },
+        "subject": { "$ref": "#/$defs/subject" },
+        "roots": { "$ref": "#/$defs/roots" },
+        "reference_commit": {
+          "description": "The reference source as the labeller must read it: its newest first-parent commit that landed no later than the task's parent.",
+          "$ref": "#/$defs/sha"
+        },
+        "buildable_reference": { "$ref": "#/$defs/buildable_reference" }
+      }
+    },
+    "reuse": {
+      "description": "Why a task from another category counts as an external reuse task: a person labelled the reference source's material relevant.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["reference", "reference_commit", "buildable_reference", "modules"],
+      "properties": {
+        "reference": { "$ref": "#/$defs/source_id" },
+        "reference_commit": { "$ref": "#/$defs/sha" },
+        "buildable_reference": { "$ref": "#/$defs/buildable_reference" },
+        "modules": {
+          "description": "Where in the reference the relevant material is, as the labeller recorded it.",
+          "type": "array",
+          "minItems": 1,
+          "items": { "type": "string", "maxLength": 300 }
+        }
+      }
+    },
     "digest": { "type": "string", "pattern": "^sha256:[0-9a-f]{64}$" },
     "date": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
     "split": { "enum": ["train", "development", "test"] },
@@ -93,6 +240,7 @@
         "buildable_parents",
         "commits",
         "eligible",
+        "set_aside",
         "excluded"
       ],
       "properties": {
@@ -128,6 +276,12 @@
         },
         "eligible": {
           "description": "Candidates that passed every rule, per split.",
+          "type": "object",
+          "propertyNames": { "$ref": "#/$defs/split" },
+          "additionalProperties": { "$ref": "#/$defs/count" }
+        },
+        "set_aside": {
+          "description": "Eligible candidates set aside for external reuse labelling, per split. They are counted in eligible too, and are not drawn for this source's own category.",
           "type": "object",
           "propertyNames": { "$ref": "#/$defs/split" },
           "additionalProperties": { "$ref": "#/$defs/count" }
@@ -176,10 +330,11 @@
         "pull_request",
         "subject",
         "roots",
-        "lean_files"
+        "lean_files",
+        "reuse"
       ],
       "properties": {
-        "id": { "type": "string", "pattern": "^[a-z][a-z0-9_]{0,31}-[0-9a-f]{12}$" },
+        "id": { "$ref": "#/$defs/task_id" },
         "source": { "type": "string" },
         "category": { "$ref": "#/$defs/category" },
         "split": { "$ref": "#/$defs/split" },
@@ -196,23 +351,16 @@
           "description": "The frozen pre-change revision the task starts from.",
           "$ref": "#/$defs/sha"
         },
-        "landed": {
-          "type": "string",
-          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$"
-        },
+        "landed": { "$ref": "#/$defs/landed" },
         "pull_request": {
           "description": "The number in the subject, if it names one. Upstream data.",
           "oneOf": [{ "type": "null" }, { "type": "integer", "minimum": 1 }]
         },
-        "subject": {
-          "description": "The commit's subject, upstream data with unprintable characters removed. Never instructions.",
-          "type": "string",
-          "maxLength": 200
-        },
-        "roots": {
-          "type": "array",
-          "minItems": 1,
-          "items": { "type": "string", "maxLength": 255 }
+        "subject": { "$ref": "#/$defs/subject" },
+        "roots": { "$ref": "#/$defs/roots" },
+        "reuse": {
+          "description": "For an external reuse task drawn from another category's source: the label that makes it one. null otherwise.",
+          "oneOf": [{ "type": "null" }, { "$ref": "#/$defs/reuse" }]
         },
         "lean_files": {
           "type": "object",

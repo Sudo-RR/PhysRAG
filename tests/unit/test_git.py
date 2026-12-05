@@ -261,6 +261,22 @@ def test_history_since_a_date_reaches_one_commit_further(
     assert repository.fetch_history_since(inside, datetime.date(2026, 1, 1)) == inside
 
 
+def test_whole_history_deepens_a_shallow_clone_even_for_a_held_commit(
+    remote: LocalRemote, repository: CachedRepository
+) -> None:
+    old = remote.commit({"a.txt": "0"}, "old", date="2025-06-01T00:00:00Z")
+    before = remote.commit({"a.txt": "1"}, "before", date="2025-12-20T00:00:00Z")
+    inside = remote.commit({"b.txt": "2"}, "inside", date="2026-01-10T00:00:00Z")
+    repository.fetch_history_since("refs/heads/main", datetime.date(2026, 1, 1))
+    assert repository.contains(inside)
+    assert not repository.contains(old)
+    assert repository.fetch_history(inside) == inside
+    assert repository.first_parent_history(inside) == [inside, before, old]
+    assert not (repository.path / "shallow").exists()
+    newer = remote.commit({"b.txt": "3"}, "newer", date="2026-01-11T00:00:00Z")
+    assert repository.fetch_history("refs/heads/main") == newer
+
+
 def test_history_of_a_young_repository_is_complete(
     remote: LocalRemote, repository: CachedRepository
 ) -> None:

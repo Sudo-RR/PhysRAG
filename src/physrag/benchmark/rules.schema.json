@@ -40,6 +40,9 @@
       "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
     },
     "split_name": { "enum": ["train", "development", "test"] },
+    "category": { "enum": ["physics", "mathematics", "external"] },
+    "source_id": { "type": "string", "pattern": "^[a-z][a-z0-9_]{0,31}$" },
+    "count": { "type": "integer", "minimum": 0, "maximum": 10000 },
     "split": {
       "type": "object",
       "additionalProperties": false,
@@ -72,14 +75,51 @@
           "description": "Source ID to task category. Only these sources are searched for tasks.",
           "type": "object",
           "minProperties": 1,
-          "propertyNames": { "pattern": "^[a-z][a-z0-9_]{0,31}$" },
-          "additionalProperties": { "enum": ["physics", "mathematics", "external"] }
+          "propertyNames": { "$ref": "#/$defs/source_id" },
+          "additionalProperties": { "$ref": "#/$defs/category" }
         },
         "draw": {
-          "description": "How many tasks to draw per category and split, in seeded order.",
+          "description": "How many tasks to draw per category and split, in seeded order, unless draw_by_category says otherwise.",
           "type": "object",
           "propertyNames": { "$ref": "#/$defs/split_name" },
-          "additionalProperties": { "type": "integer", "minimum": 0, "maximum": 10000 }
+          "additionalProperties": { "$ref": "#/$defs/count" }
+        },
+        "draw_by_category": {
+          "description": "The draw for one category, split by split, in place of draw. A split not named here uses draw.",
+          "type": "object",
+          "propertyNames": { "$ref": "#/$defs/category" },
+          "additionalProperties": {
+            "type": "object",
+            "minProperties": 1,
+            "propertyNames": { "$ref": "#/$defs/split_name" },
+            "additionalProperties": { "$ref": "#/$defs/count" }
+          }
+        },
+        "external_reuse": {
+          "description": "SPECIFICATION §10.1 lets an external reuse task be a task in a repository PhysRAG may build, in which another source's material is relevant reference. A seeded share of the named sources' eligible tasks is set aside for labelling; those labelled relevant count toward category.",
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["category", "sources", "reference", "set_aside_percent"],
+          "properties": {
+            "category": { "$ref": "#/$defs/category" },
+            "sources": {
+              "description": "Sources whose tasks may be labelled. Each still supplies its own category from what is not set aside.",
+              "type": "array",
+              "minItems": 1,
+              "uniqueItems": true,
+              "items": { "$ref": "#/$defs/source_id" }
+            },
+            "reference": {
+              "description": "The source whose material a labelled task reuses.",
+              "$ref": "#/$defs/source_id"
+            },
+            "set_aside_percent": {
+              "description": "The share of each named source's eligible tasks, chosen by seeded hash, set aside for labelling.",
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 99
+            }
+          }
         },
         "max_lean_files": {
           "description": "A change to more Lean files than this under the source's roots is too broad to be one task.",
