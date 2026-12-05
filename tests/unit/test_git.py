@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import datetime
 import shutil
 import subprocess
 from pathlib import Path
@@ -15,8 +16,9 @@ from physrag.resolve.git import (
     GitRunner,
     NotARegularFile,
     RemoteCache,
+    parse_commit,
 )
-from support.git_remote import LocalRemote
+from support.git_remote import AUTHOR, LocalRemote
 
 URL = "https://github.com/example/Example.git"
 
@@ -230,3 +232,132 @@ def test_cache_paths_too_long_for_git_are_refused_up_front(
     with pytest.raises(GitError, match="choose a shorter cache directory"):
         RemoteCache(tmp_path / "cache").repository(URL)
     assert not (tmp_path / "cache" / "repos").exists()
+
+
+# History by date, batched reads and full-object caches
+
+
+@pytest.fixture
+def full_cache(tmp_path: Path, remote: LocalRemote) -> RemoteCache:
+    return RemoteCache(
+        tmp_path / "full",
+        protocols=("file",),
+        url_map={comparable_url(URL): remote.url},
+        partial=False,
+    )
+
+
+def test_history_since_a_date_reaches_one_commit_further(
+    remote: LocalRemote, repository: CachedRepository
+) -> None:
+    old = remote.commit({"a.txt": "0"}, "old", date="2025-06-01T00:00:00Z")
+    before = remote.commit({"a.txt": "1"}, "before", date="2025-12-20T00:00:00Z")
+    inside = remote.commit({"b.txt": "2"}, "inside", date="2026-01-10T00:00:00Z")
+    head = repository.fetch_history_since("refs/heads/main", datetime.date(2026, 1, 1))
+    assert head == inside
+    assert repository.first_parent_history(head) == [inside, before]
+    assert not repository.contains(old)
+    assert repository.changed_files([(inside, before)]) == {inside: [("A", "b.txt")]}
+    assert repository.fetch_history_since(inside, datetime.date(2026, 1, 1)) == inside
+
+
+def test_history_of_a_young_repository_is_complete(
+    remote: LocalRemote, repository: CachedRepository
+) -> None:
+    first = remote.commit({"a.txt": "1"}, date="2026-02-01T00:00:00Z")
+    second = remote.commit({"a.txt": "2"}, date="2026-02-02T00:00:00Z")
+    assert repository.fetch_history_since("refs/heads/main", datetime.date(2026, 1, 1)) == second
+    assert repository.first_parent_history(second) == [second, first]
+    assert not (repository.path / "shallow").exists()
+
+
+def test_commits_are_parsed_in_one_batch(remote: LocalRemote, repository: CachedRepository) -> None:
+    first = remote.commit({"a.txt": "1"}, "feat: one\n\nbody", date="2026-01-02T03:04:05Z")
+    second = remote.commit(
+        {"a.txt": "2"},
+        f'Revert "feat: one"\nsecond line\n\nThis reverts commit {first}.',
+        author="Bot [bot]",
+    )
+    repository.fetch_history_since("refs/heads/main", datetime.date(2026, 1, 1))
+    one, two = repository.read_commits([first, second])
+    assert (one.parents, one.subject, one.author, one.reverts) == ((), "feat: one", AUTHOR, ())
+    assert one.committed == datetime.datetime(2026, 1, 2, 3, 4, 5, tzinfo=datetime.UTC)
+    assert (two.parents, two.subject, two.author, two.reverts) == (
+        (first,),
+        'Revert "feat: one" second line',
+        "Bot [bot]",
+        (first,),
+    )
+
+
+def test_batched_reads_refuse_bad_and_missing_objects(
+    remote: LocalRemote, repository: CachedRepository
+) -> None:
+    commit = remote.commit({"a.txt": "1"})
+    repository.resolve_ref("refs/heads/main")
+    assert repository.read_objects([]) == {}
+    assert repository.changed_files([]) == {}
+    with pytest.raises(GitError, match="full SHA-1"):
+        repository.read_objects(["HEAD"])
+    with pytest.raises(GitError, match="missing from the cache"):
+        repository.read_objects(["0" * 40])
+    with pytest.raises(GitError, match="is a tree, not a commit"):
+        repository.read_commits([repository.tree(commit)])
+
+
+def test_unexpected_diff_output_is_refused(
+    repository: CachedRepository, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.setattr(CachedRepository, "git", lambda *_args, **_kwargs: b"weird\0path\0")
+    with pytest.raises(GitError, match="unexpected diff-tree output"):
+        repository.changed_files([("a" * 40, "b" * 40)])
+
+
+@pytest.mark.parametrize(
+    "header",
+    [
+        b"tree t\nauthor A <a@b> 1 +0000\n",
+        b"tree t\ncommitter C <c@d> not-a-date +0000\n",
+        b"tree t\ncommitter C <c@d> 99999999999999999999 +0000\n",
+    ],
+)
+def test_commits_without_a_readable_date_are_refused(header: bytes) -> None:
+    with pytest.raises(GitError, match="no readable committer date"):
+        parse_commit("c" * 40, header + b"\nsubject\n")
+
+
+def test_full_cache_reads_whole_trees_without_fetching(
+    remote: LocalRemote, full_cache: RemoteCache
+) -> None:
+    remote.commit({"Lib/A.lean": "theorem a : True := trivial\n", "big.bin": b"\0" * 10})
+    commit = remote.symlink("Lib/link.lean", "A.lean")
+    repository = full_cache.repository(URL)
+    assert repository.resolve_ref("refs/heads/main") == commit
+    assert (repository.path / "shallow").exists()
+    assert not repository.has_history()
+    files = {entry.path: entry for entry in repository.list_files(commit)}
+    assert sorted(files) == ["Lib/A.lean", "Lib/link.lean", "big.bin"]
+    assert (files["Lib/A.lean"].mode, files["Lib/A.lean"].size) == ("100644", 28)
+    assert files["Lib/link.lean"].mode == "120000"
+    objects = repository.read_objects([files["Lib/A.lean"].object_id, files["big.bin"].object_id])
+    assert objects[files["Lib/A.lean"].object_id] == ("blob", b"theorem a : True := trivial\n")
+    assert objects[files["big.bin"].object_id] == ("blob", b"\0" * 10)
+
+
+def test_full_cache_holds_no_history(remote: LocalRemote, full_cache: RemoteCache) -> None:
+    remote.commit()
+    repository = full_cache.repository(URL)
+    with pytest.raises(GitError, match="single commits, not history"):
+        repository.resolve_ref("refs/heads/main", history=True)
+    with pytest.raises(GitError, match="partial clone"):
+        repository.fetch_history_since("refs/heads/main", datetime.date(2026, 1, 1))
+
+
+def test_submodule_entries_have_no_size(remote: LocalRemote, full_cache: RemoteCache) -> None:
+    remote.commit({"a.txt": "1"})
+    remote.git("update-index", "--add", "--cacheinfo", f"160000,{'1' * 40},vendored")
+    remote.git("commit", "--quiet", "-m", "add a submodule entry")
+    repository = full_cache.repository(URL)
+    commit = repository.resolve_ref("refs/heads/main")
+    entries = {entry.path: entry for entry in repository.list_files(commit)}
+    assert (entries["vendored"].kind, entries["vendored"].size) == ("commit", None)

@@ -1,0 +1,107 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:physrag:schema:benchmark-rules:1",
+  "title": "PhysRAG benchmark selection rules",
+  "description": "The choices SPECIFICATION §10.1 leaves open, fixed before any result is seen: chronological splits, the sampling seed, and which historical changes count as candidate tasks. Explained in benchmarks/README.md. Rules that need code (split order, regular expressions that compile) are checked by physrag.benchmark.rules.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "version", "status", "seed", "splits", "tasks"],
+  "properties": {
+    "schema_version": {
+      "description": "Version of this schema.",
+      "const": 1
+    },
+    "version": {
+      "description": "Version of the rules. A frozen version is never edited: changes make a new version.",
+      "type": "integer",
+      "minimum": 1
+    },
+    "status": {
+      "description": "proposed: a draft, which may still change. frozen: set by a maintainer; from then on manifests drawn under it may be used for evaluation.",
+      "enum": ["proposed", "frozen"]
+    },
+    "seed": {
+      "description": "Mixed into the hash that orders candidates, so the order is fixed before anyone sees it.",
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9.-]{7,63}$"
+    },
+    "splits": {
+      "description": "Chronological splits by the UTC date a change landed, oldest first, not overlapping.",
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 3,
+      "items": { "$ref": "#/$defs/split" }
+    },
+    "tasks": { "$ref": "#/$defs/tasks" }
+  },
+  "$defs": {
+    "date": {
+      "type": "string",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+    },
+    "split_name": { "enum": ["train", "development", "test"] },
+    "split": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "from", "to"],
+      "properties": {
+        "name": { "$ref": "#/$defs/split_name" },
+        "from": { "$ref": "#/$defs/date" },
+        "to": { "$ref": "#/$defs/date" }
+      }
+    },
+    "pattern_list": {
+      "type": "array",
+      "maxItems": 32,
+      "uniqueItems": true,
+      "items": { "type": "string", "minLength": 1, "maxLength": 200 }
+    },
+    "tasks": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "categories",
+        "draw",
+        "max_lean_files",
+        "environment_files",
+        "exclude_authors",
+        "exclude_subjects"
+      ],
+      "properties": {
+        "categories": {
+          "description": "Source ID to task category. Only these sources are searched for tasks.",
+          "type": "object",
+          "minProperties": 1,
+          "propertyNames": { "pattern": "^[a-z][a-z0-9_]{0,31}$" },
+          "additionalProperties": { "enum": ["physics", "mathematics", "external"] }
+        },
+        "draw": {
+          "description": "How many tasks to draw per category and split, in seeded order.",
+          "type": "object",
+          "propertyNames": { "$ref": "#/$defs/split_name" },
+          "additionalProperties": { "type": "integer", "minimum": 0, "maximum": 10000 }
+        },
+        "max_lean_files": {
+          "description": "A change to more Lean files than this under the source's roots is too broad to be one task.",
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1000
+        },
+        "environment_files": {
+          "description": "File names, at the root of the source's subdirectory, whose change alters the toolchain or dependency graph. Such a change is not a task.",
+          "type": "array",
+          "uniqueItems": true,
+          "items": { "type": "string", "pattern": "^[A-Za-z0-9_.-]{1,100}$" }
+        },
+        "exclude_authors": {
+          "description": "Python regular expressions; a change whose author name matches one is not a task.",
+          "$ref": "#/$defs/pattern_list"
+        },
+        "exclude_subjects": {
+          "description": "Python regular expressions matched at the start of the subject, ignoring case; a match is not a task.",
+          "$ref": "#/$defs/pattern_list"
+        }
+      }
+    }
+  }
+}

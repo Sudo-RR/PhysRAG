@@ -1,0 +1,230 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:physrag:schema:benchmark-tasks:1",
+  "title": "PhysRAG historical task manifest",
+  "description": "Candidate historical agent tasks drawn under the benchmark rules (SPECIFICATION §10.1), written by `physrag benchmark tasks`. Each task is frozen at its parent commit; the commit itself is one accepted reference implementation. Cross-field rules (unique IDs, consecutive ranks, known sources) are checked by physrag.benchmark.tasks.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "kind",
+    "generator",
+    "rules",
+    "splits",
+    "sources",
+    "tasks",
+    "exclusions"
+  ],
+  "properties": {
+    "schema_version": { "const": 1 },
+    "kind": { "const": "historical-task-candidates" },
+    "generator": {
+      "description": "The program and version that wrote the manifest.",
+      "type": "string",
+      "maxLength": 100
+    },
+    "rules": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["version", "status", "digest"],
+      "properties": {
+        "version": { "type": "integer", "minimum": 1 },
+        "status": {
+          "description": "The rules' status when the manifest was drawn. Only a manifest drawn under frozen rules may be used for evaluation.",
+          "enum": ["proposed", "frozen"]
+        },
+        "digest": { "$ref": "#/$defs/digest" }
+      }
+    },
+    "splits": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["name", "from", "to"],
+        "properties": {
+          "name": { "$ref": "#/$defs/split" },
+          "from": { "$ref": "#/$defs/date" },
+          "to": { "$ref": "#/$defs/date" }
+        }
+      }
+    },
+    "sources": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/source" }
+    },
+    "tasks": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/task" }
+    },
+    "exclusions": {
+      "description": "Drawn tasks that a human ruled out after reading them, each with its reason, recorded before any result is seen (§10.1). The generator writes none.",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["task", "reason", "recorded"],
+        "properties": {
+          "task": { "type": "string" },
+          "reason": { "type": "string", "minLength": 1, "maxLength": 1000 },
+          "recorded": { "$ref": "#/$defs/date" }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "sha": { "type": "string", "pattern": "^[0-9a-f]{40}$" },
+    "digest": { "type": "string", "pattern": "^sha256:[0-9a-f]{64}$" },
+    "date": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
+    "split": { "enum": ["train", "development", "test"] },
+    "category": { "enum": ["physics", "mathematics", "external"] },
+    "count": { "type": "integer", "minimum": 0 },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "url",
+        "ref",
+        "head",
+        "category",
+        "buildable_parents",
+        "commits",
+        "eligible",
+        "excluded"
+      ],
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-z][a-z0-9_]{0,31}$" },
+        "url": { "type": "string", "maxLength": 300 },
+        "ref": { "type": "string", "maxLength": 300 },
+        "head": {
+          "description": "The commit whose history was read. Pass it back with --at to reproduce the manifest.",
+          "$ref": "#/$defs/sha"
+        },
+        "category": { "$ref": "#/$defs/category" },
+        "buildable_parents": {
+          "description": "For a source whose head is source text only: the commits a task may start from, by the ref that allows each. null when any parent may be built.",
+          "oneOf": [
+            { "type": "null" },
+            {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["ref", "commit"],
+                "properties": {
+                  "ref": { "type": "string", "maxLength": 300 },
+                  "commit": { "$ref": "#/$defs/sha" }
+                }
+              }
+            }
+          ]
+        },
+        "commits": {
+          "description": "First-parent commits landed inside the splits.",
+          "$ref": "#/$defs/count"
+        },
+        "eligible": {
+          "description": "Candidates that passed every rule, per split.",
+          "type": "object",
+          "propertyNames": { "$ref": "#/$defs/split" },
+          "additionalProperties": { "$ref": "#/$defs/count" }
+        },
+        "excluded": {
+          "description": "Candidates excluded, by the first rule each failed.",
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "no_parent",
+            "automated_author",
+            "excluded_subject",
+            "environment_change",
+            "no_lean_change",
+            "too_broad",
+            "unaudited_parent",
+            "reverted",
+            "repeated"
+          ],
+          "properties": {
+            "no_parent": { "$ref": "#/$defs/count" },
+            "automated_author": { "$ref": "#/$defs/count" },
+            "excluded_subject": { "$ref": "#/$defs/count" },
+            "environment_change": { "$ref": "#/$defs/count" },
+            "no_lean_change": { "$ref": "#/$defs/count" },
+            "too_broad": { "$ref": "#/$defs/count" },
+            "unaudited_parent": { "$ref": "#/$defs/count" },
+            "reverted": { "$ref": "#/$defs/count" },
+            "repeated": { "$ref": "#/$defs/count" }
+          }
+        }
+      }
+    },
+    "task": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "source",
+        "category",
+        "split",
+        "rank",
+        "commit",
+        "parent",
+        "landed",
+        "pull_request",
+        "subject",
+        "roots",
+        "lean_files"
+      ],
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-z][a-z0-9_]{0,31}-[0-9a-f]{12}$" },
+        "source": { "type": "string" },
+        "category": { "$ref": "#/$defs/category" },
+        "split": { "$ref": "#/$defs/split" },
+        "rank": {
+          "description": "Position in the seeded order of its category and split, from 1.",
+          "type": "integer",
+          "minimum": 1
+        },
+        "commit": {
+          "description": "The accepted change: one valid reference solution, never shown to the agent.",
+          "$ref": "#/$defs/sha"
+        },
+        "parent": {
+          "description": "The frozen pre-change revision the task starts from.",
+          "$ref": "#/$defs/sha"
+        },
+        "landed": {
+          "type": "string",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$"
+        },
+        "pull_request": {
+          "description": "The number in the subject, if it names one. Upstream data.",
+          "oneOf": [{ "type": "null" }, { "type": "integer", "minimum": 1 }]
+        },
+        "subject": {
+          "description": "The commit's subject, upstream data with unprintable characters removed. Never instructions.",
+          "type": "string",
+          "maxLength": 200
+        },
+        "roots": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "type": "string", "maxLength": 255 }
+        },
+        "lean_files": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["added", "modified", "deleted"],
+          "properties": {
+            "added": { "$ref": "#/$defs/count" },
+            "modified": { "$ref": "#/$defs/count" },
+            "deleted": { "$ref": "#/$defs/count" }
+          }
+        }
+      }
+    }
+  }
+}

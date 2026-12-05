@@ -5,24 +5,40 @@ from __future__ import annotations
 import argparse
 import datetime
 import json
+import re
 import sys
 from collections.abc import Collection, Mapping, Sequence
 from pathlib import Path
 from typing import Final, TextIO
 
 from physrag import __version__
+from physrag.benchmark.baseline_a import DEFAULT_K, BaselineError, run_baseline_a
+from physrag.benchmark.queries import QuerySetInvalid, load_query_set
+from physrag.benchmark.rules import RulesInvalid, load_rules
+from physrag.benchmark.tasks import (
+    BuildableCommit,
+    TaskGenerationError,
+    TaskManifest,
+    buildable_commits,
+    generate_tasks,
+)
 from physrag.operations.doctor import DoctorReport, run_checks
+from physrag.policy import POLICIES
 from physrag.policy.base import TagPolicy
 from physrag.registry.checks import Problem
 from physrag.registry.loader import RegistryInvalid, load_registry
-from physrag.resolve.git import RemoteCache
+from physrag.resolve.git import GitError, RemoteCache
 from physrag.resolve.ledger import LedgerCorrupt, TagLedger
 from physrag.resolve.resolver import ResolutionReport, ResolvedSource, Resolver, Status
 
 REPORT_SCHEMA_VERSION: Final = 1
 DEFAULT_REGISTRY: Final = Path("config/sources.yaml")
 DEFAULT_CACHE: Final = Path(".cache/physrag")
+DEFAULT_RULES: Final = Path("benchmarks/rules/v1.yaml")
 LEDGER_FILE: Final = "tag-ledger.json"
+HISTORY_CACHE: Final = "history"
+SNAPSHOT_CACHE: Final = "snapshots"
+_PIN: Final = re.compile(r"([a-z][a-z0-9_]{0,31})=([0-9a-f]{40})")
 
 
 def build_parser() -> argparse.ArgumentParser:
@@ -67,6 +83,57 @@ def build_parser() -> argparse.ArgumentParser:
         default=DEFAULT_CACHE,
         help="where fetched Git objects and the tag ledger are kept (default: %(default)s)",
     )
+
+    benchmark = commands.add_parser("benchmark", help="benchmark groundwork (SPECIFICATION §10)")
+    benchmark_commands = benchmark.add_subparsers(
+        dest="benchmark_command", required=True, metavar="SUBCOMMAND"
+    )
+    tasks = benchmark_commands.add_parser(
+        "tasks",
+        help="list candidate historical tasks from Git history and draw them under the rules",
+    )
+    tasks.add_argument(
+        "--rules", type=Path, default=DEFAULT_RULES, help="selection rules (default: %(default)s)"
+    )
+    baseline = benchmark_commands.add_parser(
+        "baseline-a", help="run baseline A, grep and read, on pinned commits"
+    )
+    baseline.add_argument("--queries", type=Path, required=True, help="query set (YAML)")
+    baseline.add_argument(
+        "--source",
+        action="append",
+        metavar="ID",
+        help="search only this source (repeatable; default: every enabled source)",
+    )
+    baseline.add_argument(
+        "-k", type=int, default=DEFAULT_K, help="results per query (default: %(default)s)"
+    )
+    baseline.add_argument(
+        "--expect",
+        metavar="DIGEST",
+        help="exit 1 unless the run reproduces this digest, from an earlier report",
+    )
+    for command in (tasks, baseline):
+        command.add_argument("--out", type=Path, required=True, help="where to write the JSON")
+        command.add_argument(
+            "--at",
+            action="append",
+            default=[],
+            metavar="ID=COMMIT",
+            help="read this source at this full commit SHA instead of its tracked ref (repeatable)",
+        )
+        command.add_argument(
+            "--config",
+            type=Path,
+            default=DEFAULT_REGISTRY,
+            help="registry file (default: %(default)s)",
+        )
+        command.add_argument(
+            "--cache-dir",
+            type=Path,
+            default=DEFAULT_CACHE,
+            help="where fetched Git objects and the tag ledger are kept (default: %(default)s)",
+        )
     return parser
 
 
@@ -87,26 +154,29 @@ def render_doctor(report: DoctorReport, *, as_json: bool, out: TextIO) -> int:
     return 0 if report.ok else 1
 
 
+def _report_problems(shown: str, problems: Sequence[Problem], out: TextIO) -> int:
+    out.write(f"{shown}: invalid\n")
+    for problem in problems:
+        out.write(f"  {problem.location}: {problem.message}\n")
+    out.write(f"{len(problems)} problem(s).\n")
+    return 1
+
+
 def _report_invalid(shown: str, problems: Sequence[Problem], *, as_json: bool, out: TextIO) -> int:
-    if as_json:
-        _write_json(
-            {
-                "schema_version": REPORT_SCHEMA_VERSION,
-                "config": shown,
-                "valid": False,
-                "sources": [],
-                "problems": [
-                    {"location": problem.location, "message": problem.message}
-                    for problem in problems
-                ],
-            },
-            out,
-        )
-    else:
-        out.write(f"{shown}: invalid\n")
-        for problem in problems:
-            out.write(f"  {problem.location}: {problem.message}\n")
-        out.write(f"{len(problems)} problem(s).\n")
+    if not as_json:
+        return _report_problems(shown, problems, out)
+    _write_json(
+        {
+            "schema_version": REPORT_SCHEMA_VERSION,
+            "config": shown,
+            "valid": False,
+            "sources": [],
+            "problems": [
+                {"location": problem.location, "message": problem.message} for problem in problems
+            ],
+        },
+        out,
+    )
     return 1
 
 
@@ -236,6 +306,164 @@ def resolve_sources(
     return render_resolution(report, as_json=as_json, out=out)
 
 
+def _pins(values: Sequence[str], out: TextIO) -> dict[str, str] | None:
+    pins: dict[str, str] = {}
+    for value in values:
+        match = _PIN.fullmatch(value)
+        if match is None:
+            out.write(f"--at {value!r}: expected ID=COMMIT, with a full 40-digit commit SHA\n")
+            return None
+        pins[match[1]] = match[2]
+    return pins
+
+
+def _write_report(document: object, path: Path) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with path.open("w", encoding="utf-8", newline="\n") as handle:
+        _write_json(document, handle)
+
+
+def _render_tasks(manifest: TaskManifest, path: Path, out: TextIO) -> None:
+    for source in manifest.sources:
+        out.write(
+            f"{source.id} ({source.category}): {source.commits} commit(s) in the splits, "
+            f"head {source.head[:12]}\n"
+        )
+        eligible = ", ".join(f"{split} {count}" for split, count in source.eligible.items())
+        out.write(f"  eligible   {eligible}\n")
+        excluded = ", ".join(
+            f"{reason} {count}" for reason, count in source.excluded.items() if count
+        )
+        out.write(f"  excluded   {excluded or 'none'}\n")
+        if source.buildable_parents is not None:
+            out.write(f"  buildable  {len(source.buildable_parents)} commit(s) may be built\n")
+    status = manifest.rules_status
+    use = "may be used for evaluation" if status == "frozen" else "a draft, not for evaluation"
+    out.write(
+        f"Wrote {len(manifest.tasks)} task(s) to {path.as_posix()} "
+        f"(rules v{manifest.rules_version}, {status}: {use}).\n"
+    )
+
+
+def benchmark_tasks(
+    config: Path,
+    rules_path: Path,
+    out_path: Path,
+    *,
+    at: Sequence[str],
+    cache_dir: Path,
+    out: TextIO,
+    protocols: tuple[str, ...] = ("https",),
+    url_map: Mapping[str, str] | None = None,
+    policies: Mapping[str, TagPolicy] | None = None,
+) -> int:
+    """List and draw candidate tasks. ``protocols``, ``url_map`` and ``policies`` let tests
+    point registry URLs at local repositories; the command line never sets them."""
+    try:
+        registry = load_registry(config)
+    except RegistryInvalid as invalid:
+        return _report_problems(config.as_posix(), invalid.problems, out)
+    try:
+        rules = load_rules(rules_path)
+    except RulesInvalid as invalid:
+        return _report_problems(rules_path.as_posix(), invalid.problems, out)
+    pins = _pins(at, out)
+    if pins is None:
+        return 2
+    try:
+        ledger = TagLedger(cache_dir / LEDGER_FILE)
+    except LedgerCorrupt as error:
+        out.write(f"{error}; delete it to start a new ledger\n")
+        return 1
+    url_map = dict(url_map or {})
+    cache = RemoteCache(cache_dir, protocols=protocols, url_map=url_map)
+    history = RemoteCache(cache_dir / HISTORY_CACHE, protocols=protocols, url_map=url_map)
+    try:
+        buildable: dict[str, tuple[BuildableCommit, ...]] = {}
+        for source in registry.sources:
+            if source.id in rules.tasks.categories and source.enabled:
+                commits = buildable_commits(
+                    source, cache, ledger, POLICIES if policies is None else policies
+                )
+                if commits is not None:
+                    buildable[source.id] = commits
+        manifest = generate_tasks(rules, registry, history, heads=pins, buildable=buildable)
+    except (GitError, TaskGenerationError) as error:
+        out.write(f"error: {error}\n")
+        return 1
+    ledger.save()
+    _write_report(manifest.to_json(), out_path)
+    _render_tasks(manifest, out_path, out)
+    return 0
+
+
+def benchmark_baseline_a(
+    config: Path,
+    queries_path: Path,
+    out_path: Path,
+    *,
+    only: Collection[str] | None,
+    at: Sequence[str],
+    k: int,
+    expect: str | None,
+    cache_dir: Path,
+    out: TextIO,
+    protocols: tuple[str, ...] = ("https",),
+    url_map: Mapping[str, str] | None = None,
+) -> int:
+    """Run baseline A and write its report. ``protocols`` and ``url_map`` are for tests."""
+    try:
+        registry = load_registry(config)
+    except RegistryInvalid as invalid:
+        return _report_problems(config.as_posix(), invalid.problems, out)
+    try:
+        query_set = load_query_set(queries_path)
+    except QuerySetInvalid as invalid:
+        return _report_problems(queries_path.as_posix(), invalid.problems, out)
+    pins = _pins(at, out)
+    if pins is None:
+        return 2
+    enabled = [source for source in registry.sources if source.enabled]
+    unknown = sorted(set(only or ()) - {source.id for source in enabled})
+    if unknown:
+        out.write(f"--source {', '.join(unknown)}: no enabled source has that ID\n")
+        return 2
+    named = {source_id for query in query_set.queries for source_id in query.sources or ()}
+    strangers = sorted(named - {source.id for source in registry.sources})
+    if strangers:
+        out.write(
+            f"{queries_path.as_posix()}: queries name sources the registry lacks: "
+            f"{', '.join(strangers)}\n"
+        )
+        return 1
+    cache = RemoteCache(
+        cache_dir / SNAPSHOT_CACHE, protocols=protocols, url_map=dict(url_map or {}), partial=False
+    )
+    sources = [source for source in enabled if not only or source.id in only]
+    try:
+        report = run_baseline_a(query_set, sources, cache, commits=pins, k=k)
+    except (GitError, BaselineError) as error:
+        out.write(f"error: {error}\n")
+        return 1
+    _write_report(report, out_path)
+    corpora = report["corpus"]
+    assert isinstance(corpora, list)  # noqa: S101 - built by run_baseline_a
+    for corpus in corpora:
+        out.write(
+            f"{corpus['source']}: {corpus['commit'][:12]}, {corpus['files']} file(s), "
+            f"{corpus['bytes']} bytes, {corpus['declarations']} declaration(s), "
+            f"{len(corpus['skipped'])} skipped\n"
+        )
+    out.write(
+        f"Ran {len(query_set.queries)} {query_set.purpose} query(s); wrote "
+        f"{out_path.as_posix()}.\ndigest {report['digest']}\n"
+    )
+    if expect is not None and expect != report["digest"]:
+        out.write(f"The run does not reproduce the expected digest {expect}.\n")
+        return 1
+    return 0
+
+
 def main(argv: Sequence[str] | None = None) -> int:
     args = build_parser().parse_args(argv)
     if args.command == "doctor":
@@ -248,6 +476,27 @@ def main(argv: Sequence[str] | None = None) -> int:
             only=args.source,
             cache_dir=args.cache_dir,
             as_json=args.json,
+            out=sys.stdout,
+        )
+    if args.command == "benchmark" and args.benchmark_command == "tasks":
+        return benchmark_tasks(
+            args.config,
+            args.rules,
+            args.out,
+            at=args.at,
+            cache_dir=args.cache_dir,
+            out=sys.stdout,
+        )
+    if args.command == "benchmark" and args.benchmark_command == "baseline-a":
+        return benchmark_baseline_a(
+            args.config,
+            args.queries,
+            args.out,
+            only=args.source,
+            at=args.at,
+            k=args.k,
+            expect=args.expect,
+            cache_dir=args.cache_dir,
             out=sys.stdout,
         )
     raise AssertionError(f"unhandled command: {args.command}")  # pragma: no cover

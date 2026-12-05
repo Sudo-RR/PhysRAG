@@ -37,6 +37,7 @@ Every check must pass before you open a pull request. CI runs the same commands 
 - Approve or merge your own pull request, or publish artifacts.
 - Change the source registry's trust settings, the release policy, benchmark gates or credentials, or grant a security exception. Humans own these (SPECIFICATION §9.2).
 - Accept or reject an ADR, or rewrite an accepted one. Only a maintainer changes an ADR's status.
+- Freeze benchmark selection rules, or record a benchmark exclusion. Draft rules with status `proposed`; a maintainer freezes them ([benchmarks/README.md](benchmarks/README.md)).
 - Commit secrets, model weights or generated indexes.
 
 ## Changes that need independent human review

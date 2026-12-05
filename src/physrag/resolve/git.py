@@ -2,7 +2,8 @@
 
 Against an upstream repository PhysRAG only ever runs Git's own transport: no checkout,
 hooks, submodules, filters, LFS or Lake. Each remote gets a bare partial clone in the
-cache, and files are read straight from Git objects.
+cache, and files are read straight from Git objects. A cache can instead hold full single
+commits, for reading every file of a commit without one fetch per file.
 
 Every Git call refuses redirects, stored credentials, prompts and every transport but
 https. It also ignores the user's global Git configuration, whose ``insteadOf`` rules
@@ -12,6 +13,8 @@ platforms it holds the TLS settings.
 
 from __future__ import annotations
 
+import contextlib
+import datetime
 import hashlib
 import os
 import re
@@ -44,6 +47,11 @@ class FileTooLarge(GitError):
 
 class NotARegularFile(GitError):
     """The path names a directory, symbolic link or submodule, which PhysRAG never follows."""
+
+
+_COMMITTER = re.compile(r"(?P<name>.*) <[^<>]*> (?P<seconds>[0-9]+) [+-][0-9]{4}")
+_OBJECT_ID = re.compile(r"[0-9a-f]{40}")
+_REVERTS = re.compile(r"This reverts commit ([0-9a-f]{40})")
 
 
 def _printable(text: str) -> str:
@@ -96,6 +104,7 @@ class GitRunner:
         *,
         git_dir: Path | None = None,
         extra_env: Mapping[str, str] | None = None,
+        stdin: bytes | None = None,
     ) -> bytes:
         executable = self.executable or shutil.which("git")
         if executable is None:
@@ -108,7 +117,7 @@ class GitRunner:
             completed = subprocess.run(  # noqa: S603 - fixed argv, no shell; see module docstring
                 argv,
                 capture_output=True,
-                stdin=subprocess.DEVNULL,
+                input=stdin if stdin is not None else b"",
                 env={**self.environment(), **(extra_env or {})},
                 timeout=self.timeout_seconds,
                 check=False,
@@ -134,18 +143,78 @@ class TagObject:
     tagger_email: str | None
 
 
+@dataclass(frozen=True, slots=True)
+class TreeFile:
+    """One entry of a commit's tree. ``size`` is None for entries that are not files."""
+
+    path: str
+    mode: str
+    kind: str
+    object_id: str
+    size: int | None
+
+
+@dataclass(frozen=True, slots=True)
+class CommitInfo:
+    """The parsed header of a commit. Author and subject are upstream text: data, never
+    instructions, and not yet cleaned for display."""
+
+    id: str
+    parents: tuple[str, ...]
+    author: str
+    committed: datetime.datetime
+    subject: str
+    reverts: tuple[str, ...] = ()
+
+
+def parse_commit(object_id: str, data: bytes) -> CommitInfo:
+    """Parse a raw commit object, as ``git cat-file commit`` prints it. ``reverts`` lists
+    the commits that ``git revert``'s message line "This reverts commit X." names."""
+    header, _, message = data.partition(b"\n\n")
+    parents: list[str] = []
+    author = ""
+    committed: datetime.datetime | None = None
+    for line in header.decode("utf-8", "replace").split("\n"):
+        key, _, value = line.partition(" ")
+        if key == "parent":
+            parents.append(value)
+        elif key == "author":
+            match = _COMMITTER.fullmatch(value)
+            author = match["name"] if match else ""
+        elif key == "committer" and committed is None:
+            match = _COMMITTER.fullmatch(value)
+            if match:
+                with contextlib.suppress(OverflowError, OSError, ValueError):
+                    seconds = int(match["seconds"])
+                    committed = datetime.datetime.fromtimestamp(seconds, datetime.UTC)
+    if committed is None:
+        raise GitError(f"commit {object_id} has no readable committer date")
+    body = message.decode("utf-8", "replace").strip()
+    return CommitInfo(
+        id=object_id,
+        parents=tuple(parents),
+        author=author,
+        committed=committed,
+        subject=" ".join(body.split("\n\n", 1)[0].split()),
+        reverts=tuple(_REVERTS.findall(body)),
+    )
+
+
 @dataclass(slots=True)
 class CachedRepository:
-    """A bare partial clone of one remote. Shallow (one commit) unless history is requested."""
+    """A bare clone of one remote. A partial clone (the default) is shallow, one commit,
+    unless history is requested, and fetches file contents only when they are read. A full
+    one holds single commits with all their files."""
 
     path: Path
     fetch_url: str
     runner: GitRunner
+    partial: bool = True
 
-    def git(self, *args: str, lazy_fetch: bool = True) -> bytes:
+    def git(self, *args: str, lazy_fetch: bool = True, stdin: bytes | None = None) -> bytes:
         """Run Git here. Reading a missing object fetches it, unless ``lazy_fetch`` is off."""
         extra = None if lazy_fetch else {"GIT_NO_LAZY_FETCH": "1"}
-        return self.runner.run(args, git_dir=self.path, extra_env=extra)
+        return self.runner.run(args, git_dir=self.path, extra_env=extra, stdin=stdin)
 
     def _text(self, *args: str) -> str:
         return self.git(*args).decode("utf-8", "replace").strip()
@@ -154,8 +223,9 @@ class CachedRepository:
         if not (self.path / "HEAD").is_file():
             self.path.mkdir(parents=True, exist_ok=True)
             self.runner.run(["init", "--bare", "--quiet", "--template=", str(self.path)])
-            self.git("config", "remote.origin.promisor", "true")
-            self.git("config", "remote.origin.partialclonefilter", "blob:none")
+            if self.partial:
+                self.git("config", "remote.origin.promisor", "true")
+                self.git("config", "remote.origin.partialclonefilter", "blob:none")
         self.git("config", "remote.origin.url", self.fetch_url)
 
     def has_history(self) -> bool:
@@ -167,7 +237,11 @@ class CachedRepository:
     def fetch(self, refspecs: Sequence[str], *, history: bool = False) -> None:
         """Fetch refspecs. With history, keep every commit (no trees or blobs until read)."""
         args = ["fetch", "--quiet", "--no-tags", "--no-recurse-submodules", "--no-write-fetch-head"]
-        if history or self.has_history():
+        if not self.partial:
+            if history:
+                raise GitError("a full-object cache holds single commits, not history")
+            args.append("--depth=1")
+        elif history or self.has_history():
             args.append("--filter=tree:0")
             if (self.path / "shallow").exists():
                 args.append("--unshallow")
@@ -237,6 +311,114 @@ class CachedRepository:
         """Commits on ``commit``'s first-parent chain, newest first."""
         return self._text("rev-list", "--first-parent", commit).split()
 
+    def fetch_history_since(self, ref: str, since: datetime.date) -> str:
+        """Fetch the commits and trees, but no file contents, of the history of ``ref`` (a
+        ref or a full SHA) back to ``since``, and one commit more, so that every commit
+        landed on or after ``since`` can be diffed against its parent locally. Returns the
+        commit ``ref`` names. Use a cache of its own: this makes the clone shallow at
+        ``since``, which would cut the full history other callers rely on."""
+        if not self.partial:
+            raise GitError("history is fetched into a partial clone")
+        pinned = COMMIT_SHA.fullmatch(ref)
+        local = _LOCAL_PREFIX + (f"pins/{ref}" if pinned else ref.removeprefix("refs/"))
+        args = ["fetch", "--quiet", "--no-tags", "--no-recurse-submodules", "--no-write-fetch-head"]
+        args.append("--filter=blob:none")
+        # A day early: Git reads the date in local time, and the walk filters by UTC date.
+        start = since - datetime.timedelta(days=1)
+        self.git(*args, f"--shallow-since={start.isoformat()}", "origin", f"+{ref}:{local}")
+        head = self.peel(local)
+        if (self.path / "shallow").exists():
+            self.git(*args, "--deepen=1", "origin", f"+{head}:{_LOCAL_PREFIX}pins/{head}")
+        return head
+
+    def read_objects(self, object_ids: Sequence[str]) -> dict[str, tuple[str, bytes]]:
+        """Objects by ID, as (type, bytes), read in one ``cat-file --batch`` call. Never
+        fetches: a missing object is an error."""
+        if not object_ids:
+            return {}
+        if not all(_OBJECT_ID.fullmatch(object_id) for object_id in object_ids):
+            raise GitError("object IDs must be full SHA-1 hashes")
+        output = self.git(
+            "cat-file",
+            "--batch",
+            lazy_fetch=False,
+            stdin="".join(f"{object_id}\n" for object_id in object_ids).encode(),
+        )
+        objects: dict[str, tuple[str, bytes]] = {}
+        position = 0
+        for object_id in object_ids:
+            end = output.index(b"\n", position)
+            header = output[position:end].decode("ascii", "replace").split(" ")
+            if len(header) != 3 or header[0] != object_id:
+                raise GitError(f"object {object_id} is missing from the cache")
+            size = int(header[2])
+            objects[object_id] = (header[1], output[end + 1 : end + 1 + size])
+            position = end + 1 + size + 1
+        return objects
+
+    def read_commits(self, commits: Sequence[str]) -> list[CommitInfo]:
+        """Parsed commit headers, in the order given. Never fetches."""
+        objects = self.read_objects(commits)
+        infos = []
+        for commit in commits:
+            kind, data = objects[commit]
+            if kind != "commit":
+                raise GitError(f"{commit} is a {kind}, not a commit")
+            infos.append(parse_commit(commit, data))
+        return infos
+
+    def changed_files(self, pairs: Sequence[tuple[str, str]]) -> dict[str, list[tuple[str, str]]]:
+        """For each (commit, parent) pair, the files that differ as (status, path), with no
+        rename detection. Compares trees only, in one call, and never fetches."""
+        changes: dict[str, list[tuple[str, str]]] = {commit: [] for commit, _ in pairs}
+        if not pairs:
+            return changes
+        output = self.git(
+            "diff-tree",
+            "--stdin",
+            "-r",
+            "--no-renames",
+            "--name-status",
+            "-z",
+            lazy_fetch=False,
+            stdin="".join(f"{commit} {parent}\n" for commit, parent in pairs).encode(),
+        )
+        tokens = output.split(b"\0")
+        current: list[tuple[str, str]] | None = None
+        index = 0
+        while index < len(tokens) - 1:
+            token = tokens[index].decode("utf-8", "replace")
+            if token in changes:
+                current = changes[token]
+                index += 1
+                continue
+            if current is None or len(token) != 1:
+                raise GitError(f"unexpected diff-tree output near {token[:50]!r}")
+            current.append((token, tokens[index + 1].decode("utf-8", "replace")))
+            index += 2
+        return changes
+
+    def list_files(self, commit: str) -> list[TreeFile]:
+        """Every entry of the commit's tree, recursively, with file sizes. Never fetches, so
+        a partial clone, which lacks file contents, fails here."""
+        output = self.git("ls-tree", "-r", "-z", "-l", "--full-tree", commit, lazy_fetch=False)
+        entries = []
+        for record in output.split(b"\0"):
+            if not record:
+                continue
+            meta, _, path = record.partition(b"\t")
+            mode, kind, object_id, size = meta.decode("ascii", "replace").split()
+            entries.append(
+                TreeFile(
+                    path=path.decode("utf-8", "replace"),
+                    mode=mode,
+                    kind=kind,
+                    object_id=object_id,
+                    size=int(size) if size.isdigit() else None,
+                )
+            )
+        return entries
+
     def read_file(self, commit: str, path: str, *, max_bytes: int) -> bytes | None:
         """The file's bytes at ``commit``, or None if it is absent. Never follows links."""
         listing = self.git("ls-tree", "-z", "--full-tree", commit, "--", path)
@@ -261,6 +443,7 @@ class RemoteCache:
     protocols: tuple[str, ...] = ("https",)
     url_map: Mapping[str, str] = field(default_factory=dict)
     executable: str | None = None
+    partial: bool = True
     runner: GitRunner = field(init=False)
     _repositories: dict[str, CachedRepository] = field(init=False, default_factory=dict)
 
@@ -291,6 +474,7 @@ class RemoteCache:
                 path=path,
                 fetch_url=self.url_map.get(key, url),
                 runner=self.runner,
+                partial=self.partial,
             )
             repository.ensure()
             self._repositories[key] = repository

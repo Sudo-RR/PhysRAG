@@ -1,0 +1,33 @@
+# yaml-language-server: $schema=../../src/physrag/benchmark/queries.schema.json
+#
+# Smoke queries check that the runners work end to end, on the real sources. They are never
+# scored, carry no labels and belong to no split. Evaluation sets are built under the
+# frozen selection rules (benchmarks/README.md).
+
+schema_version: 1
+id: smoke
+purpose: smoke
+queries:
+  - id: smoke-01
+    text: Poisson bracket
+    origin: SPECIFICATION §11.1, the example search command
+  - id: smoke-02
+    text: Lorentz group
+    origin: written for the smoke set
+  - id: smoke-03
+    text: quantum harmonic oscillator
+    origin: written for the smoke set
+    sources: [physlib]
+  - id: smoke-04
+    text: inner product on a Hilbert space
+    origin: written for the smoke set
+  - id: smoke-05
+    text: Real.sqrt
+    origin: written for the smoke set, an exact-name lookup
+    sources: [mathlib]
+  - id: smoke-06
+    text: continuous linear map ℝ
+    origin: written for the smoke set, with a Unicode term
+  - id: smoke-07
+    text: the of and
+    origin: written for the smoke set; only stop words, so no terms and no results
