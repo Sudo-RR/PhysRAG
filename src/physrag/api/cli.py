@@ -3,13 +3,14 @@
 from __future__ import annotations
 
 import argparse
+import contextlib
 import datetime
 import json
 import re
 import sys
 from collections.abc import Collection, Mapping, Sequence
 from pathlib import Path
-from typing import Final, TextIO
+from typing import IO, Final, TextIO
 
 from physrag import __version__
 from physrag.benchmark.baseline_a import DEFAULT_K, BaselineError, run_baseline_a
@@ -149,6 +150,7 @@ def build_parser() -> argparse.ArgumentParser:
         )
     _add_dense(commands)
     _add_lookup(commands)
+    _add_mcp(commands)
     return parser
 
 
@@ -210,6 +212,37 @@ def _add_lookup(commands: argparse._SubParsersAction[argparse.ArgumentParser]) -
         "--threads", type=_positive, help="CPU threads for the model (default: all)"
     )
     lookup.add_argument(
+        "--cache-dir",
+        type=Path,
+        default=DEFAULT_CACHE,
+        help="where models are kept (default: %(default)s)",
+    )
+
+
+def _add_mcp(commands: argparse._SubParsersAction[argparse.ArgumentParser]) -> None:
+    mcp = commands.add_parser(
+        "mcp",
+        help="serve the lookup to agents over MCP, on standard input and output "
+        "(needs the dense extra)",
+    )
+    mcp.add_argument(
+        "--index",
+        type=Path,
+        required=True,
+        help="a store from physrag dense update, whose live index is followed, or an index "
+        "directory",
+    )
+    mcp.add_argument(
+        "--order", type=Path, default=DEFAULT_ORDER, help="lookup order file (default: %(default)s)"
+    )
+    mcp.add_argument(
+        "--config", type=Path, default=DEFAULT_REGISTRY, help="registry file (default: %(default)s)"
+    )
+    mcp.add_argument(
+        "--verify", action="store_true", help="check each index's file digests when it is opened"
+    )
+    mcp.add_argument("--threads", type=_positive, help="CPU threads for the model (default: all)")
+    mcp.add_argument(
         "--cache-dir",
         type=Path,
         default=DEFAULT_CACHE,
@@ -847,6 +880,45 @@ def lookup_command(args: argparse.Namespace, out: TextIO) -> int:
     )
 
 
+def mcp_command(
+    args: argparse.Namespace, err: TextIO, *, reader: IO[bytes], writer: IO[bytes]
+) -> int:
+    """Run ``physrag mcp``: serve the lookup on ``reader`` and ``writer`` until the client
+    closes its end. Problems go to ``err``, since ``writer`` carries only messages."""
+    try:
+        from physrag.lookup.service import UNAVAILABLE, LookupService  # needs the dense extra
+        from physrag.mcp.lookup import lookup_tool
+        from physrag.mcp.protocol import Server
+    except ImportError as error:
+        err.write(
+            f"physrag mcp needs the dense extra; {error.name} is missing. "
+            "Install it with: uv sync --extra dense\n"
+        )
+        return 2
+    try:
+        registry = load_registry(args.config)
+    except RegistryInvalid as invalid:
+        return _report_problems(args.config.as_posix(), invalid.problems, err)
+    try:
+        order = load_order(args.order, registry)
+    except OrderInvalid as invalid:
+        return _report_problems(args.order.as_posix(), invalid.problems, err)
+    try:
+        service = LookupService(
+            args.index,
+            order,
+            registry.sources,
+            verify=args.verify,
+            threads=args.threads,
+            cache_dir=args.cache_dir,
+        )
+    except UNAVAILABLE as error:
+        err.write(f"error: {error}\n")
+        return 1
+    Server([lookup_tool(service)], name="physrag", version=__version__).serve(reader, writer)
+    return 0
+
+
 def main(argv: Sequence[str] | None = None) -> int:
     args = build_parser().parse_args(argv)
     if args.command == "doctor":
@@ -887,4 +959,10 @@ def main(argv: Sequence[str] | None = None) -> int:
         return dense_command(args, sys.stdout)
     if args.command == "lookup":
         return lookup_command(args, sys.stdout)
+    if args.command == "mcp":
+        # Standard output carries only protocol messages: anything printed while serving,
+        # by PhysRAG or a library it loads, goes to standard error.
+        reader, writer = sys.stdin.buffer, sys.stdout.buffer
+        with contextlib.redirect_stdout(sys.stderr):
+            return mcp_command(args, sys.stderr, reader=reader, writer=writer)
     raise AssertionError(f"unhandled command: {args.command}")  # pragma: no cover
