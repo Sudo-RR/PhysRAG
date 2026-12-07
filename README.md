@@ -2,7 +2,7 @@
 
 Versioned, agent-first retrieval infrastructure for formalised mathematics and physics: Physlib, Mathlib and other approved Lean repositories.
 
-**Status:** pre-alpha, in Stage 1 of the [specification](SPECIFICATION.md). There is no search service yet. The repository holds the development scaffold, the `physrag doctor` environment check, the source registry ([config/sources.yaml](config/sources.yaml)) with its validator, `physrag sources resolve`, the [benchmark groundwork](benchmarks/README.md), a [dense retrieval prototype](docs/dense-prototype.md), architecture decision records in [docs/adr](docs/adr/README.md), and the [threat model](docs/threat-model.md).
+**Status:** pre-alpha, in Stage 1 of the [specification](SPECIFICATION.md). There is no hosted search service yet. The repository holds the development scaffold, the `physrag doctor` environment check, the source registry ([config/sources.yaml](config/sources.yaml)) with its validator, `physrag sources resolve`, the [benchmark groundwork](benchmarks/README.md), a [dense retrieval prototype](docs/dense-prototype.md), the [lookup](docs/lookup.md) built on it with its MCP server, architecture decision records in [docs/adr](docs/adr/README.md), and the [threat model](docs/threat-model.md).
 
 **Direction, proposed 5 December 2026:** [ADR 0005](docs/adr/0005-tiered-lookup.md) narrows the goal to a lookup for agents that searches Physlib, then Physlib Alpha, then Mathlib, then Tau Ceti, and is kept current automatically.
 
@@ -45,9 +45,10 @@ uv run physrag dense update --store runs/lookup --source physlib --source mathli
 uv run physrag lookup "Poisson bracket" --index runs/lookup
 uv run physrag lookup ClassicalMechanics.poissonBracket --index runs/lookup
 uv run physrag lookup "inner product space" --maths --json --index runs/lookup
+uv run physrag mcp --index runs/lookup
 ```
 
-`dense update` keeps a store's index current: when a source's tracked ref moves, it reads the declarations again, embeds only texts the last index lacks, and switches to the new index in one step, keeping the previous one for `physrag dense rollback`. A workflow runs it on GitHub every day. `lookup` finds a declaration by its full name or in words, in that store or in an index built by `physrag dense index` below. The answer groups the best hits by library, in the order of [config/lookup.yaml](config/lookup.yaml): Physlib, then Physlib Alpha, then Mathlib, then Tau Ceti. `--maths` puts Mathlib first. A full name answers at once, from every library that has it, without loading the model. `--json` gives agents the same answer, with each hit's library, source, commit, path and line. [docs/lookup.md](docs/lookup.md) describes the rules, the output and the measurements.
+`dense update` keeps a store's index current: when a source's tracked ref moves, it reads the declarations again, embeds only texts the last index lacks, and switches to the new index in one step, keeping the previous one for `physrag dense rollback`. A workflow runs it on GitHub every day. `lookup` finds a declaration by its full name or in words, in that store or in an index built by `physrag dense index` below. The answer groups the best hits by library, in the order of [config/lookup.yaml](config/lookup.yaml): Physlib, then Physlib Alpha, then Mathlib, then Tau Ceti. `--maths` puts Mathlib first. A full name answers at once, from every library that has it, without loading the model. `--json` gives agents the same answer, with each hit's library, source, commit, path and line. `mcp` serves that answer to agents as a tool over the Model Context Protocol, on standard input and output: it keeps the index and the model open between queries, and follows the store's live index. [docs/lookup.md](docs/lookup.md) describes the rules, the output, the MCP server and the measurements.
 
 ## Dense retrieval prototype
 

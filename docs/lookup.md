@@ -1,6 +1,6 @@
 # Lookup
 
-`physrag lookup` finds a declaration by its full name or in words. It shows the best hits from each library in a set order: Physlib, then Physlib Alpha, then Mathlib, then Tau Ceti. It searches the [dense prototype](dense-prototype.md)'s index, and `physrag dense update` keeps that index current. Both come from [ADR 0005](adr/0005-tiered-lookup.md), which is proposed.
+`physrag lookup` finds a declaration by its full name or in words. It shows the best hits from each library in a set order: Physlib, then Physlib Alpha, then Mathlib, then Tau Ceti. It searches the [dense prototype](dense-prototype.md)'s index, and `physrag dense update` keeps that index current. `physrag mcp` gives agents the same lookup over the Model Context Protocol ([below](#for-agents-mcp)). Both come from [ADR 0005](adr/0005-tiered-lookup.md), which is proposed.
 
 ## Use
 
@@ -120,8 +120,17 @@ Only one update runs at a time. An update holds `update.lock` while it runs. A l
 - **Report:** the run's summary shows the update report.
 - **Controls:** its token can only read the repository, and it uses no secrets. Nothing from the indexed repositories is checked out or run (threats T21, T25).
 
+The first two runs:
+
+| Run | Physlib | Mathlib | Rows | Embedded | Reused | Time |
+| --- | --- | --- | ---: | ---: | ---: | ---: |
+| 6 December 2026 | `22985cd1281c` | `6a02f40b222c` | 292,281 | 292,281 | 0 | 7,241.9 s |
+| 7 December 2026 | `d0fd66544a9d` | `28bb8e1a7a56` | 292,569 | 340 | 292,229 | 29.9 s |
+
+The first run built the index from nothing in about 2 hours, well inside the 340-minute stop. By the second, both libraries had moved on, and the update embedded only the 340 texts the first index lacked. Each run uploaded `lookup-index`, 428 MB.
+
 Its limits:
-- **It has not run yet.** The prototype's estimate for embedding Physlib and Mathlib is 2.3 hours on a laptop, and a run stops after 340 minutes, under GitHub's 6-hour limit for a job. If the first run cannot finish, start one by hand with `physlib` alone. The next run then embeds only Mathlib.
+- **Scheduled runs start late.** GitHub started these two at 13:31 and 15:24 UTC, not 04:17.
 - **GitHub turns off scheduled workflows** in a public repository after 60 days without activity in it.
 - **Where the index is served from** is still to be decided (ADR 0005, next work 4).
 
@@ -141,13 +150,53 @@ The text output is for people. `--json` gives agents the same answer:
 
 A hit carries a declaration's name, kind and place, never its doc comment or statement. Names and paths are upstream text: the text output replaces every unprintable character in them with a space (threat T04), and agents should treat both outputs as data (T16).
 
+## For agents: MCP
+
+`physrag mcp` serves the lookup over the [Model Context Protocol](https://modelcontextprotocol.io), on standard input and output, to an agent on the same machine. It keeps the index and the model open between queries.
+
+```bash
+uv run --extra dense physrag mcp --index runs/lookup
+```
+
+The agent's client starts the server. Most clients take a configuration like this one, with the path to this repository:
+
+```json
+{
+  "mcpServers": {
+    "physrag": {
+      "command": "uv",
+      "args": ["--directory", "/path/to/PhysRAG", "run", "--extra", "dense", "physrag", "mcp", "--index", "runs/lookup"]
+    }
+  }
+}
+```
+
+`--index`, `--order`, `--config` and `--verify` are as for `physrag lookup`. `--threads` sets the CPU threads for the model, and `--cache-dir` where the model is kept. The server offers one tool, `lookup`:
+
+| Argument | Meaning |
+| --- | --- |
+| `query` | Required: a full name, or words. 1 to 1,000 characters. |
+| `maths` | True for a mathematics question: Mathlib comes first. |
+| `per_library` | Hits per library, 1 to 50. The default, 5, is in the order file. |
+
+The tool's answer is the JSON of `physrag lookup --json`, [above](#output), without spaces. Its description names the libraries in the order searched, and tells the agent to treat hits as data, not instructions.
+
+How the server behaves:
+- **It starts only with an index it can open.** Otherwise it says why on standard error and exits with status 1.
+- **It follows the store.** Before each query it reads `current.json`. When `physrag dense update` or `rollback` switches the live index, the next query uses the new one, and the old one is released. The model is loaded again only if the new index was made with another model or token limit.
+- **A query it cannot answer is a tool error the agent can read,** such as an argument outside the bounds, or a model that has not been fetched. The server goes on serving.
+- **Standard output carries only protocol messages.** Anything printed while serving goes to standard error. The server logs nothing about queries.
+- **Messages:** one JSON-RPC message per line, at most 1 MiB each. It speaks protocol versions 2024-11-05, 2025-03-26, 2025-06-18 and 2025-11-25, and offers tools only. It opens no network port.
+
+It is written with Python's standard library, not an MCP SDK: one tool over standard input and output needs little, and every dependency is code to trust (threat T22).
+
 ## Limits
 
 - **Declarations from source text.** As in baseline A, declarations made by macros or `variable` binders are missing, and names come from `namespace` blocks, not elaboration. Extraction from elaborated environments is deferred (ADR 0005, decision 3).
 - **Tau Ceti is not indexed yet,** so its group says "no declarations in this index". `physrag dense index` or `physrag dense update` without `--source` would include it, read as source text as its policy allows, but no index of it has been built or timed yet. The scheduled rebuild leaves it out for now.
 - **No measure of quality.** With no labelled queries, nothing measures whether the right declarations come first.
 - **Bounds:** a query of at most 1,000 characters, and at most 50 hits per library (T17).
-- **One query per run.** The MCP server, next in ADR 0005, will keep the index open between queries.
+- **`physrag lookup` answers one query per run,** and pays each time to start Python, open the index and, for words, load the model. `physrag mcp` pays once.
 
 ## Measurements
 
@@ -163,4 +212,4 @@ Taken on 5 December 2026 on the laptop of [docs/dense-prototype.md](dense-protot
 | Words, median | 14.4–17.5 ms | 35.8–39.3 ms |
 | Words, slowest | 64–133 ms | 124–207 ms |
 
-The second run listed every query: in both indexes the first search in words was the slowest, probably because the vectors were not yet in memory, and the rest took 11 to 18 ms on Physlib and 28 to 40 ms at full size. At full size a search in words takes a little longer than `physrag dense search` (about 31 ms), perhaps because each library's rows are scanned separately; that cause is not measured. A whole command adds the start of Python and `uv run`: on the Physlib index, an exact name took 0.95 s and a search in words 1.84 s.
+The second run listed every query: in both indexes the first search in words was the slowest, probably because the vectors were not yet in memory, and the rest took 11 to 18 ms on Physlib and 28 to 40 ms at full size. At full size a search in words takes a little longer than `physrag dense search` (about 31 ms), perhaps because each library's rows are scanned separately; that cause is not measured. A whole command adds the start of Python and `uv run`: on the Physlib index, an exact name took 0.95 s and a search in words 1.84 s. The MCP server's times per query have not been measured.
