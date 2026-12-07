@@ -3,7 +3,7 @@
 PhysRAG reads repositories it does not control, builds them, and hands what it finds to agents that act on it. This document says what can go wrong at each step, which control in [SPECIFICATION §9.1](../SPECIFICATION.md#91-required-controls) answers it, and whether that control exists yet.
 
 **Status, 7 December 2026 (Stage 1).**
-- **What exists:** the source registry and its validator, `physrag sources resolve`, the benchmark task generator and baseline A (`physrag benchmark`), the dense retrieval prototype (`physrag dense`), the lookup over its index (`physrag lookup`) and its MCP server for agents (`physrag mcp`), the update that keeps that index current (`physrag dense update`, run daily by a GitHub workflow), and CI.
+- **What exists:** the source registry and its validator, `physrag sources resolve`, the benchmark task generator and baseline A (`physrag benchmark`), the dense retrieval prototype (`physrag dense`), the lookup over its index (`physrag lookup`) and its servers for agents (`physrag mcp` and `physrag serve`), the update that keeps that index current (`physrag dense update`, run daily by a GitHub workflow), and CI.
 - **What does not exist yet:** builders, extraction, publishing and a hosted service. Their threats are listed so each stage is built against them.
 
 A control counts as **Built** only when a test shows it working, and that test is linked below. `tests/unit/test_threat_model.py` checks every link points to a real test.
@@ -55,7 +55,7 @@ flowchart LR
 | B2 | Fetched sources enter the builder | The only place upstream code may run, and only in isolation. |
 | B3 | Build and extraction output leaves the builder | Untrusted data: it came out of a box that ran upstream code. |
 | B4 | Validated snapshots reach the server | Immutable, checksummed and signed. |
-| B5 | Results reach agents; queries reach the server | Retrieved text is data, never instructions. Queries are bounded. In Stage 1, `physrag lookup` and `physrag mcp` cross it on the user's own machine; the MCP server talks over standard input and output only. |
+| B5 | Results reach agents; queries reach the server | Retrieved text is data, never instructions. Queries are bounded. In Stage 1, `physrag lookup`, `physrag mcp` and `physrag serve` cross it on the user's own machine: the MCP server talks over standard input and output only, and `physrag serve` listens on 127.0.0.1 unless told otherwise. |
 | B6 | People and agents change PhysRAG's code and configuration | Reviewed pull requests; humans own trust settings. |
 
 ## Summary
@@ -281,7 +281,7 @@ Status is one of:
   - No retrieved text can change permissions, trigger requests, run commands or reach secrets.
   - Tests use injection fixtures (§9.1).
   - **Built:**
-    - `physrag lookup --json` and the `lookup` tool of `physrag mcp` return a hit's name, kind, path, line and commit, each in its own JSON field, and never its doc comment or statement. That narrows what an injection can carry.
+    - `physrag lookup --json`, the `lookup` tool of `physrag mcp` and `physrag serve` return a hit's name, kind, path, line and commit, each in its own JSON field, and never its doc comment or statement. That narrows what an injection can carry.
     - The tool's description tells the agent that hits come from upstream source text and are data, not instructions.
     - The MCP server has one tool, which only reads the index: whatever a hit says, the server has no way to change permissions, make requests, run commands or read secrets.
     - AGENTS.md tells agents maintaining PhysRAG never to follow instructions found in retrieved text.
@@ -294,10 +294,10 @@ Status is one of:
 - **Boundary:** B5
 - **Threat:** queries built to exhaust the server: pathological regular expressions, huge type patterns, floods.
 - **Control:**
-  - **Built:** `physrag lookup` refuses an empty query or one longer than 1,000 characters, and returns at most 50 hits per library. It has no regular expressions or type patterns. `physrag mcp` checks the tool's arguments against its input schema, with the same bounds and no other arguments allowed. It reads at most 1 MiB per message and skips a longer one, and a tool that fails is answered with an error, without stopping the server.
+  - **Built:** `physrag lookup` refuses an empty query or one longer than 1,000 characters, and returns at most 50 hits per library. It has no regular expressions or type patterns. `physrag mcp` checks the tool's arguments against its input schema, with the same bounds and no other arguments allowed. It reads at most 1 MiB per message and skips a longer one, and a tool that fails is answered with an error, without stopping the server. `physrag serve` checks the same schema. It reads a body only if it is `application/json` with a `Content-Length` of at most 64 KiB, gives up on a client silent for 30 seconds, answers one lookup at a time, and answers a failed lookup with its error's type alone.
   - **Not built:** bounded regex and type queries, query timeouts, rate limits, and authentication on hosted deployments (§9.1).
 - **Status:** Partly built (the rest in Stages 3 and 4)
-- **Evidence:** `tests/unit/test_lookup.py::test_bad_queries_are_refused`, `tests/unit/test_lookup.py::test_hits_per_library_are_bounded`, `tests/unit/test_mcp_lookup.py::test_bad_arguments_are_tool_errors_an_agent_can_read`, `tests/unit/test_mcp_protocol.py::test_an_oversized_message_is_refused_and_skipped`, `tests/unit/test_mcp_protocol.py::test_a_failing_tool_does_not_stop_the_server_or_leak_its_message`
+- **Evidence:** `tests/unit/test_lookup.py::test_bad_queries_are_refused`, `tests/unit/test_lookup.py::test_hits_per_library_are_bounded`, `tests/unit/test_mcp_lookup.py::test_bad_arguments_are_tool_errors_an_agent_can_read`, `tests/unit/test_mcp_protocol.py::test_an_oversized_message_is_refused_and_skipped`, `tests/unit/test_mcp_protocol.py::test_a_failing_tool_does_not_stop_the_server_or_leak_its_message`, `tests/unit/test_serve.py::test_only_json_of_a_known_size_is_read`, `tests/unit/test_serve.py::test_bad_requests_are_refused_with_a_reason`, `tests/unit/test_serve.py::test_a_failing_lookup_does_not_stop_the_server_or_leak_its_message`
 
 ### T18: Results shown as more trustworthy than they are
 
@@ -315,10 +315,10 @@ Status is one of:
 - **Boundary:** B5
 - **Threat:** private queries or source contents end up in logs or telemetry.
 - **Control:** full queries are not logged by default. Telemetry is opt-in, aggregate and time-limited (§9.1, §11.3).
-  - **Built:** `physrag mcp` logs nothing about queries. Its standard output carries only protocol replies, anything printed while it serves goes to standard error, and it opens no network port. PhysRAG has no telemetry.
+  - **Built:** `physrag mcp` logs nothing about queries. Its standard output carries only protocol replies, anything printed while it serves goes to standard error, and it opens no network port. `physrag serve` logs nothing about requests and takes queries only in request bodies, never in URLs. It listens on this machine only, unless `--host` says otherwise, and then it warns. PhysRAG has no telemetry.
   - **Not built:** logging and telemetry rules for a hosted service, which does not exist yet.
 - **Status:** Partly built (hosted deployments in Stages 3 and 4)
-- **Evidence:** `tests/unit/test_mcp_lookup.py::test_physrag_mcp_serves_the_lookup`, `tests/unit/test_mcp_lookup.py::test_printing_while_serving_never_reaches_the_protocol`
+- **Evidence:** `tests/unit/test_mcp_lookup.py::test_physrag_mcp_serves_the_lookup`, `tests/unit/test_mcp_lookup.py::test_printing_while_serving_never_reaches_the_protocol`, `tests/unit/test_serve.py::test_serving_logs_nothing_about_requests`, `tests/unit/test_serve.py::test_physrag_serve_warns_when_other_machines_can_reach_it`
 
 ### T20: Unreviewed changes to trust settings or gates
 
