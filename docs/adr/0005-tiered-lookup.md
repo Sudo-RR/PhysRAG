@@ -93,7 +93,7 @@ Extraction from elaborated environments (§4.3, ADR 0002, ADR 0004 decision 3) s
 - **Check.** A scheduled GitHub Actions workflow, [rebuild.yml](../../.github/workflows/rebuild.yml), reads each source's tracked ref once a day, and on demand.
 - **Rebuild.** When a ref moves, it reads that source's declarations again. It embeds only texts it has not embedded before, keyed by the SHA-256 of the text and the model, and reuses the rest. The store is kept in the Actions cache between runs.
 - **Switch.** It writes the new index beside the old one, checks it, and switches to it in one step. The last good index is kept, to switch back to.
-- **Publish.** A run on the default branch that makes a new index publishes it as a GitHub release of this repository, tagged `index-NAME`. A separate job does this: its token is the only one that can write, and it runs no PhysRAG code. It keeps the 7 newest releases and every one less than 30 days old, the retention §8.3 proposes.
+- **Publish.** A run on the default branch that makes a new index publishes it as a GitHub release of this repository, tagged `index-NAME`. A separate job does this: its token is the only one that can write, and it runs no PhysRAG code. It keeps the 7 newest releases and every one less than 30 days old, the retention §8.3 proposes. It runs only while a maintainer has set the repository variable `PUBLISH_INDEX` to `true` (pull request 28).
 - **Use.** Each user runs `physrag dense download`, which checks every file against the release's manifest, then runs `physrag lookup`, `mcp` or `serve` on their own machine. There is no hosted service.
 
 ### 5. Interfaces
@@ -142,7 +142,7 @@ The command line, MCP over standard input and output, and HTTP on the user's own
 ## Consequences
 
 - **The specification is narrowed.** §14 points here. The sections this record drops or defers stay in the text for reference, but do not bind while this record stands.
-- **Publishing waits for this record.** [docs/adr/README.md](README.md) lets nothing irreversible, such as a published snapshot, depend on an ADR before it is accepted. The scheduled rebuild should publish its first release only once a maintainer accepts this record.
+- **Publishing waits for this record.** [docs/adr/README.md](README.md) lets nothing irreversible, such as a published snapshot, depend on an ADR before it is accepted. So the publish job stays off until a maintainer sets `PUBLISH_INDEX`, which they should do only once they accept this record.
 - **Published indexes carry the sources' text.** `texts.bin` and `records.json` hold declaration text from Physlib and Mathlib, both Apache-2.0. Each release's notes name every source's repository, commit and licence (§9.3). Whether that attribution is enough is for the maintainer to judge.
 - **A release is checksummed, not signed.** A download shows that the files match the manifest and were served from the repository's releases, not who made them (threat model T15, T25).
 - **Benchmarks.** `physrag benchmark` and its rules, labels and baseline A stay in the repository, unused by the plan. External reuse labelling stops, and [benchmarks/README.md](../../benchmarks/README.md) says so.
