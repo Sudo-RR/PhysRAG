@@ -425,6 +425,37 @@ def test_main_runs_a_lookup(lookup: Runner, capsys: pytest.CaptureFixture[str]) 
     assert "def Mechanics.boost  Core/Mechanics.lean:10" in capsys.readouterr().out
 
 
+@pytest.mark.parametrize("as_json", [True, False])
+def test_the_answer_is_utf8_whatever_the_code_page(
+    lookup: Runner,
+    world: World,
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+    as_json: bool,
+) -> None:
+    """Redirected to a file on Windows, standard output starts in the ANSI code page, often
+    cp1252, which cannot encode names such as ``Mechanics.boost₁``."""
+    renamed = tmp_path / "renamed"
+    shutil.copytree(world.index, renamed)
+    records = json.loads((renamed / "records.json").read_text(encoding="utf-8"))
+    row = next(row for row in records["rows"] if row[4] == "Mechanics.boost")
+    row[4] = "Mechanics.boost₁"
+    (renamed / "records.json").write_text(json.dumps(records), encoding="utf-8")
+    written = io.BytesIO()
+    redirected = io.TextIOWrapper(written, encoding="cp1252")
+    monkeypatch.setattr(sys, "stdout", redirected)
+    extra = ("--json",) if as_json else ()
+    assert main(lookup.arguments("Mechanics.boost₁", *extra, index=renamed)) == 0
+    redirected.flush()
+    output = written.getvalue().decode("utf-8")
+    if as_json:
+        answer = json.loads(output)
+        assert answer["query"] == "Mechanics.boost₁"
+        assert groups(answer)["core"] == [("Mechanics.boost₁", "Core/Mechanics.lean")]
+    else:
+        assert "def Mechanics.boost₁  Core/Mechanics.lean:10" in output
+
+
 def test_lookup_needs_the_dense_extra(
     monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
 ) -> None:
