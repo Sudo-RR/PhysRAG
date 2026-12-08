@@ -236,7 +236,7 @@ uv run physrag quality --index runs/lookup --json
 **The set.** On 8 December 2026 the maintainer asked for a way to tell whether a change to the ranking helps. This set is that way. It is not the evaluation program that ADR 0005 dropped:
 - **One author.** Claude (an agent) wrote all 70 queries: 38 in mathematics, with `maths` set, answered from Mathlib, and 32 in physics, answered from Physlib (26) and Physlib Alpha (6). Each query lists every declaration that would satisfy it, and each answer was checked by reading its declaration in the Lean source. The figures describe this set, not the lookup in general.
 - **Held out.** A query is held out from tuning when the first byte of SHA-256 of its ID is odd: 28 queries, fixed before any measurement. The text report lists each tuning query's rank, and only the held-out totals. A change to the ranking should be judged on the held-out totals.
-- **Known gaps stay in.** Nine queries, 6 of them tuning queries, are answered only by declarations made by Mathlib's `@[to_additive]`, such as `add_comm` and `norm_add_le`, and an index read from source text does not have them (see [Limits](#limits)). They count as misses until the index has them.
+- **Known gaps stay in.** Nine queries, 6 of them tuning queries, are answered only by declarations made by Mathlib's `@[to_additive]`, such as `add_comm` and `norm_add_le`. An index built before those declarations were extracted does not have them, and there they count as misses. The index the scheduled rebuild now makes has them ([On the current index](#on-the-current-index)).
 - **Changing an answer** needs a reason in the pull request. One has changed since the first run: `ContractingWith.exists_fixedPoint`, whose docstring calls it the Banach fixed-point theorem, was added to the tuning query `banach-fixed-point`.
 
 **Baseline.** The index of 7 December 2026 (Physlib at `d0fd66544a9d`, Mathlib at `28bb8e1a7a56`, 292,569 declarations, bge-small-en-v1.5), measured on 8 December 2026:
@@ -329,7 +329,7 @@ uv run physrag lookup "Poisson bracket" --rerank --index runs/lookup
 - **What changes.** A library's 10 best hits after the namespace boost are put in the order of the reranker's scores; of two equal scores, the earlier hit stays first. Hits below the 10th keep their places, and every hit keeps its cosine similarity as its score. The answer names the model in `reranker`. An exact name is never re-ranked, and loads no model.
 - **Cost.** On the laptop of [Measurements](#measurements), with three libraries holding declarations, `--rerank` took 7.4 to 13.6 seconds a query in the runs below, the model's load included; the two slowest shared the laptop with test runs. The 70 known-answer queries took 602 seconds with it and 5 seconds without it. That suits an agent that asks a few questions, not a person typing.
 
-**Measured** on 8 December 2026, with the boost on in both columns, on the index of the [namespace boost](#measuring-quality)'s measurements: Physlib at `22985cd1281c` and Mathlib at `e97ceade1435`, 292,273 declarations, bge-small-en-v1.5. That index was read before Mathlib's `@[to_additive]` declarations were extracted, so it lacks them. The index the scheduled rebuild now makes has them, and has not been measured with `--rerank`.
+**Measured** on 8 December 2026, with the boost on in both columns, on the index of the [namespace boost](#measuring-quality)'s measurements: Physlib at `22985cd1281c` and Mathlib at `e97ceade1435`, 292,273 declarations, bge-small-en-v1.5. That index was read before Mathlib's `@[to_additive]` declarations were extracted, so it lacks them. The index the scheduled rebuild now makes has them: see [below](#on-the-current-index).
 
 **The 70 known-answer queries.**
 
@@ -363,6 +363,24 @@ What they show:
 - **Model.** Three cross-encoders that run on ONNX Runtime were tried on the 42 tuning queries, with an index that also held Mathlib's `@[to_additive]` declarations, like the one the scheduled rebuild now makes, where the boost alone finds 17 / 32 / 35 (MRR 0.578). Each reordered the best 10, 30 or 100 hits, alone or blended with the dense ranks. gte-reranker-modernbert-base did best reordering the best 10 alone: 23 / 32 / 35 (MRR 0.646). The other two had a lower mean reciprocal rank than the boost alone in every setting tried, at best 0.551 (ms-marco-MiniLM-L6-v2) and 0.572 (mxbai-rerank-xsmall-v1).
 - **Depth.** On an earlier draft of the query sets (1,709 queries), reordering the best 10 put 776 answers first and 1,098 in the top 5; reordering the best 5 put 767 first and 1,051 in the top 5. Reordering cannot find an answer below the 10th hit.
 - **Precision.** The same model quantised to 8-bit integers (151 MB) did worse than the boost alone on that draft: 620 answers first (MRR 0.465), against 669 (MRR 0.485) for the boost alone and 776 (MRR 0.533) at full precision.
+
+### On the current index
+
+Measured on 8 December 2026 on the index the scheduled rebuild now makes: the same commits, read with Mathlib's `@[to_additive]` declarations, 278,391 declarations, bge-small-en-v1.5. Re-ranking the query sets takes hours, so only the 70 known-answer queries were re-ranked.
+
+| Queries | Boost alone: first / top 5 / top 10 | MRR | Re-ranked: first / top 5 / top 10 | MRR |
+| --- | ---: | ---: | ---: | ---: |
+| Tuning (42) | 17 / 32 / 35 | 0.578 | 23 / 32 / 35 | 0.646 |
+| Held out (28) | 12 / 21 / 23 | 0.542 | 12 / 20 / 23 | 0.562 |
+| All (70) | 29 / 53 / 58 | 0.563 | 35 / 52 / 58 | 0.613 |
+| Query sets (1,756) | 695 / 1,094 / 1,203 | 0.491 | not measured | |
+| Their held-out queries (866) | 355 / 536 / 588 | 0.497 | not measured | |
+
+What it shows:
+- **Re-ranking gains as on the older index:** 6 more of the 70 answers first, and on the tuning queries the figures of the model's choice above.
+- **The additive declarations are found, but not always ranked.** All 9 of the 70 queries answered only by `@[to_additive]` declarations now have their answer in the index. Two find it in the top 10: `sum-nonnegative` (7th, and 4th re-ranked) and `triangle-inequality-norm` (5th, and 6th re-ranked). The other 7, such as `zero-add` and `addition-commutes`, still miss: `zero_add` and `add_comm` are in the index, but not among the first 10 hits.
+- **No twin comes first.** No re-ranked first hit among the 70 is the multiplicative twin of an additive answer, such as `mul_comm` for `add_comm`, or the reverse.
+- **The query sets, boost alone,** find 13 more answers in the top 10 than on the older index, and the same number first.
 
 ## Measurements
 
