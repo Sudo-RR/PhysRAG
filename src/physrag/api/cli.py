@@ -49,6 +49,7 @@ DEFAULT_HOST: Final = "127.0.0.1"
 DEFAULT_PORT: Final = 8765
 DEFAULT_RULES: Final = Path("benchmarks/rules/v1.yaml")
 DEFAULT_LABELS: Final = Path("benchmarks/labels/external-reuse.yaml")
+DEFAULT_KNOWN_ANSWERS: Final = Path("benchmarks/known-answers.yaml")
 LEDGER_FILE: Final = "tag-ledger.json"
 HISTORY_CACHE: Final = "history"
 SNAPSHOT_CACHE: Final = "snapshots"
@@ -158,6 +159,7 @@ def build_parser() -> argparse.ArgumentParser:
     _add_lookup(commands)
     _add_mcp(commands)
     _add_serve(commands)
+    _add_quality(commands)
     return parser
 
 
@@ -257,6 +259,23 @@ def _add_serve(commands: argparse._SubParsersAction[argparse.ArgumentParser]) ->
         type=_port,
         default=DEFAULT_PORT,
         help="port to listen on, or 0 for any free one (default: %(default)s)",
+    )
+
+
+def _add_quality(commands: argparse._SubParsersAction[argparse.ArgumentParser]) -> None:
+    quality = commands.add_parser(
+        "quality",
+        help="measure the lookup against queries with known answers (needs the dense extra)",
+    )
+    _add_service_options(quality)
+    quality.add_argument(
+        "--queries",
+        type=Path,
+        default=DEFAULT_KNOWN_ANSWERS,
+        help="known-answer file (default: %(default)s)",
+    )
+    quality.add_argument(
+        "--json", action="store_true", help="print every query's result, held out or not"
     )
 
 
@@ -1002,6 +1021,34 @@ def serve_command(args: argparse.Namespace, out: TextIO, err: TextIO) -> int:
     return 0
 
 
+def quality_command(args: argparse.Namespace, out: TextIO, err: TextIO) -> int:
+    """Run ``physrag quality``: every known-answer query, then the totals."""
+    service = _start_service(args, err, "quality")
+    if isinstance(service, int):
+        return service
+    from physrag.lookup import quality
+    from physrag.lookup.service import UNAVAILABLE
+
+    try:
+        known = quality.load_known_answers(args.queries, service.order)
+    except quality.KnownAnswersInvalid as invalid:
+        return _report_problems(args.queries.as_posix(), invalid.problems, err)
+    try:
+        results = quality.measure(
+            known,
+            lambda text, maths, depth: service.answer(text, mathematics=maths, per_library=depth),
+        )
+        report = quality.report_json(results, service.status())
+    except UNAVAILABLE as error:
+        err.write(f"error: {error}\n")
+        return 1
+    if args.json:
+        _write_json(report, out)
+    else:
+        quality.render(report, known, out)
+    return 0
+
+
 def main(argv: Sequence[str] | None = None) -> int:
     args = build_parser().parse_args(argv)
     if args.command == "doctor":
@@ -1050,4 +1097,6 @@ def main(argv: Sequence[str] | None = None) -> int:
             return mcp_command(args, sys.stderr, reader=reader, writer=writer)
     if args.command == "serve":
         return serve_command(args, sys.stdout, sys.stderr)
+    if args.command == "quality":
+        return quality_command(args, sys.stdout, sys.stderr)
     raise AssertionError(f"unhandled command: {args.command}")  # pragma: no cover
