@@ -4,7 +4,7 @@ Versioned, agent-first retrieval infrastructure for formalised mathematics and p
 
 **Status:** pre-alpha, in Stage 1 of the [specification](SPECIFICATION.md). There is no hosted search service yet. The repository holds the development scaffold, the `physrag doctor` environment check, the source registry ([config/sources.yaml](config/sources.yaml)) with its validator, `physrag sources resolve`, the [benchmark groundwork](benchmarks/README.md), a [dense retrieval prototype](docs/dense-prototype.md), the [lookup](docs/lookup.md) built on it with its MCP server, architecture decision records in [docs/adr](docs/adr/README.md), and the [threat model](docs/threat-model.md).
 
-**Direction, proposed 5 December 2026:** [ADR 0005](docs/adr/0005-tiered-lookup.md) narrows the goal to a lookup for agents that searches Physlib, then Physlib Alpha, then Mathlib, and is kept current automatically. On 8 December 2026 the maintainer removed Tau Ceti, which they do not trust: PhysRAG no longer fetches, reads or indexes it.
+**Direction, proposed 5 December 2026:** [ADR 0005](docs/adr/0005-tiered-lookup.md) narrows the goal to a lookup for agents that searches Physlib, then Physlib Alpha, then Mathlib, and is kept current automatically. On 8 December 2026 the maintainer removed Tau Ceti, which they do not trust: PhysRAG no longer fetches, reads or indexes it, and leaves Physlib Alpha's own `TauCeti` folder out of the index.
 
 ## Development
 

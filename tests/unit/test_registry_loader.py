@@ -58,6 +58,9 @@ def test_committed_registry_matches_the_specification(committed_registry: Path) 
         ("PhyslibAlpha", Tier.ALPHA),
         ("QuantumInfo", Tier.ALPHA),
     ]
+    # The maintainer's decision of 8 December 2026: Tau Ceti's folder in Physlib Alpha is out.
+    assert physlib.exclude == ("PhyslibAlpha.Mathematics.TauCeti",)
+    assert by_id["mathlib"].exclude == ()
     assert by_id["mathlib"].update == UpdatePolicy(poll_seconds=300, track_dependency_pins=True)
     assert all(source.trust.execution is Execution.ISOLATED for source in registry.sources)
     assert all(source.enabled for source in registry.sources)
@@ -79,6 +82,7 @@ def test_minimal_source_gets_documented_defaults(document: dict[str, Any]) -> No
     (parsed,) = parse(document).sources
     assert parsed.enabled is True
     assert parsed.documents == ()
+    assert parsed.exclude == ()
     assert parsed.elaboration_ref is None
     assert parsed.trust.head is HeadHandling.ELABORATE
     assert parsed.trust.policy_url is None

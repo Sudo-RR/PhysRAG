@@ -68,6 +68,8 @@ Physlib  physlib@22985cd1281c
 | 2 | Physlib Alpha | `PhyslibAlpha`, `QuantumInfo` | physlib |
 | 3 | Mathlib | `Mathlib` | mathlib |
 
+The registry leaves Physlib Alpha's `PhyslibAlpha.Mathematics.TauCeti` folder out of the index: Tau Ceti material, out by the maintainer's decision of 8 December 2026. A source's `exclude` list in [config/sources.yaml](../config/sources.yaml) names such modules, each with everything under it. An index built before a module was excluded still holds its rows; the lookup does not serve them, and the next update rebuilds without them.
+
 It also names the library a mathematics question puts first, `mathlib`, and the hits per library, 5. Each lookup reads it with the strict reader the registry uses, checks it against [its schema](../src/physrag/lookup/lookup.schema.json), and checks it against the registry:
 - library IDs are unique;
 - every root it names is a root of that source in the registry;
@@ -85,7 +87,7 @@ uv run physrag dense rollback --store runs/lookup
 ```
 
 An update runs in five steps:
-1. **Check.** Each source's tracked ref, or the commit `--at` pins, is resolved to a commit. If the live index holds the whole of those sources at those commits, with the same roots, model and token limit, the update stops there: "Up to date".
+1. **Check.** Each source's tracked ref, or the commit `--at` pins, is resolved to a commit. If the live index holds the whole of those sources at those commits, with the same roots, exclusions, model and token limit, the update stops there: "Up to date".
 2. **Rebuild.** Otherwise every declaration is read again from source text. A text the live index already holds, found by the SHA-256 of the text, gets its vector copied; only the rest are embedded. Vectors are copied only from an index made with the same model, representation and token limit.
 3. **Check the new index.** It is written beside the live one, opened with every file's digest checked, and checked against the lookup order: every row must fall in some library.
 4. **Switch.** `current.json` names the live index and the one before it. It is replaced in one step, so a reader sees the old index or the new one, never a mix. An update that stops early, or a new index that fails its check, leaves the live index as it was.

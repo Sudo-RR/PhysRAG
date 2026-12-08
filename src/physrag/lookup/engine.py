@@ -18,7 +18,7 @@ from collections.abc import Callable, Sequence
 from dataclasses import dataclass
 from typing import Any, Final, Literal
 
-from physrag.benchmark.common import root_module
+from physrag.benchmark.common import excluded, root_module
 from physrag.dense.embed import Vectors
 from physrag.dense.index import DenseIndex
 from physrag.lookup.order import MAX_PER_LIBRARY, Library, LibraryRoot, LookupOrder
@@ -70,7 +70,8 @@ class Lookup:
 
     def __init__(self, index: DenseIndex, order: LookupOrder, sources: Sequence[Source]) -> None:
         """Place every row of the index. Every source in the index must be in ``sources``,
-        and every row must fall under a root of some library in ``order``."""
+        and every row must fall under a root of some library in ``order``. Rows from files the
+        source's ``exclude`` list leaves out, in an index built before it did, are not served."""
         by_id = {source.id: source for source in sources}
         library_of = order.library_of()
         spans: dict[str, list[Span]] = {library.id: [] for library in order.libraries}
@@ -84,6 +85,8 @@ class Lookup:
             for row in range(low, high):
                 path = index.rows[row][1]
                 library_id = placed.get(path)
+                if library_id is None and excluded(source, path):
+                    library_id = placed[path] = ""
                 if library_id is None:
                     module = root_module(source, path)
                     library = library_of.get(LibraryRoot(source_id, module or ""))
@@ -97,7 +100,8 @@ class Lookup:
                     if current:
                         spans[current].append((start, row))
                     current, start = library_id, row
-                names.setdefault(index.rows[row][4], []).append(row)
+                if library_id:
+                    names.setdefault(index.rows[row][4], []).append(row)
             if current:
                 spans[current].append((start, high))
         self.index = index

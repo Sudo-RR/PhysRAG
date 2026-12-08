@@ -17,6 +17,10 @@ sources:
       - {module: Physlib, tier: reviewed}
       - {module: PhyslibAlpha, tier: alpha}
       - {module: QuantumInfo, tier: alpha}
+    exclude:
+      # Physlib Alpha's TauCeti folder (namespace TauCeti) is left out with the Tau Ceti
+      # source: the maintainer's decision of 8 December 2026.
+      - PhyslibAlpha.Mathematics.TauCeti
     documents: ['**/API-map.md', 'docs/**/*.md']
     dependency_policy: manifest_locked
     licence: {spdx: Apache-2.0}

@@ -30,7 +30,7 @@ Asked how to handle the "if not there" steps and how much of the specification t
 - to return a grouped list, the best hits from every library in that order, rather than stopping at the first library with a hit;
 - a lookup tool for agents, on the command line and over MCP, rebuilt automatically when the libraries change, with Tau Ceti still handled safely. The benchmark program, the agent experiments and the production targets go.
 
-On 8 December 2026 the maintainer removed Tau Ceti from the lookup and from the source registry, because they do not trust it. The lookup now has three places, and PhysRAG no longer fetches, reads or indexes Tau Ceti.
+On 8 December 2026 the maintainer removed Tau Ceti from the lookup and from the source registry, because they do not trust it. The lookup now has three places, and PhysRAG no longer fetches, reads or indexes Tau Ceti. Physlib Alpha's `Mathematics/TauCeti` folder, 428 declarations in namespace `TauCeti` at Physlib commit d0fd66544a9d, is left out of the index too, through a new `exclude` list in the registry.
 
 ### What already exists
 
