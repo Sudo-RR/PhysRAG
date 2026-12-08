@@ -54,7 +54,7 @@ Physlib  physlib@22985cd1281c
 ## How a query is answered
 
 - **An exact name answers at once.** If the query, without leading and trailing spaces, is the full name of a declaration, the answer is that declaration, from every library that has it, and nothing else. The model is not loaded.
-- **Otherwise, words.** The query is embedded once, and each library's best hits are found by exact search of its rows.
+- **Otherwise, words.** The query is embedded once, and each library's 200 nearest rows are found by exact search. Its hits are the best of those by similarity plus a small boost, 0.01 × ln(1 + n), for a declaration whose name is the namespace of n of the others. A query about a concept finds the declarations about it, and the concept itself gains from them: `LorentzGroup` from `LorentzGroup.boost`, `LorentzGroup.detRep` and the rest. The boost was chosen on the tuning queries ([Measuring quality](#measuring-quality)).
 - **Every library is searched,** whatever the others hold, and the groups come in the order. Deciding that a library has no answer would need a score cutoff, and a cutoff needs questions with known answers, which do not exist (ADR 0005).
 - **No claim of absence.** A library that the index holds nothing from says "no declarations in this index". A lookup never says a declaration does not exist: the index reads source text, and misses some.
 
@@ -145,7 +145,7 @@ The text output is for people. `--json` gives agents the same answer:
 | `mathematics`, `per_library` | As asked. |
 | `index` | The index's digest, model, row count and sample, if it is one. |
 | `groups` | One per library, in the order shown: `library`, `name`, `indexed`, `sources` (each with its `commit`) and `hits`. |
-| `hits` | `rank`, `library`, `source`, `commit`, `path`, `line`, `kind`, `name`, and `score`, the cosine similarity, or null for an exact name. |
+| `hits` | `rank`, `library`, `source`, `commit`, `path`, `line`, `kind`, `name`, and `score`, the cosine similarity, or null for an exact name. The namespace boost is not in the score, so a hit can score less than the one after it. |
 
 A hit carries a declaration's name, kind and place, never its doc comment or statement. Names and paths are upstream text: the text output replaces every unprintable character in them with a space (threat T04), and agents should treat both outputs as data (T16).
 
@@ -249,6 +249,20 @@ What the tuning queries show:
 - **Everyday theorems ranked low.** `Matrix.det_mul` is not in Mathlib's first 10 hits for "determinant of a product of two matrices is the product of the determinants", and `LorentzGroup` is not in Physlib's for "the Lorentz group of matrices preserving the Minkowski metric". Hits about the same objects come first.
 - **Nameless hits.** 17,887 rows of the index have no name: anonymous instances, and 5 declarations the reader misparsed. One is the first hit for `sub-self`.
 
+**Changes measured.** Each change to the ranking is measured on the same index before and after, the held-out totals included.
+
+*Namespace boost* (8 December 2026). On an index of Physlib at `22985cd1281c` and Mathlib at `e97ceade1435`, built with the extraction of 8 December (292,273 declarations, bge-small-en-v1.5). The boost was tried at 0.005, 0.01, 0.02 and 0.04 on the tuning queries, and 0.01 was best. The held-out totals were then measured once, for this and for one other candidate (below).
+
+| Queries | Without: first / top 5 / top 10 | MRR | With: first / top 5 / top 10 | MRR |
+| --- | ---: | ---: | ---: | ---: |
+| Tuning (42) | 16 / 29 / 32 | 0.534 | 17 / 32 / 34 | 0.574 |
+| Held out (28) | 11 / 20 / 22 | 0.512 | 12 / 20 / 22 | 0.535 |
+| All (70) | 27 / 49 / 54 | 0.525 | 29 / 52 / 56 | 0.558 |
+
+Tuning queries that moved: `lorentz-group` and `ckm-matrix` from below 10 to first, `higgs-potential` from 7 to 2; `integration-by-parts`, `lagrange-subgroup-order` and `wick-theorem` each lost one place. Other ideas were dropped:
+- embedding the query without the model's search prefix, and fusing the ranks with a lexical (BM25) score over name words, both worse on the tuning queries;
+- the same fusion after mapping query words to Mathlib's name parts ("minus" to `sub`, "nonnegative" to `nonneg`) through a hand-written dictionary, on top of the boost, with the lexical ranks at half weight. Measured on an index of the same commits that also has Mathlib's `@[to_additive]` declarations, it was better than the boost alone on the tuning queries (19 / 34 / 35, MRR 0.601, against 17 / 32 / 35, MRR 0.578) but worse on the held-out ones (11 / 18 / 23, MRR 0.512, against 12 / 21 / 23, MRR 0.542). The dictionary was written after reading the tuning misses, so it fitted them.
+
 ## Measurements
 
 Taken on 5 December 2026 on the laptop of [docs/dense-prototype.md](dense-prototype.md), with bge-small-en-v1.5: two runs of 20 queries of each kind, in one process per run. Ranges give both runs. The full-size index is the prototype's synthetic one: the real records of Physlib and Mathlib, with random vectors, so its timings are real but its hits are not.
@@ -264,3 +278,5 @@ Taken on 5 December 2026 on the laptop of [docs/dense-prototype.md](dense-protot
 | Words, slowest | 64–133 ms | 124–207 ms |
 
 The second run listed every query: in both indexes the first search in words was the slowest, probably because the vectors were not yet in memory, and the rest took 11 to 18 ms on Physlib and 28 to 40 ms at full size. At full size a search in words takes a little longer than `physrag dense search` (about 31 ms), perhaps because each library's rows are scanned separately; that cause is not measured. A whole command adds the start of Python and `uv run`: on the Physlib index, an exact name took 0.95 s and a search in words 1.84 s. The MCP server's times per query have not been measured.
+
+On 8 December 2026, on the same laptop, choosing each library's hits from its 200 nearest rows (the namespace boost) raised the median search in words, in one process with the query already embedded, from 17.5 ms to between 22 and 25 ms at full size (70 queries, two runs).
