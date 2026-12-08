@@ -2,9 +2,7 @@ from __future__ import annotations
 
 import io
 import json
-import shutil
 import sys
-from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 
@@ -12,80 +10,18 @@ import pytest
 import yaml
 
 from physrag.api.cli import build_parser, main, mcp_command
-from physrag.dense import commands as dense_commands
-from physrag.dense.embed import Embedder
-from physrag.dense.index import DenseIndexError, build
-from physrag.dense.models import MODELS, EmbeddingModel, ModelError
+from physrag.dense.index import DenseIndexError
+from physrag.dense.models import MODELS, ModelError
 from physrag.dense.store import IndexStore
-from physrag.lookup.order import load_order
 from physrag.lookup.service import LookupService
 from physrag.mcp.lookup import lookup_tool
 from physrag.mcp.protocol import Tool, ToolFailed
-from physrag.registry.loader import load_registry
-from support.benchmark import registry_document, source_entry
-from support.dense import EXAMPLE_URL, SECOND_URL, DenseSources, tiny_embedder, write_model_files
-
-ORDER = {
-    "schema_version": 1,
-    "libraries": [
-        {"id": "example", "name": "Example", "roots": [{"source": "example", "module": "Example"}]},
-        {"id": "second", "name": "Second", "roots": [{"source": "second", "module": "Second"}]},
-    ],
-    "mathematics_first": "second",
-    "per_library": 2,
-}
-FIRST = "20261207T000000000001Z"
-SECOND = "20261207T000000000002Z"
-
-
-@dataclass
-class World:
-    root: Path
-    corpus: DenseSources
-    model: EmbeddingModel
-    config: Path
-    order: Path
-    index: Path
-
-    def build(self, path: Path, **options: Any) -> Path:
-        max_tokens = options.pop("max_tokens", 64)
-        embedder = tiny_embedder(self.model, max_tokens=max_tokens)
-        build(embedder, self.corpus.sources, self.corpus.cache(), path, **options)
-        return path
+from support.lookup import ORDER, SECOND, Models, World, live_store, make_world, service_for
 
 
 @pytest.fixture(scope="module")
 def world(tmp_path_factory: pytest.TempPathFactory) -> World:
-    root = tmp_path_factory.mktemp("mcp")
-    corpus = DenseSources(root / "remotes")
-    config = root / "sources.yaml"
-    document = registry_document(
-        source_entry("example", EXAMPLE_URL, "Example"),
-        source_entry("second", SECOND_URL, "Second"),
-    )
-    config.write_text(yaml.safe_dump(document), encoding="utf-8")
-    order = root / "lookup.yaml"
-    order.write_text(yaml.safe_dump(ORDER), encoding="utf-8")
-    model = write_model_files(root / "pinned")
-    world = World(root, corpus, model, config, order, root / "index")
-    world.build(world.index)
-    return world
-
-
-class Models:
-    """The tiny model registered, and every load of it recorded."""
-
-    def __init__(self, world: World, monkeypatch: pytest.MonkeyPatch) -> None:
-        self.loaded: list[int] = []
-        monkeypatch.setitem(MODELS, world.model.id, world.model)
-
-        def load(
-            model: EmbeddingModel, _: Path, max_tokens: int, batch_size: int, __: int | None
-        ) -> Embedder:
-            self.loaded.append(max_tokens)
-            return tiny_embedder(model, max_tokens=max_tokens, batch_size=batch_size)
-
-        monkeypatch.setattr(dense_commands, "load_embedder", load)
+    return make_world(tmp_path_factory.mktemp("mcp"))
 
 
 @pytest.fixture
@@ -95,30 +31,21 @@ def models(world: World, monkeypatch: pytest.MonkeyPatch) -> Models:
 
 @pytest.fixture
 def store(world: World, tmp_path: Path) -> IndexStore:
-    store = IndexStore(tmp_path / "store")
-    store.root.mkdir()
-    shutil.copytree(world.index, store.root / FIRST)
-    store.publish(FIRST)
-    return store
-
-
-def service_for(world: World, index_dir: Path) -> LookupService:
-    registry = load_registry(world.config)
-    order = load_order(world.order, registry)
-    return LookupService(
-        index_dir,
-        order,
-        registry.sources,
-        verify=True,
-        threads=None,
-        cache_dir=world.root / "cache",
-    )
+    return live_store(world, tmp_path / "store")
 
 
 @pytest.fixture
 def tool(world: World, models: Models, store: IndexStore) -> Tool:
     assert models.loaded == []  # registered before the service opens the index
     return lookup_tool(service_for(world, store.root))
+
+
+@pytest.mark.usefixtures("models")
+def test_a_whole_number_written_as_a_float_is_a_whole_number(tool: Tool) -> None:
+    # JSON Schema counts 2.0 as an integer, so it passes the check; the lookup gets 2.
+    answer = json.loads(tool.call({"query": "Poisson bracket", "per_library": 2.0}))
+    assert isinstance(answer["per_library"], int)
+    assert [len(group["hits"]) for group in answer["groups"]] == [2, 0]
 
 
 def ask(tool: Tool, **arguments: Any) -> dict[str, Any]:

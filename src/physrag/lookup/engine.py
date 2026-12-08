@@ -35,6 +35,10 @@ class LookupFailed(Exception):
     """The lookup cannot run as asked."""
 
 
+class QueryInvalid(LookupFailed):
+    """The query itself is at fault: empty, too long, or asking for too many hits."""
+
+
 @dataclass(frozen=True, slots=True)
 class Found:
     """One row of the index. ``score`` is the similarity for a search in words, and None
@@ -121,12 +125,12 @@ class Lookup:
         a search in words. ``per_library`` defaults to the order's."""
         query = text.strip()
         if not query:
-            raise LookupFailed("the query is empty")
+            raise QueryInvalid("the query is empty")
         if len(query) > MAX_QUERY_CHARS:
-            raise LookupFailed(f"the query is longer than {MAX_QUERY_CHARS} characters")
+            raise QueryInvalid(f"the query is longer than {MAX_QUERY_CHARS} characters")
         k = self.order.per_library if per_library is None else per_library
         if not 1 <= k <= MAX_PER_LIBRARY:
-            raise LookupFailed(f"hits per library must be between 1 and {MAX_PER_LIBRARY}")
+            raise QueryInvalid(f"hits per library must be between 1 and {MAX_PER_LIBRARY}")
         libraries = self.order.ordered(mathematics=mathematics)
         exact = self._names.get(query)
         if exact:
@@ -149,6 +153,17 @@ class Lookup:
             for library in libraries
         )
         return Answer(query, "words", mathematics, k, groups)
+
+
+def index_json(index: DenseIndex) -> dict[str, Any]:
+    """The index an answer comes from: its digest, model, row count and sample, if any."""
+    manifest = index.manifest
+    return {
+        "digest": manifest["digest"],
+        "model": manifest["model"]["id"],
+        "count": manifest["count"],
+        "sample": manifest["parameters"].get("sample"),
+    }
 
 
 def answer_json(answer: Answer, index: DenseIndex) -> dict[str, Any]:
@@ -178,12 +193,7 @@ def answer_json(answer: Answer, index: DenseIndex) -> dict[str, Any]:
         "mode": answer.mode,
         "mathematics": answer.mathematics,
         "per_library": answer.per_library,
-        "index": {
-            "digest": manifest["digest"],
-            "model": manifest["model"]["id"],
-            "count": manifest["count"],
-            "sample": manifest["parameters"].get("sample"),
-        },
+        "index": index_json(index),
         "groups": [
             {
                 "library": group.library.id,

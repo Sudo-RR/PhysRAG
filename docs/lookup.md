@@ -1,6 +1,6 @@
 # Lookup
 
-`physrag lookup` finds a declaration by its full name or in words. It shows the best hits from each library in a set order: Physlib, then Physlib Alpha, then Mathlib, then Tau Ceti. It searches the [dense prototype](dense-prototype.md)'s index, and `physrag dense update` keeps that index current. `physrag mcp` gives agents the same lookup over the Model Context Protocol ([below](#for-agents-mcp)). Both come from [ADR 0005](adr/0005-tiered-lookup.md), which is proposed.
+`physrag lookup` finds a declaration by its full name or in words. It shows the best hits from each library in a set order: Physlib, then Physlib Alpha, then Mathlib, then Tau Ceti. It searches the [dense prototype](dense-prototype.md)'s index, and `physrag dense update` keeps that index current. `physrag mcp` gives agents the same lookup over the Model Context Protocol ([below](#for-agents-mcp)), and `physrag serve` over HTTP ([below](#over-http)). Both come from [ADR 0005](adr/0005-tiered-lookup.md), which is proposed.
 
 ## Use
 
@@ -189,6 +189,31 @@ How the server behaves:
 - **Messages:** one JSON-RPC message per line, at most 1 MiB each. It speaks protocol versions 2024-11-05, 2025-03-26, 2025-06-18 and 2025-11-25, and offers tools only. It opens no network port.
 
 It is written with Python's standard library, not an MCP SDK: one tool over standard input and output needs little, and every dependency is code to trust (threat T22).
+
+## Over HTTP
+
+`physrag serve` answers the same lookups over HTTP, for an agent that calls a web service rather than starting a program. It is for this machine first: it listens on 127.0.0.1 unless `--host` says otherwise, and it has no sign-in, rate limits or TLS.
+
+```bash
+uv run --extra dense physrag serve --index runs/lookup
+curl -s -H 'Content-Type: application/json' -d '{"query": "Poisson bracket", "per_library": 3}' http://127.0.0.1:8765/lookup
+curl -s http://127.0.0.1:8765/health
+```
+
+| Request | Answer |
+| --- | --- |
+| `POST /lookup`, with the tool's arguments as a JSON object: `query`, `maths`, `per_library` | 200, with the JSON of `physrag lookup --json` |
+| `GET /health` | 200, with the version, the order (`libraries`, `mathematics_first`, `per_library`) and the live index; 503 if the index cannot be read |
+
+A refusal carries `{"error": "..."}` and says why:
+- **400:** arguments outside the schema, an empty query, or a body that is not JSON in UTF-8;
+- **411, 413, 415:** no `Content-Length`, a body over 64 KiB, or a body that is not `application/json`;
+- **503:** the index or the model cannot be read;
+- **500:** the lookup failed. Only the error's type is given.
+
+The options are those of `physrag mcp`, plus `--host` (default 127.0.0.1) and `--port` (default 8765; 0 picks a free port). It warns when `--host` can be reached from other machines.
+
+Like the MCP server, it follows the store's live index, keeps the model loaded between queries, and logs nothing about requests. Queries travel only in request bodies. It answers one lookup at a time, and gives up on a client that sends nothing for 30 seconds.
 
 ## Limits
 

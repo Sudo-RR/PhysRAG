@@ -16,7 +16,7 @@ from physrag.dense.embed import Embedder, Vectors
 from physrag.dense.index import DenseIndex, DenseIndexError
 from physrag.dense.models import ModelError
 from physrag.dense.store import StoreError, live_index
-from physrag.lookup.engine import Lookup, LookupFailed, answer_json
+from physrag.lookup.engine import Lookup, LookupFailed, answer_json, index_json
 from physrag.lookup.order import LookupOrder
 from physrag.registry.models import Source
 
@@ -81,3 +81,8 @@ class LookupService:
             embed=lambda query: self._embed(index, query),
         )
         return answer_json(answer, index)
+
+    def status(self) -> dict[str, Any]:
+        """The live index, as an answer describes it. Raises one of :data:`UNAVAILABLE`."""
+        index, _ = self._open()
+        return index_json(index)

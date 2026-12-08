@@ -5,12 +5,13 @@ from __future__ import annotations
 import argparse
 import contextlib
 import datetime
+import ipaddress
 import json
 import re
 import sys
 from collections.abc import Collection, Mapping, Sequence
 from pathlib import Path
-from typing import IO, Final, TextIO
+from typing import IO, TYPE_CHECKING, Final, TextIO
 
 from physrag import __version__
 from physrag.benchmark.baseline_a import DEFAULT_K, BaselineError, run_baseline_a
@@ -37,10 +38,15 @@ from physrag.resolve.git import GitError, RemoteCache
 from physrag.resolve.ledger import LedgerCorrupt, TagLedger
 from physrag.resolve.resolver import ResolutionReport, ResolvedSource, Resolver, Status
 
+if TYPE_CHECKING:
+    from physrag.lookup.service import LookupService
+
 REPORT_SCHEMA_VERSION: Final = 1
 DEFAULT_REGISTRY: Final = Path("config/sources.yaml")
 DEFAULT_ORDER: Final = Path("config/lookup.yaml")
 DEFAULT_CACHE: Final = Path(".cache/physrag")
+DEFAULT_HOST: Final = "127.0.0.1"
+DEFAULT_PORT: Final = 8765
 DEFAULT_RULES: Final = Path("benchmarks/rules/v1.yaml")
 DEFAULT_LABELS: Final = Path("benchmarks/labels/external-reuse.yaml")
 LEDGER_FILE: Final = "tag-ledger.json"
@@ -151,6 +157,7 @@ def build_parser() -> argparse.ArgumentParser:
     _add_dense(commands)
     _add_lookup(commands)
     _add_mcp(commands)
+    _add_serve(commands)
     return parser
 
 
@@ -158,6 +165,13 @@ def _positive(value: str) -> int:
     number = int(value)
     if number < 1:
         raise argparse.ArgumentTypeError(f"expected a positive whole number, not {value}")
+    return number
+
+
+def _port(value: str) -> int:
+    number = int(value)
+    if not 0 <= number <= 65535:
+        raise argparse.ArgumentTypeError(f"expected a port from 0 to 65535, not {value}")
     return number
 
 
@@ -225,24 +239,49 @@ def _add_mcp(commands: argparse._SubParsersAction[argparse.ArgumentParser]) -> N
         help="serve the lookup to agents over MCP, on standard input and output "
         "(needs the dense extra)",
     )
-    mcp.add_argument(
+    _add_service_options(mcp)
+
+
+def _add_serve(commands: argparse._SubParsersAction[argparse.ArgumentParser]) -> None:
+    serve = commands.add_parser(
+        "serve", help="serve the lookup to agents over HTTP (needs the dense extra)"
+    )
+    _add_service_options(serve)
+    serve.add_argument(
+        "--host",
+        default=DEFAULT_HOST,
+        help="address to listen on (default: %(default)s, this machine only)",
+    )
+    serve.add_argument(
+        "--port",
+        type=_port,
+        default=DEFAULT_PORT,
+        help="port to listen on, or 0 for any free one (default: %(default)s)",
+    )
+
+
+def _add_service_options(parser: argparse.ArgumentParser) -> None:
+    """Options of the commands that keep the lookup open: mcp and serve."""
+    parser.add_argument(
         "--index",
         type=Path,
         required=True,
         help="a store from physrag dense update, whose live index is followed, or an index "
         "directory",
     )
-    mcp.add_argument(
+    parser.add_argument(
         "--order", type=Path, default=DEFAULT_ORDER, help="lookup order file (default: %(default)s)"
     )
-    mcp.add_argument(
+    parser.add_argument(
         "--config", type=Path, default=DEFAULT_REGISTRY, help="registry file (default: %(default)s)"
     )
-    mcp.add_argument(
+    parser.add_argument(
         "--verify", action="store_true", help="check each index's file digests when it is opened"
     )
-    mcp.add_argument("--threads", type=_positive, help="CPU threads for the model (default: all)")
-    mcp.add_argument(
+    parser.add_argument(
+        "--threads", type=_positive, help="CPU threads for the model (default: all)"
+    )
+    parser.add_argument(
         "--cache-dir",
         type=Path,
         default=DEFAULT_CACHE,
@@ -880,18 +919,14 @@ def lookup_command(args: argparse.Namespace, out: TextIO) -> int:
     )
 
 
-def mcp_command(
-    args: argparse.Namespace, err: TextIO, *, reader: IO[bytes], writer: IO[bytes]
-) -> int:
-    """Run ``physrag mcp``: serve the lookup on ``reader`` and ``writer`` until the client
-    closes its end. Problems go to ``err``, since ``writer`` carries only messages."""
+def _start_service(args: argparse.Namespace, err: TextIO, command: str) -> LookupService | int:
+    """Open the lookup for a command that keeps it open, or report why it cannot open, on
+    ``err``, and return the command's exit status."""
     try:
         from physrag.lookup.service import UNAVAILABLE, LookupService  # needs the dense extra
-        from physrag.mcp.lookup import lookup_tool
-        from physrag.mcp.protocol import Server
     except ImportError as error:
         err.write(
-            f"physrag mcp needs the dense extra; {error.name} is missing. "
+            f"physrag {command} needs the dense extra; {error.name} is missing. "
             "Install it with: uv sync --extra dense\n"
         )
         return 2
@@ -904,7 +939,7 @@ def mcp_command(
     except OrderInvalid as invalid:
         return _report_problems(args.order.as_posix(), invalid.problems, err)
     try:
-        service = LookupService(
+        return LookupService(
             args.index,
             order,
             registry.sources,
@@ -915,7 +950,55 @@ def mcp_command(
     except UNAVAILABLE as error:
         err.write(f"error: {error}\n")
         return 1
+
+
+def mcp_command(
+    args: argparse.Namespace, err: TextIO, *, reader: IO[bytes], writer: IO[bytes]
+) -> int:
+    """Run ``physrag mcp``: serve the lookup on ``reader`` and ``writer`` until the client
+    closes its end. Problems go to ``err``, since ``writer`` carries only messages."""
+    service = _start_service(args, err, "mcp")
+    if isinstance(service, int):
+        return service
+    from physrag.mcp.lookup import lookup_tool
+    from physrag.mcp.protocol import Server
+
     Server([lookup_tool(service)], name="physrag", version=__version__).serve(reader, writer)
+    return 0
+
+
+def _loopback(host: str) -> bool:
+    """Whether ``host`` names this machine only."""
+    if host == "localhost":
+        return True
+    try:
+        return ipaddress.ip_address(host).is_loopback
+    except ValueError:
+        return False
+
+
+def serve_command(args: argparse.Namespace, out: TextIO, err: TextIO) -> int:
+    """Run ``physrag serve``: answer lookups over HTTP until interrupted."""
+    service = _start_service(args, err, "serve")
+    if isinstance(service, int):
+        return service
+    from physrag.web.server import LookupServer
+
+    try:
+        server = LookupServer((args.host, args.port), service)
+    except OSError as error:
+        err.write(f"error: cannot listen on {args.host} port {args.port}: {error}\n")
+        return 1
+    if not _loopback(args.host):
+        err.write(
+            f"warning: {args.host} can be reached from other machines, and physrag serve "
+            "has no sign-in or rate limits\n"
+        )
+    url = f"http://{args.host}:{server.server_port}"
+    out.write(f"Serving the lookup: POST {url}/lookup, GET {url}/health. Stop with Ctrl+C.\n")
+    out.flush()
+    with server, contextlib.suppress(KeyboardInterrupt):
+        server.serve_forever()
     return 0
 
 
@@ -965,4 +1048,6 @@ def main(argv: Sequence[str] | None = None) -> int:
         reader, writer = sys.stdin.buffer, sys.stdout.buffer
         with contextlib.redirect_stdout(sys.stderr):
             return mcp_command(args, sys.stderr, reader=reader, writer=writer)
+    if args.command == "serve":
+        return serve_command(args, sys.stdout, sys.stderr)
     raise AssertionError(f"unhandled command: {args.command}")  # pragma: no cover
