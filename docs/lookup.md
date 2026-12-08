@@ -6,13 +6,15 @@
 
 ```bash
 uv run physrag dense fetch --model bge-small-en-v1.5
-uv run physrag dense update --store runs/lookup --source physlib --source mathlib
+uv run physrag dense download --store runs/lookup
 uv run physrag lookup "Poisson bracket" --index runs/lookup
 uv run physrag lookup ClassicalMechanics.poissonBracket --index runs/lookup
 uv run physrag lookup "inner product space" --maths --json --index runs/lookup
 ```
 
-`--index` takes a store made by `physrag dense update`, and reads its live index, or an index directory made by `physrag dense index`.
+`dense download` takes the index the daily rebuild published ([The published index](#the-published-index)). `physrag dense update --store runs/lookup --source physlib --source mathlib` builds one on this machine instead, which takes about 2 hours from nothing ([Keeping it current](#keeping-it-current)).
+
+`--index` takes a store made by `physrag dense download` or `physrag dense update`, and reads its live index, or an index directory made by `physrag dense index`.
 
 | Option | Meaning |
 | --- | --- |
@@ -117,9 +119,9 @@ Only one update runs at a time. An update holds `update.lock` while it runs. A l
 [.github/workflows/rebuild.yml](../.github/workflows/rebuild.yml) runs the update on GitHub every day at 04:17 UTC, and on demand from the Actions tab:
 - **Sources:** Physlib and Mathlib. A run started by hand can name others from the registry.
 - **Storage:** the store is kept in the Actions cache between runs, one cache entry per run that made a new index. The run keeps one index (`--keep 1`). Older entries stay in the cache until GitHub evicts them: by default, after 7 days unused or once the repository's caches pass 10 GB.
-- **Download:** a run that makes a new index also uploads the store as the artifact `lookup-index`, kept for 3 days, to search locally.
-- **Report:** the run's summary shows the update report.
-- **Controls:** its token can only read the repository, and it uses no secrets. Nothing from the indexed repositories is checked out or run (threats T21, T25).
+- **Publish:** a run on the default branch that makes a new index publishes it as a GitHub release ([The published index](#the-published-index)). The run also keeps the packaged files as the artifact `lookup-release` for 3 days.
+- **Report:** the run's summary shows the update report, and the release it published.
+- **Controls:** the rebuild job's token can only read the repository. Only the publish job's token can write, to make and remove releases, and that job runs no PhysRAG code. No job uses secrets. Nothing from the indexed repositories is checked out or run (threats T15, T21, T25).
 
 The first two runs:
 
@@ -133,7 +135,33 @@ The first run built the index from nothing in about 2 hours, well inside the 340
 Its limits:
 - **Scheduled runs start late.** GitHub started these two at 13:31 and 15:24 UTC, not 04:17.
 - **GitHub turns off scheduled workflows** in a public repository after 60 days without activity in it.
-- **Where the index is served from** is still to be decided (ADR 0005, next work 4).
+
+### The published index
+
+There is no hosted lookup. A run of the scheduled rebuild on the default branch that makes a new index publishes it as a release of this repository, tagged `index-NAME` after the index (ADR 0005, decision 4). Each user downloads it, once and again after each change, and runs `physrag lookup`, `mcp` or `serve` on their own machine.
+
+```bash
+uv run physrag dense download --store runs/lookup
+uv run physrag dense download --store runs/lookup --release index-20261209T041700123456Z
+```
+
+`physrag dense download` makes the newest published index a store's live index, or the release `--release` names. It runs in four steps:
+1. **Find.** It reads the repository's releases from the GitHub API, without a token, and takes the newest published release tagged `index-NAME`. Drafts and pre-releases are skipped, and so is any asset not served from the repository's own releases.
+2. **Check the manifest.** It downloads `manifest.json` and checks that it describes a dense index this version reads, that it names only index files, each with a SHA-256 and each in the release, and that it matches its own digest. If the store's live index has the same digest, it stops there: "Up to date". Only the release list and the manifest are read.
+3. **Download.** Each file goes into a `.partial` directory beside the live index. A download stops as soon as it passes the size the release lists, and a file is kept only if its size and SHA-256 match. No file may pass 2 GiB, and no index 4 GiB.
+4. **Check and switch.** As in an update, the index is opened with every digest checked, its model must be one this version pins, and every row must fit the lookup order. Then `current.json` names it, and `--keep`, 2 by default, prunes older indexes.
+
+A download that fails at any step removes its partial directory and leaves the live index as it was. `--repository OWNER/NAME` reads another repository's releases, such as a fork's.
+
+How a run publishes:
+- **Package.** After an update makes a new index, `physrag dense package` checks it as a download will: digests, model and lookup order. It writes the files, the tag and the release notes to a new directory. The notes give the row count, the model, the manifest's digest, and each source's repository, commit and licence from the registry. An index with a source the registry lacks is not packaged, since the licence of its texts is not known.
+- **Publish.** A second job, `publish`, makes the release from those files, tagged at the commit the run built from. It is the only job whose token can write (`contents: write`), and it runs only after the rebuild job made a new index on the default branch. It checks out nothing and runs no PhysRAG code or dependencies: it checks the tag against the naming pattern and the files against the index's file names, then runs the runner's `gh`. An upload that fails leaves at most a draft, which downloads skip. Releases are not marked as the repository's latest.
+- **Keep.** The job then removes `index-*` releases more than 30 days old, except the 7 newest: the retention SPECIFICATION §8.3 proposes. An index of Physlib and Mathlib built on 8 December 2026 is 546 MB, 428 MB of it vectors, so if the sources change every day the releases hold about 16 GB.
+
+Its limits:
+- **Not signed.** A download shows that the files are the ones the manifest names and that they were served from the repository's releases over HTTPS. It does not show who made them: anyone who can write to the repository can publish a release (T15, T25).
+- **The texts are the sources'.** `texts.bin` and `records.json` hold declaration text from Physlib and Mathlib, both Apache-2.0, redistributed under those licences. The release notes name each source's licence and commit; whether that is enough attribution is the maintainer's decision (SPECIFICATION §9.3).
+- **GitHub's limits.** Each release asset must be under 2 GiB. Calls to the API without a token are limited to 60 an hour from one address; a download makes one.
 
 ## Output
 

@@ -54,7 +54,7 @@ flowchart LR
 | B1 | Upstream bytes enter the fetcher | Read as data. Nothing upstream runs here. In Stage 1, `physrag sources resolve`, `physrag benchmark`, `physrag dense` and `physrag quality-sets` play the fetcher; `physrag dense update` also runs as a scheduled GitHub workflow. |
 | B2 | Fetched sources enter the builder | The only place upstream code may run, and only in isolation. |
 | B3 | Build and extraction output leaves the builder | Untrusted data: it came out of a box that ran upstream code. |
-| B4 | Validated snapshots reach the server | Immutable, checksummed and signed. |
+| B4 | Validated snapshots reach the server | Immutable, checksummed and signed. In Stage 1, the scheduled rebuild's publish job publishes the lookup's index as a GitHub release, checksummed but not signed, and `physrag dense download` checks it before it goes live in a user's store. |
 | B5 | Results reach agents; queries reach the server | Retrieved text is data, never instructions. Queries are bounded. In Stage 1, `physrag lookup`, `physrag mcp` and `physrag serve` cross it on the user's own machine: the MCP server talks over standard input and output only, and `physrag serve` listens on 127.0.0.1 unless told otherwise. |
 | B6 | People and agents change PhysRAG's code and configuration | Reviewed pull requests; humans own trust settings. |
 
@@ -268,13 +268,18 @@ Status is one of:
     - A new index is written beside the live one, opened with every file's digest checked, and checked against the lookup order before it goes live. An update that stops early, or an index that fails its check, leaves the live index in place.
     - `current.json`, which names the live index, is replaced in one step (`os.replace`), so a reader opens the old index or the new one, never a mix. Each lookup opens one index and answers from it alone.
     - One update runs at a time, under a lock file.
+  - **Built, for the published index:**
+    - The scheduled rebuild publishes only an index that `physrag dense package` has opened with every digest checked, whose model this version pins and whose rows fit the lookup order, and whose sources are all in the registry.
+    - Publishing is a separate job with its own token, the only one in any workflow that can write. It runs only after the rebuild job made a new index on the default branch, checks out nothing and runs no PhysRAG code or dependencies. It checks the tag against the index naming pattern and the files against the index's file names before it uploads them.
+    - `gh` keeps a release a draft until all its files are uploaded, as its documentation says, and a download takes only published releases and uploaded files. A download writes beside the live index and switches only after the same checks as an update.
+  - **Not built:** a signed index. A release shows where the files were served from, not who made them: anyone who can write to the repository can publish one.
   - **Stage 4:**
     - a separate publishing identity;
     - immutable, checksummed, signed snapshots;
     - a compare-and-swap pointer update;
     - each request pinned to one snapshot (§8.3).
-- **Status:** Partly built (the index store; signed snapshots and a separate publisher in Stage 4)
-- **Evidence:** `tests/unit/test_dense_store.py::test_publishing_switches_the_live_index_and_keeps_the_previous`, `tests/unit/test_dense_store.py::test_one_update_holds_the_lock_at_a_time`, `tests/unit/test_dense_update.py::test_a_refused_index_never_goes_live`, `tests/unit/test_dense_update.py::test_an_interrupted_update_leaves_the_live_index`, `tests/unit/test_dense_update.py::test_a_running_update_blocks_another`
+- **Status:** Partly built (the index store and its published releases; signed snapshots and a separate publisher in Stage 4)
+- **Evidence:** `tests/unit/test_dense_release.py::test_an_index_that_cannot_be_released_is_not_packaged`, `tests/unit/test_dense_release.py::test_the_command_packages_the_live_index`, `tests/unit/test_workflows.py::test_the_job_that_publishes_runs_nothing_from_the_repository`, `tests/unit/test_dense_download.py::test_an_index_that_fails_its_check_never_goes_live`, `tests/unit/test_dense_store.py::test_publishing_switches_the_live_index_and_keeps_the_previous`, `tests/unit/test_dense_store.py::test_one_update_holds_the_lock_at_a_time`, `tests/unit/test_dense_update.py::test_a_refused_index_never_goes_live`, `tests/unit/test_dense_update.py::test_an_interrupted_update_leaves_the_live_index`, `tests/unit/test_dense_update.py::test_a_running_update_blocks_another`
 
 ### T16: Prompt injection through retrieved text
 
@@ -353,11 +358,11 @@ Status is one of:
 - **Threat:** code in a pull request runs in CI with a token that can write to the repository, or reads secrets.
 - **Control:**
   - Workflows use the `pull_request` trigger, never `pull_request_target` or `workflow_run`.
-  - The token is read-only, and checkout does not keep it.
+  - The token is read-only, and checkout does not keep it. The one exception is the rebuild's publish job, which can write repository contents to make releases. It runs only in the scheduled workflow, only on the default branch, and checks out and runs nothing from the repository (T15).
   - No workflow uses secrets (§11.2).
   - A scheduled workflow, such as the rebuild of the lookup's index, runs only on its schedule or by hand, never for a pull request or a push, so it runs only merged code. The Actions cache it reads can be written only by runs on the default branch: GitHub scopes a pull request's cache entries to that pull request.
 - **Status:** Built
-- **Evidence:** `tests/unit/test_workflows.py::test_scheduled_workflows_run_only_on_their_schedule_or_by_hand`, `tests/unit/test_workflows.py::test_pull_requests_never_run_with_privileged_triggers`, `tests/unit/test_workflows.py::test_the_token_is_read_only`, `tests/unit/test_workflows.py::test_checkout_does_not_keep_credentials`, `tests/unit/test_workflows.py::test_workflows_use_no_secrets`
+- **Evidence:** `tests/unit/test_workflows.py::test_the_job_that_publishes_runs_nothing_from_the_repository`, `tests/unit/test_workflows.py::test_scheduled_workflows_run_only_on_their_schedule_or_by_hand`, `tests/unit/test_workflows.py::test_pull_requests_never_run_with_privileged_triggers`, `tests/unit/test_workflows.py::test_the_token_is_read_only`, `tests/unit/test_workflows.py::test_checkout_does_not_keep_credentials`, `tests/unit/test_workflows.py::test_workflows_use_no_secrets`
 
 ### T22: Compromised PhysRAG dependency or CI action
 
@@ -413,7 +418,7 @@ Status is one of:
   - a download never ends and fills the disk;
   - changed weights steer rankings, for example by putting a chosen declaration first for some queries.
 
-  An index file can also be swapped, to run code when it is opened or to return results that no model produced.
+  An index file can also be swapped, to run code when it is opened or to return results that no model produced. `physrag dense download` fetches a whole index from a GitHub release, where a file or the release's list of files can be changed, or the download can be made endless.
 - **Control:**
   - **Built:**
     - A model, embedding or re-ranking, is admitted only as files pinned in `src/physrag/dense/models.py`: a full revision of its repository, and the size and SHA-256 of an ONNX graph and a `tokenizer.json`. No pickle, no Python from the model's repository and no remote code.
@@ -424,9 +429,10 @@ Status is one of:
     - `physrag dense update` opens the live index and the new one with every digest checked, and copies vectors only from an index made with the same model, representation and token limit.
     - A store's `current.json` is read with strict JSON and a size cap, and may only name directories in the store, by the store's own naming pattern.
     - In the scheduled rebuild, model files restored from the Actions cache are checked against their pinned digests, as a download is. A store restored from the cache is checked against its own manifest, which shows it is whole but not who made it; only runs on the default branch can write that cache (T21).
-  - **Not built:** a check that a model's weights are benign. A pinned digest fixes which weights run, not what they do; the evaluation harness (Stage 3) measures ranking quality on held-out tasks. A signed index is Stage 3 work under T15.
+    - `physrag dense download` reads release assets only at the repository's own release URLs, over HTTPS, and only the manifest and the five index files. The release list, the manifest, each file and the whole index have size caps, and a download stops as soon as it passes the size the release lists. The manifest must describe a dense index this version reads, name only index files, give each one's SHA-256 and match its own digest. Each file is kept only if its size and SHA-256 match, and the index is then opened as above, with every digest checked. A failed download leaves no partial directory and the live index in place.
+  - **Not built:** a check that a model's weights are benign. A pinned digest fixes which weights run, not what they do; the evaluation harness (Stage 3) measures ranking quality on held-out tasks. A signed index is Stage 3 work under T15: a published index's digests show it is whole, not who made it.
 - **Status:** Partly built
-- **Evidence:** `tests/unit/test_dense_models.py::test_every_model_is_pinned_to_checked_files`, `tests/unit/test_dense_models.py::test_wrong_downloads_are_refused_and_never_kept`, `tests/unit/test_dense_models.py::test_read_verified_checks_size_and_digest`, `tests/unit/test_dense_models.py::test_only_https_is_opened_or_followed`, `tests/unit/test_dense_embed.py::test_load_builds_from_checked_bytes_on_the_cpu`, `tests/unit/test_dense_rerank.py::test_the_reranker_is_pinned_to_checked_files`, `tests/unit/test_dense_rerank.py::test_load_builds_from_checked_bytes_on_the_cpu`, `tests/unit/test_dense_index.py::test_a_damaged_text_is_caught_when_read`, `tests/unit/test_cli_dense.py::test_search_reports_index_and_model_errors`, `tests/unit/test_dense_index.py::test_damaged_indexes_are_refused`, `tests/unit/test_dense_index.py::test_verify_catches_changed_files`, `tests/unit/test_dense_index.py::test_vectors_from_another_model_or_setting_are_not_reused`, `tests/unit/test_dense_update.py::test_a_damaged_live_index_stops_the_update`, `tests/unit/test_dense_store.py::test_a_damaged_pointer_is_refused`
+- **Evidence:** `tests/unit/test_dense_models.py::test_every_model_is_pinned_to_checked_files`, `tests/unit/test_dense_models.py::test_wrong_downloads_are_refused_and_never_kept`, `tests/unit/test_dense_models.py::test_read_verified_checks_size_and_digest`, `tests/unit/test_dense_models.py::test_only_https_is_opened_or_followed`, `tests/unit/test_dense_embed.py::test_load_builds_from_checked_bytes_on_the_cpu`, `tests/unit/test_dense_rerank.py::test_the_reranker_is_pinned_to_checked_files`, `tests/unit/test_dense_rerank.py::test_load_builds_from_checked_bytes_on_the_cpu`, `tests/unit/test_dense_index.py::test_a_damaged_text_is_caught_when_read`, `tests/unit/test_cli_dense.py::test_search_reports_index_and_model_errors`, `tests/unit/test_dense_index.py::test_damaged_indexes_are_refused`, `tests/unit/test_dense_index.py::test_verify_catches_changed_files`, `tests/unit/test_dense_index.py::test_vectors_from_another_model_or_setting_are_not_reused`, `tests/unit/test_dense_update.py::test_a_damaged_live_index_stops_the_update`, `tests/unit/test_dense_store.py::test_a_damaged_pointer_is_refused`, `tests/unit/test_dense_download.py::test_tampered_releases_are_refused_and_the_live_index_kept`, `tests/unit/test_dense_download.py::test_a_malformed_listing_is_refused`, `tests/unit/test_dense_download.py::test_releases_past_the_size_caps_are_refused`, `tests/unit/test_dense_download.py::test_a_file_the_release_lacks_is_refused`, `tests/unit/test_dense_download.py::test_the_command_refuses_an_index_this_version_cannot_use`
 
 ## Keeping this current
 
