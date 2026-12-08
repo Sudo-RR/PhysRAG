@@ -4,7 +4,9 @@ A query is answered in one of two ways:
 
 - **exact name**: if the query is the full name of at least one declaration, the answer is
   those declarations, from every library that has them, and nothing else;
-- **words**: otherwise, each library's best hits by the index's model.
+- **words**: otherwise, each library's best hits by the index's model, with a small boost
+  for a declaration whose name is the namespace of other close hits
+  (:func:`namespace_first`).
 
 Groups come in the lookup order. Every library is searched whatever the others hold, so no
 score cutoff is needed to decide that a library has "no" answer. A library with no rows in
@@ -14,18 +16,29 @@ source text misses some.
 
 from __future__ import annotations
 
+import math
+from collections import Counter
 from collections.abc import Callable, Sequence
 from dataclasses import dataclass
 from typing import Any, Final, Literal
 
 from physrag.benchmark.common import excluded, root_module
 from physrag.dense.embed import Vectors
-from physrag.dense.index import DenseIndex
+from physrag.dense.index import DenseIndex, Hit
 from physrag.lookup.order import MAX_PER_LIBRARY, Library, LibraryRoot, LookupOrder
 from physrag.registry.models import Source
 
 SCHEMA_VERSION: Final = 1
 MAX_QUERY_CHARS: Final = 1000
+CANDIDATES: Final = 200
+"""Rows, by similarity, from which each library's hits are chosen in a search in words."""
+NAMESPACE_BOOST: Final = 0.01
+"""What a candidate gains per unit of ln(1 + n), where n is the number of other candidates
+inside its namespace. Chosen on the tuning queries of benchmarks/known-answers.yaml on
+8 December 2026."""
+NAMESPACE_PARTS: Final = 8
+"""Namespaces deeper than this gain nothing, so counting stays linear in a name's length.
+No name in Physlib or Mathlib had more than 7 parts on 8 December 2026."""
 
 type Mode = Literal["exact", "words"]
 type Span = tuple[int, int]
@@ -41,8 +54,8 @@ class QueryInvalid(LookupFailed):
 
 @dataclass(frozen=True, slots=True)
 class Found:
-    """One row of the index. ``score`` is the similarity for a search in words, and None
-    for an exact name."""
+    """One row of the index. ``score`` is the cosine similarity for a search in words, and
+    None for an exact name."""
 
     row: int
     score: float | None
@@ -149,14 +162,36 @@ class Lookup:
         groups = tuple(
             self._group(
                 library,
-                [
-                    Found(hit.row, hit.score)
-                    for hit in self.index.search_spans(vector, k, self._spans[library.id])[0]
-                ],
+                namespace_first(
+                    self.index.search_spans(vector, CANDIDATES, self._spans[library.id])[0],
+                    lambda row: str(self.index.rows[row][4]),
+                    k,
+                ),
             )
             for library in libraries
         )
         return Answer(query, "words", mathematics, k, groups)
+
+
+def namespace_first(hits: Sequence[Hit], name: Callable[[int], str], k: int) -> list[Found]:
+    """The best ``k`` of ``hits``, ranked by similarity plus :data:`NAMESPACE_BOOST` times
+    ln(1 + n), where n is the number of other hits inside the hit's name as a namespace.
+
+    A query about a concept finds the declarations about it, and the concept itself
+    gains from them: ``LorentzGroup`` from ``LorentzGroup.boost``, ``LorentzGroup.detRep``
+    and the rest. Each hit keeps its similarity as its score, so scores need not fall
+    with rank."""
+    inside: Counter[str] = Counter()
+    for hit in hits:
+        # The last part holds the rest of a deeper name, so every prefix counted is proper.
+        parts = name(hit.row).split(".", NAMESPACE_PARTS)
+        for end in range(1, len(parts)):
+            inside[".".join(parts[:end])] += 1
+
+    def boosted(hit: Hit) -> tuple[float, int]:
+        return -(hit.score + NAMESPACE_BOOST * math.log1p(inside[name(hit.row)])), hit.row
+
+    return [Found(hit.row, hit.score) for hit in sorted(hits, key=boosted)[:k]]
 
 
 def index_json(index: DenseIndex) -> dict[str, Any]:

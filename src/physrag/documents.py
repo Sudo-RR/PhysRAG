@@ -46,11 +46,19 @@ class _StrictLoader(yaml.SafeLoader):
         return super().compose_node(parent, index)
 
 
+class _TextKeysLoader(_StrictLoader):
+    """:class:`_StrictLoader` that keeps each key as it is written, so ``1:`` is the key
+    ``"1"``. For files written by others whose keys are numbers."""
+
+
 def _construct_mapping(loader: yaml.SafeLoader, node: yaml.Node) -> dict[str, object]:
     assert isinstance(node, yaml.MappingNode)  # noqa: S101 - guaranteed by the registered tag
     mapping: dict[str, object] = {}
     for key_node, value_node in node.value:
-        key = loader.construct_object(key_node, deep=True)
+        if isinstance(loader, _TextKeysLoader) and isinstance(key_node, yaml.ScalarNode):
+            key: object = key_node.value
+        else:
+            key = loader.construct_object(key_node, deep=True)
         if not isinstance(key, str):
             raise yaml.constructor.ConstructorError(
                 None, None, f"keys must be strings, not {key!r}", key_node.start_mark
@@ -101,9 +109,10 @@ def read_text(path: Path, max_bytes: int, what: str = "document") -> str:
         raise DocumentInvalid([Problem(WHOLE_FILE, "is not valid UTF-8")], what) from None
 
 
-def parse_yaml(text: str, what: str = "document") -> object:
-    """One strict YAML document, or :class:`DocumentInvalid` saying where it went wrong."""
-    loader = _StrictLoader(text)
+def parse_yaml(text: str, what: str = "document", *, keys_as_text: bool = False) -> object:
+    """One strict YAML document, or :class:`DocumentInvalid` saying where it went wrong.
+    With ``keys_as_text``, each key is the text written for it, so ``1:`` gives ``"1"``."""
+    loader = _TextKeysLoader(text) if keys_as_text else _StrictLoader(text)
     try:
         return loader.get_single_data()
     except yaml.YAMLError as error:
@@ -111,6 +120,10 @@ def parse_yaml(text: str, what: str = "document") -> object:
         where = f"line {mark.line + 1}, column {mark.column + 1}" if mark else WHOLE_DOCUMENT
         message = getattr(error, "problem", None) or str(error)
         raise DocumentInvalid([Problem(where, f"invalid YAML: {message}")], what) from None
+    except RecursionError:
+        # The loader is recursive: a deep enough nesting exhausts Python's stack.
+        problem = Problem(WHOLE_DOCUMENT, "invalid YAML: nested too deeply")
+        raise DocumentInvalid([problem], what) from None
     finally:
         loader.dispose()
 

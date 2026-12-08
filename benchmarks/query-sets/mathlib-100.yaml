@@ -1,0 +1,431 @@
+# Known-answer queries for `physrag quality` (docs/lookup.md, "Query sets"), built
+# by `physrag quality-sets`. Do not edit: build again.
+#
+# Read from docs/100.yaml in https://github.com/leanprover-community/mathlib4.git
+# at commit e97ceade1435e4c0bcdcc604f771a524fa375b94. The words and names are theirs, under
+# Apache-2.0. Answers are the declarations listed there that index
+# sha256:8d744718147a0191ed93caf9640d3a99d56f3200fdcc005b16f54bb60f5320a0 holds.
+# 66 queries; 29 held out, by the rule of known-answers.yaml.
+# Left out or changed: 15 no answer in the index, 19 no declaration listed.
+
+schema_version: 1
+queries:
+- id: m100-the-irrationality-of-the-square-root-of-2-6b86b273ff
+  query: The Irrationality of the Square Root of 2
+  maths: true
+  library: mathlib
+  answers:
+  - irrational_sqrt_two
+- id: m100-fundamental-theorem-of-algebra-d4735e3a26
+  query: Fundamental Theorem of Algebra
+  maths: true
+  library: mathlib
+  answers:
+  - Complex.exists_root
+- id: m100-the-denumerability-of-the-rational-numbers-4e07408562
+  query: The Denumerability of the Rational Numbers
+  maths: true
+  library: mathlib
+  answers:
+  - Rat.instDenumerable
+- id: m100-pythagorean-theorem-4b227777d4
+  query: Pythagorean Theorem
+  maths: true
+  library: mathlib
+  answers:
+  - EuclideanGeometry.dist_sq_eq_dist_sq_add_dist_sq_iff_angle_eq_pi_div_two
+- id: m100-law-of-quadratic-reciprocity-7902699be4
+  query: Law of Quadratic Reciprocity
+  maths: true
+  library: mathlib
+  answers:
+  - legendreSym.quadratic_reciprocity
+  - jacobiSym.quadratic_reciprocity
+- id: m100-euler-s-generalization-of-fermat-s-little-theor-4a44dc1536
+  query: Euler’s Generalization of Fermat’s Little Theorem
+  maths: true
+  library: mathlib
+  answers:
+  - Nat.ModEq.pow_totient
+- id: m100-the-infinitude-of-primes-4fc82b26ae
+  query: The Infinitude of Primes
+  maths: true
+  library: mathlib
+  answers:
+  - Nat.exists_infinite_primes
+- id: m100-euler-s-summation-of-1-1-2-2-1-3-2-8527a891e2
+  query: Euler’s Summation of 1 + (1/2)^2 + (1/3)^2 + ….
+  maths: true
+  library: mathlib
+  answers:
+  - hasSum_zeta_two
+- id: m100-fundamental-theorem-of-integral-calculus-e629fa6598
+  query: Fundamental Theorem of Integral Calculus
+  maths: true
+  library: mathlib
+  answers:
+  - intervalIntegral.integral_hasStrictDerivAt_of_tendsto_ae_right
+  - intervalIntegral.integral_eq_sub_of_hasDeriv_right_of_le
+- id: m100-de-moivre-s-formula-4523540f15
+  query: De Moivre’s Formula
+  maths: true
+  library: mathlib
+  answers:
+  - Complex.cos_add_sin_mul_I_pow
+- id: m100-liouville-s-theorem-and-the-construction-of-tra-4ec9599fc2
+  query: Liouville’s Theorem and the Construction of Transcendental Numbers
+  maths: true
+  library: mathlib
+  answers:
+  - Liouville.transcendental
+- id: m100-four-squares-theorem-9400f1b21c
+  query: Four Squares Theorem
+  maths: true
+  library: mathlib
+  answers:
+  - Nat.sum_four_squares
+- id: m100-all-primes-1-mod-4-equal-the-sum-of-two-squares-f5ca38f748
+  query: All Primes (1 mod 4) Equal the Sum of Two Squares
+  maths: true
+  library: mathlib
+  answers:
+  - Nat.Prime.sq_add_sq
+- id: m100-the-non-denumerability-of-the-continuum-785f3ec7eb
+  query: The Non-Denumerability of the Continuum
+  maths: true
+  library: mathlib
+  answers:
+  - Cardinal.not_countable_real
+- id: m100-formula-for-pythagorean-triples-535fa30d7e
+  query: Formula for Pythagorean Triples
+  maths: true
+  library: mathlib
+  answers:
+  - PythagoreanTriple.classification
+- id: m100-schroeder-bernstein-theorem-b7a56873cd
+  query: Schroeder-Bernstein Theorem
+  maths: true
+  library: mathlib
+  answers:
+  - Function.Embedding.schroeder_bernstein
+- id: m100-leibniz-s-series-for-pi-5f9c4ab08c
+  query: Leibniz’s Series for Pi
+  maths: true
+  library: mathlib
+  answers:
+  - Real.tendsto_sum_pi_div_four
+- id: m100-sum-of-the-angles-of-a-triangle-670671cd97
+  query: Sum of the Angles of a Triangle
+  maths: true
+  library: mathlib
+  answers:
+  - EuclideanGeometry.angle_add_angle_add_angle_eq_pi
+- id: m100-divergence-of-the-harmonic-series-86e5014965
+  query: Divergence of the Harmonic Series
+  maths: true
+  library: mathlib
+  answers:
+  - Real.tendsto_sum_range_one_div_nat_succ_atTop
+- id: m100-taylor-s-theorem-9f14025af0
+  query: Taylor’s Theorem
+  maths: true
+  library: mathlib
+  answers:
+  - taylor_mean_remainder_lagrange
+  - taylor_mean_remainder_cauchy
+  - map_add_eq_sum_add_integral_iteratedFDeriv
+- id: m100-arithmetic-mean-geometric-mean-aea92132c4
+  query: Arithmetic Mean/Geometric Mean
+  maths: true
+  library: mathlib
+  answers:
+  - Real.geom_mean_le_arith_mean_weighted
+- id: m100-solutions-to-pell-s-equation-0b918943df
+  query: Solutions to Pell’s Equation
+  maths: true
+  library: mathlib
+  answers:
+  - Pell.eq_pell
+  - Pell.exists_of_not_isSquare
+- id: m100-minkowski-s-fundamental-theorem-d59eced1de
+  query: Minkowski’s Fundamental Theorem
+  maths: true
+  library: mathlib
+  answers:
+  - MeasureTheory.exists_ne_zero_mem_lattice_of_measure_mul_two_pow_lt_measure
+- id: m100-the-binomial-theorem-71ee45a3c0
+  query: The Binomial Theorem
+  maths: true
+  library: mathlib
+  answers:
+  - add_pow
+- id: m100-the-partition-theorem-811786ad1a
+  query: The Partition Theorem
+  maths: true
+  library: mathlib
+  answers:
+  - Nat.Partition.card_odds_eq_card_distincts
+- id: m100-the-central-limit-theorem-31489056e0
+  query: The Central Limit Theorem
+  maths: true
+  library: mathlib
+  answers:
+  - ProbabilityTheory.tendstoInDistribution_inv_sqrt_mul_sum_sub
+- id: m100-dirichlet-s-theorem-98010bd927
+  query: Dirichlet’s Theorem
+  maths: true
+  library: mathlib
+  answers:
+  - Nat.infinite_setOfPred_prime_and_eq_mod
+- id: m100-the-cayley-hamilton-theorem-0e17daca5f
+  query: The Cayley-Hamilton Theorem
+  maths: true
+  library: mathlib
+  answers:
+  - Matrix.aeval_self_charpoly
+- id: m100-wilson-s-lemma-031b4af519
+  query: Wilson’s Lemma
+  maths: true
+  library: mathlib
+  answers:
+  - ZMod.wilsons_lemma
+- id: m100-the-number-of-subsets-of-a-set-41cfc0d1f2
+  query: The Number of Subsets of a Set
+  maths: true
+  library: mathlib
+  answers:
+  - Finset.card_powerset
+- id: m100-pi-is-transcendental-2858dcd105
+  query: Pi is Transcendental
+  maths: true
+  library: mathlib
+  answers:
+  - Real.transcendental_pi
+- id: m100-product-of-segments-of-chords-02d20bbd7e
+  query: Product of Segments of Chords
+  maths: true
+  library: mathlib
+  answers:
+  - EuclideanGeometry.mul_dist_eq_mul_dist_of_cospherical_of_angle_eq_pi
+- id: m100-the-hermite-lindemann-transcendence-theorem-7688b6ef52
+  query: The Hermite-Lindemann Transcendence Theorem
+  maths: true
+  library: mathlib
+  answers:
+  - Complex.linearIndependent_exp
+- id: m100-heron-s-formula-c837649cce
+  query: Heron’s Formula
+  maths: true
+  library: mathlib
+  answers:
+  - Affine.Triangle.volume_eq_sqrt_mul_sub_mul_sub_mul_sub
+- id: m100-formula-for-the-number-of-combinations-6208ef0f77
+  query: Formula for the Number of Combinations
+  maths: true
+  library: mathlib
+  answers:
+  - Finset.card_powersetCard
+  - Finset.mem_powersetCard
+- id: m100-the-laws-of-large-numbers-3e1e967e9b
+  query: The Laws of Large Numbers
+  maths: true
+  library: mathlib
+  answers:
+  - ProbabilityTheory.strong_law_ae
+- id: m100-bezout-s-theorem-39fa9ec190
+  query: Bezout’s Theorem
+  maths: true
+  library: mathlib
+  answers:
+  - Nat.gcd_eq_gcd_ab
+- id: m100-theorem-of-ceva-d029fa3a95
+  query: Theorem of Ceva
+  maths: true
+  library: mathlib
+  answers:
+  - Affine.Triangle.prod_dist_div_dist_eq_one_of_mem_line_of_mem_line
+- id: m100-fair-games-theorem-81b8a03f97
+  query: Fair Games Theorem
+  maths: true
+  library: mathlib
+  answers:
+  - MeasureTheory.submartingale_iff_expected_stoppedValue_mono
+- id: m100-cantor-s-theorem-da4ea2a550
+  query: Cantor’s Theorem
+  maths: true
+  library: mathlib
+  answers:
+  - Function.cantor_surjective
+- id: m100-l-hopital-s-rule-a68b412c42
+  query: L’Hopital’s Rule
+  maths: true
+  library: mathlib
+  answers:
+  - deriv.lhopital_zero_nhds
+- id: m100-isosceles-triangle-theorem-108c995b95
+  query: Isosceles Triangle Theorem
+  maths: true
+  library: mathlib
+  answers:
+  - EuclideanGeometry.angle_eq_angle_of_dist_eq
+- id: m100-sum-of-a-geometric-series-3ada92f28b
+  query: Sum of a Geometric Series
+  maths: true
+  library: mathlib
+  answers:
+  - geom_sum_Ico
+  - NNReal.hasSum_geometric
+- id: m100-e-is-transcendental-49d180ecf5
+  query: e is Transcendental
+  maths: true
+  library: mathlib
+  answers:
+  - Complex.transcendental_e
+- id: m100-sum-of-an-arithmetic-series-a21855da08
+  query: Sum of an arithmetic series
+  maths: true
+  library: mathlib
+  answers:
+  - Finset.sum_range_id
+- id: m100-greatest-common-divisor-algorithm-c75cb66ae2
+  query: Greatest Common Divisor Algorithm
+  maths: true
+  library: mathlib
+  answers:
+  - EuclideanDomain.gcd
+  - EuclideanDomain.gcd_dvd
+  - EuclideanDomain.dvd_gcd
+- id: m100-order-of-a-subgroup-7f2253d7e2
+  query: Order of a Subgroup
+  maths: true
+  library: mathlib
+  answers:
+  - Subgroup.card_subgroup_dvd_card
+- id: m100-sylow-s-theorem-8722616204
+  query: Sylow’s Theorem
+  maths: true
+  library: mathlib
+  answers:
+  - Sylow.exists_subgroup_card_pow_prime
+  - Sylow.isPretransitive_of_finite
+  - Sylow.card_dvd_index
+  - card_sylow_modEq_one
+- id: m100-the-mean-value-theorem-f369cb89fc
+  query: The Mean Value Theorem
+  maths: true
+  library: mathlib
+  answers:
+  - exists_deriv_eq_slope
+- id: m100-fourier-series-f74efabef1
+  query: Fourier Series
+  maths: true
+  library: mathlib
+  answers:
+  - AddCircle.fourierCoeff
+  - AddCircle.hasSum_fourier_series_L2
+- id: m100-sum-of-kth-powers-a88a7902cb
+  query: Sum of kth powers
+  maths: true
+  library: mathlib
+  answers:
+  - sum_range_pow
+  - sum_Ico_pow
+- id: m100-the-cauchy-schwarz-inequality-349c41201b
+  query: The Cauchy-Schwarz Inequality
+  maths: true
+  library: mathlib
+  answers:
+  - inner_mul_inner_self_le
+  - norm_inner_le_norm
+- id: m100-the-intermediate-value-theorem-98a3ab7c34
+  query: The Intermediate Value Theorem
+  maths: true
+  library: mathlib
+  answers:
+  - intermediate_value_Icc
+- id: m100-the-fundamental-theorem-of-arithmetic-48449a14a4
+  query: The Fundamental Theorem of Arithmetic
+  maths: true
+  library: mathlib
+  answers:
+  - Nat.primeFactorsList_unique
+  - Int.euclideanDomain
+  - UniqueFactorizationMonoid
+  - UniqueFactorizationMonoid.factors_unique
+- id: m100-divergence-of-the-prime-reciprocal-series-5316ca1c5d
+  query: Divergence of the Prime Reciprocal Series
+  maths: true
+  library: mathlib
+  answers:
+  - not_summable_one_div_on_primes
+- id: m100-divisibility-by-3-rule-b4944c6ff0
+  query: Divisibility by 3 Rule
+  maths: true
+  library: mathlib
+  answers:
+  - Nat.three_dvd_iff
+- id: m100-lebesgue-measure-and-integration-434c9b5ae5
+  query: Lebesgue Measure and Integration
+  maths: true
+  library: mathlib
+  answers:
+  - MeasureTheory.lintegral
+- id: m100-derangements-formula-8b940be7fb
+  query: Derangements Formula
+  maths: true
+  library: mathlib
+  answers:
+  - card_derangements_eq_numDerangements
+  - numDerangements_sum
+- id: m100-the-factor-and-remainder-theorems-cd70bea023
+  query: The Factor and Remainder Theorems
+  maths: true
+  library: mathlib
+  answers:
+  - Polynomial.dvd_iff_isRoot
+  - Polynomial.mod_X_sub_C_eq_C_eval
+- id: m100-stirling-s-formula-69f59c273b
+  query: Stirling’s Formula
+  maths: true
+  library: mathlib
+  answers:
+  - Stirling.tendsto_stirlingSeq_sqrt_pi
+- id: m100-the-triangle-inequality-1da51b8d8f
+  query: The Triangle Inequality
+  maths: true
+  library: mathlib
+  answers:
+  - norm_add_le
+- id: m100-the-law-of-cosines-e3d6c4d459
+  query: The Law of Cosines
+  maths: true
+  library: mathlib
+  answers:
+  - EuclideanGeometry.dist_sq_eq_dist_sq_add_dist_sq_sub_two_mul_dist_mul_dist_mul_cos_angle
+- id: m100-ptolemy-s-theorem-ad48ff9941
+  query: Ptolemy’s Theorem
+  maths: true
+  library: mathlib
+  answers:
+  - EuclideanGeometry.mul_dist_add_mul_dist_eq_mul_dist_of_cospherical
+- id: m100-principle-of-inclusion-exclusion-7b1a278f5a
+  query: Principle of Inclusion/Exclusion
+  maths: true
+  library: mathlib
+  answers:
+  - Finset.inclusion_exclusion_sum_biUnion
+  - Finset.inclusion_exclusion_card_biUnion
+  - Finset.inclusion_exclusion_sum_inf_compl
+  - Finset.inclusion_exclusion_card_inf_compl
+- id: m100-cramer-s-rule-d6d824abba
+  query: Cramer’s Rule
+  maths: true
+  library: mathlib
+  answers:
+  - Matrix.mulVec_cramer
+- id: m100-descartes-rule-of-signs-ad57366865
+  query: Descartes Rule of Signs
+  maths: true
+  library: mathlib
+  answers:
+  - Polynomial.roots_countP_pos_le_signVariations
