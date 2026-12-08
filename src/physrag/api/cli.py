@@ -59,6 +59,8 @@ DEFAULT_RULES: Final = Path("benchmarks/rules/v1.yaml")
 DEFAULT_LABELS: Final = Path("benchmarks/labels/external-reuse.yaml")
 DEFAULT_KNOWN_ANSWERS: Final = Path("benchmarks/known-answers.yaml")
 DEFAULT_QUERY_SETS: Final = Path("benchmarks/query-sets")
+DEFAULT_INDEX_REPOSITORY: Final = "Sudo-RR/PhysRAG"
+"""Where the scheduled rebuild publishes the lookup's index, as releases."""
 LEDGER_FILE: Final = "tag-ledger.json"
 HISTORY_CACHE: Final = "history"
 SNAPSHOT_CACHE: Final = "snapshots"
@@ -443,6 +445,58 @@ def _add_dense(commands: argparse._SubParsersAction[argparse.ArgumentParser]) ->
             default=DEFAULT_BATCH,
             help="declarations per model call (default: %(default)s)",
         )
+    download = dense_commands.add_parser(
+        "download",
+        help="make the newest index the scheduled rebuild published as a GitHub release the "
+        "store's live index, checking every file's SHA-256",
+    )
+    download.add_argument(
+        "--store", type=Path, required=True, help="store directory (created if missing)"
+    )
+    download.add_argument(
+        "--repository",
+        default=DEFAULT_INDEX_REPOSITORY,
+        metavar="OWNER/NAME",
+        help="GitHub repository whose releases to read (default: %(default)s)",
+    )
+    download.add_argument(
+        "--release",
+        metavar="TAG",
+        help="this release instead of the newest, such as index-20261209T041700000000Z",
+    )
+    download.add_argument(
+        "--order",
+        type=Path,
+        default=DEFAULT_ORDER,
+        help="lookup order the index must fit (default: %(default)s)",
+    )
+    download.add_argument(
+        "--config", type=Path, default=DEFAULT_REGISTRY, help="registry file (default: %(default)s)"
+    )
+    download.add_argument(
+        "--keep",
+        type=_positive,
+        default=2,
+        help="indexes kept: 1 keeps only the live one, 2 also the previous (default: %(default)s)",
+    )
+    packaged = dense_commands.add_parser(
+        "package",
+        help="write a store's live index, its tag and its release notes to a new directory, "
+        "for the scheduled rebuild to publish as a GitHub release",
+    )
+    packaged.add_argument("--store", type=Path, required=True, help="store directory")
+    packaged.add_argument(
+        "--out", type=Path, required=True, help="directory to write (must not exist)"
+    )
+    packaged.add_argument(
+        "--order",
+        type=Path,
+        default=DEFAULT_ORDER,
+        help="lookup order the index must fit (default: %(default)s)",
+    )
+    packaged.add_argument(
+        "--config", type=Path, default=DEFAULT_REGISTRY, help="registry file (default: %(default)s)"
+    )
     rollback = dense_commands.add_parser(
         "rollback", help="make a store's previous index live again"
     )
@@ -898,6 +952,27 @@ def dense_command(
         return dense.fetch_models(args.model, cache_dir=args.cache_dir, out=out)
     if args.dense_command == "rollback":
         return dense.roll_back(args.store, out=out)
+    if args.dense_command in {"download", "package"}:
+        try:
+            registry = load_registry(args.config)
+            order = load_order(args.order, registry)
+        except RegistryInvalid as invalid:
+            return _report_problems(args.config.as_posix(), invalid.problems, out)
+        except OrderInvalid as invalid:
+            return _report_problems(args.order.as_posix(), invalid.problems, out)
+        if args.dense_command == "package":
+            return dense.package_store(
+                args.store, args.out, order=order, registered=registry.sources, out=out
+            )
+        return dense.download_store(
+            args.store,
+            repository=args.repository,
+            release=args.release,
+            order=order,
+            registered=registry.sources,
+            keep=args.keep,
+            out=out,
+        )
     if args.dense_command in {"index", "update"}:
         inputs = _index_inputs(args, out)
         if isinstance(inputs, int):

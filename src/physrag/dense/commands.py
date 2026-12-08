@@ -1,4 +1,5 @@
-"""``physrag dense``: fetch a pinned model, build an index, search it.
+"""``physrag dense``: fetch a pinned model, build an index, package it for a release or
+download a published one, search it.
 
 Imported only when a ``dense`` command runs, so the rest of the CLI works without the
 ``dense`` extra.
@@ -17,6 +18,7 @@ from typing import Any, Final, TextIO
 from physrag.benchmark.common import canonical_json, clean, digest
 from physrag.benchmark.queries import QuerySet
 from physrag.dense import embed, rerank
+from physrag.dense.download import DownloadError, download, find_release
 from physrag.dense.embed import Embedder
 from physrag.dense.index import DenseIndex, DenseIndexError, build, measurements
 from physrag.dense.models import (
@@ -26,11 +28,13 @@ from physrag.dense.models import (
     EmbeddingModel,
     ModelError,
     ModelFile,
+    Opener,
     RerankerModel,
     fetch,
     open_https,
     pinned,
 )
+from physrag.dense.release import PackageError, package
 from physrag.dense.rerank import Reranker
 from physrag.dense.store import IndexStore, StoreError, live_index
 from physrag.dense.update import update
@@ -270,6 +274,88 @@ def roll_back(store_dir: Path, *, out: TextIO) -> int:
         out.write(f"error: {error}\n")
         return 1
     out.write(f"Switched back: {pointer.current} is live; {pointer.previous} is the previous.\n")
+    return 0
+
+
+def download_store(
+    store_dir: Path,
+    *,
+    repository: str,
+    release: str | None,
+    order: LookupOrder,
+    registered: Sequence[Source],
+    keep: int,
+    out: TextIO,
+    now: Callable[[], datetime.datetime] = _now,
+    opener: Opener | None = None,
+) -> int:
+    """Make the newest index the scheduled rebuild published, or the ``release`` named, the
+    store's live index (ADR 0005, decision 4). It goes live only if this version pins its
+    model and every row fits the lookup order of the ``registered`` sources. ``now`` and
+    ``opener`` are for tests."""
+    fits = _fits(order, registered)
+
+    def check(index: DenseIndex) -> None:
+        index_model(index)
+        fits(index)
+
+    def report(name: str, size: int) -> None:
+        out.write(f"  {name}: {size / 1e6:.1f} MB\n")
+
+    chosen = open_https if opener is None else opener
+    try:
+        found = find_release(repository, tag=release, opener=chosen)
+        out.write(f"Downloading {found.tag} from {repository} into {store_dir.as_posix()}.\n")
+        result = download(
+            IndexStore(store_dir),
+            found,
+            check=check,
+            keep=keep,
+            now=now,
+            opener=chosen,
+            progress=report,
+        )
+    except (DownloadError, DenseIndexError, ModelError, StoreError) as error:
+        out.write(f"error: {error}\n")
+        return 1
+    if result.status == "current":
+        out.write(f"Up to date: {result.index.name} is live, with {result.count} rows.\n")
+    else:
+        out.write(
+            f"Downloaded: {result.index.name} is live, with {result.count} rows: "
+            f"{result.received / 1e6:.1f} MB in {result.seconds:.1f} s.\n"
+        )
+    for name in result.pruned:
+        out.write(f"Removed {name}.\n")
+    return 0
+
+
+def package_store(
+    store_dir: Path,
+    out_dir: Path,
+    *,
+    order: LookupOrder,
+    registered: Sequence[Source],
+    out: TextIO,
+) -> int:
+    """Write the store's live index, its tag and its release notes to ``out_dir`` for the
+    scheduled rebuild's publish job (ADR 0005, decision 4). Only an index that
+    ``physrag dense download`` would take is packaged."""
+    fits = _fits(order, registered)
+
+    def check(index: DenseIndex) -> None:
+        index_model(index)
+        fits(index)
+
+    try:
+        packed = package(IndexStore(store_dir), registered, out_dir, check=check)
+    except (PackageError, DenseIndexError, ModelError, StoreError) as error:
+        out.write(f"error: {error}\n")
+        return 1
+    out.write(
+        f"Packaged {packed.tag} into {packed.path.as_posix()}: {packed.count} rows, "
+        f"{packed.size / 1e6:.1f} MB.\n"
+    )
     return 0
 
 
