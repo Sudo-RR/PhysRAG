@@ -87,7 +87,7 @@ uv run physrag dense rollback --store runs/lookup
 ```
 
 An update runs in five steps:
-1. **Check.** Each source's tracked ref, or the commit `--at` pins, is resolved to a commit. If the live index holds the whole of those sources at those commits, with the same roots, exclusions, model and token limit, the update stops there: "Up to date".
+1. **Check.** Each source's tracked ref, or the commit `--at` pins, is resolved to a commit. If the live index holds the whole of those sources at those commits, with the same roots, exclusions, model, extraction and token limit, the update stops there: "Up to date".
 2. **Rebuild.** Otherwise every declaration is read again from source text. A text the live index already holds, found by the SHA-256 of the text, gets its vector copied; only the rest are embedded. Vectors are copied only from an index made with the same model, representation and token limit.
 3. **Check the new index.** It is written beside the live one, opened with every file's digest checked, and checked against the lookup order: every row must fall in some library.
 4. **Switch.** `current.json` names the live index and the one before it. It is replaced in one step, so a reader sees the old index or the new one, never a mix. An update that stops early, or a new index that fails its check, leaves the live index as it was.
@@ -216,7 +216,7 @@ Like the MCP server, it follows the store's live index, keeps the model loaded b
 
 ## Limits
 
-- **Declarations from source text.** As in baseline A, declarations made by macros or `variable` binders are missing, and names come from `namespace` blocks, not elaboration. Extraction from elaborated environments is deferred (ADR 0005, decision 3).
+- **Declarations from source text.** As in baseline A, declarations made by macros, `variable` binders or most attributes are missing, and names come from `namespace` blocks, not elaboration. Mathlib's `@[to_additive]` declarations, such as `add_comm`, are named from the text by Mathlib's rules, and kept only if another file uses the name: 4,421 of 15,341 at Mathlib `e97ceade1435` ([details](dense-prototype.md#additive-declarations)). Extraction from elaborated environments is deferred (ADR 0005, decision 3).
 - **No measure of quality.** With no labelled queries, nothing measures whether the right declarations come first.
 - **Bounds:** a query of at most 1,000 characters, and at most 50 hits per library (T17).
 - **`physrag lookup` answers one query per run,** and pays each time to start Python, open the index and, for words, load the model. `physrag mcp` pays once.

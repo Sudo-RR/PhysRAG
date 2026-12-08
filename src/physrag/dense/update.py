@@ -1,9 +1,10 @@
 """Keep a store's live index current (ADR 0005, decision 4).
 
 1. **Check.** Resolve each source's tracked ref, or a pinned commit, to a commit.
-2. **Rebuild,** only if a commit, the sources, their roots or exclusions, the model or the
-   token limit differ from the live index's. Declarations are read again from source text, and only
-   texts the live index lacks are embedded; the rest are copied from it.
+2. **Rebuild,** only if a commit, the sources, their roots or exclusions, the model, the
+   extraction or the token limit differ from the live index's. Declarations are read
+   again from source text, and only texts the live index lacks are embedded; the rest are
+   copied from it.
 3. **Publish.** The new index is written beside the live one, opened with every digest
    checked, given to ``check``, and only then made live. The previous index is kept.
 
@@ -24,6 +25,7 @@ from typing import Any, Literal
 
 from physrag.dense.embed import Embedder
 from physrag.dense.index import DenseIndex, build, reusable
+from physrag.dense.records import EXTRACTION
 from physrag.dense.store import IndexStore
 from physrag.registry.models import Source
 from physrag.resolve.git import RemoteCache
@@ -80,9 +82,10 @@ def _corpus_key(manifest: Mapping[str, Any]) -> list[CorpusKey]:
 def is_current(
     live: DenseIndex, embedder: Embedder, sources: Sequence[Source], commits: Mapping[str, str]
 ) -> bool:
-    """Whether the live index is what a build would make now: same model, representation
-    and token limit, the whole of each source, and the same sources, roots, exclusions and
-    commits."""
+    """Whether the live index is what a build would make now: same model, representation,
+    extraction and token limit, the whole of each source, and the same sources, roots,
+    exclusions and commits. An index from before extractions were recorded is extraction
+    1."""
     wanted: list[CorpusKey] = [
         (
             source.id,
@@ -95,6 +98,7 @@ def is_current(
     ]
     return (
         reusable(live, embedder)
+        and live.manifest.get("extraction") == EXTRACTION
         and live.manifest["parameters"]["sample"] is None
         and _corpus_key(live.manifest) == wanted
     )

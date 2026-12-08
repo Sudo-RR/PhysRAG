@@ -189,10 +189,10 @@ Status is one of:
 - **Boundary:** B1
 - **Threat:** an enormous repository, a slow remote or a huge manifest stalls or exhausts the fetcher.
 - **Control:**
-  - **Built:** Git timeouts, size caps on every file read, a cap on locked packages, and partial clones that skip file contents until needed. Benchmark history is fetched only from the day before the benchmark window. The one exception is the external reuse reference: its whole history is fetched, but as commits only, with no trees or file contents. Baseline A and the dense index stop at 1 GiB of Lean files in one source. The scheduled rebuild stops after 340 minutes, and its runs queue rather than overlap.
+  - **Built:** Git timeouts, size caps on every file read, a cap on locked packages, and partial clones that skip file contents until needed. Benchmark history is fetched only from the day before the benchmark window. The one exception is the external reuse reference: its whole history is fetched, but as commits only, with no trees or file contents. Baseline A and the dense index stop at 1 GiB of Lean files in one source. Reading `@[to_additive]` attributes takes time linear in a file's length, and the table of names a source uses is capped. The scheduled rebuild stops after 340 minutes, and its runs queue rather than overlap.
   - **Stage 2:** per-source resource limits (§8.1).
 - **Status:** Partly built
-- **Evidence:** `tests/unit/test_workflows.py::test_scheduled_workflows_run_only_on_their_schedule_or_by_hand`, `tests/unit/test_git.py::test_timeouts_are_reported`, `tests/unit/test_lake.py::test_manifest_package_count_is_capped`, `tests/unit/test_git.py::test_history_since_a_date_reaches_one_commit_further`, `tests/unit/test_git.py::test_whole_history_deepens_a_shallow_clone_even_for_a_held_commit`, `tests/unit/test_baseline_a.py::test_runs_that_cannot_proceed_are_refused`
+- **Evidence:** `tests/unit/test_workflows.py::test_scheduled_workflows_run_only_on_their_schedule_or_by_hand`, `tests/unit/test_git.py::test_timeouts_are_reported`, `tests/unit/test_lake.py::test_manifest_package_count_is_capped`, `tests/unit/test_git.py::test_history_since_a_date_reaches_one_commit_further`, `tests/unit/test_git.py::test_whole_history_deepens_a_shallow_clone_even_for_a_held_commit`, `tests/unit/test_baseline_a.py::test_runs_that_cannot_proceed_are_refused`, `tests/unit/test_dense_additive.py::test_hostile_text_is_read_in_linear_time`, `tests/unit/test_dense_additive.py::test_the_table_of_used_names_is_capped`
 
 ### T09: Code execution during builds
 
