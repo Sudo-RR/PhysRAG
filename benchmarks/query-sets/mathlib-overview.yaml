@@ -1,0 +1,2940 @@
+# Known-answer queries for `physrag quality` (docs/lookup.md, "Query sets"), built
+# by `physrag quality-sets`. Do not edit: build again.
+#
+# Read from docs/overview.yaml in https://github.com/leanprover-community/mathlib4.git
+# at commit e97ceade1435e4c0bcdcc604f771a524fa375b94. The words and names are theirs, under
+# Apache-2.0. Answers are the declarations listed there that index
+# sha256:8d744718147a0191ed93caf9640d3a99d56f3200fdcc005b16f54bb60f5320a0 holds.
+# 488 queries; 253 held out, by the rule of known-answers.yaml.
+# Left out or changed: 24 no answer in the index.
+
+schema_version: 1
+queries:
+- id: over-category-e72b484dac
+  query: category
+  maths: true
+  library: mathlib
+  answers:
+  - CategoryTheory.Category
+- id: over-small-category-568076053a
+  query: small category
+  maths: true
+  library: mathlib
+  answers:
+  - CategoryTheory.SmallCategory
+- id: over-functor-9aac0b9a8f
+  query: functor
+  maths: true
+  library: mathlib
+  answers:
+  - CategoryTheory.Functor
+- id: over-natural-transformation-2ad2142050
+  query: natural transformation
+  maths: true
+  library: mathlib
+  answers:
+  - CategoryTheory.NatTrans
+- id: over-yoneda-embedding-35a756606b
+  query: Yoneda embedding
+  maths: true
+  library: mathlib
+  answers:
+  - CategoryTheory.yoneda
+- id: over-isomorphism-6289d0ad10
+  query: isomorphism
+  maths: true
+  library: mathlib
+  answers:
+  - CategoryTheory.Iso
+- id: over-adjunction-741fab82ee
+  query: adjunction
+  maths: true
+  library: mathlib
+  answers:
+  - CategoryTheory.Adjunction
+- id: over-monad-3cc8bc30e8
+  query: monad
+  maths: true
+  library: mathlib
+  answers:
+  - CategoryTheory.Monad
+- id: over-comma-category-aa1a881876
+  query: comma category
+  maths: true
+  library: mathlib
+  answers:
+  - CategoryTheory.Comma
+- id: over-limits-203635f5f0
+  query: limits
+  maths: true
+  library: mathlib
+  answers:
+  - CategoryTheory.Limits.IsLimit
+- id: over-presheafed-space-0e2b83e29d
+  query: presheafed space
+  maths: true
+  library: mathlib
+  answers:
+  - AlgebraicGeometry.PresheafedSpace
+- id: over-sheafed-space-9487a94970
+  query: sheafed space
+  maths: true
+  library: mathlib
+  answers:
+  - AlgebraicGeometry.SheafedSpace
+- id: over-monoidal-category-6ae70a2b4f
+  query: monoidal category
+  maths: true
+  library: mathlib
+  answers:
+  - CategoryTheory.MonoidalCategory
+- id: over-cartesian-closed-50ad03a67b
+  query: Cartesian closed
+  maths: true
+  library: mathlib
+  answers:
+  - CategoryTheory.MonoidalClosed
+- id: over-abelian-category-961e867e35
+  query: abelian category
+  maths: true
+  library: mathlib
+  answers:
+  - CategoryTheory.Abelian
+- id: over-grothendieck-topology-c262007602
+  query: Grothendieck topology
+  maths: true
+  library: mathlib
+  answers:
+  - CategoryTheory.GrothendieckTopology
+- id: over-continued-fraction-286fd4c850
+  query: continued fraction
+  maths: true
+  library: mathlib
+  answers:
+  - ContFract
+- id: over-real-number-d8efa16784
+  query: real number
+  maths: true
+  library: mathlib
+  answers:
+  - Real
+- id: over-extended-real-number-6ac2d131ee
+  query: extended real number
+  maths: true
+  library: mathlib
+  answers:
+  - EReal
+- id: over-complex-number-02fd052eb9
+  query: complex number
+  maths: true
+  library: mathlib
+  answers:
+  - Complex
+- id: over-p-adic-number-c0572f0adf
+  query: $p$-adic number
+  maths: true
+  library: mathlib
+  answers:
+  - Padic
+- id: over-p-adic-integer-f0c67428cb
+  query: $p$-adic integer
+  maths: true
+  library: mathlib
+  answers:
+  - PadicInt
+- id: over-hyper-real-number-9174a1ab73
+  query: hyper-real number
+  maths: true
+  library: mathlib
+  answers:
+  - Hyperreal
+- id: over-group-23c4a64a0f
+  query: group
+  maths: true
+  library: mathlib
+  answers:
+  - Group
+- id: over-group-morphism-5c5ac3e140
+  query: group morphism
+  maths: true
+  library: mathlib
+  answers:
+  - MonoidHom
+- id: over-group-action-8789f6bc9a
+  query: group action
+  maths: true
+  library: mathlib
+  answers:
+  - MulAction
+- id: over-class-formula-9ec9554a49
+  query: class formula
+  maths: true
+  library: mathlib
+  answers:
+  - MulAction.selfEquivSigmaOrbitsQuotientStabilizer
+- id: over-burnside-lemma-397c940fe4
+  query: Burnside lemma
+  maths: true
+  library: mathlib
+  answers:
+  - MulAction.sum_card_fixedBy_eq_card_orbits_mul_card_group
+- id: over-subgroup-9d2be977e7
+  query: subgroup
+  maths: true
+  library: mathlib
+  answers:
+  - Subgroup
+- id: over-index-of-a-subgroup-a23e6c8340
+  query: index of a subgroup
+  maths: true
+  library: mathlib
+  answers:
+  - Subgroup.index
+- id: over-normal-subgroup-dc9f4d2c2c
+  query: normal subgroup
+  maths: true
+  library: mathlib
+  answers:
+  - Subgroup.Normal
+- id: over-simple-group-230753f56d
+  query: simple group
+  maths: true
+  library: mathlib
+  answers:
+  - IsSimpleGroup
+- id: over-subgroup-generated-by-a-subset-34dfb9280c
+  query: subgroup generated by a subset
+  maths: true
+  library: mathlib
+  answers:
+  - Subgroup.closure
+- id: over-quotient-group-62986c1597
+  query: quotient group
+  maths: true
+  library: mathlib
+  answers:
+  - QuotientGroup.Quotient.group
+- id: over-first-isomorphism-theorem-9cf6993654
+  query: first isomorphism theorem
+  maths: true
+  library: mathlib
+  answers:
+  - QuotientGroup.quotientKerEquivRange
+- id: over-second-isomorphism-theorem-2a568d9184
+  query: second isomorphism theorem
+  maths: true
+  library: mathlib
+  answers:
+  - QuotientGroup.quotientInfEquivProdNormalQuotient
+- id: over-third-isomorphism-theorem-00af442791
+  query: third isomorphism theorem
+  maths: true
+  library: mathlib
+  answers:
+  - QuotientGroup.quotientQuotientEquivQuotient
+- id: over-abelianization-17b6e89cb1
+  query: abelianization
+  maths: true
+  library: mathlib
+  answers:
+  - Group.Abelianization
+- id: over-free-group-084764b71f
+  query: free group
+  maths: true
+  library: mathlib
+  answers:
+  - FreeGroup
+- id: over-presented-group-10a00c7948
+  query: presented group
+  maths: true
+  library: mathlib
+  answers:
+  - PresentedGroup
+- id: over-schreier-s-lemma-773677e82f
+  query: Schreier's lemma
+  maths: true
+  library: mathlib
+  answers:
+  - Subgroup.closure_mul_image_eq
+- id: over-cyclic-group-f04506c19b
+  query: cyclic group
+  maths: true
+  library: mathlib
+  answers:
+  - IsCyclic
+- id: over-nilpotent-group-59978f6036
+  query: nilpotent group
+  maths: true
+  library: mathlib
+  answers:
+  - Group.IsNilpotent
+- id: over-permutation-group-of-a-type-8cf988e008
+  query: permutation group of a type
+  maths: true
+  library: mathlib
+  answers:
+  - Equiv.Perm
+- id: over-cayley-s-theorem-93c24be0a3
+  query: Cayley's theorem
+  maths: true
+  library: mathlib
+  answers:
+  - Equiv.Perm.subgroupOfMulAction
+- id: over-alternating-group-b937436b3a
+  query: alternating group
+  maths: true
+  library: mathlib
+  answers:
+  - alternatingGroup
+- id: over-alternating-groups-on-5-letters-or-more-are-sim-caab4f5d32
+  query: alternating groups on 5 letters or more are simple
+  maths: true
+  library: mathlib
+  answers:
+  - alternatingGroup.isSimpleGroup
+- id: over-classification-of-abelian-simple-groups-e276b453e9
+  query: classification of abelian simple groups
+  maths: true
+  library: mathlib
+  answers:
+  - CommGroup.is_simple_iff_prime_card
+- id: over-structure-of-finitely-generated-abelian-groups-8c257091d7
+  query: structure of finitely generated abelian groups
+  maths: true
+  library: mathlib
+  answers:
+  - AddCommGroup.equiv_free_prod_directSum_zmod
+- id: over-lagrange-s-theorem-15de9a1a2b
+  query: Lagrange's theorem
+  maths: true
+  library: mathlib
+  answers:
+  - Subgroup.card_subgroup_dvd_card
+- id: over-first-sylow-theorem-5e88642490
+  query: first Sylow theorem
+  maths: true
+  library: mathlib
+  answers:
+  - Sylow.exists_subgroup_card_pow_prime
+- id: over-second-sylow-theorem-3eae89242c
+  query: second Sylow theorem
+  maths: true
+  library: mathlib
+  answers:
+  - Sylow.isPretransitive_of_finite
+- id: over-third-sylow-theorem-433dbb1c54
+  query: third Sylow theorem
+  maths: true
+  library: mathlib
+  answers:
+  - card_sylow_modEq_one
+- id: over-ring-a7df34f3f0
+  query: ring
+  maths: true
+  library: mathlib
+  answers:
+  - Ring
+- id: over-ring-morphism-5c323598d0
+  query: ring morphism
+  maths: true
+  library: mathlib
+  answers:
+  - RingHom
+- id: over-the-category-of-rings-08152e485e
+  query: the category of rings
+  maths: true
+  library: mathlib
+  answers:
+  - RingCat
+- id: over-subring-60983c5632
+  query: subring
+  maths: true
+  library: mathlib
+  answers:
+  - Subring
+- id: over-localization-f9c42eebc0
+  query: localization
+  maths: true
+  library: mathlib
+  answers:
+  - Localization
+- id: over-local-ring-7fae7d004f
+  query: local ring
+  maths: true
+  library: mathlib
+  answers:
+  - IsLocalRing
+- id: over-noetherian-ring-eba22a9754
+  query: Noetherian ring
+  maths: true
+  library: mathlib
+  answers:
+  - IsNoetherianRing
+- id: over-ordered-ring-b5681ad780
+  query: ordered ring
+  maths: true
+  library: mathlib
+  answers:
+  - IsOrderedRing
+- id: over-ideal-of-a-commutative-ring-5ef9e5cb89
+  query: ideal of a commutative ring
+  maths: true
+  library: mathlib
+  answers:
+  - Ideal
+- id: over-quotient-ring-12b432d4b7
+  query: quotient ring
+  maths: true
+  library: mathlib
+  answers:
+  - Ideal.Quotient.ring
+- id: over-prime-ideal-e2aa8a91ff
+  query: prime ideal
+  maths: true
+  library: mathlib
+  answers:
+  - Ideal.IsPrime
+- id: over-maximal-ideal-3207dc8ffc
+  query: maximal ideal
+  maths: true
+  library: mathlib
+  answers:
+  - Ideal.IsMaximal
+- id: over-chinese-remainder-theorem-016fa63656
+  query: Chinese remainder theorem
+  maths: true
+  library: mathlib
+  answers:
+  - Ideal.quotientInfRingEquivPiQuotient
+- id: over-fractional-ideal-76e4ce2def
+  query: fractional ideal
+  maths: true
+  library: mathlib
+  answers:
+  - FractionalIdeal
+- id: over-first-isomorphism-theorem-for-commutative-rings-d922eca8d6
+  query: first isomorphism theorem for commutative rings
+  maths: true
+  library: mathlib
+  answers:
+  - RingHom.quotientKerEquivOfSurjective
+- id: over-irreducible-element-54238fe20a
+  query: irreducible element
+  maths: true
+  library: mathlib
+  answers:
+  - Irreducible
+- id: over-coprime-element-c5233f9eda
+  query: coprime element
+  maths: true
+  library: mathlib
+  answers:
+  - IsCoprime
+- id: over-unique-factorisation-domain-ea1735530f
+  query: unique factorisation domain
+  maths: true
+  library: mathlib
+  answers:
+  - UniqueFactorizationMonoid
+- id: over-principal-ideal-domain-338cd22a78
+  query: principal ideal domain
+  maths: true
+  library: mathlib
+  answers:
+  - Submodule.IsPrincipal
+- id: over-euclidean-domain-41b1fd6167
+  query: Euclidean domain
+  maths: true
+  library: mathlib
+  answers:
+  - EuclideanDomain
+- id: over-euclid-s-algorithm-1687a7fbbc
+  query: Euclid's' algorithm
+  maths: true
+  library: mathlib
+  answers:
+  - Nat.xgcd
+- id: over-euler-s-totient-function-varphi-1920d019d2
+  query: Euler's totient function ($\varphi$)
+  maths: true
+  library: mathlib
+  answers:
+  - Nat.totient
+- id: over-lucas-lehmer-primality-test-8014d26d19
+  query: Lucas-Lehmer primality test
+  maths: true
+  library: mathlib
+  answers:
+  - lucas_lehmer_sufficiency
+- id: over-polynomial-in-one-indeterminate-961b5591cd
+  query: polynomial in one indeterminate
+  maths: true
+  library: mathlib
+  answers:
+  - Polynomial
+- id: over-roots-of-a-polynomial-bb8ebfe95d
+  query: roots of a polynomial
+  maths: true
+  library: mathlib
+  answers:
+  - Polynomial.roots
+- id: over-multiplicity-f15ec90a9f
+  query: multiplicity
+  maths: true
+  library: mathlib
+  answers:
+  - Polynomial.rootMultiplicity
+- id: over-separable-polynomial-c1bec49e7d
+  query: separable polynomial
+  maths: true
+  library: mathlib
+  answers:
+  - Polynomial.Separable
+- id: over-k-x-is-euclidean-92dc49ac4c
+  query: $K[X]$ is Euclidean
+  maths: true
+  library: mathlib
+  answers:
+  - Polynomial.instEuclideanDomain
+- id: over-hilbert-basis-theorem-063814b87c
+  query: Hilbert basis theorem
+  maths: true
+  library: mathlib
+  answers:
+  - Polynomial.isNoetherianRing
+- id: over-a-x-has-gcd-and-lcm-if-a-does-43e27e7f61
+  query: $A[X]$ has gcd and lcm if $A$ does
+  maths: true
+  library: mathlib
+  answers:
+  - Polynomial.normalizedGcdMonoid
+- id: over-irreducible-polynomial-809b1f2de0
+  query: irreducible polynomial
+  maths: true
+  library: mathlib
+  answers:
+  - Irreducible
+- id: over-eisenstein-s-criterion-3b6c973975
+  query: Eisenstein's criterion
+  maths: true
+  library: mathlib
+  answers:
+  - Polynomial.irreducible_of_eisenstein_criterion
+- id: over-polynomial-in-several-indeterminates-b79ea46259
+  query: polynomial in several indeterminates
+  maths: true
+  library: mathlib
+  answers:
+  - MvPolynomial
+- id: over-power-series-80b2de0a31
+  query: power series
+  maths: true
+  library: mathlib
+  answers:
+  - PowerSeries
+- id: over-associative-algebra-over-a-commutative-ring-825b61445a
+  query: associative algebra over a commutative ring
+  maths: true
+  library: mathlib
+  answers:
+  - Algebra
+- id: over-the-category-of-algebras-over-a-ring-3651d0b492
+  query: the category of algebras over a ring
+  maths: true
+  library: mathlib
+  answers:
+  - AlgCat
+- id: over-free-algebra-of-a-commutative-ring-a3169b289d
+  query: free algebra of a commutative ring
+  maths: true
+  library: mathlib
+  answers:
+  - FreeAlgebra
+- id: over-tensor-product-of-algebras-a934cd6e82
+  query: tensor product of algebras
+  maths: true
+  library: mathlib
+  answers:
+  - Algebra.TensorProduct.instAlgebra
+- id: over-tensor-algebra-of-a-commutative-ring-fce5c7ce50
+  query: tensor algebra of a commutative ring
+  maths: true
+  library: mathlib
+  answers:
+  - TensorAlgebra
+- id: over-lie-algebra-780538466b
+  query: Lie algebra
+  maths: true
+  library: mathlib
+  answers:
+  - LieAlgebra
+- id: over-exterior-algebra-a1b5e25f1a
+  query: exterior algebra
+  maths: true
+  library: mathlib
+  answers:
+  - ExteriorAlgebra
+- id: over-clifford-algebra-c804a4d9e6
+  query: Clifford algebra
+  maths: true
+  library: mathlib
+  answers:
+  - CliffordAlgebra
+- id: over-field-9e7ac9060f
+  query: field
+  maths: true
+  library: mathlib
+  answers:
+  - Field
+- id: over-subfield-bf2124b589
+  query: subfield
+  maths: true
+  library: mathlib
+  answers:
+  - Subfield
+- id: over-characteristic-of-a-ring-c625a06a7c
+  query: characteristic of a ring
+  maths: true
+  library: mathlib
+  answers:
+  - ringChar
+- id: over-characteristic-zero-eda81abff3
+  query: characteristic zero
+  maths: true
+  library: mathlib
+  answers:
+  - CharZero
+- id: over-characteristic-p-2b75b7ddd5
+  query: characteristic p
+  maths: true
+  library: mathlib
+  answers:
+  - CharP
+- id: over-frobenius-morphism-54d6509b3c
+  query: Frobenius morphism
+  maths: true
+  library: mathlib
+  answers:
+  - frobenius
+- id: over-algebraically-closed-field-724e82592b
+  query: algebraically closed field
+  maths: true
+  library: mathlib
+  answers:
+  - IsAlgClosed
+- id: over-existence-of-algebraic-closure-of-a-field-a5b149dfc5
+  query: existence of algebraic closure of a field
+  maths: true
+  library: mathlib
+  answers:
+  - AlgebraicClosure
+- id: over-c-is-algebraically-closed-90bd496809
+  query: $\C$ is algebraically closed
+  maths: true
+  library: mathlib
+  answers:
+  - Complex.exists_root
+- id: over-field-of-fractions-of-an-integral-domain-7eb7ab7b5a
+  query: field of fractions of an integral domain
+  maths: true
+  library: mathlib
+  answers:
+  - IsFractionRing
+- id: over-algebraic-extension-e25d8947a5
+  query: algebraic extension
+  maths: true
+  library: mathlib
+  answers:
+  - Algebra.IsAlgebraic
+- id: over-rupture-field-475d90ef7e
+  query: rupture field
+  maths: true
+  library: mathlib
+  answers:
+  - AdjoinRoot
+- id: over-splitting-field-7442898a40
+  query: splitting field
+  maths: true
+  library: mathlib
+  answers:
+  - Polynomial.SplittingField
+- id: over-perfect-closure-79d0f78862
+  query: perfect closure
+  maths: true
+  library: mathlib
+  answers:
+  - PerfectClosure
+- id: over-galois-correspondence-c290b3a5fd
+  query: Galois correspondence
+  maths: true
+  library: mathlib
+  answers:
+  - IsGalois.intermediateFieldEquivSubgroup
+- id: over-abel-ruffini-theorem-one-direction-6a9b1125e9
+  query: Abel-Ruffini theorem (one direction)
+  maths: true
+  library: mathlib
+  answers:
+  - isSolvable_gal_minpoly
+- id: over-chain-complex-b801338d58
+  query: chain complex
+  maths: true
+  library: mathlib
+  answers:
+  - ChainComplex
+- id: over-functorial-homology-7f338e1e99
+  query: functorial homology
+  maths: true
+  library: mathlib
+  answers:
+  - HomologicalComplex.homology
+- id: over-sum-of-two-squares-0600507bf6
+  query: sum of two squares
+  maths: true
+  library: mathlib
+  answers:
+  - Nat.Prime.sq_add_sq
+- id: over-sum-of-four-squares-f2f3d2a2d9
+  query: sum of four squares
+  maths: true
+  library: mathlib
+  answers:
+  - Nat.sum_four_squares
+- id: over-quadratic-reciprocity-8e70092b7b
+  query: quadratic reciprocity
+  maths: true
+  library: mathlib
+  answers:
+  - legendreSym.quadratic_reciprocity
+- id: over-solutions-to-pell-s-equation-226d7b6e89
+  query: solutions to Pell's equation
+  maths: true
+  library: mathlib
+  answers:
+  - Pell.pell
+- id: over-matiyasevi-s-theorem-8aba85be56
+  query: Matiyasevič's theorem
+  maths: true
+  library: mathlib
+  answers:
+  - Pell.matiyasevic
+- id: over-arithmetic-functions-7c5f244400
+  query: arithmetic functions
+  maths: true
+  library: mathlib
+  answers:
+  - ArithmeticFunction
+- id: over-bernoulli-numbers-61a1c255c9
+  query: Bernoulli numbers
+  maths: true
+  library: mathlib
+  answers:
+  - bernoulli
+- id: over-chevalley-warning-theorem-50402a21a7
+  query: Chevalley-Warning theorem
+  maths: true
+  library: mathlib
+  answers:
+  - char_dvd_card_solutions
+- id: over-hensel-s-lemma-for-mathbb-z-p-628b3e0494
+  query: Hensel's lemma (for $\mathbb{Z}_p$)
+  maths: true
+  library: mathlib
+  answers:
+  - hensels_lemma
+- id: over-ring-of-witt-vectors-088d059e0b
+  query: ring of Witt vectors
+  maths: true
+  library: mathlib
+  answers:
+  - WittVector
+- id: over-perfection-of-a-ring-dd1c29ff1c
+  query: perfection of a ring
+  maths: true
+  library: mathlib
+  answers:
+  - Perfection
+- id: over-liouville-s-theorem-on-existence-of-transcenden-f6e43b6e8a
+  query: Liouville's theorem on existence of transcendental numbers
+  maths: true
+  library: mathlib
+  answers:
+  - transcendental_liouvilleNumber
+- id: over-finiteness-of-the-class-number-b3143e715c
+  query: Finiteness of the class number
+  maths: true
+  library: mathlib
+  answers:
+  - NumberField.RingOfIntegers.instFintypeClassGroup
+- id: over-dirichlet-class-number-formula-7a4aa1369f
+  query: Dirichlet class number formula
+  maths: true
+  library: mathlib
+  answers:
+  - NumberField.tendsto_sub_one_mul_dedekindZeta_nhdsGT
+- id: over-representation-70559a2c17
+  query: representation
+  maths: true
+  library: mathlib
+  answers:
+  - Representation
+- id: over-category-of-finite-dimensional-representations-ae839be765
+  query: category of finite-dimensional representations
+  maths: true
+  library: mathlib
+  answers:
+  - FDRep
+- id: over-character-1980ceb02d
+  query: character
+  maths: true
+  library: mathlib
+  answers:
+  - FDRep.character
+- id: over-orthogonality-of-characters-ff55c86188
+  query: orthogonality of characters
+  maths: true
+  library: mathlib
+  answers:
+  - FDRep.char_orthonormal
+- id: over-module-630836109c
+  query: module
+  maths: true
+  library: mathlib
+  answers:
+  - Module
+- id: over-linear-map-63a716a2bc
+  query: linear map
+  maths: true
+  library: mathlib
+  answers:
+  - LinearMap
+- id: over-the-category-of-modules-over-a-ring-7a17e553ec
+  query: the category of modules over a ring
+  maths: true
+  library: mathlib
+  answers:
+  - ModuleCat
+- id: over-vector-space-fa555b89bc
+  query: vector space
+  maths: true
+  library: mathlib
+  answers:
+  - Module
+- id: over-quotient-space-2f28b6862f
+  query: quotient space
+  maths: true
+  library: mathlib
+  answers:
+  - Submodule.hasQuotient
+- id: over-tensor-product-5cc510c2cc
+  query: tensor product
+  maths: true
+  library: mathlib
+  answers:
+  - TensorProduct
+- id: over-noetherian-module-6d97927c3f
+  query: Noetherian module
+  maths: true
+  library: mathlib
+  answers:
+  - IsNoetherian
+- id: over-basis-2e86b7bde3
+  query: basis
+  maths: true
+  library: mathlib
+  answers:
+  - Module.Basis
+- id: over-multilinear-map-01a5f7b691
+  query: multilinear map
+  maths: true
+  library: mathlib
+  answers:
+  - MultilinearMap
+- id: over-alternating-map-46441ea704
+  query: alternating map
+  maths: true
+  library: mathlib
+  answers:
+  - AlternatingMap
+- id: over-general-linear-group-ee70a484c3
+  query: general linear group
+  maths: true
+  library: mathlib
+  answers:
+  - LinearMap.GeneralLinearGroup
+- id: over-dual-vector-space-7f87f9a552
+  query: dual vector space
+  maths: true
+  library: mathlib
+  answers:
+  - Module.Dual
+- id: over-dual-basis-a462c59102
+  query: dual basis
+  maths: true
+  library: mathlib
+  answers:
+  - Module.Basis.dualBasis
+- id: over-finite-dimensionality-433808c7ef
+  query: finite-dimensionality
+  maths: true
+  library: mathlib
+  answers:
+  - FiniteDimensional
+- id: over-isomorphism-with-k-n-561843793b
+  query: isomorphism with $K^n$
+  maths: true
+  library: mathlib
+  answers:
+  - Module.Basis.equivFun
+- id: over-isomorphism-with-bidual-2d5ef68504
+  query: isomorphism with bidual
+  maths: true
+  library: mathlib
+  answers:
+  - Module.evalEquiv
+- id: over-structure-theorem-d40268c97e
+  query: structure theorem
+  maths: true
+  library: mathlib
+  answers:
+  - Module.equiv_free_prod_directSum
+- id: over-ring-valued-matrix-ee306a41bc
+  query: ring-valued matrix
+  maths: true
+  library: mathlib
+  answers:
+  - Matrix
+- id: over-matrix-representation-of-a-linear-map-6ac6e806a3
+  query: matrix representation of a linear map
+  maths: true
+  library: mathlib
+  answers:
+  - LinearMap.toMatrix
+- id: over-determinant-d4cc83da07
+  query: determinant
+  maths: true
+  library: mathlib
+  answers:
+  - Matrix.det
+- id: over-invertibility-621218de77
+  query: invertibility
+  maths: true
+  library: mathlib
+  answers:
+  - Matrix.inv
+- id: over-minimal-polynomial-7e047d4413
+  query: minimal polynomial
+  maths: true
+  library: mathlib
+  answers:
+  - minpoly
+- id: over-characteristic-polynomial-7375803ec8
+  query: characteristic polynomial
+  maths: true
+  library: mathlib
+  answers:
+  - Matrix.charpoly
+- id: over-cayley-hamilton-theorem-0be808f831
+  query: Cayley-Hamilton theorem
+  maths: true
+  library: mathlib
+  answers:
+  - Matrix.aeval_self_charpoly
+- id: over-eigenvalue-3e8a7fcd1c
+  query: eigenvalue
+  maths: true
+  library: mathlib
+  answers:
+  - Module.End.HasEigenvalue
+- id: over-eigenvector-90b5ac26c6
+  query: eigenvector
+  maths: true
+  library: mathlib
+  answers:
+  - Module.End.HasEigenvector
+- id: over-existence-of-an-eigenvalue-80f9eebba1
+  query: existence of an eigenvalue
+  maths: true
+  library: mathlib
+  answers:
+  - Module.End.exists_eigenvalue
+- id: over-bilinear-form-eeb2a50ff0
+  query: bilinear form
+  maths: true
+  library: mathlib
+  answers:
+  - LinearMap.BilinForm
+- id: over-alternating-bilinear-form-a679906de6
+  query: alternating bilinear form
+  maths: true
+  library: mathlib
+  answers:
+  - LinearMap.BilinForm.IsAlt
+- id: over-symmetric-bilinear-form-d0b2ed4f08
+  query: symmetric bilinear form
+  maths: true
+  library: mathlib
+  answers:
+  - LinearMap.BilinForm.IsSymm
+- id: over-matrix-representation-d9b73dfe14
+  query: matrix representation
+  maths: true
+  library: mathlib
+  answers:
+  - LinearMap.BilinForm.toMatrix
+- id: over-quadratic-form-ae1228fe22
+  query: quadratic form
+  maths: true
+  library: mathlib
+  answers:
+  - QuadraticForm
+- id: over-polar-form-of-a-quadratic-63795836a2
+  query: polar form of a quadratic
+  maths: true
+  library: mathlib
+  answers:
+  - QuadraticMap.polar
+- id: over-existence-of-orthonormal-basis-3a3d9be83c
+  query: existence of orthonormal basis
+  maths: true
+  library: mathlib
+  answers:
+  - OrthonormalBasis
+- id: over-diagonalization-of-self-adjoint-endomorphisms-004f4e8ac9
+  query: diagonalization of self-adjoint endomorphisms
+  maths: true
+  library: mathlib
+  answers:
+  - LinearMap.IsSymmetric.eigenvectorBasis_apply_self_apply
+- id: over-filter-3d8b4e0636
+  query: filter
+  maths: true
+  library: mathlib
+  answers:
+  - Filter
+- id: over-limit-of-a-map-with-respect-to-filters-839860557a
+  query: limit of a map with respect to filters
+  maths: true
+  library: mathlib
+  answers:
+  - Filter.Tendsto
+- id: over-topological-space-10e93659bf
+  query: topological space
+  maths: true
+  library: mathlib
+  answers:
+  - TopologicalSpace
+- id: over-continuous-function-915ea94001
+  query: continuous function
+  maths: true
+  library: mathlib
+  answers:
+  - Continuous
+- id: over-the-category-of-topological-spaces-21685f12d5
+  query: the category of topological spaces
+  maths: true
+  library: mathlib
+  answers:
+  - TopCat
+- id: over-induced-topology-a452df6e1a
+  query: induced topology
+  maths: true
+  library: mathlib
+  answers:
+  - TopologicalSpace.induced
+- id: over-open-map-5b6c5d2921
+  query: open map
+  maths: true
+  library: mathlib
+  answers:
+  - IsOpenMap
+- id: over-closed-map-27444a9113
+  query: closed map
+  maths: true
+  library: mathlib
+  answers:
+  - IsClosedMap
+- id: over-closure-c181c2a691
+  query: closure
+  maths: true
+  library: mathlib
+  answers:
+  - closure
+- id: over-cluster-point-f0d4ef3a74
+  query: cluster point
+  maths: true
+  library: mathlib
+  answers:
+  - ClusterPt
+- id: over-hausdorff-space-43bba4d05d
+  query: Hausdorff space
+  maths: true
+  library: mathlib
+  answers:
+  - T2Space
+- id: over-sequential-space-45d3839e3c
+  query: sequential space
+  maths: true
+  library: mathlib
+  answers:
+  - SequentialSpace
+- id: over-extension-by-continuity-def4ea8c32
+  query: extension by continuity
+  maths: true
+  library: mathlib
+  answers:
+  - IsDenseInducing.extend
+- id: over-compactness-in-terms-of-filters-28486dc676
+  query: compactness in terms of filters
+  maths: true
+  library: mathlib
+  answers:
+  - IsCompact
+- id: over-compactness-in-terms-of-open-covers-borel-lebes-2126da6b55
+  query: compactness in terms of open covers (Borel-Lebesgue)
+  maths: true
+  library: mathlib
+  answers:
+  - isCompact_iff_finite_subcover
+- id: over-connectedness-795039bd55
+  query: connectedness
+  maths: true
+  library: mathlib
+  answers:
+  - ConnectedSpace
+- id: over-compact-open-topology-f24c802ed1
+  query: compact open topology
+  maths: true
+  library: mathlib
+  answers:
+  - ContinuousMap.compactOpen
+- id: over-stone-cech-compactification-6ad6bd0667
+  query: Stone-Cech compactification
+  maths: true
+  library: mathlib
+  answers:
+  - StoneCech
+- id: over-topological-fiber-bundle-4cb3e52c49
+  query: topological fiber bundle
+  maths: true
+  library: mathlib
+  answers:
+  - FiberBundle
+- id: over-topological-vector-bundle-0217231714
+  query: topological vector bundle
+  maths: true
+  library: mathlib
+  answers:
+  - VectorBundle
+- id: over-urysohn-s-lemma-bfad344ee8
+  query: Urysohn's lemma
+  maths: true
+  library: mathlib
+  answers:
+  - exists_continuous_zero_one_of_isClosed
+- id: over-stone-weierstrass-theorem-fa7d242bf7
+  query: Stone-Weierstrass theorem
+  maths: true
+  library: mathlib
+  answers:
+  - ContinuousMap.subalgebra_topologicalClosure_eq_top_of_separatesPoints
+- id: over-uniform-space-f72a9e7d8a
+  query: uniform space
+  maths: true
+  library: mathlib
+  answers:
+  - UniformSpace
+- id: over-uniformly-continuous-function-ee13596f65
+  query: uniformly continuous function
+  maths: true
+  library: mathlib
+  answers:
+  - Metric.uniformContinuous_iff
+- id: over-uniform-convergence-532bdc402a
+  query: uniform convergence
+  maths: true
+  library: mathlib
+  answers:
+  - TendstoUniformly
+- id: over-cauchy-filter-a88d8fee34
+  query: Cauchy filter
+  maths: true
+  library: mathlib
+  answers:
+  - Cauchy
+- id: over-cauchy-sequence-b3f0e528ca
+  query: Cauchy sequence
+  maths: true
+  library: mathlib
+  answers:
+  - CauchySeq
+- id: over-completeness-5a4961c0d5
+  query: completeness
+  maths: true
+  library: mathlib
+  answers:
+  - CompleteSpace
+- id: over-completion-356dac4d65
+  query: completion
+  maths: true
+  library: mathlib
+  answers:
+  - UniformSpace.Completion
+- id: over-heine-cantor-theorem-7cc046a289
+  query: Heine-Cantor theorem
+  maths: true
+  library: mathlib
+  answers:
+  - CompactSpace.uniformContinuous_of_continuous
+- id: over-order-topology-51fc053bae
+  query: order topology
+  maths: true
+  library: mathlib
+  answers:
+  - OrderTopology
+- id: over-intermediate-value-theorem-17c0db53ad
+  query: intermediate value theorem
+  maths: true
+  library: mathlib
+  answers:
+  - intermediate_value_Icc
+- id: over-extreme-value-theorem-b2b06b6f09
+  query: extreme value theorem
+  maths: true
+  library: mathlib
+  answers:
+  - IsCompact.exists_isMinOn
+- id: over-topological-group-c1cb0580e1
+  query: topological group
+  maths: true
+  library: mathlib
+  answers:
+  - IsTopologicalGroup
+- id: over-completion-of-an-abelian-topological-group-ff58178f2c
+  query: completion of an abelian topological group
+  maths: true
+  library: mathlib
+  answers:
+  - UniformSpace.Completion.instAddCommGroup
+- id: over-infinite-sum-c2e7d71ab2
+  query: infinite sum
+  maths: true
+  library: mathlib
+  answers:
+  - HasSum
+- id: over-topological-ring-bef26120b4
+  query: topological ring
+  maths: true
+  library: mathlib
+  answers:
+  - IsTopologicalRing
+- id: over-completion-of-a-topological-ring-79789ee170
+  query: completion of a topological ring
+  maths: true
+  library: mathlib
+  answers:
+  - UniformSpace.Completion.ring
+- id: over-topological-module-3230727a08
+  query: topological module
+  maths: true
+  library: mathlib
+  answers:
+  - ContinuousSMul
+- id: over-continuous-linear-map-f6428adf69
+  query: continuous linear map
+  maths: true
+  library: mathlib
+  answers:
+  - ContinuousLinearMap
+- id: over-haar-measure-on-a-locally-compact-hausdorff-gro-f2538328d5
+  query: Haar measure on a locally compact Hausdorff group
+  maths: true
+  library: mathlib
+  answers:
+  - MeasureTheory.Measure.haarMeasure
+- id: over-metric-space-e99d022395
+  query: metric space
+  maths: true
+  library: mathlib
+  answers:
+  - MetricSpace
+- id: over-ball-fdae0798ec
+  query: ball
+  maths: true
+  library: mathlib
+  answers:
+  - Metric.ball
+- id: over-sequential-compactness-is-equivalent-to-compact-8b6d764bae
+  query: sequential compactness is equivalent to compactness (Bolzano-Weierstrass)
+  maths: true
+  library: mathlib
+  answers:
+  - isCompact_iff_isSeqCompact
+- id: over-heine-borel-theorem-proper-metric-space-version-3339346c45
+  query: Heine-Borel theorem (proper metric space version)
+  maths: true
+  library: mathlib
+  answers:
+  - Metric.isCompact_iff_isClosed_bounded
+- id: over-lipschitz-continuity-e1bace8933
+  query: Lipschitz continuity
+  maths: true
+  library: mathlib
+  answers:
+  - LipschitzWith
+- id: over-h-lder-continuity-d218873c14
+  query: Hölder continuity
+  maths: true
+  library: mathlib
+  answers:
+  - HolderWith
+- id: over-contraction-mapping-theorem-85a6738435
+  query: contraction mapping theorem
+  maths: true
+  library: mathlib
+  answers:
+  - ContractingWith.exists_fixedPoint
+- id: over-arzela-ascoli-theorem-b0e85b706c
+  query: Arzela-Ascoli theorem
+  maths: true
+  library: mathlib
+  answers:
+  - BoundedContinuousFunction.arzela_ascoli
+- id: over-hausdorff-distance-3721ef7e3f
+  query: Hausdorff distance
+  maths: true
+  library: mathlib
+  answers:
+  - Metric.hausdorffEDist
+- id: over-gromov-hausdorff-space-afd33002c1
+  query: Gromov-Hausdorff space
+  maths: true
+  library: mathlib
+  answers:
+  - GromovHausdorff.GHSpace
+- id: over-local-convexity-33ff561126
+  query: local convexity
+  maths: true
+  library: mathlib
+  answers:
+  - LocallyConvexSpace
+- id: over-bornology-75b69dbe53
+  query: Bornology
+  maths: true
+  library: mathlib
+  answers:
+  - Bornology
+- id: over-weak-topology-for-dualities-7114dd2ff3
+  query: weak-* topology for dualities
+  maths: true
+  library: mathlib
+  answers:
+  - WeakBilin.instTopologicalSpace
+- id: over-normed-vector-space-over-a-normed-field-6f228d5604
+  query: normed vector space over a normed field
+  maths: true
+  library: mathlib
+  answers:
+  - NormedSpace
+- id: over-topology-on-a-normed-vector-space-9e941acd30
+  query: topology on a normed vector space
+  maths: true
+  library: mathlib
+  answers:
+  - NormSMulClass.toIsBoundedSMul
+- id: over-equivalence-of-norms-in-finite-dimension-d8a2041c00
+  query: equivalence of norms in finite dimension
+  maths: true
+  library: mathlib
+  answers:
+  - LinearEquiv.toContinuousLinearEquiv
+- id: over-finite-dimensional-normed-spaces-over-complete-c35a3a8bb0
+  query: finite-dimensional normed spaces over complete normed fields are complete
+  maths: true
+  library: mathlib
+  answers:
+  - Submodule.isComplete_of_finiteDimensional
+- id: over-heine-borel-theorem-finite-dimensional-normed-s-1ae9bc5fda
+  query: Heine-Borel theorem (finite-dimensional normed spaces are proper)
+  maths: true
+  library: mathlib
+  answers:
+  - FiniteDimensional.proper
+- id: over-norm-of-a-continuous-linear-map-9c94eddf6e
+  query: norm of a continuous linear map
+  maths: true
+  library: mathlib
+  answers:
+  - LinearMap.mkContinuous
+- id: over-banach-steinhaus-theorem-4aee8d862e
+  query: Banach-Steinhaus theorem
+  maths: true
+  library: mathlib
+  answers:
+  - banach_steinhaus
+- id: over-banach-open-mapping-theorem-6921fe41a0
+  query: Banach open mapping theorem
+  maths: true
+  library: mathlib
+  answers:
+  - ContinuousLinearMap.isOpenMap
+- id: over-absolutely-convergent-series-in-banach-spaces-c57d148221
+  query: absolutely convergent series in Banach spaces
+  maths: true
+  library: mathlib
+  answers:
+  - Summable.of_norm
+- id: over-hahn-banach-theorem-dee4aced27
+  query: Hahn-Banach theorem
+  maths: true
+  library: mathlib
+  answers:
+  - exists_extension_norm_eq
+- id: over-dual-of-a-normed-space-f4778058e7
+  query: dual of a normed space
+  maths: true
+  library: mathlib
+  answers:
+  - StrongDual
+- id: over-isometric-inclusion-in-double-dual-21b7489d30
+  query: isometric inclusion in double dual
+  maths: true
+  library: mathlib
+  answers:
+  - NormedSpace.inclusionInDoubleDualLi
+- id: over-completeness-of-spaces-of-bounded-continuous-fu-f136d30eeb
+  query: completeness of spaces of bounded continuous functions
+  maths: true
+  library: mathlib
+  answers:
+  - BoundedContinuousFunction.instCompleteSpace
+- id: over-inner-product-space-over-r-or-c-40c4db799b
+  query: Inner product space, over $R$ or $C$
+  maths: true
+  library: mathlib
+  answers:
+  - InnerProductSpace
+- id: over-cauchy-schwarz-inequality-6f8416ec4b
+  query: Cauchy-Schwarz inequality
+  maths: true
+  library: mathlib
+  answers:
+  - inner_mul_inner_self_le
+- id: over-adjoint-operator-56945e2b91
+  query: adjoint operator
+  maths: true
+  library: mathlib
+  answers:
+  - LinearPMap.adjoint
+- id: over-self-adjoint-operator-dae9fbecbb
+  query: self-adjoint operator
+  maths: true
+  library: mathlib
+  answers:
+  - IsSelfAdjoint
+- id: over-orthogonal-projection-553049f5a5
+  query: orthogonal projection
+  maths: true
+  library: mathlib
+  answers:
+  - Submodule.orthogonalProjectionOnto
+- id: over-reflection-86cdfd3506
+  query: reflection
+  maths: true
+  library: mathlib
+  answers:
+  - Submodule.reflection
+- id: over-orthogonal-complement-7892694f60
+  query: orthogonal complement
+  maths: true
+  library: mathlib
+  answers:
+  - Submodule.orthogonal
+- id: over-existence-of-hilbert-basis-ab5b3233f4
+  query: existence of Hilbert basis
+  maths: true
+  library: mathlib
+  answers:
+  - exists_hilbertBasis
+- id: over-eigenvalues-from-rayleigh-quotient-98c9268bcb
+  query: eigenvalues from Rayleigh quotient
+  maths: true
+  library: mathlib
+  answers:
+  - IsSelfAdjoint.hasEigenvector_of_isLocalExtrOn
+- id: over-fr-chet-riesz-representation-of-the-dual-of-a-h-4e7a1992ee
+  query: Fréchet-Riesz representation of the dual of a Hilbert space
+  maths: true
+  library: mathlib
+  answers:
+  - InnerProductSpace.toDual
+- id: over-lax-milgram-theorem-e83729a60d
+  query: Lax-Milgram theorem
+  maths: true
+  library: mathlib
+  answers:
+  - IsCoercive.continuousLinearEquivOfBilin
+- id: over-differentiable-function-between-normed-vector-s-70fb0ecfcb
+  query: differentiable function between normed vector spaces
+  maths: true
+  library: mathlib
+  answers:
+  - HasFDerivAt
+- id: over-derivative-of-a-composition-of-functions-84be1d3f46
+  query: derivative of a composition of functions
+  maths: true
+  library: mathlib
+  answers:
+  - HasFDerivAt.comp
+- id: over-derivative-of-the-inverse-of-a-function-6c3aa02873
+  query: derivative of the inverse of a function
+  maths: true
+  library: mathlib
+  answers:
+  - HasFDerivAt.of_local_left_inverse
+- id: over-rolle-s-theorem-f8b86ebc90
+  query: Rolle's theorem
+  maths: true
+  library: mathlib
+  answers:
+  - exists_deriv_eq_zero
+- id: over-mean-value-theorem-6908e770e5
+  query: mean value theorem
+  maths: true
+  library: mathlib
+  answers:
+  - exists_ratio_deriv_eq_ratio_slope
+- id: over-c-k-function-68d223d11a
+  query: $C^k$ function
+  maths: true
+  library: mathlib
+  answers:
+  - ContDiff
+- id: over-leibniz-formula-8adc8f58cf
+  query: Leibniz formula
+  maths: true
+  library: mathlib
+  answers:
+  - fderiv_mul
+- id: over-local-extrema-ebe3f14930
+  query: local extrema
+  maths: true
+  library: mathlib
+  answers:
+  - IsLocalMin.fderiv_eq_zero
+- id: over-inverse-function-theorem-cd5617f618
+  query: inverse function theorem
+  maths: true
+  library: mathlib
+  answers:
+  - HasStrictFDerivAt.to_localInverse
+- id: over-implicit-function-theorem-9572cd8253
+  query: implicit function theorem
+  maths: true
+  library: mathlib
+  answers:
+  - ImplicitFunctionData.implicitFunction
+- id: over-analytic-function-c9b40d3ee1
+  query: analytic function
+  maths: true
+  library: mathlib
+  answers:
+  - AnalyticAt
+- id: over-convex-function-57c1a3fa1c
+  query: convex function
+  maths: true
+  library: mathlib
+  answers:
+  - ConvexOn
+- id: over-characterization-of-convexity-89c19c400f
+  query: characterization of convexity
+  maths: true
+  library: mathlib
+  answers:
+  - convexOn_of_deriv2_nonneg
+- id: over-jensen-s-inequality-finite-sum-version-f70faa3fc3
+  query: Jensen's inequality (finite sum version)
+  maths: true
+  library: mathlib
+  answers:
+  - ConvexOn.map_sum_le
+- id: over-jensen-s-inequality-integral-version-cf4cdebd2f
+  query: Jensen's inequality (integral version)
+  maths: true
+  library: mathlib
+  answers:
+  - ConvexOn.map_integral_le
+- id: over-carath-odory-s-theorem-c2fd7066e8
+  query: Carathéodory's theorem
+  maths: true
+  library: mathlib
+  answers:
+  - convexHull_eq_union
+- id: over-logarithm-b1244fc42c
+  query: logarithm
+  maths: true
+  library: mathlib
+  answers:
+  - Real.log
+- id: over-exponential-eac1c0b78b
+  query: exponential
+  maths: true
+  library: mathlib
+  answers:
+  - Real.exp
+- id: over-trigonometric-functions-42c521b56b
+  query: trigonometric functions
+  maths: true
+  library: mathlib
+  answers:
+  - Real.sin
+- id: over-inverse-trigonometric-functions-3900edd1fe
+  query: inverse trigonometric functions
+  maths: true
+  library: mathlib
+  answers:
+  - Real.arcsin
+- id: over-hyperbolic-trigonometric-functions-e61bc75072
+  query: hyperbolic trigonometric functions
+  maths: true
+  library: mathlib
+  answers:
+  - Real.sinh
+- id: over-inverse-hyperbolic-trigonometric-functions-b71222a2d6
+  query: inverse hyperbolic trigonometric functions
+  maths: true
+  library: mathlib
+  answers:
+  - Real.arsinh
+- id: over-sigma-algebra-39ebb2c4d3
+  query: sigma-algebra
+  maths: true
+  library: mathlib
+  answers:
+  - MeasurableSpace
+- id: over-measurable-function-5f8b8df760
+  query: measurable function
+  maths: true
+  library: mathlib
+  answers:
+  - Measurable
+- id: over-the-category-of-measurable-spaces-d4f81c65cb
+  query: the category of measurable spaces
+  maths: true
+  library: mathlib
+  answers:
+  - MeasCat
+- id: over-borel-sigma-algebra-e13a331358
+  query: Borel sigma-algebra
+  maths: true
+  library: mathlib
+  answers:
+  - BorelSpace
+- id: over-positive-measure-80e768424e
+  query: positive measure
+  maths: true
+  library: mathlib
+  answers:
+  - MeasureTheory.Measure
+- id: over-stieltjes-measure-5cefb26e15
+  query: Stieltjes measure
+  maths: true
+  library: mathlib
+  answers:
+  - StieltjesFunction.measure
+- id: over-lebesgue-measure-d794d6d80f
+  query: Lebesgue measure
+  maths: true
+  library: mathlib
+  answers:
+  - Real.measureSpace
+- id: over-hausdorff-measure-810ddc17a1
+  query: Hausdorff measure
+  maths: true
+  library: mathlib
+  answers:
+  - MeasureTheory.Measure.hausdorffMeasure
+- id: over-hausdorff-dimension-086536d441
+  query: Hausdorff dimension
+  maths: true
+  library: mathlib
+  answers:
+  - dimH
+- id: over-giry-monad-f787f62584
+  query: Giry monad
+  maths: true
+  library: mathlib
+  answers:
+  - MeasureTheory.Measure.instMeasurableSpace
+- id: over-integral-of-positive-measurable-functions-4372f281dd
+  query: integral of positive measurable functions
+  maths: true
+  library: mathlib
+  answers:
+  - MeasureTheory.lintegral
+- id: over-monotone-convergence-theorem-775d05a99e
+  query: monotone convergence theorem
+  maths: true
+  library: mathlib
+  answers:
+  - MeasureTheory.lintegral_iInf_ae
+- id: over-fatou-s-lemma-37399d5f73
+  query: Fatou's lemma
+  maths: true
+  library: mathlib
+  answers:
+  - MeasureTheory.lintegral_liminf_le
+- id: over-vector-valued-integrable-function-bochner-integ-73d30a2cae
+  query: vector-valued integrable function (Bochner integral)
+  maths: true
+  library: mathlib
+  answers:
+  - MeasureTheory.Integrable
+- id: over-uniform-integrability-b9e8edca9a
+  query: uniform integrability
+  maths: true
+  library: mathlib
+  answers:
+  - MeasureTheory.UniformIntegrable
+- id: over-l-p-space-0b9e05afa3
+  query: $L^p$ space
+  maths: true
+  library: mathlib
+  answers:
+  - MeasureTheory.Lp
+- id: over-bochner-integral-36c6869e13
+  query: Bochner integral
+  maths: true
+  library: mathlib
+  answers:
+  - MeasureTheory.integral
+- id: over-dominated-convergence-theorem-4b326222c4
+  query: dominated convergence theorem
+  maths: true
+  library: mathlib
+  answers:
+  - MeasureTheory.tendsto_integral_of_dominated_convergence
+- id: over-fundamental-theorem-of-calculus-part-1-005229d27e
+  query: fundamental theorem of calculus, part 1
+  maths: true
+  library: mathlib
+  answers:
+  - intervalIntegral.integral_hasFDerivAt_of_tendsto_ae
+- id: over-fundamental-theorem-of-calculus-part-2-6e98097ee6
+  query: fundamental theorem of calculus, part 2
+  maths: true
+  library: mathlib
+  answers:
+  - intervalIntegral.integral_eq_sub_of_hasDeriv_right_of_le
+- id: over-fubini-s-theorem-ad22e9a3e7
+  query: Fubini's theorem
+  maths: true
+  library: mathlib
+  answers:
+  - MeasureTheory.integral_prod
+- id: over-product-of-finitely-many-measures-e9edf5019b
+  query: product of finitely many measures
+  maths: true
+  library: mathlib
+  answers:
+  - MeasureTheory.Measure.pi
+- id: over-convolution-df8fc673c0
+  query: convolution
+  maths: true
+  library: mathlib
+  answers:
+  - MeasureTheory.convolution
+- id: over-approximation-by-convolution-fc3af5c880
+  query: approximation by convolution
+  maths: true
+  library: mathlib
+  answers:
+  - ContDiffBump.convolution_tendsto_right
+- id: over-regularization-by-convolution-f12984c406
+  query: regularization by convolution
+  maths: true
+  library: mathlib
+  answers:
+  - HasCompactSupport.contDiff_convolution_left
+- id: over-change-of-variables-formula-ec0a8d2cdb
+  query: change of variables formula
+  maths: true
+  library: mathlib
+  answers:
+  - MeasureTheory.integral_image_eq_integral_abs_det_fderiv_smul
+- id: over-divergence-theorem-f0b44086ca
+  query: divergence theorem
+  maths: true
+  library: mathlib
+  answers:
+  - MeasureTheory.integral_divergence_of_hasFDerivAt_off_countable
+- id: over-cauchy-integral-formula-8e36e24590
+  query: Cauchy integral formula
+  maths: true
+  library: mathlib
+  answers:
+  - DiffContOnCl.circleIntegral_sub_inv_smul
+- id: over-liouville-theorem-a040053bb5
+  query: Liouville theorem
+  maths: true
+  library: mathlib
+  answers:
+  - Differentiable.apply_eq_apply_of_bounded
+- id: over-maximum-modulus-principle-dbd8e1f25c
+  query: maximum modulus principle
+  maths: true
+  library: mathlib
+  answers:
+  - Complex.eventually_eq_of_isLocalMax_norm
+- id: over-principle-of-isolated-zeros-b640f6b19d
+  query: principle of isolated zeros
+  maths: true
+  library: mathlib
+  answers:
+  - AnalyticAt.eventually_eq_zero_or_eventually_ne_zero
+- id: over-principle-of-analytic-continuation-bbcf7258c8
+  query: principle of analytic continuation
+  maths: true
+  library: mathlib
+  answers:
+  - AnalyticOnNhd.eqOn_of_preconnected_of_frequently_eq
+- id: over-analyticity-of-holomorphic-functions-bea86674d2
+  query: analyticity of holomorphic functions
+  maths: true
+  library: mathlib
+  answers:
+  - DifferentiableOn.analyticAt
+- id: over-schwarz-lemma-8fe01679dc
+  query: Schwarz lemma
+  maths: true
+  library: mathlib
+  answers:
+  - Complex.norm_le_norm_of_mapsTo_ball
+- id: over-removable-singularity-025dc467aa
+  query: removable singularity
+  maths: true
+  library: mathlib
+  answers:
+  - Complex.differentiableOn_update_limUnder_insert_of_isLittleO
+- id: over-phragmen-lindel-f-principle-699240dd9e
+  query: Phragmen-Lindelöf principle
+  maths: true
+  library: mathlib
+  answers:
+  - PhragmenLindelof.horizontal_strip
+- id: over-fundamental-theorem-of-algebra-9ecce1b403
+  query: fundamental theorem of algebra
+  maths: true
+  library: mathlib
+  answers:
+  - Complex.isAlgClosed
+- id: over-first-main-theorem-of-value-distribution-theory-8f2c13b44b
+  query: First Main Theorem of Value Distribution Theory
+  maths: true
+  library: mathlib
+  answers:
+  - ValueDistribution.characteristic_sub_characteristic_inv_le
+- id: over-test-functions-0bfd3c8cdc
+  query: Test functions
+  maths: true
+  library: mathlib
+  answers:
+  - TestFunction
+- id: over-schwartz-space-36e420b6eb
+  query: Schwartz space
+  maths: true
+  library: mathlib
+  answers:
+  - SchwartzMap
+- id: over-distributions-aaf6245d5d
+  query: Distributions
+  maths: true
+  library: mathlib
+  answers:
+  - Distribution
+- id: over-tempered-distributions-6aeececa24
+  query: tempered distributions
+  maths: true
+  library: mathlib
+  answers:
+  - TemperedDistribution
+- id: over-fourier-transform-as-an-integral-09b8ef49ca
+  query: Fourier transform as an integral
+  maths: true
+  library: mathlib
+  answers:
+  - Real.fourier_eq
+- id: over-inversion-formula-8695f06186
+  query: inversion formula
+  maths: true
+  library: mathlib
+  answers:
+  - Continuous.fourierInv_fourier_eq
+- id: over-riemann-lebesgue-lemma-d84fbaeb2f
+  query: Riemann-Lebesgue lemma
+  maths: true
+  library: mathlib
+  answers:
+  - tendsto_integral_exp_inner_smul_cocompact
+- id: over-parseval-formula-for-fourier-series-d67f907dc4
+  query: Parseval formula for Fourier series
+  maths: true
+  library: mathlib
+  answers:
+  - AddCircle.tsum_sq_fourierCoeff
+- id: over-probability-measure-c27b519bed
+  query: probability measure
+  maths: true
+  library: mathlib
+  answers:
+  - MeasureTheory.IsProbabilityMeasure
+- id: over-independent-events-45e72590b0
+  query: independent events
+  maths: true
+  library: mathlib
+  answers:
+  - ProbabilityTheory.iIndepSet
+- id: over-independent-sigma-algebras-15a0f1f2e6
+  query: independent sigma-algebras
+  maths: true
+  library: mathlib
+  answers:
+  - ProbabilityTheory.iIndep
+- id: over-conditional-probability-28cbdac319
+  query: conditional probability
+  maths: true
+  library: mathlib
+  answers:
+  - ProbabilityTheory.cond
+- id: over-conditional-expectation-7af3c0c3a2
+  query: conditional expectation
+  maths: true
+  library: mathlib
+  answers:
+  - MeasureTheory.condExp
+- id: over-characteristic-function-d092bc02cc
+  query: characteristic function
+  maths: true
+  library: mathlib
+  answers:
+  - MeasureTheory.charFun
+- id: over-discrete-law-b591babb13
+  query: discrete law
+  maths: true
+  library: mathlib
+  answers:
+  - PMF
+- id: over-probability-density-function-4974c94093
+  query: probability density function
+  maths: true
+  library: mathlib
+  answers:
+  - MeasureTheory.HasPDF
+- id: over-variance-of-a-real-valued-random-variable-9ed0c259cc
+  query: variance of a real-valued random variable
+  maths: true
+  library: mathlib
+  answers:
+  - ProbabilityTheory.variance
+- id: over-independence-of-random-variables-4995f386e6
+  query: independence of random variables
+  maths: true
+  library: mathlib
+  answers:
+  - ProbabilityTheory.iIndepFun
+- id: over-kolmogorov-s-0-1-law-cbcea03b9f
+  query: Kolmogorov's $0$-$1$ law
+  maths: true
+  library: mathlib
+  answers:
+  - ProbabilityTheory.measure_zero_or_one_of_measurableSet_limsup_atTop
+- id: over-mean-of-product-of-independent-random-variables-be57c6ba57
+  query: mean of product of independent random variables
+  maths: true
+  library: mathlib
+  answers:
+  - ProbabilityTheory.IndepFun.integral_mul_eq_mul_integral
+- id: over-moment-of-a-random-variable-6edee20d1a
+  query: moment of a random variable
+  maths: true
+  library: mathlib
+  answers:
+  - ProbabilityTheory.moment
+- id: over-bernoulli-law-189f78ece6
+  query: Bernoulli law
+  maths: true
+  library: mathlib
+  answers:
+  - ProbabilityTheory.bernoulliMeasure
+- id: over-binomial-law-2433c4d43e
+  query: binomial law
+  maths: true
+  library: mathlib
+  answers:
+  - ProbabilityTheory.binomial
+- id: over-geometric-law-a7001a4f3c
+  query: geometric law
+  maths: true
+  library: mathlib
+  answers:
+  - ProbabilityTheory.geometricMeasure
+- id: over-poisson-law-6eee47d794
+  query: Poisson law
+  maths: true
+  library: mathlib
+  answers:
+  - ProbabilityTheory.poissonMeasure
+- id: over-exponential-law-fb3e4c6f0e
+  query: exponential law
+  maths: true
+  library: mathlib
+  answers:
+  - ProbabilityTheory.expMeasure
+- id: over-gaussian-law-d35a8598bd
+  query: Gaussian law
+  maths: true
+  library: mathlib
+  answers:
+  - ProbabilityTheory.gaussianReal
+- id: over-gaussian-measures-bdd847c478
+  query: Gaussian measures
+  maths: true
+  library: mathlib
+  answers:
+  - ProbabilityTheory.IsGaussian
+- id: over-convergence-in-probability-1917105313
+  query: convergence in probability
+  maths: true
+  library: mathlib
+  answers:
+  - MeasureTheory.TendstoInMeasure
+- id: over-mathrm-l-p-convergence-5f626eea8a
+  query: $\mathrm{L}^p$ convergence
+  maths: true
+  library: mathlib
+  answers:
+  - MeasureTheory.Lp
+- id: over-almost-sure-convergence-fa43f187c2
+  query: almost sure convergence
+  maths: true
+  library: mathlib
+  answers:
+  - MeasureTheory.ae
+- id: over-convergence-in-distribution-9780131f54
+  query: convergence in distribution
+  maths: true
+  library: mathlib
+  answers:
+  - MeasureTheory.ProbabilityMeasure.tendsto_iff_forall_integral_tendsto
+- id: over-markov-inequality-aa287908f5
+  query: Markov inequality
+  maths: true
+  library: mathlib
+  answers:
+  - MeasureTheory.mul_meas_ge_le_lintegral
+- id: over-chebyshev-inequality-fee61c5b19
+  query: Chebyshev inequality
+  maths: true
+  library: mathlib
+  answers:
+  - ProbabilityTheory.meas_ge_le_variance_div_sq
+- id: over-strong-law-of-large-numbers-797b394cd4
+  query: strong law of large numbers
+  maths: true
+  library: mathlib
+  answers:
+  - ProbabilityTheory.strong_law_ae
+- id: over-central-limit-theorem-f33772e1c9
+  query: central limit theorem
+  maths: true
+  library: mathlib
+  answers:
+  - ProbabilityTheory.tendstoInDistribution_inv_sqrt_mul_sum_sub
+- id: over-martingale-ed4d4f9b5b
+  query: martingale
+  maths: true
+  library: mathlib
+  answers:
+  - MeasureTheory.Martingale
+- id: over-optional-stopping-theorem-a3c0292c08
+  query: optional stopping theorem
+  maths: true
+  library: mathlib
+  answers:
+  - MeasureTheory.submartingale_iff_expected_stoppedValue_mono
+- id: over-stopping-time-99cbe1aea7
+  query: stopping time
+  maths: true
+  library: mathlib
+  answers:
+  - MeasureTheory.IsStoppingTime
+- id: over-hitting-time-98a867b072
+  query: hitting time
+  maths: true
+  library: mathlib
+  answers:
+  - Function.hittingBtwn
+- id: over-affine-space-659d315a98
+  query: affine space
+  maths: true
+  library: mathlib
+  answers:
+  - AddTorsor
+- id: over-affine-function-45cbab2e09
+  query: affine function
+  maths: true
+  library: mathlib
+  answers:
+  - AffineMap
+- id: over-affine-subspace-7a61cc4d6e
+  query: affine subspace
+  maths: true
+  library: mathlib
+  answers:
+  - AffineSubspace
+- id: over-barycenter-3ea43374a4
+  query: barycenter
+  maths: true
+  library: mathlib
+  answers:
+  - Finset.affineCombination
+- id: over-affine-span-7cb7570100
+  query: affine span
+  maths: true
+  library: mathlib
+  answers:
+  - affineSpan
+- id: over-euclidean-affine-space-35b90cf7ab
+  query: Euclidean affine space
+  maths: true
+  library: mathlib
+  answers:
+  - NormedAddTorsor
+- id: over-angle-a85b0e3754
+  query: angle
+  maths: true
+  library: mathlib
+  answers:
+  - InnerProductGeometry.angle
+- id: over-smooth-or-analytic-manifold-with-boundary-and-c-7be49d91b6
+  query: smooth or analytic manifold (with boundary and corners)
+  maths: true
+  library: mathlib
+  answers:
+  - IsManifold
+- id: over-smooth-map-between-manifolds-b0467ea712
+  query: smooth map between manifolds
+  maths: true
+  library: mathlib
+  answers:
+  - ContMDiff
+- id: over-smooth-immersion-4c5a87255b
+  query: smooth immersion
+  maths: true
+  library: mathlib
+  answers:
+  - Manifold.IsImmersion
+- id: over-smooth-embedding-67a8df935f
+  query: smooth embedding
+  maths: true
+  library: mathlib
+  answers:
+  - Manifold.IsSmoothEmbedding
+- id: over-product-of-manifolds-61d6ab968c
+  query: product of manifolds
+  maths: true
+  library: mathlib
+  answers:
+  - IsManifold.prod
+- id: over-disjoint-union-of-manifolds-cf401cf281
+  query: disjoint union of manifolds
+  maths: true
+  library: mathlib
+  answers:
+  - IsManifold.disjointUnion
+- id: over-interior-of-a-manifold-589df9dffb
+  query: interior of a manifold
+  maths: true
+  library: mathlib
+  answers:
+  - ModelWithCorners.interior
+- id: over-boundary-of-a-manifold-7de42904fb
+  query: boundary of a manifold
+  maths: true
+  library: mathlib
+  answers:
+  - ModelWithCorners.boundary
+- id: over-tangent-bundle-c0fcbc1de5
+  query: tangent bundle
+  maths: true
+  library: mathlib
+  answers:
+  - TangentBundle
+- id: over-tangent-map-76758eef47
+  query: tangent map
+  maths: true
+  library: mathlib
+  answers:
+  - tangentMap
+- id: over-pullback-of-vector-fields-66fc964baf
+  query: pullback of vector fields
+  maths: true
+  library: mathlib
+  answers:
+  - VectorField.mpullback
+- id: over-lie-bracket-of-vector-field-e636630ecc
+  query: Lie bracket of vector field
+  maths: true
+  library: mathlib
+  answers:
+  - VectorField.mlieBracket
+- id: over-jacobi-leibniz-identity-ed7c22e808
+  query: Jacobi/Leibniz identity
+  maths: true
+  library: mathlib
+  answers:
+  - VectorField.leibniz_identity_mlieBracket
+- id: over-integral-curves-f16aab9ead
+  query: integral curves
+  maths: true
+  library: mathlib
+  answers:
+  - IsMIntegralCurve
+- id: over-local-existence-of-integral-curves-80e2196c46
+  query: local existence of integral curves
+  maths: true
+  library: mathlib
+  answers:
+  - exists_isMIntegralCurveAt_of_contMDiffAt_boundaryless
+- id: over-uniform-time-existence-4b603b1c2e
+  query: uniform time existence
+  maths: true
+  library: mathlib
+  answers:
+  - exists_isMIntegralCurve_of_isMIntegralCurveOn
+- id: over-uniqueness-of-integral-curves-720d62232c
+  query: uniqueness of integral curves
+  maths: true
+  library: mathlib
+  answers:
+  - isMIntegralCurveOn_Ioo_eqOn_of_contMDiff_boundaryless
+- id: over-lie-group-6bf5341b83
+  query: Lie group
+  maths: true
+  library: mathlib
+  answers:
+  - LieGroup
+- id: over-lie-algebra-of-a-lie-group-02fa9a913d
+  query: Lie algebra of a Lie group
+  maths: true
+  library: mathlib
+  answers:
+  - GroupLieAlgebra
+- id: over-sphere-7f0f8353df
+  query: sphere
+  maths: true
+  library: mathlib
+  answers:
+  - EuclideanSpace.instIsManifoldSphere
+- id: over-closed-interval-4b50de55a4
+  query: closed interval
+  maths: true
+  library: mathlib
+  answers:
+  - instIsManifoldIcc
+- id: over-discrete-spaces-are-0-manifolds-9db4ac5aa7
+  query: discrete spaces are 0-manifolds
+  maths: true
+  library: mathlib
+  answers:
+  - IsManifold.of_discreteTopology
+- id: over-0-manifolds-are-discrete-spaces-2acfc3cda8
+  query: 0-manifolds are discrete spaces
+  maths: true
+  library: mathlib
+  answers:
+  - ChartedSpace.discreteTopology
+- id: over-topological-fiber-bundle-7d907229c4
+  query: (topological) fiber bundle
+  maths: true
+  library: mathlib
+  answers:
+  - FiberBundle
+- id: over-smooth-vector-bundle-b80c230119
+  query: (smooth) vector bundle
+  maths: true
+  library: mathlib
+  answers:
+  - ContMDiffVectorBundle
+- id: over-smooth-trivial-vector-bundle-b3a8f744ea
+  query: (smooth) trivial vector bundle
+  maths: true
+  library: mathlib
+  answers:
+  - Bundle.Trivial.contMDiffVectorBundle
+- id: over-smooth-direct-sum-of-vector-bundles-4d7fa78499
+  query: (smooth) direct sum of vector bundles
+  maths: true
+  library: mathlib
+  answers:
+  - Bundle.Prod.contMDiffVectorBundle
+- id: over-smooth-pullback-vector-bundle-a14eed3e22
+  query: (smooth) pullback vector bundle
+  maths: true
+  library: mathlib
+  answers:
+  - ContMDiffVectorBundle.pullback
+- id: over-smooth-hom-bundle-8f1fa9798d
+  query: (smooth) Hom bundle
+  maths: true
+  library: mathlib
+  answers:
+  - ContMDiffVectorBundle.continuousLinearMap
+- id: over-covariant-derivatives-c46d5d7846
+  query: covariant derivatives
+  maths: true
+  library: mathlib
+  answers:
+  - CovariantDerivative
+- id: over-riemannian-bundle-metric-e19905778e
+  query: Riemannian/bundle metric
+  maths: true
+  library: mathlib
+  answers:
+  - Bundle.RiemannianMetric
+- id: over-smooth-bundle-metric-033630f9a2
+  query: Smooth bundle metric
+  maths: true
+  library: mathlib
+  answers:
+  - Bundle.ContMDiffRiemannianMetric
+- id: over-riemannian-manifold-56573a2099
+  query: Riemannian manifold
+  maths: true
+  library: mathlib
+  answers:
+  - IsRiemannianManifold
+- id: over-prime-spectrum-59cf5a09a9
+  query: prime spectrum
+  maths: true
+  library: mathlib
+  answers:
+  - PrimeSpectrum
+- id: over-zariski-topology-e3fa33a1aa
+  query: Zariski topology
+  maths: true
+  library: mathlib
+  answers:
+  - PrimeSpectrum.zariskiTopology
+- id: over-locally-ringed-space-3fff2aeaf6
+  query: locally ringed space
+  maths: true
+  library: mathlib
+  answers:
+  - AlgebraicGeometry.LocallyRingedSpace
+- id: over-scheme-b6d5f89425
+  query: scheme
+  maths: true
+  library: mathlib
+  answers:
+  - AlgebraicGeometry.Scheme
+- id: over-nullstellensatz-522cf5fed3
+  query: Nullstellensatz
+  maths: true
+  library: mathlib
+  answers:
+  - MvPolynomial.vanishingIdeal_zeroLocus_eq_radical
+- id: over-convex-cone-9d3c51bf8d
+  query: convex cone
+  maths: true
+  library: mathlib
+  answers:
+  - ConvexCone
+- id: over-salient-cone-ba3a3cc086
+  query: salient cone
+  maths: true
+  library: mathlib
+  answers:
+  - ConvexCone.Salient
+- id: over-positive-cone-3b9b1cf784
+  query: positive cone
+  maths: true
+  library: mathlib
+  answers:
+  - ConvexCone.positive
+- id: over-pointed-cone-1be85fdd18
+  query: pointed cone
+  maths: true
+  library: mathlib
+  answers:
+  - PointedCone
+- id: over-dual-cone-6c5a05d118
+  query: dual cone
+  maths: true
+  library: mathlib
+  answers:
+  - PointedCone.dual
+- id: over-minimal-tensor-product-7c94158701
+  query: minimal tensor product
+  maths: true
+  library: mathlib
+  answers:
+  - PointedCone.minTensorProduct
+- id: over-maximal-tensor-product-46fe21f3dc
+  query: maximal tensor product
+  maths: true
+  library: mathlib
+  answers:
+  - PointedCone.maxTensorProduct
+- id: over-finite-9f60a25662
+  query: finite
+  maths: true
+  library: mathlib
+  answers:
+  - Fintype.exists_ne_map_eq_of_card_lt
+- id: over-infinite-11bb053e40
+  query: infinite
+  maths: true
+  library: mathlib
+  answers:
+  - Finite.exists_infinite_fiber
+- id: over-strong-pigeonhole-principle-145193f5e1
+  query: strong pigeonhole principle
+  maths: true
+  library: mathlib
+  answers:
+  - Fintype.exists_lt_card_fiber_of_mul_lt_card
+- id: over-hall-s-marriage-theorem-4b4e6ec851
+  query: Hall's marriage theorem
+  maths: true
+  library: mathlib
+  answers:
+  - Finset.all_card_le_biUnion_card_iff_exists_injective
+- id: over-catalan-numbers-f6b5af27a7
+  query: Catalan numbers
+  maths: true
+  library: mathlib
+  answers:
+  - catalan
+- id: over-bell-numbers-99ce7fe4e5
+  query: Bell numbers
+  maths: true
+  library: mathlib
+  answers:
+  - Multiset.bell
+- id: over-dyck-words-96dfc7c639
+  query: Dyck words
+  maths: true
+  library: mathlib
+  answers:
+  - DyckWord
+- id: over-four-functions-theorem-53ae6525d8
+  query: Four functions theorem
+  maths: true
+  library: mathlib
+  answers:
+  - four_functions_theorem
+- id: over-harris-kleitman-inequality-c2e41132d5
+  query: Harris-Kleitman inequality
+  maths: true
+  library: mathlib
+  answers:
+  - IsLowerSet.le_card_inter_finset
+- id: over-ahlswede-zhang-identity-95bde405a1
+  query: Ahlswede-Zhang identity
+  maths: true
+  library: mathlib
+  answers:
+  - AhlswedeZhang.infSum_eq_one
+- id: over-lym-inequality-90dfccc770
+  query: LYM inequality
+  maths: true
+  library: mathlib
+  answers:
+  - Finset.lubell_yamamoto_meshalkin_inequality_sum_card_div_choose
+- id: over-sperner-s-theorem-7ea3da8999
+  query: Sperner's theorem
+  maths: true
+  library: mathlib
+  answers:
+  - IsAntichain.sperner
+- id: over-maximum-size-of-an-intersecting-family-851fae30f2
+  query: Maximum size of an intersecting family
+  maths: true
+  library: mathlib
+  answers:
+  - Set.Intersecting.is_max_iff_card_eq
+- id: over-kleitman-s-theorem-e0049d4ed4
+  query: Kleitman's theorem
+  maths: true
+  library: mathlib
+  answers:
+  - Finset.card_biUnion_le_of_intersecting
+- id: over-vc-dimension-92da06c388
+  query: VC dimension
+  maths: true
+  library: mathlib
+  answers:
+  - Finset.vcDim
+- id: over-sauer-shelah-lemma-411f25790b
+  query: Sauer-Shelah lemma
+  maths: true
+  library: mathlib
+  answers:
+  - Finset.card_shatterer_le_sum_vcDim
+- id: over-kruskal-katona-theorem-cbfc8114d0
+  query: Kruskal-Katona theorem
+  maths: true
+  library: mathlib
+  answers:
+  - Finset.kruskal_katona
+- id: over-simple-graph-5ca1d7a2e4
+  query: simple graph
+  maths: true
+  library: mathlib
+  answers:
+  - SimpleGraph
+- id: over-degree-sum-formula-70f1f4f4f2
+  query: degree-sum formula
+  maths: true
+  library: mathlib
+  answers:
+  - SimpleGraph.sum_degrees_eq_twice_card_edges
+- id: over-matching-d8a61e796d
+  query: matching
+  maths: true
+  library: mathlib
+  answers:
+  - SimpleGraph.Subgraph.IsMatching
+- id: over-adjacency-matrix-15f1043782
+  query: adjacency matrix
+  maths: true
+  library: mathlib
+  answers:
+  - SimpleGraph.adjMatrix
+- id: over-strongly-regular-graphs-0ba7a10e03
+  query: Strongly regular graphs
+  maths: true
+  library: mathlib
+  answers:
+  - SimpleGraph.IsSRGWith
+- id: over-tur-n-s-theorem-7987cc5b5b
+  query: Turán's theorem
+  maths: true
+  library: mathlib
+  answers:
+  - SimpleGraph.isTuranMaximal_iff_nonempty_iso_turanGraph
+- id: over-regularity-lemma-d07596e6fb
+  query: Regularity lemma
+  maths: true
+  library: mathlib
+  answers:
+  - szemeredi_regularity
+- id: over-triangle-counting-lemma-975888b234
+  query: Triangle counting lemma
+  maths: true
+  library: mathlib
+  answers:
+  - SimpleGraph.triangle_counting
+- id: over-triangle-removal-lemma-6f79dd7573
+  query: Triangle removal lemma
+  maths: true
+  library: mathlib
+  answers:
+  - SimpleGraph.triangle_removal
+- id: over-van-der-waerden-theorem-97e498e216
+  query: van der Waerden theorem
+  maths: true
+  library: mathlib
+  answers:
+  - Combinatorics.exists_mono_homothetic_copy
+- id: over-hales-jewett-theorem-03d6afb4a0
+  query: Hales-Jewett theorem
+  maths: true
+  library: mathlib
+  answers:
+  - Combinatorics.Line.exists_mono_in_high_dimension
+- id: over-sets-without-arithmetic-progressions-c7a615ab9c
+  query: sets without arithmetic progressions
+  maths: true
+  library: mathlib
+  answers:
+  - ThreeAPFree
+- id: over-roth-s-theorem-34773f65c8
+  query: Roth's theorem
+  maths: true
+  library: mathlib
+  answers:
+  - roth_3ap_theorem_nat
+- id: over-corners-theorem-94860c4467
+  query: Corners theorem
+  maths: true
+  library: mathlib
+  answers:
+  - corners_theorem_nat
+- id: over-behrend-s-construction-1ad26cc0b8
+  query: Behrend's construction
+  maths: true
+  library: mathlib
+  answers:
+  - Behrend.roth_lower_bound
+- id: over-doubling-constant-03ff91ddfe
+  query: doubling constant
+  maths: true
+  library: mathlib
+  answers:
+  - Finset.addConst
+- id: over-small-tripling-implies-small-powers-39cdfd3f34
+  query: Small tripling implies small powers
+  maths: true
+  library: mathlib
+  answers:
+  - Finset.small_pow_of_small_tripling
+- id: over-cauchy-davenport-theorem-28ead53a9d
+  query: Cauchy-Davenport theorem
+  maths: true
+  library: mathlib
+  answers:
+  - ZMod.cauchy_davenport
+- id: over-erd-s-ginzburg-ziv-theorem-e6d349aea0
+  query: Erdős–Ginzburg–Ziv theorem
+  maths: true
+  library: mathlib
+  answers:
+  - ZMod.erdos_ginzburg_ziv
+- id: over-freiman-homomorphisms-d2a59d71c9
+  query: Freiman homomorphisms
+  maths: true
+  library: mathlib
+  answers:
+  - IsAddFreimanHom
+- id: over-translation-number-20c0c53144
+  query: translation number
+  maths: true
+  library: mathlib
+  answers:
+  - CircleDeg1Lift.translationNumber
+- id: over-translation-numbers-define-a-group-action-up-to-d8455955ed
+  query: translation numbers define a group action up to semiconjugacy
+  maths: true
+  library: mathlib
+  answers:
+  - CircleDeg1Lift.semiconj_of_group_action_of_forall_translationNumber_eq
+- id: over-translation-number-defines-a-homeomorphism-up-t-7cb8e36474
+  query: translation number defines a homeomorphism up to semiconjugacy
+  maths: true
+  library: mathlib
+  answers:
+  - CircleDeg1Lift.semiconj_of_bijective_of_translationNumber_eq
+- id: over-omega-limit-sets-9cc768c979
+  query: omega-limit sets
+  maths: true
+  library: mathlib
+  answers:
+  - omegaLimit
+- id: over-fixed-points-037e693c02
+  query: fixed points
+  maths: true
+  library: mathlib
+  answers:
+  - Function.fixedPoints
+- id: over-periodic-points-96a2b5e797
+  query: periodic points
+  maths: true
+  library: mathlib
+  answers:
+  - Function.periodicPts
+- id: over-stream-b83888ed92
+  query: stream
+  maths: true
+  library: mathlib
+  answers:
+  - Stream'
+- id: over-sequence-52264ca8bc
+  query: sequence
+  maths: true
+  library: mathlib
+  answers:
+  - Stream'.Seq
+- id: over-weak-sequence-12efa14551
+  query: weak sequence
+  maths: true
+  library: mathlib
+  answers:
+  - Stream'.WSeq
+- id: over-set-6f1b5c1880
+  query: set
+  maths: true
+  library: mathlib
+  answers:
+  - Set
+- id: over-finite-set-86d59cd7ea
+  query: finite set
+  maths: true
+  library: mathlib
+  answers:
+  - Finset
+- id: over-multiset-1b226c1eef
+  query: multiset
+  maths: true
+  library: mathlib
+  answers:
+  - Multiset
+- id: over-ordered-set-5f4b949a84
+  query: ordered set
+  maths: true
+  library: mathlib
+  answers:
+  - Ordset
+- id: over-key-value-map-c076b82b95
+  query: key-value map
+  maths: true
+  library: mathlib
+  answers:
+  - AList
+- id: over-finitely-supported-function-cbd81764c9
+  query: finitely supported function
+  maths: true
+  library: mathlib
+  answers:
+  - Finsupp
+- id: over-finite-map-615c237a4a
+  query: finite map
+  maths: true
+  library: mathlib
+  answers:
+  - Finmap
+- id: over-tree-7ef080d876
+  query: tree
+  maths: true
+  library: mathlib
+  answers:
+  - BinaryTree
+- id: over-size-balanced-binary-search-tree-ed2e8cda2c
+  query: size-balanced binary search tree
+  maths: true
+  library: mathlib
+  answers:
+  - Ordnode
+- id: over-w-type-8bb9a5168c
+  query: W type
+  maths: true
+  library: mathlib
+  answers:
+  - WType
+- id: over-in-terms-of-general-recursive-functions-837603d53a
+  query: in terms of general recursive functions
+  maths: true
+  library: mathlib
+  answers:
+  - Computable
+- id: over-in-terms-of-turing-machines-2e87d4127c
+  query: in terms of Turing machines
+  maths: true
+  library: mathlib
+  answers:
+  - Turing.TM2Computable
+- id: over-primitive-recursive-function-7cf1f2ebe4
+  query: primitive recursive function
+  maths: true
+  library: mathlib
+  answers:
+  - Primrec
+- id: over-ackermann-function-6b3dcd85ff
+  query: Ackermann function
+  maths: true
+  library: mathlib
+  answers:
+  - ack
+- id: over-turing-machine-fb2b453257
+  query: Turing machine
+  maths: true
+  library: mathlib
+  answers:
+  - Turing.TM0.Machine
+- id: over-halting-problem-327ee383da
+  query: halting problem
+  maths: true
+  library: mathlib
+  answers:
+  - ComputablePred.halting_problem
+- id: over-rice-theorem-605d7c46b2
+  query: Rice theorem
+  maths: true
+  library: mathlib
+  answers:
+  - ComputablePred.rice
+- id: over-turing-degrees-f1d0b90ba5
+  query: Turing degrees
+  maths: true
+  library: mathlib
+  answers:
+  - TuringDegree
+- id: over-polynomial-time-computation-0d669e4d3c
+  query: polynomial-time computation
+  maths: true
+  library: mathlib
+  answers:
+  - Turing.TM2ComputableInPolyTime
+- id: over-language-f47b7b3dbe
+  query: language
+  maths: true
+  library: mathlib
+  answers:
+  - Language
+- id: over-arden-s-lemma-99c90d5721
+  query: Arden's lemma
+  maths: true
+  library: mathlib
+  answers:
+  - Language.self_eq_mul_add_iff
+- id: over-regular-language-baa06c76e6
+  query: regular language
+  maths: true
+  library: mathlib
+  answers:
+  - Language.IsRegular
+- id: over-dfa-e5b1f033f3
+  query: DFA
+  maths: true
+  library: mathlib
+  answers:
+  - DFA
+- id: over-nfa-2e246c0e4b
+  query: NFA
+  maths: true
+  library: mathlib
+  answers:
+  - NFA
+- id: over-varepsilon-nfa-5d3ef271ee
+  query: $\varepsilon$-NFA
+  maths: true
+  library: mathlib
+  answers:
+  - εNFA
+- id: over-regular-expression-49dbe586a9
+  query: regular expression
+  maths: true
+  library: mathlib
+  answers:
+  - RegularExpression
+- id: over-context-free-language-d043d08309
+  query: context-free language
+  maths: true
+  library: mathlib
+  answers:
+  - Language.IsContextFree
+- id: over-context-free-grammar-fbb94e4993
+  query: context-free grammar
+  maths: true
+  library: mathlib
+  answers:
+  - ContextFreeGrammar
+- id: over-ordinal-e26eda4e13
+  query: ordinal
+  maths: true
+  library: mathlib
+  answers:
+  - Ordinal
+- id: over-cantor-normal-form-85e8281916
+  query: Cantor normal form
+  maths: true
+  library: mathlib
+  answers:
+  - Ordinal.CNF
+- id: over-fundamental-sequences-ed8e60b054
+  query: fundamental sequences
+  maths: true
+  library: mathlib
+  answers:
+  - Ordinal.IsFundamentalSeq
+- id: over-epsilon-numbers-2841301832
+  query: epsilon numbers
+  maths: true
+  library: mathlib
+  answers:
+  - Ordinal.epsilon
+- id: over-gamma-numbers-64f2b09017
+  query: gamma numbers
+  maths: true
+  library: mathlib
+  answers:
+  - Ordinal.gamma
+- id: over-cardinal-5f4765c620
+  query: cardinal
+  maths: true
+  library: mathlib
+  answers:
+  - Cardinal
+- id: over-aleph-numbers-6678cf88eb
+  query: aleph numbers
+  maths: true
+  library: mathlib
+  answers:
+  - Cardinal.aleph
+- id: over-beth-numbers-73e6c531ef
+  query: beth numbers
+  maths: true
+  library: mathlib
+  answers:
+  - Cardinal.beth
+- id: over-cofinality-c5753eff70
+  query: cofinality
+  maths: true
+  library: mathlib
+  answers:
+  - Order.cof
+- id: over-model-of-zfc-b1124c1304
+  query: model of ZFC
+  maths: true
+  library: mathlib
+  answers:
+  - ZFSet
+- id: over-first-order-structure-5c46cceef9
+  query: first-order structure
+  maths: true
+  library: mathlib
+  answers:
+  - FirstOrder.Language.Structure
+- id: over-first-order-formula-1d3085f750
+  query: first-order formula
+  maths: true
+  library: mathlib
+  answers:
+  - FirstOrder.Language.Formula
+- id: over-satisfiability-32c4a09ad7
+  query: satisfiability
+  maths: true
+  library: mathlib
+  answers:
+  - FirstOrder.Language.Theory.IsSatisfiable
+- id: over-substructure-42718c7d78
+  query: substructure
+  maths: true
+  library: mathlib
+  answers:
+  - FirstOrder.Language.Substructure
+- id: over-definable-set-e69d7e0ad2
+  query: definable set
+  maths: true
+  library: mathlib
+  answers:
+  - Set.Definable
+- id: over-elementary-embedding-5a2992e871
+  query: elementary embedding
+  maths: true
+  library: mathlib
+  answers:
+  - FirstOrder.Language.ElementaryEmbedding
+- id: over-compactness-theorem-da6288e5ae
+  query: Compactness theorem
+  maths: true
+  library: mathlib
+  answers:
+  - FirstOrder.Language.Theory.isSatisfiable_iff_isFinitelySatisfiable
+- id: over-l-wenheim-skolem-08d57d618a
+  query: Löwenheim-Skolem
+  maths: true
+  library: mathlib
+  answers:
+  - FirstOrder.Language.exists_elementaryEmbedding_card_eq
