@@ -19,10 +19,6 @@ libraries:
     name: Mathlib
     roots:
       - {source: mathlib, module: Mathlib}
-  - id: tauceti
-    name: Tau Ceti
-    roots:
-      - {source: tauceti, module: TauCeti}
 
 # Shown first when the caller says the question is mathematics; the rest keep their order.
 mathematics_first: mathlib

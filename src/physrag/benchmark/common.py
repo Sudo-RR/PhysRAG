@@ -50,15 +50,34 @@ def validator(name: str) -> Draft202012Validator:
     return Draft202012Validator(load_schema(name))
 
 
-def root_module(source: Source, path: str) -> str | None:
-    """The registered root whose Lean files include ``path``, if any. Root ``A.B`` covers
-    ``A/B.lean`` and everything under ``A/B/``, inside the source's subdirectory."""
+def _inside_project(source: Source, path: str) -> str | None:
+    """``path`` relative to the source's subdirectory, if it is a Lean file there."""
     prefix = f"{source.subdirectory}/" if source.subdirectory else ""
     if not path.startswith(prefix) or not path.endswith(".lean"):
         return None
-    relative = path[len(prefix) :]
+    return path[len(prefix) :]
+
+
+def _covers(module: str, relative: str) -> bool:
+    """Module ``A.B`` covers ``A/B.lean`` and everything under ``A/B/``."""
+    directory = module.replace(".", "/")
+    return relative == f"{directory}.lean" or relative.startswith(f"{directory}/")
+
+
+def excluded(source: Source, path: str) -> bool:
+    """Whether ``path`` is a Lean file that the source's ``exclude`` list leaves out."""
+    relative = _inside_project(source, path)
+    return relative is not None and any(_covers(module, relative) for module in source.exclude)
+
+
+def root_module(source: Source, path: str) -> str | None:
+    """The registered root whose Lean files include ``path``, if any. Root ``A.B`` covers
+    ``A/B.lean`` and everything under ``A/B/``, inside the source's subdirectory, except
+    what the source's ``exclude`` list leaves out."""
+    relative = _inside_project(source, path)
+    if relative is None or any(_covers(module, relative) for module in source.exclude):
+        return None
     for root in source.roots:
-        directory = root.module.replace(".", "/")
-        if relative == f"{directory}.lean" or relative.startswith(f"{directory}/"):
+        if _covers(root.module, relative):
             return root.module
     return None

@@ -6,7 +6,7 @@
 
 ## How it works
 
-1. **Read.** The Lean files under each source's roots are read from Git objects at a pinned commit, by the same reader as baseline A (`src/physrag/benchmark/lean_files.py`). Nothing is checked out, built or run.
+1. **Read.** The Lean files under each source's roots, except the modules its `exclude` list leaves out, are read from Git objects at a pinned commit, by the same reader as baseline A (`src/physrag/benchmark/lean_files.py`). Nothing is checked out, built or run.
 2. **Find declarations.** Declarations are found as baseline A finds them, by reading the source text without elaborating it. Names made by macros or `variable` binders are invisible here.
 3. **Represent.** Each declaration becomes one text, representation v1 (`src/physrag/dense/records.py`):
    - its kind and full name;

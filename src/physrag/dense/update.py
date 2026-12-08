@@ -1,8 +1,8 @@
 """Keep a store's live index current (ADR 0005, decision 4).
 
 1. **Check.** Resolve each source's tracked ref, or a pinned commit, to a commit.
-2. **Rebuild,** only if a commit, the sources, their roots, the model or the token limit
-   differ from the live index's. Declarations are read again from source text, and only
+2. **Rebuild,** only if a commit, the sources, their roots or exclusions, the model or the
+   token limit differ from the live index's. Declarations are read again from source text, and only
    texts the live index lacks are embedded; the rest are copied from it.
 3. **Publish.** The new index is written beside the live one, opened with every digest
    checked, given to ``check``, and only then made live. The previous index is kept.
@@ -59,9 +59,20 @@ class UpdateResult:
         }
 
 
-def _corpus_key(manifest: Mapping[str, Any]) -> list[tuple[str, str, str, list[str]]]:
+type CorpusKey = tuple[str, str, str, list[str], list[str]]
+
+
+def _corpus_key(manifest: Mapping[str, Any]) -> list[CorpusKey]:
+    """Each source's identity, commit, roots and exclusions; an index built before sources
+    could exclude modules has no ``exclude`` entries and excluded nothing."""
     return [
-        (corpus["source"], corpus["url"], corpus["commit"], list(corpus["roots"]))
+        (
+            corpus["source"],
+            corpus["url"],
+            corpus["commit"],
+            list(corpus["roots"]),
+            list(corpus.get("exclude", [])),
+        )
         for corpus in manifest["corpus"]
     ]
 
@@ -70,9 +81,16 @@ def is_current(
     live: DenseIndex, embedder: Embedder, sources: Sequence[Source], commits: Mapping[str, str]
 ) -> bool:
     """Whether the live index is what a build would make now: same model, representation
-    and token limit, the whole of each source, and the same sources, roots and commits."""
-    wanted = [
-        (source.id, source.url, commits[source.id], [root.module for root in source.roots])
+    and token limit, the whole of each source, and the same sources, roots, exclusions and
+    commits."""
+    wanted: list[CorpusKey] = [
+        (
+            source.id,
+            source.url,
+            commits[source.id],
+            [root.module for root in source.roots],
+            list(source.exclude),
+        )
         for source in sources
     ]
     return (
@@ -106,7 +124,7 @@ def update(
         live_path = store.current()
         live = None if live_path is None else DenseIndex(live_path, verify=True)
         held = [] if live is None else _corpus_key(live.manifest)
-        before = {source_id: commit for source_id, _, commit, _ in held}
+        before = {source_id: commit for source_id, _, commit, _, _ in held}
         if live is not None and is_current(live, embedder, sources, commits):
             return UpdateResult(
                 "current",

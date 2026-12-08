@@ -135,6 +135,7 @@ def _read_corpus(
         "commit": commit,
         "tree": files.tree,
         "roots": [root.module for root in source.roots],
+        "exclude": list(source.exclude),
         "files": file_count,
         "bytes": byte_count,
         "declarations": len(found),
