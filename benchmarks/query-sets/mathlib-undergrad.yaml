@@ -1,0 +1,2364 @@
+# Known-answer queries for `physrag quality` (docs/lookup.md, "Query sets"), built
+# by `physrag quality-sets`. Do not edit: build again.
+#
+# Read from docs/undergrad.yaml in https://github.com/leanprover-community/mathlib4.git
+# at commit e97ceade1435e4c0bcdcc604f771a524fa375b94. The words and names are theirs, under
+# Apache-2.0. Answers are the declarations listed there that index
+# sha256:8d744718147a0191ed93caf9640d3a99d56f3200fdcc005b16f54bb60f5320a0 holds.
+# 392 queries; 202 held out, by the rule of known-answers.yaml.
+# Left out or changed: 44 no answer in the index, 130 no declaration listed.
+
+schema_version: 1
+queries:
+- id: under-vector-space-fa555b89bc
+  query: vector space
+  maths: true
+  library: mathlib
+  answers:
+  - Module
+- id: under-product-of-vector-spaces-c54b2b9969
+  query: product of vector spaces
+  maths: true
+  library: mathlib
+  answers:
+  - Prod.instModule
+- id: under-vector-subspace-b6af2f3b93
+  query: vector subspace
+  maths: true
+  library: mathlib
+  answers:
+  - Subspace
+- id: under-quotient-space-2f28b6862f
+  query: quotient space
+  maths: true
+  library: mathlib
+  answers:
+  - Submodule.hasQuotient
+- id: under-sum-of-subspaces-8b1a8dcde0
+  query: sum of subspaces
+  maths: true
+  library: mathlib
+  answers:
+  - Submodule.completeLattice
+- id: under-direct-sum-6b87406826
+  query: direct sum
+  maths: true
+  library: mathlib
+  answers:
+  - DirectSum.IsInternal
+- id: under-complementary-subspaces-00b0689cb6
+  query: complementary subspaces
+  maths: true
+  library: mathlib
+  answers:
+  - Submodule.exists_isCompl
+- id: under-linear-independence-294233f449
+  query: linear independence
+  maths: true
+  library: mathlib
+  answers:
+  - LinearIndependent
+- id: under-generating-sets-02a4e12957
+  query: generating sets
+  maths: true
+  library: mathlib
+  answers:
+  - Submodule.span
+- id: under-bases-d0f6b0b5cb
+  query: bases
+  maths: true
+  library: mathlib
+  answers:
+  - Module.Basis
+- id: under-existence-of-bases-9374fe5631
+  query: existence of bases
+  maths: true
+  library: mathlib
+  answers:
+  - Module.Basis.ofVectorSpace
+- id: under-linear-map-63a716a2bc
+  query: linear map
+  maths: true
+  library: mathlib
+  answers:
+  - LinearMap
+- id: under-range-of-a-linear-map-5198f8d34a
+  query: range of a linear map
+  maths: true
+  library: mathlib
+  answers:
+  - LinearMap.range
+- id: under-kernel-of-a-linear-map-edfc61339b
+  query: kernel of a linear map
+  maths: true
+  library: mathlib
+  answers:
+  - LinearMap.ker
+- id: under-algebra-of-endomorphisms-of-a-vector-space-77f838c088
+  query: algebra of endomorphisms of a vector space
+  maths: true
+  library: mathlib
+  answers:
+  - Module.End.instAlgebra
+- id: under-general-linear-group-ee70a484c3
+  query: general linear group
+  maths: true
+  library: mathlib
+  answers:
+  - LinearMap.GeneralLinearGroup
+- id: under-dual-vector-space-7f87f9a552
+  query: dual vector space
+  maths: true
+  library: mathlib
+  answers:
+  - Module.Dual
+- id: under-dual-basis-a462c59102
+  query: dual basis
+  maths: true
+  library: mathlib
+  answers:
+  - Module.Basis.dualBasis
+- id: under-transpose-of-a-linear-map-9317c7e206
+  query: transpose of a linear map
+  maths: true
+  library: mathlib
+  answers:
+  - Module.Dual.transpose
+- id: under-orthogonality-c7bd049aa6
+  query: orthogonality
+  maths: true
+  library: mathlib
+  answers:
+  - Submodule.dualAnnihilator
+- id: under-finite-dimensionality-433808c7ef
+  query: finite-dimensionality
+  maths: true
+  library: mathlib
+  answers:
+  - FiniteDimensional
+- id: under-isomorphism-with-k-n-561843793b
+  query: isomorphism with $K^n$
+  maths: true
+  library: mathlib
+  answers:
+  - Module.Basis.equivFun
+- id: under-rank-of-a-linear-map-7f6d93f115
+  query: rank of a linear map
+  maths: true
+  library: mathlib
+  answers:
+  - LinearMap.rank
+- id: under-rank-of-a-set-of-vectors-1ec59e1915
+  query: rank of a set of vectors
+  maths: true
+  library: mathlib
+  answers:
+  - Set.finrank
+- id: under-isomorphism-with-bidual-2d5ef68504
+  query: isomorphism with bidual
+  maths: true
+  library: mathlib
+  answers:
+  - Module.evalEquiv
+- id: under-multilinear-map-58e59f0fef
+  query: multilinear map
+  maths: true
+  library: mathlib
+  answers:
+  - MultilinearMap
+- id: under-determinant-of-vectors-37716a3fa7
+  query: determinant of vectors
+  maths: true
+  library: mathlib
+  answers:
+  - Module.Basis.det
+- id: under-determinant-of-endomorphisms-b73437eba7
+  query: determinant of endomorphisms
+  maths: true
+  library: mathlib
+  answers:
+  - LinearMap.det
+- id: under-special-linear-group-778858c8b3
+  query: special linear group
+  maths: true
+  library: mathlib
+  answers:
+  - Matrix.SpecialLinearGroup
+- id: under-orientation-of-a-r-vector-space-930e21e594
+  query: orientation of a $\R$-vector space
+  maths: true
+  library: mathlib
+  answers:
+  - Orientation
+- id: under-commutative-ring-valued-matrices-e1ccfc5142
+  query: commutative-ring-valued matrices
+  maths: true
+  library: mathlib
+  answers:
+  - Matrix
+- id: under-field-valued-matrices-05c1a399f5
+  query: field-valued matrices
+  maths: true
+  library: mathlib
+  answers:
+  - Matrix
+- id: under-matrix-representation-of-a-linear-map-6ac6e806a3
+  query: matrix representation of a linear map
+  maths: true
+  library: mathlib
+  answers:
+  - LinearMap.toMatrix
+- id: under-change-of-basis-c1438e1897
+  query: change of basis
+  maths: true
+  library: mathlib
+  answers:
+  - basis_toMatrix_mul_linearMap_toMatrix_mul_basis_toMatrix
+- id: under-rank-of-a-matrix-2cf4a0a9bc
+  query: rank of a matrix
+  maths: true
+  library: mathlib
+  answers:
+  - Matrix.rank
+- id: under-determinant-d4cc83da07
+  query: determinant
+  maths: true
+  library: mathlib
+  answers:
+  - Matrix.det
+- id: under-invertibility-621218de77
+  query: invertibility
+  maths: true
+  library: mathlib
+  answers:
+  - Matrix.inv
+- id: under-gaussian-elimination-70576ce94b
+  query: Gaussian elimination
+  maths: true
+  library: mathlib
+  answers:
+  - Matrix.Pivot.exists_list_transvec_mul_mul_list_transvec_eq_diagonal
+- id: under-annihilating-polynomials-c732090137
+  query: annihilating polynomials
+  maths: true
+  library: mathlib
+  answers:
+  - Polynomial.annIdeal
+- id: under-minimal-polynomial-7e047d4413
+  query: minimal polynomial
+  maths: true
+  library: mathlib
+  answers:
+  - minpoly
+- id: under-characteristic-polynomial-7375803ec8
+  query: characteristic polynomial
+  maths: true
+  library: mathlib
+  answers:
+  - Matrix.charpoly
+- id: under-cayley-hamilton-theorem-0be808f831
+  query: Cayley-Hamilton theorem
+  maths: true
+  library: mathlib
+  answers:
+  - Matrix.aeval_self_charpoly
+- id: under-eigenvalue-3e8a7fcd1c
+  query: eigenvalue
+  maths: true
+  library: mathlib
+  answers:
+  - Module.End.HasEigenvalue
+- id: under-eigenvector-90b5ac26c6
+  query: eigenvector
+  maths: true
+  library: mathlib
+  answers:
+  - Module.End.HasEigenvector
+- id: under-invariant-subspaces-of-an-endomorphism-efe98070ab
+  query: invariant subspaces of an endomorphism
+  maths: true
+  library: mathlib
+  answers:
+  - Module.End.invtSubmodule
+- id: under-generalized-eigenspaces-cfe541b185
+  query: generalized eigenspaces
+  maths: true
+  library: mathlib
+  answers:
+  - Module.End.genEigenspace
+- id: under-jordan-chevalley-dunford-decomposition-d3897a0d92
+  query: Jordan-Chevalley-Dunford decomposition
+  maths: true
+  library: mathlib
+  answers:
+  - Module.End.exists_isNilpotent_isSemisimple
+- id: under-irreducible-representation-56fb53c124
+  query: irreducible representation
+  maths: true
+  library: mathlib
+  answers:
+  - Representation.IsIrreducible
+- id: under-schur-s-lemma-ae2c119920
+  query: Schur's lemma
+  maths: true
+  library: mathlib
+  answers:
+  - FDRep.finrank_hom_simple_simple
+- id: under-matrix-exponential-a02ef50880
+  query: matrix exponential
+  maths: true
+  library: mathlib
+  answers:
+  - NormedSpace.exp
+- id: under-group-3c4f56426e
+  query: group
+  maths: true
+  library: mathlib
+  answers:
+  - Group
+- id: under-group-morphism-0fe980854a
+  query: group morphism
+  maths: true
+  library: mathlib
+  answers:
+  - MonoidHom
+- id: under-direct-product-of-groups-7e4f96fae4
+  query: direct product of groups
+  maths: true
+  library: mathlib
+  answers:
+  - Prod.instGroup
+- id: under-subgroup-6d307b4c6e
+  query: subgroup
+  maths: true
+  library: mathlib
+  answers:
+  - Subgroup
+- id: under-subgroup-generated-by-a-subset-c3dd015f4a
+  query: subgroup generated by a subset
+  maths: true
+  library: mathlib
+  answers:
+  - Subgroup.closure
+- id: under-order-of-an-element-5a294db302
+  query: order of an element
+  maths: true
+  library: mathlib
+  answers:
+  - orderOf
+- id: under-normal-subgroup-08ee0566d7
+  query: normal subgroup
+  maths: true
+  library: mathlib
+  answers:
+  - Subgroup.Normal
+- id: under-quotient-group-69f085426f
+  query: quotient group
+  maths: true
+  library: mathlib
+  answers:
+  - QuotientGroup.Quotient.group
+- id: under-group-action-66796f7735
+  query: group action
+  maths: true
+  library: mathlib
+  answers:
+  - MulAction
+- id: under-stabilizer-of-a-point-4aa06074d2
+  query: stabilizer of a point
+  maths: true
+  library: mathlib
+  answers:
+  - MulAction.stabilizer
+- id: under-orbit-8a9150c2eb
+  query: orbit
+  maths: true
+  library: mathlib
+  answers:
+  - MulAction.orbit
+- id: under-quotient-space-25fd4316d0
+  query: quotient space
+  maths: true
+  library: mathlib
+  answers:
+  - MulAction.orbitEquivQuotientStabilizer
+- id: under-class-formula-817db4e077
+  query: class formula
+  maths: true
+  library: mathlib
+  answers:
+  - MulAction.selfEquivSigmaOrbitsQuotientStabilizer
+- id: under-conjugacy-classes-be4c822ddf
+  query: conjugacy classes
+  maths: true
+  library: mathlib
+  answers:
+  - ConjClasses
+- id: under-cyclic-group-09de4d5dc8
+  query: cyclic group
+  maths: true
+  library: mathlib
+  answers:
+  - IsCyclic
+- id: under-finite-type-abelian-groups-a08b64c866
+  query: finite type abelian groups
+  maths: true
+  library: mathlib
+  answers:
+  - AddCommGroup.equiv_free_prod_directSum_zmod
+- id: under-complex-roots-of-unity-1aec2ec470
+  query: complex roots of unity
+  maths: true
+  library: mathlib
+  answers:
+  - Complex.mem_rootsOfUnity
+- id: under-primitive-complex-roots-of-unity-0ce7c2f145
+  query: primitive complex roots of unity
+  maths: true
+  library: mathlib
+  answers:
+  - Complex.isPrimitiveRoot_iff
+- id: under-permutation-group-of-a-type-09842ddb18
+  query: permutation group of a type
+  maths: true
+  library: mathlib
+  answers:
+  - Equiv.Perm
+- id: under-decomposition-into-transpositions-2943d8321a
+  query: decomposition into transpositions
+  maths: true
+  library: mathlib
+  answers:
+  - Equiv.Perm.truncSwapFactors
+- id: under-decomposition-into-cycles-with-disjoint-suppor-f8c6ad443c
+  query: decomposition into cycles with disjoint support
+  maths: true
+  library: mathlib
+  answers:
+  - Equiv.Perm.truncCycleFactors
+- id: under-signature-5d03eec834
+  query: signature
+  maths: true
+  library: mathlib
+  answers:
+  - Equiv.Perm.sign
+- id: under-alternating-group-2eb5ae5bf8
+  query: alternating group
+  maths: true
+  library: mathlib
+  answers:
+  - alternatingGroup
+- id: under-general-linear-group-df254374ed
+  query: general linear group
+  maths: true
+  library: mathlib
+  answers:
+  - Matrix.GeneralLinearGroup
+- id: under-special-linear-group-0fb74cb49e
+  query: special linear group
+  maths: true
+  library: mathlib
+  answers:
+  - Matrix.SpecialLinearGroup
+- id: under-orthogonal-group-050870e3e8
+  query: orthogonal group
+  maths: true
+  library: mathlib
+  answers:
+  - Matrix.orthogonalGroup
+- id: under-special-orthogonal-group-9ba2dc801c
+  query: special orthogonal group
+  maths: true
+  library: mathlib
+  answers:
+  - Matrix.specialOrthogonalGroup
+- id: under-unitary-group-0c2d099c55
+  query: unitary group
+  maths: true
+  library: mathlib
+  answers:
+  - Matrix.unitaryGroup
+- id: under-special-unitary-group-56e99c28b4
+  query: special unitary group
+  maths: true
+  library: mathlib
+  answers:
+  - Matrix.specialUnitaryGroup
+- id: under-maschke-theorem-068fed9ce5
+  query: Maschke theorem
+  maths: true
+  library: mathlib
+  answers:
+  - MonoidAlgebra.Submodule.exists_isCompl
+- id: under-orthogonality-of-irreducible-characters-ef53ca54b5
+  query: orthogonality of irreducible characters
+  maths: true
+  library: mathlib
+  answers:
+  - FDRep.char_orthonormal
+- id: under-characters-of-a-finite-dimensional-representat-b0619794ae
+  query: characters of a finite-dimensional representation
+  maths: true
+  library: mathlib
+  answers:
+  - FDRep.character
+- id: under-ring-2a2640019c
+  query: ring
+  maths: true
+  library: mathlib
+  answers:
+  - Ring
+- id: under-subrings-a2bb738431
+  query: subrings
+  maths: true
+  library: mathlib
+  answers:
+  - Subring
+- id: under-ring-morphisms-e08ef0ce5c
+  query: ring morphisms
+  maths: true
+  library: mathlib
+  answers:
+  - RingHom
+- id: under-ring-structure-z-362d4e4342
+  query: ring structure $\Z$
+  maths: true
+  library: mathlib
+  answers:
+  - Int.instCommRing
+- id: under-product-of-rings-fb90cd2664
+  query: product of rings
+  maths: true
+  library: mathlib
+  answers:
+  - Pi.ring
+- id: under-ideal-of-a-commutative-ring-4d164fc3aa
+  query: ideal of a commutative ring
+  maths: true
+  library: mathlib
+  answers:
+  - Ideal
+- id: under-quotient-rings-841d514f47
+  query: quotient rings
+  maths: true
+  library: mathlib
+  answers:
+  - Ideal.Quotient.ring
+- id: under-prime-ideals-d93a51ca31
+  query: prime ideals
+  maths: true
+  library: mathlib
+  answers:
+  - Ideal.IsPrime
+- id: under-maximal-ideals-57acb5aac1
+  query: maximal ideals
+  maths: true
+  library: mathlib
+  answers:
+  - Ideal.IsMaximal
+- id: under-chinese-remainder-theorem-2a8762a68b
+  query: Chinese remainder theorem
+  maths: true
+  library: mathlib
+  answers:
+  - Ideal.quotientInfRingEquivPiQuotient
+- id: under-associative-algebra-over-a-commutative-ring-db167bbbf0
+  query: associative algebra over a commutative ring
+  maths: true
+  library: mathlib
+  answers:
+  - Algebra
+- id: under-irreducible-elements-1f0c48dc28
+  query: irreducible elements
+  maths: true
+  library: mathlib
+  answers:
+  - Irreducible
+- id: under-invertible-elements-72f1e8ef72
+  query: invertible elements
+  maths: true
+  library: mathlib
+  answers:
+  - Invertible
+- id: under-coprime-elements-30c2f1ec30
+  query: coprime elements
+  maths: true
+  library: mathlib
+  answers:
+  - IsCoprime
+- id: under-unique-factorisation-domain-ufd-fd24b2b130
+  query: unique factorisation domain (UFD)
+  maths: true
+  library: mathlib
+  answers:
+  - UniqueFactorizationMonoid
+- id: under-principal-ideal-domain-cf76e1c865
+  query: principal ideal domain
+  maths: true
+  library: mathlib
+  answers:
+  - Submodule.IsPrincipal
+- id: under-euclidean-rings-3f85386d8b
+  query: Euclidean rings
+  maths: true
+  library: mathlib
+  answers:
+  - EuclideanDomain
+- id: under-euclid-s-algorithm-8f27b2827b
+  query: Euclid's' algorithm
+  maths: true
+  library: mathlib
+  answers:
+  - Nat.xgcd
+- id: under-z-is-a-euclidean-ring-6fcb2f7962
+  query: $\Z$ is a Euclidean ring
+  maths: true
+  library: mathlib
+  answers:
+  - Int.euclideanDomain
+- id: under-congruence-in-z-4a7e1dcc13
+  query: congruence in $\Z$
+  maths: true
+  library: mathlib
+  answers:
+  - Int.ModEq
+- id: under-prime-numbers-21c74196c8
+  query: prime numbers
+  maths: true
+  library: mathlib
+  answers:
+  - Prime
+- id: under-b-zout-s-identity-b5dfba696c
+  query: Bézout's identity
+  maths: true
+  library: mathlib
+  answers:
+  - exists_gcd_eq_mul_add_mul
+- id: under-z-n-z-and-its-invertible-elements-18f45186b9
+  query: $\Z/n\Z$ and its invertible elements
+  maths: true
+  library: mathlib
+  answers:
+  - ZMod.unitOfCoprime
+- id: under-euler-s-totient-function-varphi-574794e13c
+  query: Euler's totient function ($\varphi$)
+  maths: true
+  library: mathlib
+  answers:
+  - Nat.totient
+- id: under-k-x-is-a-euclidean-ring-when-k-is-a-field-24945b47d2
+  query: $K[X]$ is a Euclidean ring when $K$ is a field
+  maths: true
+  library: mathlib
+  answers:
+  - Polynomial.instEuclideanDomain
+- id: under-irreducible-polynomial-ab13872d03
+  query: irreducible polynomial
+  maths: true
+  library: mathlib
+  answers:
+  - Irreducible
+- id: under-cyclotomic-polynomials-in-q-x-d985745c12
+  query: cyclotomic polynomials in $\Q[X]$
+  maths: true
+  library: mathlib
+  answers:
+  - Polynomial.cyclotomic
+- id: under-eisenstein-s-criterion-2e8897303e
+  query: Eisenstein's criterion
+  maths: true
+  library: mathlib
+  answers:
+  - Polynomial.irreducible_of_eisenstein_criterion
+- id: under-polynomial-algebra-in-one-or-several-indetermi-64160793b1
+  query: polynomial algebra in one or several indeterminates over a commutative ring
+  maths: true
+  library: mathlib
+  answers:
+  - MvPolynomial
+- id: under-roots-of-a-polynomial-0a962d97c2
+  query: roots of a polynomial
+  maths: true
+  library: mathlib
+  answers:
+  - Polynomial.roots
+- id: under-multiplicity-f0ce4661f0
+  query: multiplicity
+  maths: true
+  library: mathlib
+  answers:
+  - Polynomial.rootMultiplicity
+- id: under-relationship-between-the-coefficients-and-the-31f0094de9
+  query: relationship between the coefficients and the roots of a split polynomial
+  maths: true
+  library: mathlib
+  answers:
+  - Polynomial.coeff_eq_esymm_roots_of_card
+- id: under-newton-s-identities-316600211d
+  query: Newton's identities
+  maths: true
+  library: mathlib
+  answers:
+  - MvPolynomial.mul_esymm_eq_sum
+- id: under-polynomial-derivative-92f5467f53
+  query: polynomial derivative
+  maths: true
+  library: mathlib
+  answers:
+  - Polynomial.derivative
+- id: under-decomposition-into-sums-of-homogeneous-polynom-4775083ee3
+  query: decomposition into sums of homogeneous polynomials
+  maths: true
+  library: mathlib
+  answers:
+  - MvPolynomial.sum_homogeneousComponent
+- id: under-symmetric-polynomials-a5cf650712
+  query: symmetric polynomials
+  maths: true
+  library: mathlib
+  answers:
+  - MvPolynomial.IsSymmetric
+- id: under-fields-6add9cf9c3
+  query: fields
+  maths: true
+  library: mathlib
+  answers:
+  - Field
+- id: under-characteristic-of-a-ring-f52d4de316
+  query: characteristic of a ring
+  maths: true
+  library: mathlib
+  answers:
+  - ringChar
+- id: under-characteristic-zero-c3c17b3190
+  query: characteristic zero
+  maths: true
+  library: mathlib
+  answers:
+  - CharZero
+- id: under-characteristic-p-6cf562706c
+  query: characteristic p
+  maths: true
+  library: mathlib
+  answers:
+  - CharP
+- id: under-subfields-5fc8e98cf2
+  query: Subfields
+  maths: true
+  library: mathlib
+  answers:
+  - Subfield
+- id: under-frobenius-morphisms-123f15fb39
+  query: Frobenius morphisms
+  maths: true
+  library: mathlib
+  answers:
+  - frobenius
+- id: under-field-q-of-rational-numbers-c0d83c37f4
+  query: field $\Q$ of rational numbers
+  maths: true
+  library: mathlib
+  answers:
+  - Rat.instField
+- id: under-field-r-of-real-numbers-870ee3a60d
+  query: field $\R$ of real numbers
+  maths: true
+  library: mathlib
+  answers:
+  - Real.instField
+- id: under-field-c-of-complex-numbers-4997d93543
+  query: field $\C$ of complex numbers
+  maths: true
+  library: mathlib
+  answers:
+  - Complex.instField
+- id: under-c-is-algebraically-closed-02bfca8020
+  query: $\C$ is algebraically closed
+  maths: true
+  library: mathlib
+  answers:
+  - Complex.exists_root
+- id: under-field-of-fractions-of-an-integral-domain-f48d34c0bf
+  query: field of fractions of an integral domain
+  maths: true
+  library: mathlib
+  answers:
+  - IsFractionRing
+- id: under-algebraic-elements-c1724cf76c
+  query: algebraic elements
+  maths: true
+  library: mathlib
+  answers:
+  - IsAlgebraic
+- id: under-transcendental-elements-47b476f55a
+  query: transcendental elements
+  maths: true
+  library: mathlib
+  answers:
+  - Transcendental
+- id: under-algebraic-extensions-ddad60ebb1
+  query: algebraic extensions
+  maths: true
+  library: mathlib
+  answers:
+  - Algebra.IsAlgebraic
+- id: under-algebraically-closed-fields-0c2dc29627
+  query: algebraically closed fields
+  maths: true
+  library: mathlib
+  answers:
+  - IsAlgClosed
+- id: under-rupture-fields-a21b685c17
+  query: rupture fields
+  maths: true
+  library: mathlib
+  answers:
+  - AdjoinRoot
+- id: under-splitting-fields-621235b307
+  query: splitting fields
+  maths: true
+  library: mathlib
+  answers:
+  - Polynomial.SplittingField
+- id: under-rational-fraction-fields-with-one-indeterminat-0196706295
+  query: rational fraction fields with one indeterminate over a field
+  maths: true
+  library: mathlib
+  answers:
+  - RatFunc
+- id: under-bilinear-forms-0c88e06eb1
+  query: bilinear forms
+  maths: true
+  library: mathlib
+  answers:
+  - LinearMap.BilinForm
+- id: under-alternating-bilinear-forms-b2e9854725
+  query: alternating bilinear forms
+  maths: true
+  library: mathlib
+  answers:
+  - LinearMap.BilinForm.IsAlt
+- id: under-symmetric-bilinear-forms-cbe948143b
+  query: symmetric bilinear forms
+  maths: true
+  library: mathlib
+  answers:
+  - LinearMap.BilinForm.IsSymm
+- id: under-nondegenerate-forms-1a2ef04fe2
+  query: nondegenerate forms
+  maths: true
+  library: mathlib
+  answers:
+  - LinearMap.BilinForm.Nondegenerate
+- id: under-matrix-representation-8946805b9c
+  query: matrix representation
+  maths: true
+  library: mathlib
+  answers:
+  - LinearMap.BilinForm.toMatrix
+- id: under-change-of-coordinates-04f0afbbce
+  query: change of coordinates
+  maths: true
+  library: mathlib
+  answers:
+  - LinearMap.BilinForm.toMatrix_comp
+- id: under-quadratic-form-2f58238ae0
+  query: quadratic form
+  maths: true
+  library: mathlib
+  answers:
+  - QuadraticForm
+- id: under-polar-form-of-a-quadratic-9939d42441
+  query: polar form of a quadratic
+  maths: true
+  library: mathlib
+  answers:
+  - QuadraticMap.polar
+- id: under-orthogonal-elements-58386265f6
+  query: orthogonal elements
+  maths: true
+  library: mathlib
+  answers:
+  - LinearMap.BilinForm.iIsOrtho
+- id: under-adjoint-endomorphism-0088fcd0a4
+  query: adjoint endomorphism
+  maths: true
+  library: mathlib
+  answers:
+  - LinearMap.BilinForm.leftAdjointOfNondegenerate
+- id: under-sylvester-s-law-of-inertia-existence-0365edf6ef
+  query: Sylvester's law of inertia (existence)
+  maths: true
+  library: mathlib
+  answers:
+  - QuadraticForm.equivalent_one_zero_neg_one_weighted_sum_squared
+- id: under-sylvester-s-law-of-inertia-uniqueness-9fefec325b
+  query: Sylvester's law of inertia (uniqueness)
+  maths: true
+  library: mathlib
+  answers:
+  - QuadraticForm.sigPos_of_equiv_weightedSumSquares
+- id: under-real-classification-9276a7d886
+  query: real classification
+  maths: true
+  library: mathlib
+  answers:
+  - QuadraticForm.equivalent_one_zero_neg_one_weighted_sum_squared
+- id: under-complex-classification-1e615a8179
+  query: complex classification
+  maths: true
+  library: mathlib
+  answers:
+  - QuadraticForm.equivalent_weightedSumSquares_of_isAlgClosed
+- id: under-gram-schmidt-orthogonalisation-6357d3c620
+  query: Gram-Schmidt orthogonalisation
+  maths: true
+  library: mathlib
+  answers:
+  - InnerProductSpace.gramSchmidt_orthogonal
+- id: under-euclidean-vector-spaces-aec36c9358
+  query: Euclidean vector spaces
+  maths: true
+  library: mathlib
+  answers:
+  - InnerProductSpace
+- id: under-hermitian-vector-spaces-ca9552c860
+  query: Hermitian vector spaces
+  maths: true
+  library: mathlib
+  answers:
+  - InnerProductSpace
+- id: under-dual-isomorphism-in-the-euclidean-case-cd66f87a08
+  query: dual isomorphism in the Euclidean case
+  maths: true
+  library: mathlib
+  answers:
+  - InnerProductSpace.toDual
+- id: under-orthogonal-complement-44950601c0
+  query: orthogonal complement
+  maths: true
+  library: mathlib
+  answers:
+  - Submodule.orthogonal
+- id: under-cauchy-schwarz-inequality-28145b6e52
+  query: Cauchy-Schwarz inequality
+  maths: true
+  library: mathlib
+  answers:
+  - inner_mul_inner_self_le
+- id: under-norm-c41f26cb5d
+  query: norm
+  maths: true
+  library: mathlib
+  answers:
+  - InnerProductSpace.Core.toNorm
+- id: under-orthonormal-bases-a05aa6bd3f
+  query: orthonormal bases
+  maths: true
+  library: mathlib
+  answers:
+  - maximal_orthonormal_iff_basis_of_finiteDimensional
+- id: under-orthogonal-group-6d38ab8115
+  query: orthogonal group
+  maths: true
+  library: mathlib
+  answers:
+  - Matrix.orthogonalGroup
+- id: under-unitary-group-5a349d9ffe
+  query: unitary group
+  maths: true
+  library: mathlib
+  answers:
+  - Matrix.unitaryGroup
+- id: under-special-orthogonal-group-73c35dbb4d
+  query: special orthogonal group
+  maths: true
+  library: mathlib
+  answers:
+  - Matrix.specialOrthogonalGroup
+- id: under-special-unitary-group-de9ec22874
+  query: special unitary group
+  maths: true
+  library: mathlib
+  answers:
+  - Matrix.specialUnitaryGroup
+- id: under-self-adjoint-endomorphism-71763847d6
+  query: self-adjoint endomorphism
+  maths: true
+  library: mathlib
+  answers:
+  - IsSelfAdjoint
+- id: under-normal-endomorphism-3d9a5bea66
+  query: normal endomorphism
+  maths: true
+  library: mathlib
+  answers:
+  - IsStarNormal
+- id: under-diagonalization-of-a-self-adjoint-endomorphism-8bec4d9df7
+  query: diagonalization of a self-adjoint endomorphism
+  maths: true
+  library: mathlib
+  answers:
+  - LinearMap.IsSymmetric.eigenvectorBasis_apply_self_apply
+- id: under-decomposition-of-an-orthogonal-transformation-807f1c15ab
+  query: decomposition of an orthogonal transformation as a product of reflections
+  maths: true
+  library: mathlib
+  answers:
+  - LinearIsometryEquiv.reflections_generate
+- id: under-cross-product-a74fba9732
+  query: cross product
+  maths: true
+  library: mathlib
+  answers:
+  - crossProduct
+- id: under-triple-product-d2869ddd0b
+  query: triple product
+  maths: true
+  library: mathlib
+  answers:
+  - triple_product_eq_det
+- id: under-affine-space-540654a981
+  query: affine space
+  maths: true
+  library: mathlib
+  answers:
+  - AddTorsor
+- id: under-affine-function-c02b59d52d
+  query: affine function
+  maths: true
+  library: mathlib
+  answers:
+  - AffineMap
+- id: under-affine-subspace-2e53e323c2
+  query: affine subspace
+  maths: true
+  library: mathlib
+  answers:
+  - AffineSubspace
+- id: under-barycenter-64129504b5
+  query: barycenter
+  maths: true
+  library: mathlib
+  answers:
+  - Finset.affineCombination
+- id: under-affine-span-9b2c479606
+  query: affine span
+  maths: true
+  library: mathlib
+  answers:
+  - affineSpan
+- id: under-affine-groups-c4f1813aa8
+  query: affine groups
+  maths: true
+  library: mathlib
+  answers:
+  - AffineEquiv.group
+- id: under-convex-subsets-74d9b44e2e
+  query: convex subsets
+  maths: true
+  library: mathlib
+  answers:
+  - Convex
+- id: under-convex-hull-of-a-subset-of-an-affine-real-spac-238036e5ce
+  query: convex hull of a subset of an affine real space
+  maths: true
+  library: mathlib
+  answers:
+  - convexHull
+- id: under-extreme-point-2417984baa
+  query: extreme point
+  maths: true
+  library: mathlib
+  answers:
+  - Set.extremePoints
+- id: under-isometries-of-a-euclidean-affine-space-e4830e49e6
+  query: isometries of a Euclidean affine space
+  maths: true
+  library: mathlib
+  answers:
+  - AffineIsometryEquiv
+- id: under-group-of-isometries-of-a-euclidean-affine-spac-666bd9f56e
+  query: group of isometries of a Euclidean affine space
+  maths: true
+  library: mathlib
+  answers:
+  - AffineIsometryEquiv.instGroup
+- id: under-angles-between-vectors-8233cbee09
+  query: angles between vectors
+  maths: true
+  library: mathlib
+  answers:
+  - InnerProductGeometry.angle
+- id: under-inscribed-angle-theorem-351d0b62bb
+  query: inscribed angle theorem
+  maths: true
+  library: mathlib
+  answers:
+  - Orientation.two_zsmul_oangle_sub_eq_two_zsmul_oangle_sub_of_norm_eq
+- id: under-cocyclicity-ae86fca908
+  query: cocyclicity
+  maths: true
+  library: mathlib
+  answers:
+  - EuclideanGeometry.Concyclic
+- id: under-definition-of-r-f121262028
+  query: definition of $\R$
+  maths: true
+  library: mathlib
+  answers:
+  - Real
+- id: under-field-structure-c94282ea1f
+  query: field structure
+  maths: true
+  library: mathlib
+  answers:
+  - Real.instField
+- id: under-order-0a324f57be
+  query: order
+  maths: true
+  library: mathlib
+  answers:
+  - Real.linearOrder
+- id: under-convergence-d22059a5eb
+  query: convergence
+  maths: true
+  library: mathlib
+  answers:
+  - Filter.Tendsto
+- id: under-limit-point-ae29eea1ba
+  query: limit point
+  maths: true
+  library: mathlib
+  answers:
+  - MapClusterPt
+- id: under-cauchy-sequences-8a15e9968c
+  query: Cauchy sequences
+  maths: true
+  library: mathlib
+  answers:
+  - CauchySeq
+- id: under-metric-structure-65c0e888c1
+  query: metric structure
+  maths: true
+  library: mathlib
+  answers:
+  - Real.metricSpace
+- id: under-completeness-of-r-e474693970
+  query: completeness of R
+  maths: true
+  library: mathlib
+  answers:
+  - Real.instCompleteSpace
+- id: under-bolzano-weierstrass-theorem-dc6094058c
+  query: Bolzano-Weierstrass theorem
+  maths: true
+  library: mathlib
+  answers:
+  - tendsto_subseq_of_bounded
+- id: under-compact-subsets-of-r-baeae636ba
+  query: compact subsets of $\R$
+  maths: true
+  library: mathlib
+  answers:
+  - Metric.isCompact_iff_isClosed_bounded
+- id: under-connected-subsets-of-r-64ed2ee227
+  query: connected subsets of $\R$
+  maths: true
+  library: mathlib
+  answers:
+  - setOfPred_isPreconnected_eq_of_ordered
+- id: under-additive-subgroups-of-r-83b6f7fb4a
+  query: additive subgroups of $\R$
+  maths: true
+  library: mathlib
+  answers:
+  - AddSubgroup.dense_or_isCyclic
+- id: under-geometric-series-cc923c2cb7
+  query: Geometric series
+  maths: true
+  library: mathlib
+  answers:
+  - tsum_geometric_of_norm_lt_one
+- id: under-convergence-of-p-series-for-p-1-a11a5f9055
+  query: convergence of $p$-series for $p>1$
+  maths: true
+  library: mathlib
+  answers:
+  - Real.summable_one_div_nat_rpow
+- id: under-comparison-of-a-series-and-an-integral-27de5e317f
+  query: comparison of a series and an integral
+  maths: true
+  library: mathlib
+  answers:
+  - AntitoneOn.tsum_le_integral
+- id: under-alternating-series-805cf76987
+  query: alternating series
+  maths: true
+  library: mathlib
+  answers:
+  - Antitone.tendsto_alternating_series_of_tendsto_zero
+- id: under-continuity-a23c2884fa
+  query: continuity
+  maths: true
+  library: mathlib
+  answers:
+  - Continuous
+- id: under-limits-c3a2a4ebf0
+  query: limits
+  maths: true
+  library: mathlib
+  answers:
+  - Filter.Tendsto
+- id: under-intermediate-value-theorem-6089a31dfe
+  query: intermediate value theorem
+  maths: true
+  library: mathlib
+  answers:
+  - intermediate_value_Icc
+- id: under-image-of-a-segment-d1c8b7561d
+  query: image of a segment
+  maths: true
+  library: mathlib
+  answers:
+  - ContinuousOn.image_Icc
+- id: under-continuity-of-monotone-functions-8e97fc35f7
+  query: continuity of monotone functions
+  maths: true
+  library: mathlib
+  answers:
+  - OrderIso.continuous
+- id: under-continuity-of-inverse-functions-c9afe8c27f
+  query: continuity of inverse functions
+  maths: true
+  library: mathlib
+  answers:
+  - OrderIso.toHomeomorph
+- id: under-derivative-at-a-point-fe7f0c543c
+  query: derivative at a point
+  maths: true
+  library: mathlib
+  answers:
+  - HasDerivAt
+- id: under-differentiable-functions-1e9461320c
+  query: differentiable functions
+  maths: true
+  library: mathlib
+  answers:
+  - HasDerivAt
+- id: under-derivative-of-a-composition-of-functions-9b268e83b7
+  query: derivative of a composition of functions
+  maths: true
+  library: mathlib
+  answers:
+  - deriv_comp
+- id: under-derivative-of-the-inverse-of-a-function-d6f3544607
+  query: derivative of the inverse of a function
+  maths: true
+  library: mathlib
+  answers:
+  - HasStrictDerivAt.of_local_left_inverse
+- id: under-rolle-s-theorem-b12f261882
+  query: Rolle's theorem
+  maths: true
+  library: mathlib
+  answers:
+  - exists_deriv_eq_zero
+- id: under-mean-value-theorem-b356d1f5d5
+  query: mean value theorem
+  maths: true
+  library: mathlib
+  answers:
+  - exists_ratio_deriv_eq_ratio_slope
+- id: under-higher-order-derivatives-of-functions-20c3b1861e
+  query: higher-order derivatives of functions
+  maths: true
+  library: mathlib
+  answers:
+  - iteratedDeriv
+- id: under-c-k-functions-a2cef385ce
+  query: $C^k$ functions
+  maths: true
+  library: mathlib
+  answers:
+  - ContDiff
+- id: under-leibniz-formula-444829b461
+  query: Leibniz formula
+  maths: true
+  library: mathlib
+  answers:
+  - deriv_mul
+- id: under-taylor-s-theorem-with-integral-form-for-remain-7f272c83ba
+  query: Taylor's theorem with integral form for remainder
+  maths: true
+  library: mathlib
+  answers:
+  - taylor_integral_remainder_of_absolutelyContinuous
+- id: under-taylor-s-theorem-with-lagrange-form-for-remain-57c98765b8
+  query: Taylor's theorem with Lagrange form for remainder
+  maths: true
+  library: mathlib
+  answers:
+  - taylor_mean_remainder_lagrange
+- id: under-polynomial-functions-a40959eb8c
+  query: polynomial functions
+  maths: true
+  library: mathlib
+  answers:
+  - Polynomial.eval
+- id: under-rational-functions-a7b9fbadd7
+  query: rational functions
+  maths: true
+  library: mathlib
+  answers:
+  - RatFunc.eval
+- id: under-logarithms-535966f832
+  query: logarithms
+  maths: true
+  library: mathlib
+  answers:
+  - Real.log
+- id: under-exponential-6c0a42b727
+  query: exponential
+  maths: true
+  library: mathlib
+  answers:
+  - Real.exp
+- id: under-power-functions-1685bd7e02
+  query: power functions
+  maths: true
+  library: mathlib
+  answers:
+  - Real.rpow
+- id: under-trigonometric-functions-c2b8d3bfc5
+  query: trigonometric functions
+  maths: true
+  library: mathlib
+  answers:
+  - Real.sin
+- id: under-hyperbolic-trigonometric-functions-2818ae6faf
+  query: hyperbolic trigonometric functions
+  maths: true
+  library: mathlib
+  answers:
+  - Real.sinh
+- id: under-inverse-trigonometric-functions-78af06af70
+  query: inverse trigonometric functions
+  maths: true
+  library: mathlib
+  answers:
+  - Real.arcsin
+- id: under-inverse-hyperbolic-trigonometric-functions-6ee5aed73a
+  query: inverse hyperbolic trigonometric functions
+  maths: true
+  library: mathlib
+  answers:
+  - Real.arsinh
+- id: under-riemann-sums-93b4b37281
+  query: Riemann sums
+  maths: true
+  library: mathlib
+  answers:
+  - BoxIntegral.integralSum
+- id: under-antiderivative-of-a-continuous-function-e2df2cef24
+  query: antiderivative of a continuous function
+  maths: true
+  library: mathlib
+  answers:
+  - Continuous.deriv_integral
+- id: under-change-of-variable-2ee476df5c
+  query: change of variable
+  maths: true
+  library: mathlib
+  answers:
+  - intervalIntegral.integral_deriv_smul_comp
+- id: under-integration-by-parts-4ce713d8f4
+  query: integration by parts
+  maths: true
+  library: mathlib
+  answers:
+  - intervalIntegral.integral_mul_deriv_eq_deriv_mul
+- id: under-pointwise-convergence-7a4d76dfa9
+  query: pointwise convergence
+  maths: true
+  library: mathlib
+  answers:
+  - tendsto_pi_nhds
+- id: under-uniform-convergence-2923fd4586
+  query: uniform convergence
+  maths: true
+  library: mathlib
+  answers:
+  - TendstoUniformly
+- id: under-continuity-of-the-limit-of-a-sequence-of-funct-51f9b712e4
+  query: continuity of the limit of a sequence of functions
+  maths: true
+  library: mathlib
+  answers:
+  - continuous_of_uniform_approx_of_continuous
+- id: under-continuity-of-the-sum-of-a-series-of-functions-6f0004b649
+  query: continuity of the sum of a series of functions
+  maths: true
+  library: mathlib
+  answers:
+  - continuous_tsum
+- id: under-differentiability-of-the-limit-of-a-sequence-o-b0b64b76d8
+  query: differentiability of the limit of a sequence of functions
+  maths: true
+  library: mathlib
+  answers:
+  - hasFDerivAt_of_tendstoUniformly
+- id: under-differentiability-of-the-sum-of-a-series-of-fu-6c865d8c61
+  query: differentiability of the sum of a series of functions
+  maths: true
+  library: mathlib
+  answers:
+  - differentiable_tsum
+- id: under-weierstrass-polynomial-approximation-theorem-fde215cfbe
+  query: Weierstrass polynomial approximation theorem
+  maths: true
+  library: mathlib
+  answers:
+  - polynomialFunctions_closure_eq_top
+- id: under-weierstrass-trigonometric-approximation-theore-f57a1bdc41
+  query: Weierstrass trigonometric approximation theorem
+  maths: true
+  library: mathlib
+  answers:
+  - AddCircle.span_fourier_closure_eq_top
+- id: under-convex-functions-of-a-real-variable-c12fcf3e49
+  query: convex functions of a real variable
+  maths: true
+  library: mathlib
+  answers:
+  - ConvexOn
+- id: under-continuity-1298608aac
+  query: continuity
+  maths: true
+  library: mathlib
+  answers:
+  - ConvexOn.continuousOn
+- id: under-characterizations-of-convexity-ee6dea6857
+  query: characterizations of convexity
+  maths: true
+  library: mathlib
+  answers:
+  - convexOn_of_deriv2_nonneg
+- id: under-radius-of-convergence-0aa9c83d43
+  query: radius of convergence
+  maths: true
+  library: mathlib
+  answers:
+  - FormalMultilinearSeries.radius
+- id: under-continuity-ea80df7327
+  query: continuity
+  maths: true
+  library: mathlib
+  answers:
+  - HasFPowerSeriesOnBall.continuousOn
+- id: under-differentiability-with-respect-to-the-complex-77111003db
+  query: differentiability with respect to the complex variable
+  maths: true
+  library: mathlib
+  answers:
+  - HasFPowerSeriesOnBall.differentiableOn
+- id: under-complex-exponential-b0e1568302
+  query: complex exponential
+  maths: true
+  library: mathlib
+  answers:
+  - Complex.exp
+- id: under-cos-3cd35ba0a6
+  query: cos
+  maths: true
+  library: mathlib
+  answers:
+  - Complex.cos
+- id: under-sin-11a033bb30
+  query: sin
+  maths: true
+  library: mathlib
+  answers:
+  - Complex.sin
+- id: under-cos-ea2e16d42d
+  query: cos
+  maths: true
+  library: mathlib
+  answers:
+  - Complex.hasSum_cos
+- id: under-sin-fef9bde43d
+  query: sin
+  maths: true
+  library: mathlib
+  answers:
+  - Complex.hasSum_sin
+- id: under-log-5f51c2cae2
+  query: log
+  maths: true
+  library: mathlib
+  answers:
+  - Complex.hasSum_taylorSeries_log
+- id: under-holomorphic-functions-187321a1b4
+  query: holomorphic functions
+  maths: true
+  library: mathlib
+  answers:
+  - DifferentiableOn
+- id: under-cauchy-formulas-d3484e6e43
+  query: Cauchy formulas
+  maths: true
+  library: mathlib
+  answers:
+  - Complex.two_pi_I_inv_smul_circleIntegral_sub_inv_smul_of_differentiable_on_off_countable
+- id: under-analyticity-of-a-holomorphic-function-113f598d5a
+  query: analyticity of a holomorphic function
+  maths: true
+  library: mathlib
+  answers:
+  - DifferentiableOn.analyticAt
+- id: under-principle-of-isolated-zeros-8fd4f54209
+  query: principle of isolated zeros
+  maths: true
+  library: mathlib
+  answers:
+  - AnalyticAt.eventually_eq_zero_or_eventually_ne_zero
+- id: under-principle-of-analytic-continuation-05a088b4b5
+  query: principle of analytic continuation
+  maths: true
+  library: mathlib
+  answers:
+  - AnalyticOnNhd.eqOn_of_preconnected_of_frequently_eq
+- id: under-maximum-principle-e3d68f92a9
+  query: maximum principle
+  maths: true
+  library: mathlib
+  answers:
+  - Complex.eventually_eq_of_isLocalMax_norm
+- id: under-holomorphic-stability-under-uniform-convergenc-b510844bf1
+  query: holomorphic stability under uniform convergence
+  maths: true
+  library: mathlib
+  answers:
+  - TendstoLocallyUniformlyOn.differentiableOn
+- id: under-topology-of-a-metric-space-7ffe9fe1bf
+  query: topology of a metric space
+  maths: true
+  library: mathlib
+  answers:
+  - Metric.isOpen_iff
+- id: under-induced-topology-4e8e665aac
+  query: induced topology
+  maths: true
+  library: mathlib
+  answers:
+  - TopologicalSpace.induced
+- id: under-finite-product-of-metric-spaces-d12392be0b
+  query: finite product of metric spaces
+  maths: true
+  library: mathlib
+  answers:
+  - metricSpacePi
+- id: under-limits-of-sequences-e1797a6973
+  query: limits of sequences
+  maths: true
+  library: mathlib
+  answers:
+  - Metric.tendsto_atTop
+- id: under-cluster-points-88fd903d90
+  query: cluster points
+  maths: true
+  library: mathlib
+  answers:
+  - ClusterPt
+- id: under-continuous-functions-274d60e04e
+  query: continuous functions
+  maths: true
+  library: mathlib
+  answers:
+  - Continuous
+- id: under-homeomorphisms-f362583221
+  query: homeomorphisms
+  maths: true
+  library: mathlib
+  answers:
+  - Homeomorph
+- id: under-compactness-in-terms-of-open-covers-borel-lebe-9b5d8ff85a
+  query: compactness in terms of open covers (Borel-Lebesgue)
+  maths: true
+  library: mathlib
+  answers:
+  - isCompact_iff_finite_subcover
+- id: under-sequential-compactness-is-equivalent-to-compac-894761cf01
+  query: sequential compactness is equivalent to compactness (Bolzano-Weierstrass)
+  maths: true
+  library: mathlib
+  answers:
+  - isCompact_iff_isSeqCompact
+- id: under-connectedness-ca4ef1e763
+  query: connectedness
+  maths: true
+  library: mathlib
+  answers:
+  - ConnectedSpace
+- id: under-connected-components-03b89d5743
+  query: connected components
+  maths: true
+  library: mathlib
+  answers:
+  - connectedComponent
+- id: under-path-connectedness-65791c46b3
+  query: path connectedness
+  maths: true
+  library: mathlib
+  answers:
+  - IsPathConnected
+- id: under-lipschitz-functions-bb54586707
+  query: Lipschitz functions
+  maths: true
+  library: mathlib
+  answers:
+  - LipschitzWith
+- id: under-uniformly-continuous-functions-5b9422ef23
+  query: uniformly continuous functions
+  maths: true
+  library: mathlib
+  answers:
+  - Metric.uniformContinuous_iff
+- id: under-heine-cantor-theorem-a219756494
+  query: Heine-Cantor theorem
+  maths: true
+  library: mathlib
+  answers:
+  - CompactSpace.uniformContinuous_of_continuous
+- id: under-complete-metric-spaces-edfb2ff98d
+  query: complete metric spaces
+  maths: true
+  library: mathlib
+  answers:
+  - Metric.complete_of_cauchySeq_tendsto
+- id: under-contraction-mapping-theorem-5db130b426
+  query: contraction mapping theorem
+  maths: true
+  library: mathlib
+  answers:
+  - ContractingWith.exists_fixedPoint
+- id: under-topology-on-a-normed-vector-space-89361dda5b
+  query: topology on a normed vector space
+  maths: true
+  library: mathlib
+  answers:
+  - NormSMulClass.toIsBoundedSMul
+- id: under-banach-open-mapping-theorem-b77b5d3fa4
+  query: Banach open mapping theorem
+  maths: true
+  library: mathlib
+  answers:
+  - ContinuousLinearMap.isOpenMap
+- id: under-equivalence-of-norms-in-finite-dimension-29fb709126
+  query: equivalence of norms in finite dimension
+  maths: true
+  library: mathlib
+  answers:
+  - LinearEquiv.toContinuousLinearEquiv
+- id: under-norms-lvert-cdot-rvert-p-on-r-n-and-c-n-b93edb7bcc
+  query: norms $\lVert\cdot\rVert_p$ on $\R^n$ and $\C^n$
+  maths: true
+  library: mathlib
+  answers:
+  - PiLp.normedSpace
+- id: under-absolutely-convergent-series-in-banach-spaces-dac4f01f4c
+  query: absolutely convergent series in Banach spaces
+  maths: true
+  library: mathlib
+  answers:
+  - Summable.of_norm
+- id: under-continuous-linear-maps-b56cd1e924
+  query: continuous linear maps
+  maths: true
+  library: mathlib
+  answers:
+  - ContinuousLinearMap
+- id: under-norm-of-a-continuous-linear-map-a6ae9c24ec
+  query: norm of a continuous linear map
+  maths: true
+  library: mathlib
+  answers:
+  - LinearMap.mkContinuous
+- id: under-uniform-convergence-norm-sup-norm-3487729ed6
+  query: uniform convergence norm (sup-norm)
+  maths: true
+  library: mathlib
+  answers:
+  - EMetric.tendstoUniformlyOn_iff
+- id: under-normed-space-of-bounded-continuous-functions-60bfb15c6f
+  query: normed space of bounded continuous functions
+  maths: true
+  library: mathlib
+  answers:
+  - BoundedContinuousFunction.instNormedSpace
+- id: under-completeness-of-the-space-of-bounded-continuou-9f6da71c93
+  query: completeness of the space of bounded continuous functions
+  maths: true
+  library: mathlib
+  answers:
+  - BoundedContinuousFunction.instCompleteSpace
+- id: under-heine-borel-theorem-closed-bounded-subsets-are-7167d5989f
+  query: Heine-Borel theorem (closed bounded subsets are compact in finite dimension)
+  maths: true
+  library: mathlib
+  answers:
+  - FiniteDimensional.proper
+- id: under-riesz-lemma-unit-ball-characterization-of-fini-e0ef85d86e
+  query: Riesz' lemma (unit-ball characterization of finite dimension)
+  maths: true
+  library: mathlib
+  answers:
+  - FiniteDimensional.of_isCompact_closedBall
+- id: under-arzela-ascoli-theorem-5d8bd39766
+  query: Arzela-Ascoli theorem
+  maths: true
+  library: mathlib
+  answers:
+  - BoundedContinuousFunction.arzela_ascoli
+- id: under-hilbert-projection-theorem-e35cf9b313
+  query: Hilbert projection theorem
+  maths: true
+  library: mathlib
+  answers:
+  - exists_norm_eq_iInf_of_complete_convex
+- id: under-orthogonal-projection-onto-closed-vector-subsp-13d1a08c6e
+  query: orthogonal projection onto closed vector subspaces
+  maths: true
+  library: mathlib
+  answers:
+  - Submodule.orthogonalProjectionOnto
+- id: under-dual-space-ec3c4fd5e1
+  query: dual space
+  maths: true
+  library: mathlib
+  answers:
+  - StrongDual
+- id: under-riesz-representation-theorem-098aa23c6c
+  query: Riesz representation theorem
+  maths: true
+  library: mathlib
+  answers:
+  - InnerProductSpace.toDual
+- id: under-inner-product-space-l-2-5504de140b
+  query: inner product space $l^2$
+  maths: true
+  library: mathlib
+  answers:
+  - lp.instInnerProductSpace
+- id: under-completeness-of-l-2-efbcd60016
+  query: completeness of $l^2$
+  maths: true
+  library: mathlib
+  answers:
+  - lp.completeSpace
+- id: under-inner-product-space-l-2-510017bc13
+  query: inner product space $L^2$
+  maths: true
+  library: mathlib
+  answers:
+  - MeasureTheory.L2.innerProductSpace
+- id: under-completeness-of-l-2-06fd1900e6
+  query: completeness of $L^2$
+  maths: true
+  library: mathlib
+  answers:
+  - MeasureTheory.Lp.instCompleteSpace
+- id: under-hilbert-bases-eec2c770c2
+  query: Hilbert bases
+  maths: true
+  library: mathlib
+  answers:
+  - HilbertBasis
+- id: under-example-the-hilbert-basis-of-trigonometric-pol-28de949c0a
+  query: example, the Hilbert basis of trigonometric polynomials
+  maths: true
+  library: mathlib
+  answers:
+  - AddCircle.fourierBasis
+- id: under-lax-milgram-theorem-d943e35cda
+  query: Lax-Milgram theorem
+  maths: true
+  library: mathlib
+  answers:
+  - IsCoercive.continuousLinearEquivOfBilin
+- id: under-differentiable-functions-on-an-open-subset-of-188e5af775
+  query: differentiable functions on an open subset of $\R^n$
+  maths: true
+  library: mathlib
+  answers:
+  - DifferentiableOn
+- id: under-differentials-linear-tangent-functions-405b4125a1
+  query: differentials (linear tangent functions)
+  maths: true
+  library: mathlib
+  answers:
+  - fderiv
+- id: under-directional-derivative-b1b6204398
+  query: directional derivative
+  maths: true
+  library: mathlib
+  answers:
+  - lineDeriv
+- id: under-gradient-vector-7ce4e9bea2
+  query: gradient vector
+  maths: true
+  library: mathlib
+  answers:
+  - gradient
+- id: under-chain-rule-09b5f88c6a
+  query: chain rule
+  maths: true
+  library: mathlib
+  answers:
+  - fderiv_comp
+- id: under-mean-value-theorem-4ee422b35f
+  query: mean value theorem
+  maths: true
+  library: mathlib
+  answers:
+  - exists_ratio_deriv_eq_ratio_slope
+- id: under-differentiable-functions-42ee699c74
+  query: differentiable functions
+  maths: true
+  library: mathlib
+  answers:
+  - Differentiable
+- id: under-k-times-continuously-differentiable-functions-f742b9bcbe
+  query: $k$-times continuously differentiable functions
+  maths: true
+  library: mathlib
+  answers:
+  - ContDiff
+- id: under-partial-derivatives-commute-141474afc8
+  query: partial derivatives commute
+  maths: true
+  library: mathlib
+  answers:
+  - second_derivative_symmetric
+- id: under-taylor-s-theorem-with-integral-form-for-remain-349bdc4fc1
+  query: Taylor's theorem with integral form for remainder
+  maths: true
+  library: mathlib
+  answers:
+  - map_add_eq_sum_add_integral_iteratedFDeriv
+- id: under-local-extrema-79a337ffa5
+  query: local extrema
+  maths: true
+  library: mathlib
+  answers:
+  - IsLocalMin.fderiv_eq_zero
+- id: under-convexity-of-functions-on-an-open-convex-subse-3c63286559
+  query: convexity of functions on an open convex subset of $\R^n$
+  maths: true
+  library: mathlib
+  answers:
+  - ConvexOn
+- id: under-diffeomorphisms-4cd2ac4967
+  query: diffeomorphisms
+  maths: true
+  library: mathlib
+  answers:
+  - Structomorph
+- id: under-inverse-function-theorem-b2b09e1289
+  query: inverse function theorem
+  maths: true
+  library: mathlib
+  answers:
+  - HasStrictDerivAt.to_localInverse
+- id: under-implicit-function-theorem-a68da38006
+  query: implicit function theorem
+  maths: true
+  library: mathlib
+  answers:
+  - ImplicitFunctionData.implicitFunction
+- id: under-cauchy-lipschitz-theorem-f586624cd0
+  query: Cauchy-Lipschitz Theorem
+  maths: true
+  library: mathlib
+  answers:
+  - IsPicardLindelof.exists_eq_forall_mem_Icc_hasDerivWithinAt
+- id: under-gr-nwall-lemma-f637682d4e
+  query: Grönwall lemma
+  maths: true
+  library: mathlib
+  answers:
+  - norm_le_gronwallBound_of_norm_deriv_right_le
+- id: under-measurable-spaces-ec87616b71
+  query: measurable spaces
+  maths: true
+  library: mathlib
+  answers:
+  - MeasurableSpace
+- id: under-sigma-algebras-eae2f035af
+  query: sigma-algebras
+  maths: true
+  library: mathlib
+  answers:
+  - MeasurableSpace
+- id: under-product-of-sigma-algebras-de03f792e2
+  query: product of sigma-algebras
+  maths: true
+  library: mathlib
+  answers:
+  - MeasurableSpace.pi
+- id: under-borel-sigma-algebras-b84a829375
+  query: Borel sigma-algebras
+  maths: true
+  library: mathlib
+  answers:
+  - BorelSpace
+- id: under-positive-measure-782c663436
+  query: positive measure
+  maths: true
+  library: mathlib
+  answers:
+  - MeasureTheory.Measure
+- id: under-counting-measure-f5a503cc91
+  query: counting measure
+  maths: true
+  library: mathlib
+  answers:
+  - MeasureTheory.Measure.count
+- id: under-lebesgue-measure-8b42fb38d9
+  query: Lebesgue measure
+  maths: true
+  library: mathlib
+  answers:
+  - MeasureTheory.MeasureSpace
+- id: under-product-measure-65f4deb930
+  query: product measure
+  maths: true
+  library: mathlib
+  answers:
+  - MeasurableSpace.pi
+- id: under-measurable-functions-24ec1f9a6f
+  query: measurable functions
+  maths: true
+  library: mathlib
+  answers:
+  - Measurable
+- id: under-approximation-by-step-functions-cae8178d13
+  query: approximation by step functions
+  maths: true
+  library: mathlib
+  answers:
+  - MeasureTheory.SimpleFunc.tendsto_approxOn
+- id: under-integral-of-positive-measurable-functions-f68aca9776
+  query: integral of positive measurable functions
+  maths: true
+  library: mathlib
+  answers:
+  - MeasureTheory.lintegral
+- id: under-monotone-convergence-theorem-15989c0747
+  query: monotone convergence theorem
+  maths: true
+  library: mathlib
+  answers:
+  - MeasureTheory.lintegral_iInf_ae
+- id: under-fatou-s-lemma-d387059444
+  query: Fatou's lemma
+  maths: true
+  library: mathlib
+  answers:
+  - MeasureTheory.lintegral_liminf_le
+- id: under-integrable-functions-ea77d9b606
+  query: integrable functions
+  maths: true
+  library: mathlib
+  answers:
+  - MeasureTheory.Integrable
+- id: under-dominated-convergence-theorem-6a53b58798
+  query: dominated convergence theorem
+  maths: true
+  library: mathlib
+  answers:
+  - MeasureTheory.tendsto_integral_of_dominated_convergence
+- id: under-finite-dimensional-vector-valued-integrable-fu-04c6d1ac23
+  query: finite-dimensional vector-valued integrable functions
+  maths: true
+  library: mathlib
+  answers:
+  - MeasureTheory.Integrable
+- id: under-continuity-of-integrals-with-respect-to-parame-efc41fecd7
+  query: continuity of integrals with respect to parameters
+  maths: true
+  library: mathlib
+  answers:
+  - intervalIntegral.continuous_of_dominated_interval
+- id: under-differentiability-of-integrals-with-respect-to-d5a8d5db8d
+  query: differentiability of integrals with respect to parameters
+  maths: true
+  library: mathlib
+  answers:
+  - IntervalIntegrable.ae_hasDerivAt_integral
+- id: under-mathrm-l-p-spaces-where-1-p-a6b675dc2a
+  query: $\mathrm{L}^p$ spaces where $1 ≤ p ≤ ∞$
+  maths: true
+  library: mathlib
+  answers:
+  - MeasureTheory.Lp
+- id: under-completeness-of-mathrm-l-p-spaces-99098be125
+  query: Completeness of $\mathrm{L}^p$ spaces
+  maths: true
+  library: mathlib
+  answers:
+  - MeasureTheory.Lp.instCompleteSpace
+- id: under-h-lder-s-inequality-4390c3c00f
+  query: Hölder's inequality
+  maths: true
+  library: mathlib
+  answers:
+  - NNReal.lintegral_mul_le_Lp_mul_Lq
+- id: under-fubini-s-theorem-98dfbfccd7
+  query: Fubini's theorem
+  maths: true
+  library: mathlib
+  answers:
+  - MeasureTheory.integral_prod
+- id: under-change-of-variables-for-multiple-integrals-b056733207
+  query: change of variables for multiple integrals
+  maths: true
+  library: mathlib
+  answers:
+  - MeasureTheory.integral_image_eq_integral_abs_det_fderiv_smul
+- id: under-change-of-variables-to-polar-co-ordinates-d10e24470b
+  query: change of variables to polar co-ordinates
+  maths: true
+  library: mathlib
+  answers:
+  - integral_comp_polarCoord_symm
+- id: under-convolution-8245ac67c5
+  query: convolution
+  maths: true
+  library: mathlib
+  answers:
+  - MeasureTheory.convolution
+- id: under-approximation-by-convolution-1b1e369b0a
+  query: approximation by convolution
+  maths: true
+  library: mathlib
+  answers:
+  - ContDiffBump.convolution_tendsto_right
+- id: under-regularization-by-convolution-5882b17664
+  query: regularization by convolution
+  maths: true
+  library: mathlib
+  answers:
+  - HasCompactSupport.contDiff_convolution_left
+- id: under-fourier-series-of-locally-integrable-periodic-d3334a325b
+  query: Fourier series of locally integrable periodic real-valued functions
+  maths: true
+  library: mathlib
+  answers:
+  - AddCircle.fourierBasis
+- id: under-riemann-lebesgue-lemma-915f5a03a4
+  query: Riemann-Lebesgue lemma
+  maths: true
+  library: mathlib
+  answers:
+  - tendsto_integral_exp_smul_cocompact
+- id: under-parseval-theorem-28047618e3
+  query: Parseval theorem
+  maths: true
+  library: mathlib
+  answers:
+  - AddCircle.tsum_sq_fourierCoeff
+- id: under-fourier-transform-on-mathrm-l-1-r-d-5977c2ff00
+  query: Fourier transform on $\mathrm{L}^1(\R^d)$
+  maths: true
+  library: mathlib
+  answers:
+  - Real.fourier_eq
+- id: under-fourier-transform-on-mathrm-l-2-r-d-e880cc9507
+  query: Fourier transform on $\mathrm{L}^2(\R^d)$
+  maths: true
+  library: mathlib
+  answers:
+  - MeasureTheory.Lp.fourierTransformₗᵢ
+- id: under-plancherel-s-theorem-54d1dac4b2
+  query: Plancherel’s theorem
+  maths: true
+  library: mathlib
+  answers:
+  - SchwartzMap.integral_inner_fourier_fourier
+- id: under-fourier-inversion-formula-94ea9c0412
+  query: Fourier inversion formula
+  maths: true
+  library: mathlib
+  answers:
+  - Continuous.fourierInv_fourier_eq
+- id: under-probability-measure-ade50a4136
+  query: probability measure
+  maths: true
+  library: mathlib
+  answers:
+  - MeasureTheory.IsProbabilityMeasure
+- id: under-events-113dbc6de6
+  query: events
+  maths: true
+  library: mathlib
+  answers:
+  - MeasurableSet
+- id: under-independent-events-f74a91542e
+  query: independent events
+  maths: true
+  library: mathlib
+  answers:
+  - ProbabilityTheory.iIndepSet
+- id: under-sigma-algebra-04fc6de37d
+  query: sigma-algebra
+  maths: true
+  library: mathlib
+  answers:
+  - MeasurableSpace
+- id: under-independent-sigma-algebra-8086e2060a
+  query: independent sigma-algebra
+  maths: true
+  library: mathlib
+  answers:
+  - ProbabilityTheory.iIndep
+- id: under-0-1-law-54605c5a8f
+  query: $0$-$1$ law
+  maths: true
+  library: mathlib
+  answers:
+  - ProbabilityTheory.measure_zero_or_one_of_measurableSet_limsup_atTop
+- id: under-borel-cantelli-lemma-easy-direction-db20c7c054
+  query: Borel-Cantelli lemma (easy direction)
+  maths: true
+  library: mathlib
+  answers:
+  - MeasureTheory.measure_limsup_atTop_eq_zero
+- id: under-borel-cantelli-lemma-difficult-direction-3df3513a66
+  query: Borel-Cantelli lemma (difficult direction)
+  maths: true
+  library: mathlib
+  answers:
+  - ProbabilityTheory.measure_limsup_eq_one
+- id: under-conditional-probability-d3e467a72e
+  query: conditional probability
+  maths: true
+  library: mathlib
+  answers:
+  - ProbabilityTheory.cond
+- id: under-discrete-law-b591babb13
+  query: discrete law
+  maths: true
+  library: mathlib
+  answers:
+  - PMF
+- id: under-probability-density-function-4974c94093
+  query: probability density function
+  maths: true
+  library: mathlib
+  answers:
+  - MeasureTheory.HasPDF
+- id: under-independence-of-random-variables-4995f386e6
+  query: independence of random variables
+  maths: true
+  library: mathlib
+  answers:
+  - ProbabilityTheory.iIndepFun
+- id: under-mean-of-a-random-variable-a5145cb93f
+  query: mean of a random variable
+  maths: true
+  library: mathlib
+  answers:
+  - MeasureTheory.integral
+- id: under-variance-of-a-real-valued-random-variable-9ed0c259cc
+  query: variance of a real-valued random variable
+  maths: true
+  library: mathlib
+  answers:
+  - ProbabilityTheory.variance
+- id: under-moments-65b68ece17
+  query: moments
+  maths: true
+  library: mathlib
+  answers:
+  - ProbabilityTheory.moment
+- id: under-bernoulli-law-189f78ece6
+  query: Bernoulli law
+  maths: true
+  library: mathlib
+  answers:
+  - ProbabilityTheory.bernoulliMeasure
+- id: under-binomial-law-2433c4d43e
+  query: binomial law
+  maths: true
+  library: mathlib
+  answers:
+  - ProbabilityTheory.binomial
+- id: under-geometric-law-a7001a4f3c
+  query: geometric law
+  maths: true
+  library: mathlib
+  answers:
+  - ProbabilityTheory.geometricMeasure
+- id: under-poisson-law-6eee47d794
+  query: Poisson law
+  maths: true
+  library: mathlib
+  answers:
+  - ProbabilityTheory.poissonMeasure
+- id: under-exponential-law-fb3e4c6f0e
+  query: exponential law
+  maths: true
+  library: mathlib
+  answers:
+  - ProbabilityTheory.expMeasure
+- id: under-gaussian-law-d35a8598bd
+  query: Gaussian law
+  maths: true
+  library: mathlib
+  answers:
+  - ProbabilityTheory.gaussianReal
+- id: under-characteristic-function-aa722063be
+  query: characteristic function
+  maths: true
+  library: mathlib
+  answers:
+  - MeasureTheory.charFun
+- id: under-convergence-in-probability-1917105313
+  query: convergence in probability
+  maths: true
+  library: mathlib
+  answers:
+  - MeasureTheory.TendstoInMeasure
+- id: under-mathrm-l-p-convergence-5f626eea8a
+  query: $\mathrm{L}^p$ convergence
+  maths: true
+  library: mathlib
+  answers:
+  - MeasureTheory.Lp
+- id: under-almost-surely-convergence-06eaed0f1e
+  query: almost surely convergence
+  maths: true
+  library: mathlib
+  answers:
+  - MeasureTheory.ae
+- id: under-markov-inequality-aa287908f5
+  query: Markov inequality
+  maths: true
+  library: mathlib
+  answers:
+  - MeasureTheory.mul_meas_ge_le_lintegral
+- id: under-chebyshev-inequality-fee61c5b19
+  query: Chebyshev inequality
+  maths: true
+  library: mathlib
+  answers:
+  - ProbabilityTheory.meas_ge_le_variance_div_sq
+- id: under-strong-law-of-large-numbers-797b394cd4
+  query: strong law of large numbers
+  maths: true
+  library: mathlib
+  answers:
+  - ProbabilityTheory.strong_law_ae
+- id: under-central-limit-theorem-f33772e1c9
+  query: central limit theorem
+  maths: true
+  library: mathlib
+  answers:
+  - ProbabilityTheory.tendstoInDistribution_inv_sqrt_mul_sum_sub
+- id: under-smooth-functions-with-compact-support-on-r-d-257f8ed363
+  query: smooth functions with compact support on $\R^d$
+  maths: true
+  library: mathlib
+  answers:
+  - TestFunction
+- id: under-definition-of-distributions-68f450ea59
+  query: definition of distributions
+  maths: true
+  library: mathlib
+  answers:
+  - Distribution
+- id: under-schwartz-space-of-rapidly-decreasing-functions-08b24d862f
+  query: Schwartz space of rapidly decreasing functions
+  maths: true
+  library: mathlib
+  answers:
+  - SchwartzMap
+- id: under-stability-by-derivation-2613cfefb8
+  query: stability by derivation
+  maths: true
+  library: mathlib
+  answers:
+  - SchwartzMap.fderivCLM
+- id: under-stability-by-multiplication-by-a-slowly-growin-79fce62243
+  query: stability by multiplication by a slowly growing smooth function
+  maths: true
+  library: mathlib
+  answers:
+  - SchwartzMap.bilinLeftCLM
+- id: under-fourier-transforms-on-mathcal-s-r-d-5b016997c7
+  query: Fourier transforms on $\mathcal{S}(\R^d)$
+  maths: true
+  library: mathlib
+  answers:
+  - SchwartzMap.fourierTransformCLM
+- id: under-convolution-of-two-functions-of-mathcal-s-r-d-1302c0af01
+  query: convolution of two functions of $\mathcal{S}(\R^d)$
+  maths: true
+  library: mathlib
+  answers:
+  - SchwartzMap.convolution
+- id: under-definition-f57a08b614
+  query: definition
+  maths: true
+  library: mathlib
+  answers:
+  - TemperedDistribution
+- id: under-derivation-of-tempered-distributions-114a4d4fea
+  query: derivation of tempered distributions
+  maths: true
+  library: mathlib
+  answers:
+  - TemperedDistribution.instLineDeriv
+- id: under-multiplication-by-a-function-c-infty-of-slow-g-6f9e947d2a
+  query: multiplication by a function $C^\infty$ of slow growth
+  maths: true
+  library: mathlib
+  answers:
+  - TemperedDistribution.smulLeftCLM
+- id: under-l-p-functions-ab0fd62c20
+  query: $L^p$ functions
+  maths: true
+  library: mathlib
+  answers:
+  - MeasureTheory.Lp.toTemperedDistributionCLM
+- id: under-fourier-transforms-600a3951a1
+  query: Fourier transforms
+  maths: true
+  library: mathlib
+  answers:
+  - FourierTransform.fourierCLM
+- id: under-inverse-fourier-transform-29b1f74fe0
+  query: inverse Fourier transform
+  maths: true
+  library: mathlib
+  answers:
+  - FourierTransform.fourierInvCLM
+- id: under-poisson-s-formula-6c8ef1fa32
+  query: Poisson’s formula
+  maths: true
+  library: mathlib
+  answers:
+  - SchwartzMap.tsum_eq_tsum_fourier
+- id: under-lagrange-interpolation-819dfe5665
+  query: Lagrange interpolation
+  maths: true
+  library: mathlib
+  answers:
+  - Lagrange.interpolate
+- id: under-lagrange-polynomial-of-a-function-at-n-1-point-71015b633c
+  query: Lagrange polynomial of a function at (n + 1) points
+  maths: true
+  library: mathlib
+  answers:
+  - Lagrange.interpolate
