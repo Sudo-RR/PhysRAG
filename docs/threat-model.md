@@ -19,7 +19,7 @@ A control counts as **Built** only when a test shows it working, and that test i
 
 ## Who might attack
 
-- **Upstream repositories.** A contributor, a compromised maintainer account or a hostile fork. Any approved source can turn hostile. Tau Ceti is untrusted by policy.
+- **Upstream repositories.** A contributor, a compromised maintainer account or a hostile fork. Any approved source can turn hostile. Tau Ceti, untrusted by policy, was removed from the registry on 8 December 2026 because the maintainer does not trust it, so PhysRAG no longer fetches, reads or indexes it. Physlib Alpha's `Mathematics/TauCeti` folder, namespace `TauCeti`, is left out of the index too.
 - **Dependencies** named in a Lake manifest.
 - **The network and hosting:** the Git host, a mirror, a CDN or a cache bucket.
 - **Query senders** against a hosted deployment.
@@ -169,8 +169,10 @@ Status is one of:
   - The `tauceti_security` policy (§9.1) admits only annotated, unmoved tags on `main`'s first-parent history, at or behind the audit cursor and after the bootstrap.
   - Snapshots must come from the audit app. Toolchain tags must match their `lean-toolchain`.
   - `main` is source text only.
+  - Since 8 December 2026 Tau Ceti is not in the registry at all, so nothing fetches it. The policy stays in the code, and applies again only if a human adds Tau Ceti back (§9.2).
+  - Physlib's registry entry excludes `PhyslibAlpha.Mathematics.TauCeti`, so no index reads that folder. An index built before the exclusion still holds its rows, and the lookup does not serve them.
 - **Status:** Built
-- **Evidence:** `tests/unit/test_tauceti_policy.py::test_each_rule_refuses_its_tag`, `tests/unit/test_tauceti_policy.py::test_a_tag_that_moves_is_refused`, `tests/unit/test_tauceti_policy.py::test_cursor_off_the_mainline_makes_every_tag_ineligible`, `tests/unit/test_resolver.py::test_policy_selects_the_tag_that_is_built`
+- **Evidence:** `tests/unit/test_registry_loader.py::test_committed_registry_matches_the_specification`, `tests/unit/test_dense_update.py::test_an_excluded_module_rebuilds_without_its_files`, `tests/unit/test_lookup.py::test_rows_the_registry_now_excludes_are_not_served`, `tests/unit/test_tauceti_policy.py::test_each_rule_refuses_its_tag`, `tests/unit/test_tauceti_policy.py::test_a_tag_that_moves_is_refused`, `tests/unit/test_tauceti_policy.py::test_cursor_off_the_mainline_makes_every_tag_ineligible`, `tests/unit/test_resolver.py::test_policy_selects_the_tag_that_is_built`
 - **Residual:**
   - **Trust on first use.** The ledger catches a tag that moves after PhysRAG first sees it, not before. CI starts with an empty ledger on every run.
   - **Nightly checks not re-run.** The policy trusts the audit app's tag as the record that Tau Ceti's nightly checks passed.
@@ -296,10 +298,10 @@ Status is one of:
 - **Boundary:** B5
 - **Threat:** queries built to exhaust the server: pathological regular expressions, huge type patterns, floods.
 - **Control:**
-  - **Built:** `physrag lookup` refuses an empty query or one longer than 1,000 characters, and returns at most 50 hits per library. It has no regular expressions or type patterns. `physrag mcp` checks the tool's arguments against its input schema, with the same bounds and no other arguments allowed. It reads at most 1 MiB per message and skips a longer one, and a tool that fails is answered with an error, without stopping the server. `physrag serve` checks the same schema. It reads a body only if it is `application/json` with a `Content-Length` of at most 64 KiB, gives up on a client silent for 30 seconds, answers one lookup at a time, and answers a failed lookup with its error's type alone.
+  - **Built:** `physrag lookup` refuses an empty query or one longer than 1,000 characters, and returns at most 50 hits per library. It has no regular expressions or type patterns. A search in words ranks at most 200 rows per library, and counts namespaces of at most 8 parts in their names, so its work stays linear in the names' length whatever the index holds. `physrag mcp` checks the tool's arguments against its input schema, with the same bounds and no other arguments allowed. It reads at most 1 MiB per message and skips a longer one, and a tool that fails is answered with an error, without stopping the server. `physrag serve` checks the same schema. It reads a body only if it is `application/json` with a `Content-Length` of at most 64 KiB, gives up on a client silent for 30 seconds, answers one lookup at a time, and answers a failed lookup with its error's type alone.
   - **Not built:** bounded regex and type queries, query timeouts, rate limits, and authentication on hosted deployments (§9.1).
 - **Status:** Partly built (the rest in Stages 3 and 4)
-- **Evidence:** `tests/unit/test_lookup.py::test_bad_queries_are_refused`, `tests/unit/test_lookup.py::test_hits_per_library_are_bounded`, `tests/unit/test_mcp_lookup.py::test_bad_arguments_are_tool_errors_an_agent_can_read`, `tests/unit/test_mcp_protocol.py::test_an_oversized_message_is_refused_and_skipped`, `tests/unit/test_mcp_protocol.py::test_a_failing_tool_does_not_stop_the_server_or_leak_its_message`, `tests/unit/test_serve.py::test_only_json_of_a_known_size_is_read`, `tests/unit/test_serve.py::test_bad_requests_are_refused_with_a_reason`, `tests/unit/test_serve.py::test_a_failing_lookup_does_not_stop_the_server_or_leak_its_message`
+- **Evidence:** `tests/unit/test_lookup.py::test_bad_queries_are_refused`, `tests/unit/test_lookup.py::test_hits_per_library_are_bounded`, `tests/unit/test_lookup.py::test_a_namespace_gains_from_the_hits_inside_it`, `tests/unit/test_lookup.py::test_hits_are_chosen_from_the_nearest_candidates`, `tests/unit/test_mcp_lookup.py::test_bad_arguments_are_tool_errors_an_agent_can_read`, `tests/unit/test_mcp_protocol.py::test_an_oversized_message_is_refused_and_skipped`, `tests/unit/test_mcp_protocol.py::test_a_failing_tool_does_not_stop_the_server_or_leak_its_message`, `tests/unit/test_serve.py::test_only_json_of_a_known_size_is_read`, `tests/unit/test_serve.py::test_bad_requests_are_refused_with_a_reason`, `tests/unit/test_serve.py::test_a_failing_lookup_does_not_stop_the_server_or_leak_its_message`
 
 ### T18: Results shown as more trustworthy than they are
 

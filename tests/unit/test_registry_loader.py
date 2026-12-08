@@ -19,7 +19,6 @@ from physrag.registry.models import (
     Execution,
     FixedRef,
     HeadHandling,
-    PolicyTagSelector,
     Registry,
     Tier,
     UpdatePolicy,
@@ -50,7 +49,7 @@ def test_schema_is_valid_draft_2020_12() -> None:
 def test_committed_registry_matches_the_specification(committed_registry: Path) -> None:
     registry = load_registry(committed_registry)
     by_id = {source.id: source for source in registry.sources}
-    assert list(by_id) == ["physlib", "mathlib", "tauceti"]
+    assert list(by_id) == ["physlib", "mathlib"]
     assert registry.allowed_hosts == ("github.com",)
 
     physlib = by_id["physlib"]
@@ -59,22 +58,21 @@ def test_committed_registry_matches_the_specification(committed_registry: Path) 
         ("PhyslibAlpha", Tier.ALPHA),
         ("QuantumInfo", Tier.ALPHA),
     ]
+    # The maintainer's decision of 8 December 2026: Tau Ceti's folder in Physlib Alpha is out.
+    assert physlib.exclude == ("PhyslibAlpha.Mathematics.TauCeti",)
+    assert by_id["mathlib"].exclude == ()
     assert by_id["mathlib"].update == UpdatePolicy(poll_seconds=300, track_dependency_pins=True)
-
-    tauceti = by_id["tauceti"]
-    assert tauceti.trust.head is HeadHandling.SOURCE_ONLY
-    assert tauceti.trust.execution is Execution.AUDITED_TAGS_ONLY_ISOLATED
-    assert tauceti.elaboration_ref == PolicyTagSelector(policy="tauceti_security")
+    assert all(source.trust.execution is Execution.ISOLATED for source in registry.sources)
     assert all(source.enabled for source in registry.sources)
 
 
-def test_fourth_source_needs_only_configuration(
+def test_another_source_needs_only_configuration(
     committed_registry: Path, source: dict[str, Any]
 ) -> None:
     document = yaml.safe_load(committed_registry.read_text(encoding="utf-8"))
     document["sources"].append(source)
     registry = parse(document)
-    assert [s.id for s in registry.sources] == ["physlib", "mathlib", "tauceti", "example"]
+    assert [s.id for s in registry.sources] == ["physlib", "mathlib", "example"]
 
 
 # Parsing and defaults
@@ -84,6 +82,7 @@ def test_minimal_source_gets_documented_defaults(document: dict[str, Any]) -> No
     (parsed,) = parse(document).sources
     assert parsed.enabled is True
     assert parsed.documents == ()
+    assert parsed.exclude == ()
     assert parsed.elaboration_ref is None
     assert parsed.trust.head is HeadHandling.ELABORATE
     assert parsed.trust.policy_url is None

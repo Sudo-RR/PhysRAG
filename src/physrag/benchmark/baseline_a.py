@@ -256,6 +256,7 @@ class _Corpus:
             "commit": self.commit,
             "tree": self.tree,
             "roots": [root.module for root in self.source.roots],
+            "exclude": list(self.source.exclude),
             "files": len(self.files),
             "bytes": self.bytes,
             "declarations": self.declarations,
