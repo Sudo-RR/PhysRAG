@@ -53,6 +53,7 @@ def test_the_manifest_records_model_sources_and_files(
     assert manifest["kind"] == "dense-index"
     assert manifest["model"] == tiny_embedder().model.fingerprint()
     assert manifest["representation"] == {"id": "declaration-text", "version": 1}
+    assert manifest["extraction"] == {"id": "lean-source-text", "version": 2}
     assert manifest["parameters"] == {
         "max_tokens": 64,
         "max_file_bytes": 4 * 1024 * 1024,
@@ -62,6 +63,7 @@ def test_the_manifest_records_model_sources_and_files(
     example, second = manifest["corpus"]
     assert example["commit"] == corpus.example.head()
     assert (example["rows"], example["files"], example["declarations"]) == ([0, 5], 3, 5)
+    assert (example["additive"], example["exclude"]) == (0, [])
     assert example["skipped"] == [{"path": "Example/Latin1.lean", "reason": "not valid UTF-8"}]
     assert (second["rows"], second["files"], second["skipped"]) == ([5, 5], 1, [])
     assert second["declarations"] == 0
