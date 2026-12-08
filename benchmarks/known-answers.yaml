@@ -1,0 +1,392 @@
+# yaml-language-server: $schema=../src/physrag/lookup/known_answers.schema.json
+#
+# Known-answer queries for `physrag quality` (docs/lookup.md, "Measuring quality").
+#
+# The maintainer asked for this set on 8 December 2026, to measure changes to the lookup's
+# ranking. It is not the evaluation program of SPECIFICATION §10, which ADR 0005 dropped:
+# - Claude (an agent) wrote every query and chose its answers. Each answer was checked by
+#   reading its declaration in the Lean source, at the commits of the index of 7 December
+#   2026 or a few days before. It is one author's set, not an independent judgement.
+# - Queries are phrased as an agent would ask, not copied from docstrings.
+# - `answers` lists every declaration that would satisfy the query; any of them counts.
+#   Some answers are made by Mathlib's `@[to_additive]` and are missing from an index
+#   read from source text (docs/lookup.md, "Limits"). They stay, so that the gap shows.
+# - Half the queries are held out from tuning, by a rule fixed before any measurement:
+#   a query is held out when the first byte of SHA-256 of its `id` is odd.
+#
+# Changing an answer needs a reason in the pull request, such as a rename upstream.
+
+schema_version: 1
+
+queries:
+  # Mathematics, searched with `maths` set, answered from Mathlib.
+  - id: cauchy-schwarz-real
+    query: Cauchy-Schwarz inequality for real inner products
+    maths: true
+    library: mathlib
+    answers: [real_inner_le_norm, abs_real_inner_le_norm, norm_inner_le_norm]
+  - id: triangle-inequality-norm
+    query: triangle inequality for the norm of a sum
+    maths: true
+    library: mathlib
+    answers: [norm_add_le]
+  - id: norm-of-difference
+    query: the norm of a difference is at most the sum of the norms
+    maths: true
+    library: mathlib
+    answers: [norm_sub_le]
+  - id: derivative-of-sine
+    query: derivative of the sine function is cosine
+    maths: true
+    library: mathlib
+    answers: [Real.deriv_sin, Real.hasDerivAt_sin, Real.hasStrictDerivAt_sin, Complex.hasDerivAt_sin]
+  - id: infinitely-many-primes
+    query: there are infinitely many prime numbers
+    maths: true
+    library: mathlib
+    answers: [Nat.exists_infinite_primes]
+  - id: mean-value-theorem
+    query: mean value theorem, the derivative equals the slope of the secant at some point
+    maths: true
+    library: mathlib
+    answers: [exists_deriv_eq_slope, exists_hasDerivAt_eq_slope]
+  - id: trace-of-product
+    query: trace of a product of two matrices does not depend on their order
+    maths: true
+    library: mathlib
+    answers: [Matrix.trace_mul_comm]
+  - id: determinant-of-product
+    query: determinant of a product of two matrices is the product of the determinants
+    maths: true
+    library: mathlib
+    answers: [Matrix.det_mul]
+  - id: exponential-of-sum
+    query: exponential of a sum equals the product of the exponentials
+    maths: true
+    library: mathlib
+    answers: [Real.exp_add, Complex.exp_add, NormedSpace.exp_add, Real.exp_sum, Complex.exp_sum]
+  - id: compact-attains-maximum
+    query: a continuous function on a compact set attains its maximum
+    maths: true
+    library: mathlib
+    answers: [IsCompact.exists_isMaxOn]
+  - id: gaussian-integral
+    query: integral of exp(-b x^2) over the real line
+    maths: true
+    library: mathlib
+    answers: [integral_gaussian]
+  - id: pythagoras-orthogonal
+    query: Pythagorean theorem for orthogonal vectors
+    maths: true
+    library: mathlib
+    answers:
+      - norm_add_sq_eq_norm_sq_add_norm_sq_real
+      - norm_add_sq_eq_norm_sq_add_norm_sq_of_inner_eq_zero
+      - norm_add_sq_eq_norm_sq_add_norm_sq_iff_real_inner_eq_zero
+  - id: addition-commutes
+    query: addition is commutative
+    maths: true
+    library: mathlib
+    answers: [add_comm]
+  - id: zero-add
+    query: adding zero on the left leaves an element unchanged
+    maths: true
+    library: mathlib
+    answers: [zero_add]
+  - id: sub-self
+    query: an element minus itself is zero
+    maths: true
+    library: mathlib
+    answers: [sub_self]
+  - id: double-negation
+    query: the negative of the negative of an element is the element itself
+    maths: true
+    library: mathlib
+    answers: [neg_neg]
+  - id: swap-double-sum
+    query: swap the order of summation in a double finite sum
+    maths: true
+    library: mathlib
+    answers: [Finset.sum_comm]
+  - id: sum-monotone
+    query: if each term is at most the corresponding term, the finite sums compare the same way
+    maths: true
+    library: mathlib
+    answers: [Finset.sum_le_sum]
+  - id: sum-nonnegative
+    query: a finite sum of nonnegative terms is nonnegative
+    maths: true
+    library: mathlib
+    answers: [Finset.sum_nonneg]
+  - id: intermediate-value
+    query: intermediate value theorem on a closed interval
+    maths: true
+    library: mathlib
+    answers: [intermediate_value_Icc, intermediate_value_Icc']
+  - id: fundamental-theorem-calculus
+    query: fundamental theorem of calculus, the integral of a derivative is the difference of the values at the endpoints
+    maths: true
+    library: mathlib
+    answers:
+      - intervalIntegral.integral_eq_sub_of_hasDerivAt
+      - intervalIntegral.integral_deriv_eq_sub
+      - intervalIntegral.integral_deriv_eq_sub'
+  - id: integration-by-parts
+    query: integration by parts on an interval
+    maths: true
+    library: mathlib
+    answers: [intervalIntegral.integral_mul_deriv_eq_deriv_mul]
+  - id: chain-rule
+    query: chain rule for the derivative of a composition of functions
+    maths: true
+    library: mathlib
+    answers: [HasDerivAt.comp, deriv_comp, HasFDerivAt.comp]
+  - id: product-rule
+    query: product rule for the derivative of a product of two functions
+    maths: true
+    library: mathlib
+    answers: [HasDerivAt.mul, deriv_mul]
+  - id: euler-identity
+    query: Euler's identity, e to the i pi equals minus one
+    maths: true
+    library: mathlib
+    answers: [Complex.exp_pi_mul_I]
+  - id: sin-sq-add-cos-sq
+    query: sine squared plus cosine squared equals one
+    maths: true
+    library: mathlib
+    answers: [Real.sin_sq_add_cos_sq, Complex.sin_sq_add_cos_sq, Real.cos_sq_add_sin_sq, Complex.cos_sq_add_sin_sq]
+  - id: taylor-lagrange
+    query: Taylor's theorem with the Lagrange form of the remainder
+    maths: true
+    library: mathlib
+    answers: [taylor_mean_remainder_lagrange]
+  - id: bolzano-weierstrass
+    query: every bounded sequence has a convergent subsequence
+    maths: true
+    library: mathlib
+    answers: [tendsto_subseq_of_bounded]
+  - id: banach-fixed-point
+    query: Banach fixed point theorem for a contraction mapping
+    maths: true
+    library: mathlib
+    answers:
+      - ContractingWith.exists_fixedPoint
+      - ContractingWith.fixedPoint
+      - ContractingWith.fixedPoint_isFixedPt
+      - ContractingWith.efixedPoint
+  - id: dominated-convergence
+    query: dominated convergence theorem for integrals
+    maths: true
+    library: mathlib
+    answers: [MeasureTheory.tendsto_integral_of_dominated_convergence]
+  - id: fubini
+    query: Fubini, the integral over a product space equals the iterated integral
+    maths: true
+    library: mathlib
+    answers: [MeasureTheory.integral_prod]
+  - id: geometric-series
+    query: sum of a geometric series with ratio less than one
+    maths: true
+    library: mathlib
+    answers: [tsum_geometric_of_lt_one, hasSum_geometric_of_lt_one]
+  - id: binomial-theorem
+    query: binomial theorem for the n-th power of a sum
+    maths: true
+    library: mathlib
+    answers: [add_pow, Commute.add_pow]
+  - id: sqrt-of-square
+    query: square root of the square of a nonnegative real number
+    maths: true
+    library: mathlib
+    answers: [Real.sqrt_sq]
+  - id: lagrange-subgroup-order
+    query: the order of a subgroup divides the order of the group
+    maths: true
+    library: mathlib
+    answers: [Subgroup.card_subgroup_dvd_card]
+  - id: weighted-am-gm
+    query: weighted arithmetic mean and geometric mean inequality for two numbers
+    maths: true
+    library: mathlib
+    answers: [Real.geom_mean_le_arith_mean2_weighted]
+  - id: spectral-theorem
+    query: spectral theorem, a self-adjoint operator has an orthonormal basis of eigenvectors
+    maths: true
+    library: mathlib
+    answers: [LinearMap.IsSymmetric.eigenvectorBasis, LinearMap.IsSymmetric.hasEigenvector_eigenvectorBasis]
+  - id: hermitian-eigenvalues
+    query: eigenvalues of a Hermitian matrix
+    maths: true
+    library: mathlib
+    answers: [Matrix.IsHermitian.eigenvalues]
+
+  # Physics, searched without `maths`, answered from Physlib.
+  - id: oscillator-energy-conserved
+    query: the energy of the classical harmonic oscillator is conserved
+    maths: false
+    library: physlib
+    answers:
+      - ClassicalMechanics.HarmonicOscillator.energy_conservation_of_equationOfMotion
+      - ClassicalMechanics.HarmonicOscillator.energy_conservation_of_equationOfMotion'
+  - id: oscillator-hamiltonian
+    query: Hamiltonian of the classical harmonic oscillator
+    maths: false
+    library: physlib
+    answers: [ClassicalMechanics.HarmonicOscillator.hamiltonian, ClassicalMechanics.HarmonicOscillator.hamiltonian_eq_energy]
+  - id: poisson-bracket-antisymmetric
+    query: the Poisson bracket is antisymmetric
+    maths: false
+    library: physlib
+    answers: [ClassicalMechanics.poissonBracket_antisymm]
+  - id: minkowski-metric
+    query: Minkowski metric with signature diag(1, -1, -1, -1)
+    maths: false
+    library: physlib
+    answers: [minkowskiMatrix]
+  - id: lorentz-group
+    query: the Lorentz group of matrices preserving the Minkowski metric
+    maths: false
+    library: physlib
+    answers: [LorentzGroup]
+  - id: lorentz-boost
+    query: Lorentz boost along a spatial direction with speed beta
+    maths: false
+    library: physlib
+    answers: [LorentzGroup.boost]
+  - id: partition-function
+    query: partition function of the canonical ensemble
+    maths: false
+    library: physlib
+    answers: [CanonicalEnsemble.partitionFunction, CanonicalEnsemble.mathematicalPartitionFunction]
+  - id: helmholtz-free-energy
+    query: Helmholtz free energy, minus k T times the log of the partition function
+    maths: false
+    library: physlib
+    answers: [CanonicalEnsemble.helmholtzFreeEnergy]
+  - id: quantum-oscillator-levels
+    query: energy levels of the quantum harmonic oscillator, (n + 1/2) hbar omega
+    maths: false
+    library: physlib
+    answers: [QuantumMechanics.OneDimension.HarmonicOscillator.eigenValue]
+  - id: quantum-oscillator-completeness
+    query: the eigenfunctions of the quantum harmonic oscillator are complete
+    maths: false
+    library: physlib
+    answers: [QuantumMechanics.OneDimension.HarmonicOscillator.eigenfunction_completeness]
+  - id: quantum-oscillator-schrodinger
+    query: Schrödinger operator of the one-dimensional harmonic oscillator
+    maths: false
+    library: physlib
+    answers: [QuantumMechanics.OneDimension.HarmonicOscillator.schrodingerOperator]
+  - id: hermite-polynomials
+    query: physicists' Hermite polynomials
+    maths: false
+    library: physlib
+    answers: [Polynomial.physHermite]
+  - id: ckm-matrix
+    query: CKM quark mixing matrix
+    maths: false
+    library: physlib
+    answers: [CKMMatrix]
+  - id: higgs-potential
+    query: Higgs potential with a mass parameter and a quartic coupling
+    maths: false
+    library: physlib
+    answers: [StandardModel.HiggsField.Potential]
+  - id: wick-theorem
+    query: Wick's theorem writing a product of field operators as a sum over contractions
+    maths: false
+    library: physlib
+    answers:
+      - FieldSpecification.WickAlgebra.static_wick_theorem
+      - FieldSpecification.WickAlgebra.wicks_theorem_normal_order
+  - id: gauss-law
+    query: Gauss's law for the electric field
+    maths: false
+    library: physlib
+    answers: [Electromagnetism.ThreeDimension.gaussLawElectric]
+  - id: faraday-law
+    query: Faraday's law, the curl of the electric field is minus the time derivative of the magnetic field
+    maths: false
+    library: physlib
+    answers: [Electromagnetism.ThreeDimension.faradayLaw]
+  - id: friedmann-equation
+    query: first Friedmann equation for the scale factor
+    maths: false
+    library: physlib
+    answers: [Cosmology.FLRW.FriedmannEquation.FirstOrderFriedmann]
+  - id: euler-lagrange
+    query: Euler-Lagrange equations from varying the action
+    maths: false
+    library: physlib
+    answers: [ClassicalMechanics.euler_lagrange_varGradient, ClassicalMechanics.eulerLagrangeOp]
+  - id: hydrogen-energy-levels
+    query: Bohr energy levels of the hydrogen atom
+    maths: false
+    library: physlib
+    answers: [QuantumMechanics.HydrogenAtom.energyLevel]
+  - id: gamma-anticommutator
+    query: anticommutation relation of the Dirac gamma matrices
+    maths: false
+    library: physlib
+    answers: [spaceTime.γ_anticomm, Fermion.Dirac.gamma_anticomm]
+  - id: robertson-uncertainty
+    query: Robertson uncertainty relation for two observables
+    maths: false
+    library: physlib
+    answers: [ProbabilisticTheory.State.robertson, ProbabilisticTheory.State.robertson_schrodinger]
+  - id: rigid-body-inertia
+    query: moment of inertia tensor of a rigid body
+    maths: false
+    library: physlib
+    answers: [RigidBody.inertiaTensor]
+  - id: critical-damping
+    query: critically damped harmonic oscillator
+    maths: false
+    library: physlib
+    answers:
+      - ClassicalMechanics.DampedHarmonicOscillator.IsCriticallyDamped
+      - ClassicalMechanics.DampedHarmonicOscillator.trajectory_eq_of_criticallyDamped
+  - id: tight-binding-energies
+    query: energy eigenvalues of the tight-binding chain
+    maths: false
+    library: physlib
+    answers: [CondensedMatter.TightBindingChain.energyEigenvalue]
+  - id: coulomb-constant
+    query: Coulomb's constant, one over four pi epsilon zero
+    maths: false
+    library: physlib
+    answers: [Electromagnetism.EMSystem.coulombConstant]
+
+  # Physics answered from Physlib Alpha, including QuantumInfo.
+  - id: ising-energy
+    query: energy of a spin configuration in the Ising model
+    maths: false
+    library: physlib-alpha
+    answers: [CondensedMatter.IsingModel.energy]
+  - id: quantum-channel
+    query: quantum channel as a completely positive trace-preserving map
+    maths: false
+    library: physlib-alpha
+    answers: [CPTPMap]
+  - id: von-neumann-entropy
+    query: von Neumann entropy of a mixed state
+    maths: false
+    library: physlib-alpha
+    answers: [Sᵥₙ]
+  - id: strong-subadditivity
+    query: strong subadditivity of the von Neumann entropy
+    maths: false
+    library: physlib-alpha
+    answers: [Sᵥₙ_strong_subadditivity]
+  - id: klein-gordon
+    query: Klein-Gordon equation for a scalar field
+    maths: false
+    library: physlib-alpha
+    answers: [KleinGordon.Spacetime.equation, KleinGordon.Spacetime.operator]
+  - id: norton-dome
+    query: solutions of Norton's dome
+    maths: false
+    library: physlib-alpha
+    answers: [ClassicalMechanics.NortonDome.IsSolution, ClassicalMechanics.NortonDome.solution]

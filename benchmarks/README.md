@@ -7,6 +7,7 @@ Groundwork for D09 ([SPECIFICATION §10](../SPECIFICATION.md#10-benchmark-and-te
 - **The rules are proposed, not frozen.** Nothing drawn under them may be used for evaluation. Freezing them is a maintainer's decision (§9.2); agents may not freeze rules or record exclusions ([AGENTS.md](../AGENTS.md)).
 - **No task manifest is committed.** The first one is drawn and committed after the rules are frozen.
 - **There are no evaluation queries yet.** [queries/smoke.yaml](queries/smoke.yaml) only checks that the runners work, and is never scored.
+- **The lookup has known-answer queries** in [known-answers.yaml](known-answers.yaml), added on 8 December 2026 at the maintainer's request. `physrag quality` uses them to measure ranking changes ([docs/lookup.md](../docs/lookup.md#measuring-quality)). They are one author's set, outside the program above.
 - **The external category waits for labels.** Tau Ceti alone supplies 4 tasks. The rest are to come from Physlib tasks that reuse Tau Ceti material, which a person labels. The tooling exists; [labels/external-reuse.yaml](labels/external-reuse.yaml) is empty, and who labels is not yet decided. See [External reuse tasks](#external-reuse-tasks).
 
 | Path | What it is |

@@ -217,11 +217,39 @@ Like the MCP server, it follows the store's live index, keeps the model loaded b
 
 ## Limits
 
-- **Declarations from source text.** As in baseline A, declarations made by macros or `variable` binders are missing, and names come from `namespace` blocks, not elaboration. Extraction from elaborated environments is deferred (ADR 0005, decision 3).
+- **Declarations from source text.** As in baseline A, declarations made by macros, `variable` binders or attributes are missing, and names come from `namespace` blocks, not elaboration. The largest gap is Mathlib's `@[to_additive]`, which makes the additive twin of a lemma, such as `add_comm` from `mul_comm`: it appears on 17,195 lines of Mathlib at `e97ceade1435` (5 December 2026). Extraction from elaborated environments is deferred (ADR 0005, decision 3).
 - **Tau Ceti is not indexed yet,** so its group says "no declarations in this index". `physrag dense index` or `physrag dense update` without `--source` would include it, read as source text as its policy allows, but no index of it has been built or timed yet. The scheduled rebuild leaves it out for now.
-- **No measure of quality.** With no labelled queries, nothing measures whether the right declarations come first.
+- **Quality is measured on one author's queries.** [Measuring quality](#measuring-quality) below counts how often 70 known answers come first. That measures this set only, not the lookup in general.
 - **Bounds:** a query of at most 1,000 characters, and at most 50 hits per library (T17).
 - **`physrag lookup` answers one query per run,** and pays each time to start Python, open the index and, for words, load the model. `physrag mcp` pays once.
+
+## Measuring quality
+
+```bash
+uv run physrag quality --index runs/lookup
+uv run physrag quality --index runs/lookup --json
+```
+
+`physrag quality` runs every query of [benchmarks/known-answers.yaml](../benchmarks/known-answers.yaml) and records where the first accepted answer ranks in its library's group, in the first 10 hits. It takes the options of `physrag serve`, plus `--queries` for another file.
+
+**The set.** On 8 December 2026 the maintainer asked for a way to tell whether a change to the ranking helps. This set is that way. It is not the evaluation program that ADR 0005 dropped:
+- **One author.** Claude (an agent) wrote all 70 queries: 38 in mathematics, with `maths` set, answered from Mathlib, and 32 in physics, answered from Physlib (26) and Physlib Alpha (6). Each query lists every declaration that would satisfy it, and each answer was checked by reading its declaration in the Lean source. The figures describe this set, not the lookup in general.
+- **Held out.** A query is held out from tuning when the first byte of SHA-256 of its ID is odd: 28 queries, fixed before any measurement. The text report lists each tuning query's rank, and only the held-out totals. A change to the ranking should be judged on the held-out totals.
+- **Known gaps stay in.** Nine queries, 6 of them tuning queries, are answered only by declarations made by Mathlib's `@[to_additive]`, such as `add_comm` and `norm_add_le`, and an index read from source text does not have them (see [Limits](#limits)). They count as misses until the index has them.
+- **Changing an answer** needs a reason in the pull request. One has changed since the first run: `ContractingWith.exists_fixedPoint`, whose docstring calls it the Banach fixed-point theorem, was added to the tuning query `banach-fixed-point`.
+
+**Baseline.** The index of 7 December 2026 (Physlib at `d0fd66544a9d`, Mathlib at `28bb8e1a7a56`, 292,569 declarations, bge-small-en-v1.5), measured on 8 December 2026:
+
+| Queries | First | In the top 5 | In the top 10 | Mean reciprocal rank |
+| --- | ---: | ---: | ---: | ---: |
+| Tuning (42) | 16 | 29 | 32 | 0.534 |
+| Held out (28) | 11 | 20 | 22 | 0.512 |
+| All (70) | 27 | 49 | 54 | 0.525 |
+
+What the tuning queries show:
+- **Missing declarations.** All 6 tuning queries answered only by `@[to_additive]` declarations miss, for example `zero-add` and `swap-double-sum`.
+- **Everyday theorems ranked low.** `Matrix.det_mul` is not in Mathlib's first 10 hits for "determinant of a product of two matrices is the product of the determinants", and `LorentzGroup` is not in Physlib's for "the Lorentz group of matrices preserving the Minkowski metric". Hits about the same objects come first.
+- **Nameless hits.** 17,887 rows of the index have no name: anonymous instances, and 5 declarations the reader misparsed. One is the first hit for `sub-self`.
 
 ## Measurements
 
