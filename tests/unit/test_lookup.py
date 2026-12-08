@@ -2,8 +2,11 @@ from __future__ import annotations
 
 import io
 import json
+import math
 import shutil
 import sys
+import time
+from collections.abc import Sequence
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
@@ -15,10 +18,18 @@ import physrag.lookup
 from physrag.api.cli import build_parser, lookup_command, main
 from physrag.dense import commands as dense_commands
 from physrag.dense.embed import Embedder, Vectors
-from physrag.dense.index import DenseIndex, build
+from physrag.dense.index import DenseIndex, Hit, build
 from physrag.dense.models import MODELS, EmbeddingModel
 from physrag.dense.store import IndexStore
-from physrag.lookup.engine import Lookup, LookupFailed
+from physrag.lookup.engine import (
+    CANDIDATES,
+    NAMESPACE_BOOST,
+    NAMESPACE_PARTS,
+    Found,
+    Lookup,
+    LookupFailed,
+    namespace_first,
+)
 from physrag.lookup.order import Library, LibraryRoot, LookupOrder
 from physrag.registry.loader import parse_registry
 from physrag.registry.models import Source
@@ -274,6 +285,50 @@ def test_words_are_shown_by_library_with_scores(lookup: Runner, world: World) ->
     ]
     assert lines[3].startswith("   1  0.")
     assert lines[-1] == "Far Away  no declarations in this index"
+
+
+def test_a_namespace_gains_from_the_hits_inside_it() -> None:
+    names = {1: "Group.boost", 2: "Group.detRep", 3: "Other", 4: "Group.inv", 5: "Group", 6: ""}
+    hits = [Hit(1, 0.80), Hit(2, 0.79), Hit(3, 0.785), Hit(4, 0.78), Hit(5, 0.775), Hit(6, 0.7)]
+    found = namespace_first(hits, names.__getitem__, 4)
+    # Group gains 0.01 * ln(1 + 3) = 0.0139, which puts it between Group.detRep and Other.
+    assert [(hit.row, hit.score) for hit in found] == [(1, 0.80), (2, 0.79), (5, 0.775), (3, 0.785)]
+    assert NAMESPACE_BOOST * math.log1p(3) == pytest.approx(0.0139, abs=1e-4)
+    # Ties keep the row order, and asking for more than there are gives them all.
+    tied = [Hit(9, 0.5), Hit(8, 0.5)]
+    assert namespace_first(tied, {8: "A", 9: "B"}.__getitem__, 5) == [Found(8, 0.5), Found(9, 0.5)]
+    # Namespaces deeper than NAMESPACE_PARTS gain nothing, and long names cost little.
+    deep = {row: ".".join(["N"] * (row + 1)) for row in range(10)} | {10: "x." * 100_000 + "y"}
+    deep_hits = [Hit(row, 0.5) for row in range(11)]
+    started = time.perf_counter()
+    ranked = namespace_first(deep_hits, deep.__getitem__, 11)
+    assert time.perf_counter() - started < 5
+    assert [hit.row for hit in ranked[:8]] == [0, 1, 2, 3, 4, 5, 6, 7]
+    assert {hit.row for hit in ranked[8:]} == {8, 9, 10}
+    assert NAMESPACE_PARTS == 8
+
+
+def test_hits_are_chosen_from_the_nearest_candidates(
+    world: World, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    engine = Lookup(DenseIndex(world.index), order_of("Core", "Zeta"), world.sources)
+    searched: list[int] = []
+    search = engine.index.search_spans
+
+    def spy(vector: Vectors, k: int, spans: Sequence[tuple[int, int]]) -> list[list[Hit]]:
+        searched.append(k)
+        return search(vector, k, spans)
+
+    monkeypatch.setattr(engine.index, "search_spans", spy)
+    embedder = tiny_embedder(world.model)
+    answer = engine.find(
+        "Poisson bracket",
+        mathematics=False,
+        embed=lambda text: embedder.embed([text], query=True),
+        per_library=1,
+    )
+    assert searched == [CANDIDATES] * 3
+    assert [len(group.hits) for group in answer.groups] == [1, 1, 1]
 
 
 def never_embed(text: str) -> Vectors:
