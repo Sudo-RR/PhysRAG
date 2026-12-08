@@ -11,6 +11,9 @@ import yaml
 
 WORKFLOWS = sorted((Path(__file__).resolve().parents[2] / ".github" / "workflows").glob("*.yml"))
 PINNED = re.compile(r"[A-Za-z0-9_.-]+/[A-Za-z0-9_./-]+@[0-9a-f]{40}")
+# The one job whose token may write: it publishes the scheduled rebuild's index as a
+# release (ADR 0005, decision 4).
+WRITERS = {("rebuild.yml", "publish"): {"contents": "write"}}
 
 
 def load(path: Path) -> dict[Any, Any]:
@@ -39,8 +42,11 @@ def test_pull_requests_never_run_with_privileged_triggers(path: Path) -> None:
 def test_the_token_is_read_only(path: Path) -> None:
     workflow = load(path)
     assert workflow["permissions"] == {"contents": "read"}
-    for job in workflow["jobs"].values():
-        assert set(job.get("permissions", {}).values()) <= {"read", "none"}
+    for name, job in workflow["jobs"].items():
+        if (path.name, name) in WRITERS:
+            assert job["permissions"] == WRITERS[path.name, name]
+        else:
+            assert set(job.get("permissions", {}).values()) <= {"read", "none"}
 
 
 @pytest.mark.parametrize("path", WORKFLOWS, ids=lambda path: path.name)
@@ -77,3 +83,25 @@ def test_scheduled_workflows_run_only_on_their_schedule_or_by_hand(path: Path) -
 
 def test_the_rebuild_is_scheduled() -> None:
     assert [path.name for path in SCHEDULED] == ["rebuild.yml"]
+
+
+def test_the_job_that_publishes_runs_nothing_from_the_repository() -> None:
+    workflow = load(WORKFLOWS[[path.name for path in WORKFLOWS].index("rebuild.yml")])
+    publish = workflow["jobs"]["publish"]
+    # Only after the rebuild job made a new index, and only on the default branch.
+    assert publish["needs"] == "rebuild"
+    assert publish["if"] == (
+        "needs.rebuild.outputs.status == 'updated' && github.ref == 'refs/heads/main'"
+    )
+    # It takes the packaged index from the rebuild job, then runs only shell and gh: no
+    # checkout, no uv, no Python and no PhysRAG code.
+    actions = [step["uses"].split("@")[0] for step in publish["steps"] if "uses" in step]
+    assert actions == ["actions/download-artifact"]
+    scripts = "\n".join(step.get("run", "") for step in publish["steps"])
+    for word in ("uv ", "python", "pip ", "physrag ", "git ", "curl ", "wget ", "source "):
+        assert word not in scripts
+    # Only the token reaches its scripts; nothing comes from inputs a run started by hand sets.
+    assert "inputs." not in str(publish)
+    # The tag and the files it uploads are checked before anything is published.
+    assert "^index-[0-9]{8}T[0-9]{12}Z$" in scripts
+    assert "not an index file" in scripts
