@@ -110,6 +110,11 @@ def _source_problems(source: Source, allowed_hosts: Collection[str], where: str)
                 Problem(f"{where}.roots[{index}].module", f"{root.module!r} is listed twice")
             )
         seen_modules.add(root.module)
+    for index, module in enumerate(source.exclude):
+        if not any(module.startswith(f"{root.module}.") for root in source.roots):
+            problems.append(
+                Problem(f"{where}.exclude[{index}]", f"{module!r} is not inside any of the roots")
+            )
     if source.subdirectory is not None:
         problems += path_glob_problems(source.subdirectory, f"{where}.subdirectory")
     for index, pattern in enumerate(source.documents):

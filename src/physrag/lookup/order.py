@@ -1,7 +1,7 @@
 """The lookup order: which libraries a lookup groups its hits into, and in what order.
 
-ADR 0005 (decision 1) looks in Physlib, then Physlib Alpha, then Mathlib, then Tau Ceti,
-and puts Mathlib first for a mathematics question. The order is a setting, kept in
+ADR 0005 (decision 1) looks in Physlib, then Physlib Alpha, then Mathlib, and puts
+Mathlib first for a mathematics question. The order is a setting, kept in
 ``config/lookup.yaml``, so it can change without code. Each library is one or more roots
 of the source registry, and every root of every enabled source belongs to exactly one
 library, so nothing indexed is left out of a lookup.

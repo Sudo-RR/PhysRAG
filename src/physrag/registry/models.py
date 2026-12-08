@@ -86,6 +86,7 @@ class Source:
     subdirectory: str | None
     adapter: Adapter
     roots: tuple[Root, ...]
+    exclude: tuple[str, ...]
     documents: tuple[str, ...]
     dependency_policy: DependencyPolicy
     licence: Licence

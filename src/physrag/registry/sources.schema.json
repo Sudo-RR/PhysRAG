@@ -84,6 +84,12 @@
           "minItems": 1,
           "items": { "$ref": "#/$defs/root" }
         },
+        "exclude": {
+          "description": "Lean modules left out of the index, each with every module under it. Each lies inside one of the roots.",
+          "type": "array",
+          "uniqueItems": true,
+          "items": { "$ref": "#/$defs/moduleName" }
+        },
         "documents": {
           "description": "Documentation files to index, as path globs relative to the repository root.",
           "type": "array",
@@ -134,15 +140,18 @@
       "properties": {
         "module": {
           "description": "Lean library name, as declared in the Lake configuration.",
-          "type": "string",
-          "maxLength": 255,
-          "pattern": "^[A-Za-z_][A-Za-z0-9_']*(\\.[A-Za-z_][A-Za-z0-9_']*)*$"
+          "$ref": "#/$defs/moduleName"
         },
         "tier": {
           "description": "Review status of the library's declarations. Search treats tiers differently but never as proof of correctness.",
           "enum": ["reviewed", "alpha", "external"]
         }
       }
+    },
+    "moduleName": {
+      "type": "string",
+      "maxLength": 255,
+      "pattern": "^[A-Za-z_][A-Za-z0-9_']*(\\.[A-Za-z_][A-Za-z0-9_']*)*$"
     },
     "pathGlob": {
       "type": "string",

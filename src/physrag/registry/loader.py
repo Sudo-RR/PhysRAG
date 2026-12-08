@@ -78,6 +78,7 @@ def _source(raw: Mapping[str, Any]) -> Source:
         subdirectory=raw.get("subdirectory"),
         adapter=Adapter(raw["adapter"]),
         roots=tuple(Root(module=root["module"], tier=Tier(root["tier"])) for root in raw["roots"]),
+        exclude=tuple(raw.get("exclude", ())),
         documents=tuple(raw.get("documents", ())),
         dependency_policy=DependencyPolicy(raw["dependency_policy"]),
         licence=Licence(spdx=raw["licence"]["spdx"]),
