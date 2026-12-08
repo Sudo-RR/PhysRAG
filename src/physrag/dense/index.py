@@ -43,7 +43,7 @@ from numpy.typing import NDArray
 from physrag.benchmark.common import canonical_json, digest
 from physrag.benchmark.lean_files import CorpusTooLarge, LeanFiles
 from physrag.dense.embed import Embedder, Vectors
-from physrag.dense.records import REPRESENTATION, Record, records
+from physrag.dense.records import EXTRACTION, REPRESENTATION, Record, SourceRecords
 from physrag.documents import DocumentInvalid, parse_json, read_text
 from physrag.registry.models import Source
 from physrag.resolve.git import RemoteCache
@@ -124,12 +124,13 @@ def _read_corpus(
         )
     except CorpusTooLarge as error:
         raise DenseIndexError(str(error)) from error
-    found: list[Record] = []
+    corpus = SourceRecords(source)
     file_count = byte_count = 0
     for path, text, size in files.read():
-        found.extend(records(source, path, text))
+        corpus.add(path, text)
         file_count += 1
         byte_count += size
+    found = corpus.all()
     first = len(rows)
     if sample is not None and len(found) > sample:
         ranked = sorted(range(len(found)), key=lambda index: _sample_key(found[index]))
@@ -142,9 +143,11 @@ def _read_corpus(
         "commit": commit,
         "tree": files.tree,
         "roots": [root.module for root in source.roots],
+        "exclude": list(source.exclude),
         "files": file_count,
         "bytes": byte_count,
         "declarations": len(found),
+        "additive": corpus.added,
         "rows": [first, len(rows)],
         "skipped": [{"path": path, "reason": reason} for path, reason in files.skipped],
     }
@@ -298,6 +301,7 @@ def build(
             "kind": "dense-index",
             "model": embedder.model.fingerprint(),
             "representation": dict(REPRESENTATION),
+            "extraction": dict(EXTRACTION),
             "parameters": {
                 "max_tokens": embedder.max_tokens,
                 "max_file_bytes": max_file_bytes,

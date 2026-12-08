@@ -5,6 +5,7 @@ from __future__ import annotations
 import argparse
 import contextlib
 import datetime
+import io
 import ipaddress
 import json
 import re
@@ -57,6 +58,7 @@ DEFAULT_PORT: Final = 8765
 DEFAULT_RULES: Final = Path("benchmarks/rules/v1.yaml")
 DEFAULT_LABELS: Final = Path("benchmarks/labels/external-reuse.yaml")
 DEFAULT_KNOWN_ANSWERS: Final = Path("benchmarks/known-answers.yaml")
+DEFAULT_QUERY_SETS: Final = Path("benchmarks/query-sets")
 LEDGER_FILE: Final = "tag-ledger.json"
 HISTORY_CACHE: Final = "history"
 SNAPSHOT_CACHE: Final = "snapshots"
@@ -167,6 +169,7 @@ def build_parser() -> argparse.ArgumentParser:
     _add_mcp(commands)
     _add_serve(commands)
     _add_quality(commands)
+    _add_quality_sets(commands)
     return parser
 
 
@@ -293,6 +296,39 @@ def _add_rerank(parser: argparse.ArgumentParser) -> None:
         action="store_true",
         help=f"reorder each library's best hits with the {RERANK_MODEL} reranker: slower, "
         "and needs the model fetched and an index that holds its texts",
+    )
+
+
+def _add_quality_sets(commands: argparse._SubParsersAction[argparse.ArgumentParser]) -> None:
+    sets = commands.add_parser(
+        "quality-sets",
+        help="build known-answer files from Mathlib's theorem lists and Physlib's API maps "
+        "(needs the dense extra)",
+    )
+    sets.add_argument(
+        "--index",
+        type=Path,
+        required=True,
+        help="a store from physrag dense update, whose live index is followed, or an index "
+        "directory; its commits are read, and only the answers it holds are kept",
+    )
+    sets.add_argument(
+        "--out",
+        type=Path,
+        default=DEFAULT_QUERY_SETS,
+        help="directory to write the files to (default: %(default)s)",
+    )
+    sets.add_argument(
+        "--order", type=Path, default=DEFAULT_ORDER, help="lookup order file (default: %(default)s)"
+    )
+    sets.add_argument(
+        "--config", type=Path, default=DEFAULT_REGISTRY, help="registry file (default: %(default)s)"
+    )
+    sets.add_argument(
+        "--cache-dir",
+        type=Path,
+        default=DEFAULT_CACHE,
+        help="where fetched Git objects are kept (default: %(default)s)",
     )
 
 
@@ -450,6 +486,15 @@ def _add_dense(commands: argparse._SubParsersAction[argparse.ArgumentParser]) ->
 
 def _write_json(document: object, out: TextIO) -> None:
     out.write(json.dumps(document, indent=2, sort_keys=True, ensure_ascii=False) + "\n")
+
+
+def _write_utf8(stream: TextIO) -> None:
+    """Write the standard stream in UTF-8, keeping its error handler. Redirected to a file or a
+    pipe on Windows, Python writes it in the ANSI code page, often cp1252, which cannot encode
+    characters such as ``₁`` or ``∑`` in names. A stream that is not over bytes, such as a
+    ``StringIO``, has no encoding to change."""
+    if isinstance(stream, io.TextIOWrapper):
+        stream.reconfigure(encoding="utf-8", errors=stream.errors)
 
 
 def render_doctor(report: DoctorReport, *, as_json: bool, out: TextIO) -> int:
@@ -1074,7 +1119,47 @@ def quality_command(args: argparse.Namespace, out: TextIO, err: TextIO) -> int:
     return 0
 
 
+def quality_sets_command(
+    args: argparse.Namespace,
+    out: TextIO,
+    *,
+    protocols: tuple[str, ...] = ("https",),
+    url_map: Mapping[str, str] | None = None,
+) -> int:
+    """Run ``physrag quality-sets``. ``protocols`` and ``url_map`` are for tests."""
+    try:
+        from physrag.lookup import sets  # needs the dense extra
+    except ImportError as error:
+        out.write(
+            f"physrag quality-sets needs the dense extra; {error.name} is missing. "
+            "Install it with: uv sync --extra dense\n"
+        )
+        return 2
+    try:
+        registry = load_registry(args.config)
+    except RegistryInvalid as invalid:
+        return _report_problems(args.config.as_posix(), invalid.problems, out)
+    try:
+        order = load_order(args.order, registry)
+    except OrderInvalid as invalid:
+        return _report_problems(args.order.as_posix(), invalid.problems, out)
+    return sets.build_query_sets(
+        args.index,
+        args.out,
+        order=order,
+        sources=registry.sources,
+        cache_dir=args.cache_dir,
+        out=out,
+        protocols=protocols,
+        url_map=url_map,
+    )
+
+
 def main(argv: Sequence[str] | None = None) -> int:
+    # Before anything is written. physrag mcp writes its replies to the bytes beneath standard
+    # output, which this leaves alone.
+    _write_utf8(sys.stdout)
+    _write_utf8(sys.stderr)
     args = build_parser().parse_args(argv)
     if args.command == "doctor":
         return render_doctor(run_checks(), as_json=args.json, out=sys.stdout)
@@ -1124,4 +1209,6 @@ def main(argv: Sequence[str] | None = None) -> int:
         return serve_command(args, sys.stdout, sys.stderr)
     if args.command == "quality":
         return quality_command(args, sys.stdout, sys.stderr)
+    if args.command == "quality-sets":
+        return quality_sets_command(args, sys.stdout)
     raise AssertionError(f"unhandled command: {args.command}")  # pragma: no cover

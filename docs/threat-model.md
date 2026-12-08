@@ -19,7 +19,7 @@ A control counts as **Built** only when a test shows it working, and that test i
 
 ## Who might attack
 
-- **Upstream repositories.** A contributor, a compromised maintainer account or a hostile fork. Any approved source can turn hostile. Tau Ceti is untrusted by policy.
+- **Upstream repositories.** A contributor, a compromised maintainer account or a hostile fork. Any approved source can turn hostile. Tau Ceti, untrusted by policy, was removed from the registry on 8 December 2026 because the maintainer does not trust it, so PhysRAG no longer fetches, reads or indexes it. Physlib Alpha's `Mathematics/TauCeti` folder, namespace `TauCeti`, is left out of the index too.
 - **Dependencies** named in a Lake manifest.
 - **The network and hosting:** the Git host, a mirror, a CDN or a cache bucket.
 - **Query senders** against a hosted deployment.
@@ -51,7 +51,7 @@ flowchart LR
 
 | Boundary | What crosses it | Rule |
 | --- | --- | --- |
-| B1 | Upstream bytes enter the fetcher | Read as data. Nothing upstream runs here. In Stage 1, `physrag sources resolve`, `physrag benchmark` and `physrag dense` play the fetcher; `physrag dense update` also runs as a scheduled GitHub workflow. |
+| B1 | Upstream bytes enter the fetcher | Read as data. Nothing upstream runs here. In Stage 1, `physrag sources resolve`, `physrag benchmark`, `physrag dense` and `physrag quality-sets` play the fetcher; `physrag dense update` also runs as a scheduled GitHub workflow. |
 | B2 | Fetched sources enter the builder | The only place upstream code may run, and only in isolation. |
 | B3 | Build and extraction output leaves the builder | Untrusted data: it came out of a box that ran upstream code. |
 | B4 | Validated snapshots reach the server | Immutable, checksummed and signed. |
@@ -129,8 +129,9 @@ Status is one of:
   - Bare clones, never checked out: partial clones for resolution and benchmark history, and full clones of single commits for baseline A.
   - `transfer.fsckObjects` checks every object received.
   - Files are read from Git objects, regular files only, under size caps. Baseline A skips links, submodules, files over 4 MiB and paths with unprintable characters, and records each file it skips.
+  - `physrag quality-sets` reads four YAML files and the `API-map.md` files outside hidden folders, each at most 1 MiB and as UTF-8, and at most 1,000 maps. It stops at the first file it cannot read.
 - **Status:** Built
-- **Evidence:** `tests/unit/test_git.py::test_large_files_and_non_files_are_refused`, `tests/unit/test_resolver.py::test_oversized_and_linked_files_are_refused`, `tests/unit/test_baseline_a.py::test_the_corpus_records_what_was_read_and_skipped`
+- **Evidence:** `tests/unit/test_git.py::test_large_files_and_non_files_are_refused`, `tests/unit/test_resolver.py::test_oversized_and_linked_files_are_refused`, `tests/unit/test_baseline_a.py::test_the_corpus_records_what_was_read_and_skipped`, `tests/unit/test_query_sets.py::test_a_missing_or_undecodable_file_fails`, `tests/unit/test_query_sets.py::test_api_maps_are_found_outside_hidden_folders`
 
 ### T04: Hostile names and text reaching terminals and reports
 
@@ -142,8 +143,9 @@ Status is one of:
   - Git's error output is stripped of control characters.
   - Commit subjects, paths, declaration names and policy problems that benchmark files and output carry have every unprintable character replaced by a space, and are capped in length.
   - `physrag lookup` cleans names and paths again as it prints them, so a changed index file cannot reach the terminal with control characters either.
+  - `physrag quality-sets` collapses the whitespace of each query it builds and leaves out a query with any other control character, so the files it writes pass the known-answer checks of T23. Its errors are cleaned before they are printed.
 - **Status:** Built
-- **Evidence:** `tests/unit/test_lake.py::test_malformed_lakefiles_are_rejected`, `tests/unit/test_lake.py::test_malformed_manifests_are_rejected`, `tests/unit/test_git.py::test_git_errors_never_carry_control_characters`, `tests/unit/test_benchmark_tasks.py::test_upstream_subjects_are_cleaned_and_wordless_ones_never_repeat`, `tests/unit/test_benchmark_tasks.py::test_policy_failures_stop_generation`, `tests/unit/test_baseline_a.py::test_upstream_names_are_cleaned`, `tests/unit/test_lookup.py::test_names_and_paths_from_the_index_are_cleaned`, `tests/unit/test_quality.py::test_the_text_report_lists_tuning_queries_only`
+- **Evidence:** `tests/unit/test_lake.py::test_malformed_lakefiles_are_rejected`, `tests/unit/test_lake.py::test_malformed_manifests_are_rejected`, `tests/unit/test_git.py::test_git_errors_never_carry_control_characters`, `tests/unit/test_benchmark_tasks.py::test_upstream_subjects_are_cleaned_and_wordless_ones_never_repeat`, `tests/unit/test_benchmark_tasks.py::test_policy_failures_stop_generation`, `tests/unit/test_baseline_a.py::test_upstream_names_are_cleaned`, `tests/unit/test_lookup.py::test_names_and_paths_from_the_index_are_cleaned`, `tests/unit/test_quality.py::test_the_text_report_lists_tuning_queries_only`, `tests/unit/test_query_sets.py::test_a_query_keeps_usable_answers_in_one_library`
 - **Note:** writing this model found two gaps, fixed in the same pull request:
   - `lakefile.toml` names were printed without validation.
   - Patterns written `^…$` accepted a trailing newline, because Python's `$` also matches before one.
@@ -167,8 +169,10 @@ Status is one of:
   - The `tauceti_security` policy (§9.1) admits only annotated, unmoved tags on `main`'s first-parent history, at or behind the audit cursor and after the bootstrap.
   - Snapshots must come from the audit app. Toolchain tags must match their `lean-toolchain`.
   - `main` is source text only.
+  - Since 8 December 2026 Tau Ceti is not in the registry at all, so nothing fetches it. The policy stays in the code, and applies again only if a human adds Tau Ceti back (§9.2).
+  - Physlib's registry entry excludes `PhyslibAlpha.Mathematics.TauCeti`, so no index reads that folder. An index built before the exclusion still holds its rows, and the lookup does not serve them.
 - **Status:** Built
-- **Evidence:** `tests/unit/test_tauceti_policy.py::test_each_rule_refuses_its_tag`, `tests/unit/test_tauceti_policy.py::test_a_tag_that_moves_is_refused`, `tests/unit/test_tauceti_policy.py::test_cursor_off_the_mainline_makes_every_tag_ineligible`, `tests/unit/test_resolver.py::test_policy_selects_the_tag_that_is_built`
+- **Evidence:** `tests/unit/test_registry_loader.py::test_committed_registry_matches_the_specification`, `tests/unit/test_dense_update.py::test_an_excluded_module_rebuilds_without_its_files`, `tests/unit/test_lookup.py::test_rows_the_registry_now_excludes_are_not_served`, `tests/unit/test_tauceti_policy.py::test_each_rule_refuses_its_tag`, `tests/unit/test_tauceti_policy.py::test_a_tag_that_moves_is_refused`, `tests/unit/test_tauceti_policy.py::test_cursor_off_the_mainline_makes_every_tag_ineligible`, `tests/unit/test_resolver.py::test_policy_selects_the_tag_that_is_built`
 - **Residual:**
   - **Trust on first use.** The ledger catches a tag that moves after PhysRAG first sees it, not before. CI starts with an empty ledger on every run.
   - **Nightly checks not re-run.** The policy trusts the audit app's tag as the record that Tau Ceti's nightly checks passed.
@@ -187,10 +191,10 @@ Status is one of:
 - **Boundary:** B1
 - **Threat:** an enormous repository, a slow remote or a huge manifest stalls or exhausts the fetcher.
 - **Control:**
-  - **Built:** Git timeouts, size caps on every file read, a cap on locked packages, and partial clones that skip file contents until needed. Benchmark history is fetched only from the day before the benchmark window. The one exception is the external reuse reference: its whole history is fetched, but as commits only, with no trees or file contents. Baseline A and the dense index stop at 1 GiB of Lean files in one source. The scheduled rebuild stops after 340 minutes, and its runs queue rather than overlap.
+  - **Built:** Git timeouts, size caps on every file read, a cap on locked packages, and partial clones that skip file contents until needed. Benchmark history is fetched only from the day before the benchmark window. The one exception is the external reuse reference: its whole history is fetched, but as commits only, with no trees or file contents. Baseline A and the dense index stop at 1 GiB of Lean files in one source. Reading `@[to_additive]` attributes takes time linear in a file's length, and the table of names a source uses is capped. The scheduled rebuild stops after 340 minutes, and its runs queue rather than overlap.
   - **Stage 2:** per-source resource limits (§8.1).
 - **Status:** Partly built
-- **Evidence:** `tests/unit/test_workflows.py::test_scheduled_workflows_run_only_on_their_schedule_or_by_hand`, `tests/unit/test_git.py::test_timeouts_are_reported`, `tests/unit/test_lake.py::test_manifest_package_count_is_capped`, `tests/unit/test_git.py::test_history_since_a_date_reaches_one_commit_further`, `tests/unit/test_git.py::test_whole_history_deepens_a_shallow_clone_even_for_a_held_commit`, `tests/unit/test_baseline_a.py::test_runs_that_cannot_proceed_are_refused`
+- **Evidence:** `tests/unit/test_workflows.py::test_scheduled_workflows_run_only_on_their_schedule_or_by_hand`, `tests/unit/test_git.py::test_timeouts_are_reported`, `tests/unit/test_lake.py::test_manifest_package_count_is_capped`, `tests/unit/test_git.py::test_history_since_a_date_reaches_one_commit_further`, `tests/unit/test_git.py::test_whole_history_deepens_a_shallow_clone_even_for_a_held_commit`, `tests/unit/test_baseline_a.py::test_runs_that_cannot_proceed_are_refused`, `tests/unit/test_dense_additive.py::test_hostile_text_is_read_in_linear_time`, `tests/unit/test_dense_additive.py::test_the_table_of_used_names_is_capped`
 
 ### T09: Code execution during builds
 
@@ -368,16 +372,16 @@ Status is one of:
 ### T23: Malformed or hostile registry entries and benchmark files
 
 - **Boundary:** B6
-- **Threat:** a registry entry carries credentials in a URL, escapes the repository with a path, names an unknown policy, hides control characters, or uses YAML tricks such as aliases and duplicate keys. Benchmark rules, query sets, reuse labels, task manifests and the lookup order can carry the same tricks.
+- **Threat:** a registry entry carries credentials in a URL, escapes the repository with a path, names an unknown policy, hides control characters, or uses YAML tricks such as aliases and duplicate keys. Benchmark rules, query sets, reuse labels, task manifests and the lookup order can carry the same tricks. So can the upstream lists that `physrag quality-sets` reads, which nobody here reviews.
 - **Control:** one strict reader loads all of them:
-  - YAML with no aliases or duplicate keys, and dates kept as text;
+  - YAML with no aliases or duplicate keys, and dates kept as text. A document nested too deeply for the reader is refused. Upstream lists whose keys are numbers are read with each key kept as its text, under the same rules;
   - JSON with no duplicate keys and no `NaN`;
   - a size cap;
   - no control characters in any field;
   - the JSON Schema;
   - cross-field checks: URLs, paths and policies in the registry; splits, dates, patterns and the external reuse sources in the rules; one label per task, and modules exactly when relevant, in reuse labels; IDs, ranks, splits and reuse entries in a manifest; in the lookup order, unique library IDs, and every registered root of an enabled source in exactly one library.
 - **Status:** Built
-- **Evidence:** `tests/unit/test_lookup_order.py::test_every_problem_is_reported`, `tests/unit/test_registry_loader.py::test_unsafe_or_malformed_yaml_is_rejected`, `tests/unit/test_registry_loader.py::test_control_characters_are_rejected_in_every_field`, `tests/unit/test_registry_checks.py::test_unsafe_urls_are_rejected`, `tests/unit/test_registry_checks.py::test_document_globs_cannot_leave_the_repository`, `tests/unit/test_documents.py::test_json_is_strict`, `tests/unit/test_benchmark_rules.py::test_cross_field_rules`, `tests/unit/test_benchmark_labels.py::test_cross_field_rules`, `tests/unit/test_benchmark_tasks.py::test_inconsistent_manifests_are_refused`, `tests/unit/test_benchmark_reuse.py::test_inconsistent_reuse_tasks_are_refused`, `tests/unit/test_quality.py::test_every_problem_is_listed`, `tests/unit/test_quality.py::test_files_over_the_size_limit_are_refused`
+- **Evidence:** `tests/unit/test_lookup_order.py::test_every_problem_is_reported`, `tests/unit/test_registry_loader.py::test_unsafe_or_malformed_yaml_is_rejected`, `tests/unit/test_registry_loader.py::test_control_characters_are_rejected_in_every_field`, `tests/unit/test_registry_checks.py::test_unsafe_urls_are_rejected`, `tests/unit/test_registry_checks.py::test_document_globs_cannot_leave_the_repository`, `tests/unit/test_documents.py::test_json_is_strict`, `tests/unit/test_benchmark_rules.py::test_cross_field_rules`, `tests/unit/test_benchmark_labels.py::test_cross_field_rules`, `tests/unit/test_benchmark_tasks.py::test_inconsistent_manifests_are_refused`, `tests/unit/test_benchmark_reuse.py::test_inconsistent_reuse_tasks_are_refused`, `tests/unit/test_quality.py::test_every_problem_is_listed`, `tests/unit/test_quality.py::test_files_over_the_size_limit_are_refused`, `tests/unit/test_documents.py::test_keys_kept_as_written_are_still_strict`, `tests/unit/test_documents.py::test_yaml_nested_too_deeply_is_refused`, `tests/unit/test_query_sets.py::test_lists_must_be_mappings_of_valid_yaml`
 
 ### T24: Leaked or tuned benchmarks
 
@@ -394,10 +398,11 @@ Status is one of:
     - Tasks are drawn in a seeded order. Drawing more only adds tasks, and pinned heads reproduce a manifest byte for byte.
     - A change whose subject repeats an earlier change's, in any source, is excluded, so a change landed twice cannot cross splits. Reverted changes are excluded.
     - An exclusion after the draw is recorded with a reason and a date.
+    - The lookup's query sets are built by code from lists that others wrote, so no query is chosen by hand. A build at the same commits and index gives the same bytes, and each file records its commit and index. Their rules are proposed, like the selection rules.
     - External reuse candidates are a seeded share of Physlib's eligible tasks, set aside from the physics draw, so the share is fixed before any label exists. They are drawn in seeded order, and the draw stops at the first one with no label. A task cannot be skipped by leaving it unlabelled, and labelling ahead of the queue changes nothing until the gap is filled. Every label, relevant or not, records who labelled it and when. A label that names no labellable task is reported.
   - **Not built:** near-duplicate checks for queries, pooled judging, recording model versions and training cutoffs, a check that each reuse label predates every result, a second labeller for reuse labels, and the evaluation runner's check that a frozen manifest matches the committed rules.
 - **Status:** Partly built
-- **Evidence:** `tests/unit/test_benchmark_rules.py::test_committed_rules_are_valid_and_proposed`, `tests/unit/test_benchmark_tasks.py::test_each_commit_is_excluded_by_the_first_rule_it_fails`, `tests/unit/test_benchmark_tasks.py::test_drawing_more_extends_the_list`, `tests/unit/test_cli_benchmark.py::test_pinned_heads_reproduce_the_manifest_byte_for_byte`, `tests/unit/test_benchmark_reuse.py::test_set_aside_tasks_leave_their_own_category`, `tests/unit/test_benchmark_reuse.py::test_the_reuse_draw_stops_at_the_first_unlabelled_task`, `tests/unit/test_benchmark_reuse.py::test_labels_are_followed_in_order`, `tests/unit/test_benchmark_reuse.py::test_labels_that_name_no_labellable_task_are_reported`
+- **Evidence:** `tests/unit/test_benchmark_rules.py::test_committed_rules_are_valid_and_proposed`, `tests/unit/test_benchmark_tasks.py::test_each_commit_is_excluded_by_the_first_rule_it_fails`, `tests/unit/test_benchmark_tasks.py::test_drawing_more_extends_the_list`, `tests/unit/test_cli_benchmark.py::test_pinned_heads_reproduce_the_manifest_byte_for_byte`, `tests/unit/test_benchmark_reuse.py::test_set_aside_tasks_leave_their_own_category`, `tests/unit/test_benchmark_reuse.py::test_the_reuse_draw_stops_at_the_first_unlabelled_task`, `tests/unit/test_benchmark_reuse.py::test_labels_are_followed_in_order`, `tests/unit/test_benchmark_reuse.py::test_labels_that_name_no_labellable_task_are_reported`, `tests/unit/test_query_sets.py::test_building_again_gives_the_same_bytes`
 
 ### T25: Tampered or substituted model and index files
 

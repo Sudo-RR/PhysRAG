@@ -3,6 +3,7 @@ from __future__ import annotations
 import datetime
 import json
 from collections.abc import Callable, Mapping, Sequence
+from dataclasses import replace
 from pathlib import Path
 from typing import Any
 
@@ -219,6 +220,49 @@ def test_a_dropped_source_rebuilds_from_copies(corpus: DenseSources, store: Inde
     result = run(corpus, store, clock=clock, sources=corpus.sources[:1])
     assert (result.status, result.embedded, result.reused) == ("updated", 0, 5)
     assert result.commits == {"example": corpus.example.head()}
+
+
+def test_an_excluded_module_rebuilds_without_its_files(
+    corpus: DenseSources, store: IndexStore
+) -> None:
+    clock = Clock()
+    run(corpus, store, clock=clock)
+    example, second = corpus.sources
+    narrowed = (replace(example, exclude=("Example.Twins",)), second)
+    result = run(corpus, store, clock=clock, sources=narrowed)
+    assert (result.status, result.count, result.embedded, result.reused) == ("updated", 3, 0, 3)
+    assert "Example/Twins.lean" not in {row[1] for row in DenseIndex(result.index).rows}
+    manifest = manifest_of(result.index)
+    assert [entry["exclude"] for entry in manifest["corpus"]] == [["Example.Twins"], []]
+    assert run(corpus, store, clock=clock, sources=narrowed).status == "current"
+    # Taking the exclusion away brings the files back.
+    assert run(corpus, store, clock=clock).count == 5
+
+
+def test_an_index_from_before_exclusions_excluded_nothing(
+    corpus: DenseSources, store: IndexStore
+) -> None:
+    first = run(corpus, store)
+    path = first.index / "manifest.json"
+    manifest = manifest_of(first.index)
+    for entry in manifest["corpus"]:
+        del entry["exclude"]
+    path.write_text(json.dumps(manifest), encoding="utf-8")
+    assert run(corpus, store).status == "current"
+
+
+def test_an_index_from_an_older_extraction_is_rebuilt_from_copies(
+    corpus: DenseSources, store: IndexStore
+) -> None:
+    clock = Clock()
+    first = run(corpus, store, clock=clock)
+    path = first.index / "manifest.json"
+    manifest = manifest_of(first.index)
+    del manifest["extraction"]
+    path.write_text(json.dumps(manifest), encoding="utf-8")
+    result = run(corpus, store, clock=clock)
+    assert (result.status, result.embedded, result.reused) == ("updated", 0, 5)
+    assert manifest_of(result.index)["extraction"]["version"] == 2
 
 
 def test_a_sampled_live_index_is_replaced_by_a_whole_one(

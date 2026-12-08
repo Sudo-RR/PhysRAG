@@ -6,6 +6,7 @@ import yaml
 from physrag.dense.records import (
     MAX_STATEMENT_CHARS,
     Record,
+    SourceRecords,
     module_name,
     name_words,
     records,
@@ -112,3 +113,108 @@ def test_long_statements_are_cut() -> None:
     (record,) = records(source(), "Example/Long.lean", text)
     assert len(record.statement) == MAX_STATEMENT_CHARS
     assert record.text().startswith("theorem long\nlong\nExample.Long\ntheorem long : True ∧")
+
+
+ALGEBRA = """\
+namespace Algebra
+
+/-- Multiplication commutes. -/
+@[to_additive /-- Addition commutes. -/]
+theorem mul_comm (a b : G) : a * b = b * a := sorry
+
+/-- The product is monotone. -/
+@[to_additive]
+theorem prod_le_prod : ∏ i, f i ≤ ∏ i, g i := sorry
+
+@[to_additive]
+theorem mul_unused : True := trivial
+
+@[to_additive existing]
+theorem mul_zero' : True := trivial
+
+@[to_additive]
+theorem one_mul : True := trivial
+
+theorem zero_add : True := trivial
+
+@[to_additive]
+theorem plain : True := trivial
+
+@[to_additive add_twice]
+theorem mul_twice : True := trivial
+
+@[to_additive add_twice]
+theorem mul_twice' : True := trivial
+
+@[to_additive none]
+theorem mul_hidden : True := trivial
+
+instance : Inhabited Nat := ⟨0⟩
+
+theorem
+    long_name_on_its_own_line : True := trivial
+
+theorem mul_left : True := trivial
+
+end Algebra
+
+attribute [to_additive] Algebra.mul_left Algebra.mul_hidden
+"""
+USES = """\
+example := Algebra.add_comm
+example := Algebra.sum_le_sum
+example := Algebra.add_twice
+open Algebra in example := add_left
+example := add_hidden
+"""
+
+
+def test_nameless_declarations_are_left_out_and_long_names_are_found() -> None:
+    names = [record.name for record in records(source(), "Example/Algebra.lean", ALGEBRA)]
+    assert "" not in names
+    assert names[-2:] == ["Algebra.long_name_on_its_own_line", "Algebra.mul_left"]
+    # A header with neither a name nor a line after it that starts with one is left out.
+    assert records(source(), "Example/Odd.lean", "theorem\n  (x : Nat) : True\ndef") == []
+
+
+def test_a_source_gains_the_additive_declarations_its_files_use() -> None:
+    corpus = SourceRecords(source())
+    corpus.add("Example/Algebra.lean", ALGEBRA)
+    corpus.add("Example/Uses.lean", USES)
+    found = corpus.all()
+    declared = records(source(), "Example/Algebra.lean", ALGEBRA)
+    assert found[: len(declared)] == declared
+    made = found[len(declared) :]
+    assert [(record.name, record.line) for record in made] == [
+        ("Algebra.add_comm", 5),
+        ("Algebra.sum_le_sum", 9),
+        ("Algebra.add_twice", 26),
+        ("Algebra.add_left", 39),
+    ]
+    assert corpus.added == 4
+    comm, monotone, *_, left = made
+    assert comm == Record(
+        source="example",
+        path="Example/Algebra.lean",
+        line=5,
+        kind="theorem",
+        name="Algebra.add_comm",
+        module="Example.Algebra",
+        doc="Addition commutes.",
+        statement="theorem add_comm (a b : G) : a + b = b + a",
+    )
+    assert monotone.doc == "The sum is monotone."
+    assert monotone.statement == "theorem sum_le_sum : ∑ i, f i ≤ ∑ i, g i"
+    assert left.statement == "theorem add_left : True"
+
+
+def test_commands_find_names_in_the_namespaces_open_where_they_stand() -> None:
+    corpus = SourceRecords(source())
+    corpus.add(
+        "Example/Right.lean",
+        "namespace Algebra\n\ntheorem mul_right : True := trivial\n\n"
+        "namespace Inner\nattribute [to_additive] mul_right\nend Inner\n\nend Algebra\n\n"
+        "attribute [to_additive] Elsewhere.mul_far\n",
+    )
+    corpus.add("Example/Uses.lean", "example := Algebra.add_right\nexample := Elsewhere.add_far\n")
+    assert [record.name for record in corpus.all()] == ["Algebra.mul_right", "Algebra.add_right"]

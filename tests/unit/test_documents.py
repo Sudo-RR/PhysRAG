@@ -19,6 +19,34 @@ def test_yaml_still_reads_numbers_and_booleans() -> None:
     assert parse_yaml("a: 1\nb: true\nc: 1.5\n") == {"a": 1, "b": True, "c": 1.5}
 
 
+def test_yaml_keys_can_be_kept_as_written() -> None:
+    text = "1:\n  2.0: x\nQ5: y\ntrue: z\n"
+    assert parse_yaml(text, keys_as_text=True) == {"1": {"2.0": "x"}, "Q5": "y", "true": "z"}
+    with pytest.raises(DocumentInvalid) as raised:
+        parse_yaml(text)
+    assert "keys must be strings, not 1" in raised.value.problems[0].message
+
+
+@pytest.mark.parametrize(
+    ("text", "message"),
+    [
+        ("1: a\n'1': b\n", "invalid YAML: duplicate key '1'"),
+        ("? [a]\n: b\n", "invalid YAML: keys must be strings, not ['a']"),
+        ("a: &x 1\nb: *x\n", "invalid YAML: aliases are not allowed"),
+    ],
+)
+def test_keys_kept_as_written_are_still_strict(text: str, message: str) -> None:
+    with pytest.raises(DocumentInvalid) as raised:
+        parse_yaml(text, keys_as_text=True)
+    assert raised.value.problems[0].message == message
+
+
+def test_yaml_nested_too_deeply_is_refused() -> None:
+    with pytest.raises(DocumentInvalid) as raised:
+        parse_yaml("[" * 100_000 + "]" * 100_000)
+    assert raised.value.problems[0].message == "invalid YAML: nested too deeply"
+
+
 @pytest.mark.parametrize(
     ("text", "message"),
     [

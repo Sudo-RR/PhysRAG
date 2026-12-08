@@ -8,6 +8,7 @@ Groundwork for D09 ([SPECIFICATION §10](../SPECIFICATION.md#10-benchmark-and-te
 - **No task manifest is committed.** The first one is drawn and committed after the rules are frozen.
 - **There are no evaluation queries yet.** [queries/smoke.yaml](queries/smoke.yaml) only checks that the runners work, and is never scored.
 - **The lookup has known-answer queries** in [known-answers.yaml](known-answers.yaml), added on 8 December 2026 at the maintainer's request. `physrag quality` uses them to measure ranking changes ([docs/lookup.md](../docs/lookup.md#measuring-quality)). They are one author's set, outside the program above.
+- **The lookup also has query sets written by others**, in [query-sets](query-sets/): 1,756 known-answer queries that `physrag quality-sets` builds from Mathlib's theorem lists and Physlib's API maps ([docs/lookup.md](../docs/lookup.md#query-sets)). Their rules are proposed, not frozen. They too are outside the program above.
 - **The external category waits for labels.** Tau Ceti alone supplies 4 tasks. The rest are to come from Physlib tasks that reuse Tau Ceti material, which a person labels. The tooling exists; [labels/external-reuse.yaml](labels/external-reuse.yaml) is empty, and who labels is not yet decided. See [External reuse tasks](#external-reuse-tasks).
 
 | Path | What it is |
@@ -15,6 +16,8 @@ Groundwork for D09 ([SPECIFICATION §10](../SPECIFICATION.md#10-benchmark-and-te
 | [rules/v1.yaml](rules/v1.yaml) | Selection rules, version 1 (proposed) |
 | [labels/external-reuse.yaml](labels/external-reuse.yaml) | External reuse labels (none yet) |
 | [queries/smoke.yaml](queries/smoke.yaml) | Seven smoke queries |
+| [known-answers.yaml](known-answers.yaml) | 70 known-answer queries for the lookup, by one author |
+| [query-sets/](query-sets/) | 1,756 known-answer queries for the lookup, from Mathlib's and Physlib's own files (proposed rules) |
 | [rules.schema.json](../src/physrag/benchmark/rules.schema.json), [labels.schema.json](../src/physrag/benchmark/labels.schema.json), [tasks.schema.json](../src/physrag/benchmark/tasks.schema.json), [queries.schema.json](../src/physrag/benchmark/queries.schema.json) | The formats |
 | `physrag benchmark tasks` | Lists candidate tasks from Git history and draws them |
 | `physrag benchmark baseline-a` | Runs baseline A on pinned commits |

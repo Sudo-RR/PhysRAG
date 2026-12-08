@@ -7,7 +7,7 @@ import shutil
 import sys
 import time
 from collections.abc import Sequence
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from pathlib import Path
 from types import SimpleNamespace
 from typing import Any
@@ -455,6 +455,29 @@ def test_the_index_must_agree_with_the_registry_and_the_order(world: World) -> N
         Lookup(index, order_of("Core"), [lib, maths])
 
 
+def test_rows_the_registry_now_excludes_are_not_served(world: World) -> None:
+    lib, maths, far = world.sources
+    narrowed = replace(lib, exclude=("Core.Mechanics",))
+    engine = Lookup(DenseIndex(world.index), order_of("Core", "Zeta"), [narrowed, maths, far])
+    exact = engine.find("Mechanics.inner", mathematics=False, embed=never_embed)
+    assert [(group.library.id, len(group.hits)) for group in exact.groups] == [
+        ("core", 0),
+        ("extra", 0),
+        ("maths", 1),
+    ]
+    embedder = tiny_embedder(world.model)
+    words = engine.find(
+        "Poisson bracket",
+        mathematics=False,
+        embed=lambda query: embedder.embed([query], query=True),
+        per_library=50,
+    )
+    core = words.groups[0]
+    assert {DenseIndex(world.index).rows[found.row][1] for found in core.hits} == {
+        "Zeta/Energy.lean"
+    }
+
+
 def test_bad_settings_are_reported(lookup: Runner, tmp_path: Path) -> None:
     broken = tmp_path / "lookup.yaml"
     broken.write_text(yaml.safe_dump({**ORDER, "per_library": 0}), encoding="utf-8")
@@ -582,6 +605,37 @@ def test_lookup_reranks_with_the_pinned_reranker_when_asked(
     code, output = lookup.run("energy and momentum", "--rerank", index=old)
     assert code == 1
     assert "holds no texts to re-rank" in output
+
+
+@pytest.mark.parametrize("as_json", [True, False])
+def test_the_answer_is_utf8_whatever_the_code_page(
+    lookup: Runner,
+    world: World,
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+    as_json: bool,
+) -> None:
+    """Redirected to a file on Windows, standard output starts in the ANSI code page, often
+    cp1252, which cannot encode names such as ``Mechanics.boost₁``."""
+    renamed = tmp_path / "renamed"
+    shutil.copytree(world.index, renamed)
+    records = json.loads((renamed / "records.json").read_text(encoding="utf-8"))
+    row = next(row for row in records["rows"] if row[4] == "Mechanics.boost")
+    row[4] = "Mechanics.boost₁"
+    (renamed / "records.json").write_text(json.dumps(records), encoding="utf-8")
+    written = io.BytesIO()
+    redirected = io.TextIOWrapper(written, encoding="cp1252")
+    monkeypatch.setattr(sys, "stdout", redirected)
+    extra = ("--json",) if as_json else ()
+    assert main(lookup.arguments("Mechanics.boost₁", *extra, index=renamed)) == 0
+    redirected.flush()
+    output = written.getvalue().decode("utf-8")
+    if as_json:
+        answer = json.loads(output)
+        assert answer["query"] == "Mechanics.boost₁"
+        assert groups(answer)["core"] == [("Mechanics.boost₁", "Core/Mechanics.lean")]
+    else:
+        assert "def Mechanics.boost₁  Core/Mechanics.lean:10" in output
 
 
 def test_lookup_needs_the_dense_extra(
