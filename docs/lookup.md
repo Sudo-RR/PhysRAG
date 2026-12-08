@@ -217,7 +217,7 @@ Like the MCP server, it follows the store's live index, keeps the model loaded b
 ## Limits
 
 - **Declarations from source text.** As in baseline A, declarations made by macros, `variable` binders or most attributes are missing, and names come from `namespace` blocks, not elaboration. Mathlib's `@[to_additive]` declarations, such as `add_comm`, are named from the text by Mathlib's rules, and kept only if another file uses the name: 4,421 of 15,341 at Mathlib `e97ceade1435` ([details](dense-prototype.md#additive-declarations)). Extraction from elaborated environments is deferred (ADR 0005, decision 3).
-- **No measure of quality.** With no labelled queries, nothing measures whether the right declarations come first.
+- **Quality is measured on one author's queries.** [Measuring quality](#measuring-quality) below counts how often 70 known answers come first. That measures this set only, not the lookup in general.
 - **Bounds:** a query of at most 1,000 characters, and at most 50 hits per library (T17).
 - **`physrag lookup` answers one query per run,** and pays each time to start Python, open the index and, for words, load the model. `physrag mcp` pays once.
 
@@ -262,6 +262,54 @@ What the tuning queries show:
 Tuning queries that moved: `lorentz-group` and `ckm-matrix` from below 10 to first, `higgs-potential` from 7 to 2; `integration-by-parts`, `lagrange-subgroup-order` and `wick-theorem` each lost one place. Other ideas were dropped:
 - embedding the query without the model's search prefix, and fusing the ranks with a lexical (BM25) score over name words, both worse on the tuning queries;
 - the same fusion after mapping query words to Mathlib's name parts ("minus" to `sub`, "nonnegative" to `nonneg`) through a hand-written dictionary, on top of the boost, with the lexical ranks at half weight. Measured on an index of the same commits that also has Mathlib's `@[to_additive]` declarations, it was better than the boost alone on the tuning queries (19 / 34 / 35, MRR 0.601, against 17 / 32 / 35, MRR 0.578) but worse on the held-out ones (11 / 18 / 23, MRR 0.512, against 12 / 21 / 23, MRR 0.542). The dictionary was written after reading the tuning misses, so it fitted them.
+
+### Query sets
+
+```bash
+uv run physrag quality-sets --index runs/lookup
+uv run physrag quality --index runs/lookup --queries benchmarks/query-sets/mathlib-100.yaml
+```
+
+The known-answer set above is small, and one author wrote it. [benchmarks/query-sets](../benchmarks/query-sets) holds 1,756 more queries, written by other people. They are in the same format, so `physrag quality --queries` runs each file. `physrag quality-sets` builds them from Mathlib's and Physlib's own files, read from Git objects at the commits the index was built from:
+
+| File | Read from | Each query | Its answers | Queries |
+| --- | --- | --- | --- | ---: |
+| `mathlib-100.yaml` | Mathlib's `docs/100.yaml`: Freek Wiedijk's list of 100 theorems | A theorem's title | The declarations listed for it | 66 |
+| `mathlib-1000.yaml` | `docs/1000.yaml`: the 1000+ theorems project | A theorem's title | The declarations listed for it | 204 |
+| `mathlib-undergrad.yaml` | `docs/undergrad.yaml`: an undergraduate curriculum | A topic's name | The declaration given for it | 392 |
+| `mathlib-overview.yaml` | `docs/overview.yaml`: Mathlib's overview | A topic's name | The declaration given for it | 488 |
+| `physlib-api-maps.yaml` | Physlib's 45 `API-map.md` files | A passage of a Content section that ends in citations of Lean references, such as `[2][3]` | The declarations those references name | 606 |
+
+**The rules.** They are proposed: a maintainer freezes them ([benchmarks/README.md](../benchmarks/README.md)).
+- An answer counts only if the index holds it. A query with none is left out.
+- A query keeps the answers of one library: the library of its first answer that the index holds.
+- An API map names declarations by their last parts, such as `boost`. Every declaration of the cited file whose name is that part, or ends in `.` and that part, is an answer.
+- A passage of fewer than 3 words, a query of more than 1,000 characters and a query with a control character are left out. A query keeps at most 20 answers.
+- The same passage found twice in one map is one query, with the answers of both.
+- Each file's header says what it was read from, at which commit, from which index, and how many queries were left out or changed, and why.
+- Half the queries are held out, by the rule of [known-answers.yaml](../benchmarks/known-answers.yaml).
+
+**How they differ from the known-answer set.**
+- **Others wrote them.** Mathlib's maintainers keep its lists, and its CI checks that the declarations they name exist. Physlib's contributors write its API maps. Physlib's repository has an agent skill for writing them, so some may have been written with an AI model's help.
+- **They are not an agent's questions.** Mathlib's queries are short titles and topic names, such as "Pythagorean Theorem" and "kernel of a linear map". A Physlib passage describes the declarations it cites, often in words close to their docstrings, which the index embeds. That set measures how well a description finds what it describes.
+- **They were built from one index.** The committed files were built on 8 December 2026 from an index at Physlib `22985cd1281c` and Mathlib `e97ceade1435`, read by an extraction that includes Mathlib's `@[to_additive]` declarations. On an index without them, 5 Mathlib queries lose all their answers and count as misses. A rebuild changes what is measured, so build them again only in a pull request of its own.
+- **The words are theirs.** The files quote Mathlib's and Physlib's text, under the Apache License 2.0. Each file's header names its source and commit.
+
+**Baseline.** Measured on 8 December 2026 with the index the files were built at, read by this extraction: Physlib `22985cd1281c` and Mathlib `e97ceade1435`, 292,273 declarations, bge-small-en-v1.5.
+
+| File | Queries | First | In the top 5 | In the top 10 | Mean reciprocal rank | Held out | Their mean reciprocal rank |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| `mathlib-100.yaml` | 66 | 17 | 33 | 42 | 0.379 | 29 | 0.404 |
+| `mathlib-1000.yaml` | 204 | 73 | 124 | 145 | 0.461 | 103 | 0.480 |
+| `mathlib-undergrad.yaml` | 392 | 89 | 153 | 186 | 0.300 | 202 | 0.315 |
+| `mathlib-overview.yaml` | 488 | 155 | 268 | 306 | 0.413 | 253 | 0.422 |
+| `physlib-api-maps.yaml` | 606 | 293 | 437 | 467 | 0.585 | 279 | 0.571 |
+| All | 1,756 | 627 | 1,015 | 1,146 | 0.451 | 866 | 0.452 |
+
+What they show:
+- **A third are missed.** For 610 queries, no answer is in the first 10 hits. Reordering those 10 cannot find them.
+- **Topic names are hardest.** Only 89 of the curriculum's 392 topic names, such as "bases" and "kernel of a linear map", find their declaration first.
+- **The Physlib set is the easiest,** probably because its passages describe their declarations in words close to the docstrings the index embeds.
 
 ## Measurements
 
