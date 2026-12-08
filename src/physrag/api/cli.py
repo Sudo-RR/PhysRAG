@@ -5,6 +5,7 @@ from __future__ import annotations
 import argparse
 import contextlib
 import datetime
+import io
 import ipaddress
 import json
 import re
@@ -409,6 +410,15 @@ def _add_dense(commands: argparse._SubParsersAction[argparse.ArgumentParser]) ->
 
 def _write_json(document: object, out: TextIO) -> None:
     out.write(json.dumps(document, indent=2, sort_keys=True, ensure_ascii=False) + "\n")
+
+
+def _write_utf8(stream: TextIO) -> None:
+    """Write the standard stream in UTF-8, keeping its error handler. Redirected to a file or a
+    pipe on Windows, Python writes it in the ANSI code page, often cp1252, which cannot encode
+    characters such as ``₁`` or ``∑`` in names. A stream that is not over bytes, such as a
+    ``StringIO``, has no encoding to change."""
+    if isinstance(stream, io.TextIOWrapper):
+        stream.reconfigure(encoding="utf-8", errors=stream.errors)
 
 
 def render_doctor(report: DoctorReport, *, as_json: bool, out: TextIO) -> int:
@@ -1003,6 +1013,10 @@ def serve_command(args: argparse.Namespace, out: TextIO, err: TextIO) -> int:
 
 
 def main(argv: Sequence[str] | None = None) -> int:
+    # Before anything is written. physrag mcp writes its replies to the bytes beneath standard
+    # output, which this leaves alone.
+    _write_utf8(sys.stdout)
+    _write_utf8(sys.stderr)
     args = build_parser().parse_args(argv)
     if args.command == "doctor":
         return render_doctor(run_checks(), as_json=args.json, out=sys.stdout)

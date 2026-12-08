@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import io
 import json
+import sys
 from pathlib import Path
 from typing import Any
 
@@ -143,6 +144,36 @@ def test_sources_validate_through_main(
 ) -> None:
     assert main(["sources", "validate", "--config", str(committed_registry), "--json"]) == 0
     assert json.loads(capsys.readouterr().out)["valid"] is True
+
+
+def test_main_writes_utf8_whatever_the_code_page(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """Redirected on Windows, both standard streams start in the ANSI code page, often
+    cp1252, which cannot encode text such as ``𝔤₁`` or ``∑``."""
+    absent = tmp_path / "𝔤₁" / "sources.yaml"
+    out_bytes, err_bytes = io.BytesIO(), io.BytesIO()
+    out = io.TextIOWrapper(out_bytes, encoding="cp1252")
+    err = io.TextIOWrapper(err_bytes, encoding="cp1252", errors="backslashreplace")
+    monkeypatch.setattr(sys, "stdout", out)
+    monkeypatch.setattr(sys, "stderr", err)
+    assert main(["sources", "validate", "--config", str(absent), "--json"]) == 1
+    out.flush()
+    assert json.loads(out_bytes.getvalue().decode("utf-8"))["config"] == absent.as_posix()
+    with pytest.raises(SystemExit):
+        main(["sources", "∑"])
+    err.flush()
+    assert "invalid choice: '∑'" in err_bytes.getvalue().decode("utf-8")
+    assert (out.errors, err.errors) == ("strict", "backslashreplace")
+
+
+def test_main_leaves_a_stream_without_an_encoding_alone(
+    committed_registry: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    out = io.StringIO()
+    monkeypatch.setattr(sys, "stdout", out)
+    assert main(["sources", "validate", "--config", str(committed_registry), "--json"]) == 0
+    assert json.loads(out.getvalue())["valid"] is True
 
 
 def test_sources_needs_a_subcommand(capsys: pytest.CaptureFixture[str]) -> None:
