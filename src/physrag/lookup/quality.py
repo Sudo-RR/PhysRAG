@@ -178,8 +178,11 @@ def summary(results: Sequence[Result]) -> dict[str, Any]:
     }
 
 
-def report_json(results: Sequence[Result], index: Mapping[str, Any]) -> dict[str, Any]:
-    """The whole measurement as a JSON document: totals per split, and every query."""
+def report_json(
+    results: Sequence[Result], index: Mapping[str, Any], reranker: str | None = None
+) -> dict[str, Any]:
+    """The whole measurement as a JSON document: totals per split, and every query.
+    ``reranker`` names the model that reordered the hits, if one did."""
     tuning = [r for r in results if not r.known.held_out]
     held_out = [r for r in results if r.known.held_out]
     return {
@@ -187,6 +190,7 @@ def report_json(results: Sequence[Result], index: Mapping[str, Any]) -> dict[str
         "kind": "lookup-quality",
         "depth": DEPTH,
         "index": dict(index),
+        "reranker": reranker,
         "tuning": summary(tuning),
         "held_out": summary(held_out),
         "all": summary(results),
@@ -219,6 +223,8 @@ def render(report: Mapping[str, Any], known: Sequence[KnownAnswer], out: TextIO)
         f"Index {clean(str(index['digest']))}, {int(index['count']):,} declarations, "
         f"model {clean(str(index['model']))}.\n"
     )
+    if report["reranker"] is not None:
+        out.write(f"Re-ranked by {clean(str(report['reranker']))}.\n")
     out.write(f"Rank of the first accepted answer in its library's first {DEPTH} hits.\n\n")
     out.write(_totals_line("Tuning", report["tuning"]) + "\n")
     out.write(_totals_line("Held out", report["held_out"]) + "\n")

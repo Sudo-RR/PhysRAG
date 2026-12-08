@@ -12,7 +12,7 @@ from pathlib import Path
 from typing import TextIO
 
 from physrag.benchmark.common import clean
-from physrag.dense.commands import index_model, query_embedder
+from physrag.dense.commands import LazyReranker, index_model, query_embedder
 from physrag.dense.embed import Vectors
 from physrag.dense.index import DenseIndex, DenseIndexError
 from physrag.dense.models import ModelError
@@ -31,6 +31,8 @@ def _render(answer: Answer, index: DenseIndex, out: TextIO) -> None:
         found = list(answer.groups)
         first = f"; {answer.groups[0].library.name} first" if answer.mathematics else ""
         out.write(f"Searched by words: up to {answer.per_library} hit(s) per library{first}.\n")
+        if answer.reranker is not None:
+            out.write(f"Re-ranked by {answer.reranker}.\n")
     if index.manifest["parameters"].get("sample") is not None:
         out.write("This index holds only a sample of each source's declarations.\n")
     for group in found:
@@ -62,9 +64,11 @@ def run_lookup(
     cache_dir: Path,
     as_json: bool,
     out: TextIO,
+    rerank: bool = False,
 ) -> int:
-    """Look the text up in the index and print the answer. The model is loaded only for a
-    search in words."""
+    """Look the text up in the index and print the answer. The models are loaded only for a
+    search in words. With ``rerank``, the pinned reranker reorders each library's best
+    hits."""
     try:
         index = DenseIndex(live_index(index_dir), verify=verify)
         model = index_model(index)
@@ -74,7 +78,13 @@ def run_lookup(
             embedder = query_embedder(index, model, threads=threads, cache_dir=cache_dir)
             return embedder.embed([query], query=True)
 
-        answer = lookup.find(text, mathematics=mathematics, per_library=per_library, embed=embed)
+        answer = lookup.find(
+            text,
+            mathematics=mathematics,
+            per_library=per_library,
+            embed=embed,
+            rerank=LazyReranker(threads=threads, cache_dir=cache_dir) if rerank else None,
+        )
     except (DenseIndexError, ModelError, LookupFailed, StoreError) as error:
         out.write(f"error: {error}\n")
         return 1

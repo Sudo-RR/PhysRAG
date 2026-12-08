@@ -1,4 +1,5 @@
-"""Embedding models the prototype may load, pinned to files checked by SHA-256.
+"""Models PhysRAG may load, pinned to files checked by SHA-256: embedding models, and the
+reranker that ``--rerank`` uses.
 
 A model is admitted only as files listed here: an ONNX graph and a ``tokenizer.json``,
 each at a fixed revision of its repository, with its size and SHA-256. Nothing from the
@@ -132,7 +133,67 @@ MODELS: Final[Mapping[str, EmbeddingModel]] = {
 }
 
 
-def local_path(models_dir: Path, model: EmbeddingModel, file: ModelFile) -> Path:
+@dataclass(frozen=True, slots=True)
+class RerankerModel:
+    """A cross-encoder: it reads a query and a text together and gives one score, higher
+    for a better match."""
+
+    id: str
+    repository: str
+    revision: str
+    """Full commit of the repository on the hub."""
+    licence: str
+    """SPDX identifier, as the repository states it."""
+    onnx: ModelFile
+    tokenizer: ModelFile
+    max_tokens: int
+    """The most tokens of a query and a text together that are scored; the rest of the
+    text is cut."""
+
+    @property
+    def files(self) -> tuple[ModelFile, ModelFile]:
+        return (self.onnx, self.tokenizer)
+
+    def url(self, file: ModelFile) -> str:
+        return f"{HUB}/{self.repository}/resolve/{self.revision}/{file.path}"
+
+
+RERANK_MODEL: Final = "gte-reranker-modernbert-base"
+"""The reranker of ``--rerank``: the best of three measured on 8 December 2026
+(docs/lookup.md, "Re-ranking")."""
+
+RERANKERS: Final[Mapping[str, RerankerModel]] = {
+    model.id: model
+    for model in (
+        RerankerModel(
+            id=RERANK_MODEL,
+            repository="Alibaba-NLP/gte-reranker-modernbert-base",
+            revision="f7481e6055501a30fb19d090657df9ec1f79ab2c",
+            licence="Apache-2.0",
+            onnx=ModelFile(
+                "onnx/model.onnx",
+                598_803_940,
+                "c6d3226502addbcd4d2cf273802957ebf8a2a6bf94037dcb9b1d95bfc01e5d93",
+            ),
+            tokenizer=ModelFile(
+                "tokenizer.json",
+                3_583_499,
+                "2aea6ff4701d063e7e029b6be695a1659f2caaa2ae4fb0e8b18285818271becd",
+            ),
+            max_tokens=512,
+        ),
+    )
+}
+
+type PinnedModel = EmbeddingModel | RerankerModel
+
+
+def pinned() -> dict[str, PinnedModel]:
+    """Every model ``physrag dense fetch`` can fetch, embedding or re-ranking, by ID."""
+    return {**MODELS, **RERANKERS}
+
+
+def local_path(models_dir: Path, model: PinnedModel, file: ModelFile) -> Path:
     """Where the file is kept: ``<models_dir>/<model id>/<file name>``. The layout is flat
     and names no revision, to stay short on Windows; the digest says which file it is."""
     return models_dir / model.id / PurePosixPath(file.path).name
@@ -193,7 +254,7 @@ def open_https(url: str) -> contextlib.AbstractContextManager[IO[bytes]]:
 
 
 def fetch(
-    model: EmbeddingModel,
+    model: PinnedModel,
     models_dir: Path,
     *,
     opener: Opener = open_https,

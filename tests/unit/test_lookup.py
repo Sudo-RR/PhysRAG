@@ -9,6 +9,7 @@ import time
 from collections.abc import Sequence
 from dataclasses import dataclass
 from pathlib import Path
+from types import SimpleNamespace
 from typing import Any
 
 import pytest
@@ -19,16 +20,22 @@ from physrag.api.cli import build_parser, lookup_command, main
 from physrag.dense import commands as dense_commands
 from physrag.dense.embed import Embedder, Vectors
 from physrag.dense.index import DenseIndex, Hit, build
-from physrag.dense.models import MODELS, EmbeddingModel
+from physrag.dense.models import MODELS, RERANK_MODEL, EmbeddingModel, RerankerModel
+from physrag.dense.rerank import Reranker
 from physrag.dense.store import IndexStore
+from physrag.lookup import engine as lookup_engine
 from physrag.lookup.engine import (
     CANDIDATES,
     NAMESPACE_BOOST,
     NAMESPACE_PARTS,
+    RERANK_DEPTH,
+    Answer,
     Found,
     Lookup,
     LookupFailed,
+    answer_json,
     namespace_first,
+    reranked,
 )
 from physrag.lookup.order import Library, LibraryRoot, LookupOrder
 from physrag.registry.loader import parse_registry
@@ -36,7 +43,14 @@ from physrag.registry.models import Source
 from physrag.registry.urls import comparable_url
 from physrag.resolve.git import RemoteCache
 from support.benchmark import registry_document, source_entry
-from support.dense import MECHANICS, TWINS, tiny_embedder, write_model_files
+from support.dense import (
+    MECHANICS,
+    TWINS,
+    strip_texts,
+    tiny_embedder,
+    tiny_reranker,
+    write_model_files,
+)
 from support.git_remote import LocalRemote
 
 LIB_URL = "https://github.com/example/Lib.git"
@@ -455,6 +469,119 @@ def test_bad_settings_are_reported(lookup: Runner, tmp_path: Path) -> None:
 def test_main_runs_a_lookup(lookup: Runner, capsys: pytest.CaptureFixture[str]) -> None:
     assert main(lookup.arguments("Mechanics.boost")) == 0
     assert "def Mechanics.boost  Core/Mechanics.lean:10" in capsys.readouterr().out
+
+
+# --- re-ranking ---------------------------------------------------------------------------
+
+
+class ShortestFirst:
+    """A stand-in reranker that prefers shorter texts."""
+
+    def __init__(self) -> None:
+        self.model = SimpleNamespace(id="shortest-first")
+        self.calls: list[tuple[str, list[str]]] = []
+
+    def scores(self, query: str, texts: Sequence[str]) -> list[float]:
+        self.calls.append((query, list(texts)))
+        return [-float(len(text)) for text in texts]
+
+
+def find(engine: Lookup, world: World, text: str, **options: Any) -> Answer:
+    embedder = tiny_embedder(world.model)
+    return engine.find(
+        text,
+        mathematics=False,
+        embed=lambda query: embedder.embed([query], query=True),
+        **options,
+    )
+
+
+def test_a_reranker_reorders_only_each_librarys_best_hits(
+    world: World, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    index = DenseIndex(world.index)
+    engine = Lookup(index, order_of("Core", "Zeta"), world.sources)
+    plain = find(engine, world, "Lorentz boost energy", per_library=4)
+    assert [len(group.hits) for group in plain.groups] == [4, 2, 1]
+    monkeypatch.setattr(lookup_engine, "RERANK_DEPTH", 2)
+    reranker = ShortestFirst()
+    answer = find(engine, world, "Lorentz boost energy", per_library=3, rerank=reranker)
+    assert answer.reranker == "shortest-first"
+    assert answer_json(answer, index)["reranker"] == "shortest-first"
+    assert answer_json(plain, index)["reranker"] is None
+    for before, after in zip(plain.groups, answer.groups, strict=True):
+        head = sorted(before.hits[:2], key=lambda found: len(index.text(found.row)))
+        # The best two are reordered, the third keeps its place, and scores stay cosines.
+        assert list(after.hits) == [*head, *before.hits[2:3]]
+    assert [len(texts) for _, texts in reranker.calls] == [2, 2, 1]
+    assert {query for query, _ in reranker.calls} == {"Lorentz boost energy"}
+
+
+def test_the_reranker_reads_the_best_ten_however_few_are_shown(world: World) -> None:
+    index = DenseIndex(world.index)
+    engine = Lookup(index, order_of("Core", "Zeta"), world.sources)
+    plain = find(engine, world, "Lorentz boost energy", per_library=4)
+    reranker = ShortestFirst()
+    answer = find(engine, world, "Lorentz boost energy", per_library=1, rerank=reranker)
+    assert RERANK_DEPTH == 10
+    assert [len(texts) for _, texts in reranker.calls] == [4, 2, 1]
+    shortest = sorted(plain.groups[0].hits, key=lambda found: len(index.text(found.row)))
+    assert answer.groups[0].hits == (shortest[0],)
+
+
+def test_an_exact_name_is_never_reranked(world: World) -> None:
+    engine = Lookup(DenseIndex(world.index), order_of("Core", "Zeta"), world.sources)
+    reranker = ShortestFirst()
+    answer = find(engine, world, "Mechanics.boost", rerank=reranker)
+    assert (answer.mode, answer.reranker, reranker.calls) == ("exact", None, [])
+
+
+def test_reranking_needs_an_index_that_holds_its_texts(world: World, tmp_path: Path) -> None:
+    path = tmp_path / "old"
+    shutil.copytree(world.index, path)
+    strip_texts(path)
+    engine = Lookup(DenseIndex(path), order_of("Core", "Zeta"), world.sources)
+    with pytest.raises(LookupFailed, match="holds no texts to re-rank; update or build it"):
+        find(engine, world, "Lorentz boost", rerank=ShortestFirst())
+    assert find(engine, world, "Lorentz boost").reranker is None
+
+
+def test_reranked_orders_by_score_and_keeps_ties_in_order() -> None:
+    hits = [Found(1, 0.9), Found(2, 0.8), Found(3, 0.7)]
+    assert reranked(hits, [0.5, 2.0, 0.5]) == [Found(2, 0.8), Found(1, 0.9), Found(3, 0.7)]
+    assert reranked([], []) == []
+    for scores in ([1.0, 2.0], [1.0, math.nan, 0.0], [math.inf, 0.0, 0.0]):
+        with pytest.raises(LookupFailed, match="did not give one finite score per hit"):
+            reranked(hits, scores)
+
+
+def test_lookup_reranks_with_the_pinned_reranker_when_asked(
+    lookup: Runner, world: World, monkeypatch: pytest.MonkeyPatch, tmp_path: Path
+) -> None:
+    loaded: list[tuple[str, Path, int | None]] = []
+
+    def load(model: RerankerModel, models_dir: Path, threads: int | None) -> Reranker:
+        loaded.append((model.id, models_dir, threads))
+        return tiny_reranker()
+
+    monkeypatch.setattr(dense_commands, "load_reranker", load)
+    answer = lookup.answer("energy and momentum", "--rerank", "--threads", "2")
+    assert answer["reranker"] == RERANK_MODEL
+    assert answer["groups"][0]["hits"][0]["name"] == "energyMomentum"
+    assert loaded == [(RERANK_MODEL, world.root / "cache" / "models", 2)]
+    assert lookup.answer("energy and momentum")["reranker"] is None
+    code, output = lookup.run("energy and momentum", "--rerank")
+    assert code == 0
+    assert output.splitlines()[1] == f"Re-ranked by {RERANK_MODEL}."
+    loaded.clear()
+    assert lookup.answer("Mechanics.boost", "--rerank")["reranker"] is None
+    assert loaded == []
+    old = tmp_path / "old"
+    shutil.copytree(world.index, old)
+    strip_texts(old)
+    code, output = lookup.run("energy and momentum", "--rerank", index=old)
+    assert code == 1
+    assert "holds no texts to re-rank" in output
 
 
 def test_lookup_needs_the_dense_extra(

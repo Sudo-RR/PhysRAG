@@ -1,13 +1,16 @@
-"""A tiny tokenizer and a fake ONNX session, so the dense prototype runs without a model.
+"""A tiny tokenizer and fake ONNX sessions, so the dense prototype runs without a model.
 
-The session returns bag-of-words states: each real token's state is the one-hot vector of
-its ID, the first token's state is the sum over every real token, and padding states are
-large, so pooling that fails to mask padding gives visibly wrong vectors.
+The embedding session returns bag-of-words states: each real token's state is the one-hot
+vector of its ID, the first token's state is the sum over every real token, and padding
+states are large, so pooling that fails to mask padding gives visibly wrong vectors. The
+reranking session scores a pair by how many distinct known words of its text are in its
+query.
 """
 
 from __future__ import annotations
 
 import hashlib
+import json
 from collections.abc import Sequence
 from pathlib import Path
 from types import SimpleNamespace
@@ -18,8 +21,10 @@ import yaml
 from numpy.typing import NDArray
 from tokenizers import Tokenizer, models, normalizers, pre_tokenizers, processors
 
+from physrag.benchmark.common import canonical_json, digest
 from physrag.dense.embed import Embedder
-from physrag.dense.models import EmbeddingModel, ModelFile, local_path
+from physrag.dense.models import EmbeddingModel, ModelFile, RerankerModel, local_path
+from physrag.dense.rerank import Reranker
 from physrag.registry.loader import parse_registry
 from physrag.registry.models import Source
 from physrag.registry.urls import comparable_url
@@ -124,6 +129,77 @@ def tiny_embedder(
         max_tokens=max_tokens,
         batch_size=batch_size,
     )
+
+
+def tiny_pair_tokenizer() -> Tokenizer:
+    """The tiny tokenizer, which also makes a pair of texts into one sequence."""
+    tokenizer = tiny_tokenizer()
+    tokenizer.post_processor = processors.TemplateProcessing(
+        single="[CLS] $A", pair="[CLS] $A [CLS] $B:1", special_tokens=[("[CLS]", 2)]
+    )
+    return tokenizer
+
+
+class FakeCrossSession:
+    """Stands in for a cross-encoder: a pair scores the number of distinct known words of
+    its second text (token type 1) that are in its first."""
+
+    def __init__(
+        self,
+        inputs: Sequence[str] = ("input_ids", "attention_mask", "token_type_ids"),
+        *,
+        output: NDArray[Any] | None = None,
+    ) -> None:
+        self.inputs = tuple(inputs)
+        self.output = output
+        self.calls: list[dict[str, NDArray[np.int64]]] = []
+
+    def get_inputs(self) -> list[SimpleNamespace]:
+        return [SimpleNamespace(name=name) for name in self.inputs]
+
+    def run(
+        self, output_names: None, input_feed: dict[str, NDArray[np.int64]]
+    ) -> list[NDArray[Any]]:
+        assert output_names is None
+        self.calls.append(input_feed)
+        if self.output is not None:
+            return [self.output]
+        ids = input_feed["input_ids"][0]
+        types = input_feed.get("token_type_ids", np.zeros_like(input_feed["input_ids"]))[0]
+        query = {int(token) for token in ids[(types == 0) & (ids > 2)]}
+        text = {int(token) for token in ids[(types == 1) & (ids > 2)]}
+        return [np.array([[float(len(query & text))]], dtype=np.float32)]
+
+
+def tiny_reranker_model(
+    *, max_tokens: int = 64, onnx: ModelFile | None = None, tokenizer: ModelFile | None = None
+) -> RerankerModel:
+    return RerankerModel(
+        id="tiny-rerank",
+        repository="example/tiny-rerank",
+        revision="0" * 40,
+        licence="Apache-2.0",
+        onnx=onnx or ModelFile("onnx/model.onnx", 1, "0" * 64),
+        tokenizer=tokenizer or ModelFile("tokenizer.json", 1, "0" * 64),
+        max_tokens=max_tokens,
+    )
+
+
+def tiny_reranker(model: RerankerModel | None = None) -> Reranker:
+    return Reranker(model or tiny_reranker_model(), tiny_pair_tokenizer(), FakeCrossSession())
+
+
+def strip_texts(path: Path) -> None:
+    """Make the index at ``path`` what a build gave before indexes held their texts."""
+    manifest = json.loads((path / "manifest.json").read_text(encoding="utf-8"))
+    for name in ("texts.bin", "text-offsets.npy"):
+        (path / name).unlink()
+        del manifest["files"][name]
+        del manifest["measurements"]["bytes"][name]
+    core = {key: value for key, value in manifest.items() if key not in {"digest", "measurements"}}
+    manifest["digest"] = digest(canonical_json(core))
+    text = json.dumps(manifest, indent=2, sort_keys=True, ensure_ascii=False) + "\n"
+    (path / "manifest.json").write_bytes(text.encode())
 
 
 GRAPH = b"not really an ONNX graph"

@@ -21,6 +21,7 @@ uv run physrag lookup "inner product space" --maths --json --index runs/lookup
 | `--json` | Print the answer as JSON, for agents. |
 | `--order`, `--config` | The order file and the source registry (defaults: `config/lookup.yaml`, `config/sources.yaml`). |
 | `--verify` | Check the index files' digests before searching. |
+| `--rerank` | Reorder each library's 10 best hits with a second model ([Re-ranking](#re-ranking)). Off by default. |
 
 The command needs the `dense` extra (`uv sync --extra dense`), as `physrag dense` does.
 
@@ -57,6 +58,7 @@ Physlib  physlib@22985cd1281c
 
 - **An exact name answers at once.** If the query, without leading and trailing spaces, is the full name of a declaration, the answer is that declaration, from every library that has it, and nothing else. The model is not loaded.
 - **Otherwise, words.** The query is embedded once, and each library's 200 nearest rows are found by exact search. Its hits are the best of those by similarity plus a small boost, 0.01 × ln(1 + n), for a declaration whose name is the namespace of n of the others. A query about a concept finds the declarations about it, and the concept itself gains from them: `LorentzGroup` from `LorentzGroup.boost`, `LorentzGroup.detRep` and the rest. The boost was chosen on the tuning queries ([Measuring quality](#measuring-quality)).
+- **`--rerank` reorders the best 10.** With it, a cross-encoder reads the query with each of a library's 10 best hits and scores the pair, and those 10 are shown in the order of its scores. Hits below them keep their places ([Re-ranking](#re-ranking)).
 - **Every library is searched,** whatever the others hold, and the groups come in the order. Deciding that a library has no answer would need a score cutoff, and a cutoff needs questions with known answers, which do not exist (ADR 0005).
 - **No claim of absence.** A library that the index holds nothing from says "no declarations in this index". A lookup never says a declaration does not exist: the index reads source text, and misses some.
 
@@ -88,7 +90,7 @@ uv run physrag dense rollback --store runs/lookup
 ```
 
 An update runs in five steps:
-1. **Check.** Each source's tracked ref, or the commit `--at` pins, is resolved to a commit. If the live index holds the whole of those sources at those commits, with the same roots, model and token limit, the update stops there: "Up to date".
+1. **Check.** Each source's tracked ref, or the commit `--at` pins, is resolved to a commit. If the live index holds the whole of those sources at those commits, with the same roots, model and token limit, and holds the declarations' texts, the update stops there: "Up to date".
 2. **Rebuild.** Otherwise every declaration is read again from source text. A text the live index already holds, found by the SHA-256 of the text, gets its vector copied; only the rest are embedded. Vectors are copied only from an index made with the same model, representation and token limit.
 3. **Check the new index.** It is written beside the live one, opened with every file's digest checked, and checked against the lookup order: every row must fall in some library.
 4. **Switch.** `current.json` names the live index and the one before it. It is replaced in one step, so a reader sees the old index or the new one, never a mix. An update that stops early, or a new index that fails its check, leaves the live index as it was.
@@ -145,6 +147,7 @@ The text output is for people. `--json` gives agents the same answer:
 | `mode` | `exact` or `words`. |
 | `mathematics`, `per_library` | As asked. |
 | `index` | The index's digest, model, row count and sample, if it is one. |
+| `reranker` | The model that reordered each library's best hits, with `--rerank` and a search in words; otherwise null. |
 | `groups` | One per library, in the order shown: `library`, `name`, `indexed`, `sources` (each with its `commit`) and `hits`. |
 | `hits` | `rank`, `library`, `source`, `commit`, `path`, `line`, `kind`, `name`, and `score`, the cosine similarity, or null for an exact name. The namespace boost is not in the score, so a hit can score less than the one after it. |
 
@@ -220,7 +223,7 @@ Like the MCP server, it follows the store's live index, keeps the model loaded b
 - **Declarations from source text.** As in baseline A, declarations made by macros, `variable` binders or attributes are missing, and names come from `namespace` blocks, not elaboration. The largest gap is Mathlib's `@[to_additive]`, which makes the additive twin of a lemma, such as `add_comm` from `mul_comm`: it appears on 17,195 lines of Mathlib at `e97ceade1435` (5 December 2026). Extraction from elaborated environments is deferred (ADR 0005, decision 3).
 - **Tau Ceti is not indexed yet,** so its group says "no declarations in this index". `physrag dense index` or `physrag dense update` without `--source` would include it, read as source text as its policy allows, but no index of it has been built or timed yet. The scheduled rebuild leaves it out for now.
 - **Quality is measured on one author's queries.** [Measuring quality](#measuring-quality) below counts how often 70 known answers come first. That measures this set only, not the lookup in general.
-- **Bounds:** a query of at most 1,000 characters, and at most 50 hits per library (T17).
+- **Bounds:** a query of at most 1,000 characters, and at most 50 hits per library. With `--rerank`, at most 10 pairs per library are scored, each cut to 512 tokens (T17).
 - **`physrag lookup` answers one query per run,** and pays each time to start Python, open the index and, for words, load the model. `physrag mcp` pays once.
 
 ## Measuring quality

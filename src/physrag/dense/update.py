@@ -2,8 +2,9 @@
 
 1. **Check.** Resolve each source's tracked ref, or a pinned commit, to a commit.
 2. **Rebuild,** only if a commit, the sources, their roots, the model or the token limit
-   differ from the live index's. Declarations are read again from source text, and only
-   texts the live index lacks are embedded; the rest are copied from it.
+   differ from the live index's, or it lacks the texts re-ranking reads. Declarations are
+   read again from source text, and only texts the live index lacks are embedded; the
+   rest are copied from it.
 3. **Publish.** The new index is written beside the live one, opened with every digest
    checked, given to ``check``, and only then made live. The previous index is kept.
 
@@ -70,7 +71,8 @@ def is_current(
     live: DenseIndex, embedder: Embedder, sources: Sequence[Source], commits: Mapping[str, str]
 ) -> bool:
     """Whether the live index is what a build would make now: same model, representation
-    and token limit, the whole of each source, and the same sources, roots and commits."""
+    and token limit, the whole of each source, the same sources, roots and commits, and
+    the declarations' texts."""
     wanted = [
         (source.id, source.url, commits[source.id], [root.module for root in source.roots])
         for source in sources
@@ -78,6 +80,7 @@ def is_current(
     return (
         reusable(live, embedder)
         and live.manifest["parameters"]["sample"] is None
+        and live.has_texts
         and _corpus_key(live.manifest) == wanted
     )
 

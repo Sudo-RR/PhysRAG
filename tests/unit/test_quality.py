@@ -16,6 +16,7 @@ from jsonschema import Draft202012Validator
 
 from physrag.api.cli import build_parser, main, quality_command
 from physrag.dense.index import DenseIndexError
+from physrag.dense.models import RERANK_MODEL
 from physrag.lookup.order import LookupOrder, load_order
 from physrag.lookup.quality import (
     DEPTH,
@@ -286,12 +287,26 @@ def test_physrag_quality_measures_every_query(world: World) -> None:
     assert by_id["boost"]["found"] == "Mechanics.boost"
     assert (by_id["nothing"]["rank"], by_id["nothing"]["first"]) == (None, None)
     assert report["all"]["queries"] == 3
+    assert report["reranker"] is None
     code, text, _ = run_quality(world)
     assert code == 0
     assert (
         text.splitlines()[1]
         == f"Rank of the first accepted answer in its library's first {DEPTH} hits."
     )
+
+
+@pytest.mark.usefixtures("models")
+def test_physrag_quality_can_measure_the_reranker(world: World) -> None:
+    code, out, err = run_quality(world, "--json", "--rerank")
+    assert (code, err) == (0, "")
+    report = json.loads(out)
+    assert report["reranker"] == RERANK_MODEL
+    by_id = {row["id"]: row for row in report["queries"]}
+    assert by_id["boost"]["rank"] == 1
+    code, text, _ = run_quality(world, "--rerank")
+    assert code == 0
+    assert text.splitlines()[1] == f"Re-ranked by {RERANK_MODEL}."
 
 
 @pytest.mark.usefixtures("models")
