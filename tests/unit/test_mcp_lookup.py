@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import io
 import json
+import shutil
 import sys
 from pathlib import Path
 from typing import Any
@@ -11,11 +12,13 @@ import yaml
 
 from physrag.api.cli import build_parser, main, mcp_command
 from physrag.dense.index import DenseIndexError
-from physrag.dense.models import MODELS, ModelError
+from physrag.dense.models import MODELS, RERANK_MODEL, ModelError
 from physrag.dense.store import IndexStore
+from physrag.lookup.engine import LookupFailed
 from physrag.lookup.service import LookupService
 from physrag.mcp.lookup import lookup_tool
 from physrag.mcp.protocol import Tool, ToolFailed
+from support.dense import strip_texts
 from support.lookup import ORDER, SECOND, Models, World, live_store, make_world, service_for
 
 
@@ -161,6 +164,35 @@ def test_a_service_with_no_usable_index_does_not_start(
     monkeypatch.delitem(MODELS, world.model.id)
     with pytest.raises(ModelError, match="was built with a model this version lacks"):
         service_for(world, world.index)
+
+
+def test_a_reranking_service_loads_the_reranker_once_words_need_it(
+    world: World, models: Models, store: IndexStore
+) -> None:
+    tool = lookup_tool(service_for(world, store.root, rerank=True))
+    assert "A Lorentz boost" not in tool.call({"query": "Lorentz boost"})
+    assert models.rerankers != []
+    models.rerankers.clear()
+    tool = lookup_tool(service_for(world, store.root, rerank=True))
+    answer = ask(tool, query="Mechanics.boost")
+    assert (answer["mode"], answer["reranker"], models.rerankers) == ("exact", None, [])
+    answer = ask(tool, query="Lorentz boost")
+    assert answer["reranker"] == RERANK_MODEL
+    assert answer["groups"][0]["hits"][0]["name"] == "Mechanics.boost"
+    assert ask(tool, query="Hilbert space")["reranker"] == RERANK_MODEL
+    assert models.rerankers == [(RERANK_MODEL, world.root / "cache" / "models", None)]
+
+
+@pytest.mark.usefixtures("models")
+def test_a_reranking_service_needs_an_index_that_holds_its_texts(
+    world: World, tmp_path: Path
+) -> None:
+    old = tmp_path / "old"
+    shutil.copytree(world.index, old)
+    strip_texts(old)
+    with pytest.raises(LookupFailed, match="holds no texts to re-rank"):
+        service_for(world, old, rerank=True)
+    assert service_for(world, old).reranker is None
 
 
 # --- physrag mcp -------------------------------------------------------------------------

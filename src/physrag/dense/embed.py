@@ -127,6 +127,20 @@ def _onnxruntime() -> Any:
     return importlib.import_module("onnxruntime")
 
 
+def cpu_session(graph: bytes, threads: int | None) -> Session:
+    """An ONNX Runtime session on the CPU provider, built from the graph's bytes, with every
+    graph optimisation and ``threads`` threads (default: all)."""
+    runtime = _onnxruntime()
+    options = runtime.SessionOptions()
+    options.graph_optimization_level = runtime.GraphOptimizationLevel.ORT_ENABLE_ALL
+    if threads is not None:
+        options.intra_op_num_threads = threads
+    session: Session = runtime.InferenceSession(
+        graph, sess_options=options, providers=["CPUExecutionProvider"]
+    )
+    return session
+
+
 def load(
     model: EmbeddingModel,
     models_dir: Path,
@@ -141,13 +155,6 @@ def load(
     tokenizer_bytes = read_verified(local_path(models_dir, model, model.tokenizer), model.tokenizer)
     graph = read_verified(local_path(models_dir, model, model.onnx), model.onnx)
     tokenizer = Tokenizer.from_str(tokenizer_bytes.decode("utf-8"))
-    runtime = _onnxruntime()
-    options = runtime.SessionOptions()
-    options.graph_optimization_level = runtime.GraphOptimizationLevel.ORT_ENABLE_ALL
-    if threads is not None:
-        options.intra_op_num_threads = threads
-    session = runtime.InferenceSession(
-        graph, sess_options=options, providers=["CPUExecutionProvider"]
-    )
+    session = cpu_session(graph, threads)
     del graph
     return Embedder(model, tokenizer, session, max_tokens=max_tokens, batch_size=batch_size)

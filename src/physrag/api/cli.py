@@ -27,7 +27,14 @@ from physrag.benchmark.tasks import (
     buildable_commits,
     generate_tasks,
 )
-from physrag.dense.models import DEFAULT_BATCH, DEFAULT_MAX_TOKENS, LOOKUP_MODEL, MODELS
+from physrag.dense.models import (
+    DEFAULT_BATCH,
+    DEFAULT_MAX_TOKENS,
+    LOOKUP_MODEL,
+    MODELS,
+    RERANK_MODEL,
+    pinned,
+)
 from physrag.lookup.order import MAX_PER_LIBRARY, OrderInvalid, load_order
 from physrag.operations.doctor import DoctorReport, run_checks
 from physrag.policy import POLICIES
@@ -227,6 +234,7 @@ def _add_lookup(commands: argparse._SubParsersAction[argparse.ArgumentParser]) -
     lookup.add_argument(
         "--verify", action="store_true", help="check the index files' digests before searching"
     )
+    _add_rerank(lookup)
     lookup.add_argument(
         "--threads", type=_positive, help="CPU threads for the model (default: all)"
     )
@@ -282,6 +290,15 @@ def _add_quality(commands: argparse._SubParsersAction[argparse.ArgumentParser]) 
     )
 
 
+def _add_rerank(parser: argparse.ArgumentParser) -> None:
+    parser.add_argument(
+        "--rerank",
+        action="store_true",
+        help=f"reorder each library's best hits with the {RERANK_MODEL} reranker: slower, "
+        "and needs the model fetched and an index that holds its texts",
+    )
+
+
 def _add_quality_sets(commands: argparse._SubParsersAction[argparse.ArgumentParser]) -> None:
     sets = commands.add_parser(
         "quality-sets",
@@ -316,7 +333,7 @@ def _add_quality_sets(commands: argparse._SubParsersAction[argparse.ArgumentPars
 
 
 def _add_service_options(parser: argparse.ArgumentParser) -> None:
-    """Options of the commands that keep the lookup open: mcp and serve."""
+    """Options of the commands that keep the lookup open: mcp, serve and quality."""
     parser.add_argument(
         "--index",
         type=Path,
@@ -333,6 +350,7 @@ def _add_service_options(parser: argparse.ArgumentParser) -> None:
     parser.add_argument(
         "--verify", action="store_true", help="check each index's file digests when it is opened"
     )
+    _add_rerank(parser)
     parser.add_argument(
         "--threads", type=_positive, help="CPU threads for the model (default: all)"
     )
@@ -355,7 +373,11 @@ def _add_dense(commands: argparse._SubParsersAction[argparse.ArgumentParser]) ->
         "fetch", help="download a pinned model's files and check their SHA-256"
     )
     fetch.add_argument(
-        "--model", action="append", required=True, choices=models, help="model (repeatable)"
+        "--model",
+        action="append",
+        required=True,
+        choices=sorted(pinned()),
+        help=f"model (repeatable); {RERANK_MODEL} is the reranker of --rerank",
     )
     index = dense_commands.add_parser(
         "index", help="embed every declaration under the sources' roots, at pinned commits"
@@ -980,6 +1002,7 @@ def lookup_command(args: argparse.Namespace, out: TextIO) -> int:
         cache_dir=args.cache_dir,
         as_json=args.json,
         out=out,
+        rerank=args.rerank,
     )
 
 
@@ -1010,6 +1033,7 @@ def _start_service(args: argparse.Namespace, err: TextIO, command: str) -> Looku
             verify=args.verify,
             threads=args.threads,
             cache_dir=args.cache_dir,
+            rerank=args.rerank,
         )
     except UNAVAILABLE as error:
         err.write(f"error: {error}\n")
@@ -1083,7 +1107,8 @@ def quality_command(args: argparse.Namespace, out: TextIO, err: TextIO) -> int:
             known,
             lambda text, maths, depth: service.answer(text, mathematics=maths, per_library=depth),
         )
-        report = quality.report_json(results, service.status())
+        reranker = None if service.reranker is None else service.reranker.model.id
+        report = quality.report_json(results, service.status(), reranker)
     except UNAVAILABLE as error:
         err.write(f"error: {error}\n")
         return 1

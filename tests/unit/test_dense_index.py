@@ -21,7 +21,7 @@ from physrag.dense.index import (
     text_digests,
 )
 from physrag.dense.records import Record, records
-from support.dense import DIMENSIONS, DenseSources, tiny_embedder
+from support.dense import DIMENSIONS, DenseSources, strip_texts, tiny_embedder
 
 
 @pytest.fixture(scope="module")
@@ -47,6 +47,8 @@ def test_the_manifest_records_model_sources_and_files(
         "manifest.json",
         "records.json",
         "text-digests.npy",
+        "text-offsets.npy",
+        "texts.bin",
         "vectors.npy",
     ]
     assert json.loads((path / "manifest.json").read_text(encoding="utf-8")) == manifest
@@ -67,7 +69,9 @@ def test_the_manifest_records_model_sources_and_files(
     assert example["skipped"] == [{"path": "Example/Latin1.lean", "reason": "not valid UTF-8"}]
     assert (second["rows"], second["files"], second["skipped"]) == ([5, 5], 1, [])
     assert second["declarations"] == 0
-    for name in ("vectors.npy", "text-digests.npy", "records.json"):
+    names = ("vectors.npy", "text-digests.npy", "texts.bin", "text-offsets.npy", "records.json")
+    assert sorted(manifest["files"]) == sorted(names)
+    for name in names:
         expected = "sha256:" + hashlib.sha256((path / name).read_bytes()).hexdigest()
         assert manifest["files"][name] == expected
     assert manifest["digest"].startswith("sha256:")
@@ -221,6 +225,8 @@ def test_an_index_without_declarations_builds_and_searches(
     assert (manifest["count"], manifest["measurements"]["per_second"]) == (0, None)
     index = DenseIndex(tmp_path / "empty", verify=True)
     assert index.search(tiny_embedder().embed(["space"], query=True), 3) == [[]]
+    assert index.has_texts
+    assert (tmp_path / "empty" / "texts.bin").stat().st_size == 0
 
 
 def edited(built: tuple[Path, dict[str, Any]], tmp_path: Path) -> Path:
@@ -297,6 +303,32 @@ def rewrite(path: Path, change: Callable[[dict[str, Any]], object]) -> None:
             lambda p: rewrite(p / "manifest.json", lambda d: d.pop("model")),
             "'model'",
         ),
+        (lambda p: (p / "texts.bin").unlink(), "is not a readable index"),
+        (lambda p: (p / "text-offsets.npy").unlink(), "is not a readable index"),
+        (
+            lambda p: rewrite(p / "manifest.json", lambda d: d["files"].pop("text-offsets.npy")),
+            "'text-offsets.npy'",
+        ),
+        (
+            lambda p: np.save(p / "text-offsets.npy", np.zeros(6, np.int32)),
+            r"text offsets are int32 \(6,\)",
+        ),
+        (
+            lambda p: np.save(p / "text-offsets.npy", np.zeros(5, np.int64)),
+            r"text offsets are int64 \(5,\)",
+        ),
+        (
+            lambda p: np.save(p / "text-offsets.npy", np.load(p / "text-offsets.npy") + 1),
+            "text offsets do not cover the texts in order",
+        ),
+        (
+            lambda p: np.save(p / "text-offsets.npy", swapped(np.load(p / "text-offsets.npy"))),
+            "text offsets do not cover the texts in order",
+        ),
+        (
+            lambda p: (p / "texts.bin").write_bytes((p / "texts.bin").read_bytes() + b"x"),
+            "text offsets do not cover the texts in order",
+        ),
     ],
 )
 def test_damaged_indexes_are_refused(
@@ -322,6 +354,70 @@ def test_verify_catches_changed_files(
     DenseIndex(path)
     with pytest.raises(DenseIndexError, match="files do not match the manifest's digests"):
         DenseIndex(path, verify=True)
+
+
+def swapped(offsets: np.ndarray[Any, Any]) -> np.ndarray[Any, Any]:
+    """The offsets with the second and third exchanged, so they no longer rise."""
+    changed = offsets.copy()
+    changed[[1, 2]] = changed[[2, 1]]
+    return changed
+
+
+# --- texts -------------------------------------------------------------------------------
+
+
+def test_each_rows_text_is_kept(corpus: DenseSources, built: tuple[Path, dict[str, Any]]) -> None:
+    index = DenseIndex(built[0], verify=True)
+    assert index.has_texts
+    assert [index.text(row) for row in range(5)] == [
+        record.text() for record in example_records(corpus)
+    ]
+    for row in (-1, 5):
+        with pytest.raises(DenseIndexError, match=f"row {row} is not in the index"):
+            index.text(row)
+
+
+def test_an_index_built_before_texts_opens_without_them(
+    built: tuple[Path, dict[str, Any]], tmp_path: Path
+) -> None:
+    path = edited(built, tmp_path)
+    strip_texts(path)
+    index = DenseIndex(path, verify=True)
+    assert not index.has_texts
+    assert names(index, index.search(tiny_embedder().embed(["boost"], query=True), 1)[0])
+    with pytest.raises(DenseIndexError, match="holds no texts; build it again"):
+        index.text(0)
+
+
+def test_a_damaged_text_is_caught_when_read(
+    built: tuple[Path, dict[str, Any]], tmp_path: Path
+) -> None:
+    path = edited(built, tmp_path)
+    data = bytearray((path / "texts.bin").read_bytes())
+    data[0] ^= 1
+    (path / "texts.bin").write_bytes(bytes(data))
+    index = DenseIndex(path)
+    assert index.text(1)
+    with pytest.raises(DenseIndexError, match="the text of row 0 is damaged"):
+        index.text(0)
+    with pytest.raises(DenseIndexError, match="files do not match the manifest's digests"):
+        DenseIndex(path, verify=True)
+
+
+def test_a_text_that_is_not_utf8_is_refused(
+    built: tuple[Path, dict[str, Any]], tmp_path: Path
+) -> None:
+    path = edited(built, tmp_path)
+    offsets = np.load(path / "text-offsets.npy")
+    data = (path / "texts.bin").read_bytes()
+    bad = b"\xff"
+    (path / "texts.bin").write_bytes(bad + data[offsets[1] :])
+    np.save(path / "text-offsets.npy", np.concatenate([[0], offsets[1:] - offsets[1] + len(bad)]))
+    digests = np.load(path / "text-digests.npy")
+    digests[0] = np.frombuffer(hashlib.sha256(bad).digest(), np.uint8)
+    np.save(path / "text-digests.npy", digests)
+    with pytest.raises(DenseIndexError, match="row 0 is not UTF-8"):
+        DenseIndex(path).text(0)
 
 
 # --- reuse -------------------------------------------------------------------------------

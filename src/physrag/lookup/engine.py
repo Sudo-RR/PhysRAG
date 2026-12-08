@@ -6,7 +6,8 @@ A query is answered in one of two ways:
   those declarations, from every library that has them, and nothing else;
 - **words**: otherwise, each library's best hits by the index's model, with a small boost
   for a declaration whose name is the namespace of other close hits
-  (:func:`namespace_first`).
+  (:func:`namespace_first`). If a reranker is given, it then reorders each library's best
+  :data:`RERANK_DEPTH` hits (:func:`reranked`).
 
 Groups come in the lookup order. Every library is searched whatever the others hold, so no
 score cutoff is needed to decide that a library has "no" answer. A library with no rows in
@@ -20,7 +21,7 @@ import math
 from collections import Counter
 from collections.abc import Callable, Sequence
 from dataclasses import dataclass
-from typing import Any, Final, Literal
+from typing import Any, Final, Literal, Protocol
 
 from physrag.benchmark.common import excluded, root_module
 from physrag.dense.embed import Vectors
@@ -39,9 +40,27 @@ inside its namespace. Chosen on the tuning queries of benchmarks/known-answers.y
 NAMESPACE_PARTS: Final = 8
 """Namespaces deeper than this gain nothing, so counting stays linear in a name's length.
 No name in Physlib or Mathlib had more than 7 parts on 8 December 2026."""
+RERANK_DEPTH: Final = 10
+"""How many of each library's best hits, after the namespace boost, a reranker reorders.
+Chosen over 5 on the known-answer queries on 8 December 2026: it found more answers first
+and in the top 5."""
 
 type Mode = Literal["exact", "words"]
 type Span = tuple[int, int]
+
+
+class _Named(Protocol):
+    @property
+    def id(self) -> str: ...
+
+
+class Rerank(Protocol):
+    """A model that scores how relevant each text is to a query: the higher, the more."""
+
+    @property
+    def model(self) -> _Named: ...
+
+    def scores(self, query: str, texts: Sequence[str]) -> Sequence[float]: ...
 
 
 class LookupFailed(Exception):
@@ -76,6 +95,8 @@ class Answer:
     mathematics: bool
     per_library: int
     groups: tuple[Group, ...]
+    reranker: str | None = None
+    """The model that reordered each library's best hits, if one did."""
 
 
 class Lookup:
@@ -137,9 +158,10 @@ class Lookup:
         mathematics: bool,
         embed: Callable[[str], Vectors],
         per_library: int | None = None,
+        rerank: Rerank | None = None,
     ) -> Answer:
         """Answer the query. ``embed`` turns it into a query vector, and is called only for
-        a search in words. ``per_library`` defaults to the order's."""
+        a search in words, as is ``rerank``. ``per_library`` defaults to the order's."""
         query = text.strip()
         if not query:
             raise QueryInvalid("the query is empty")
@@ -158,19 +180,29 @@ class Lookup:
                 for library in libraries
             )
             return Answer(query, "exact", mathematics, k, groups)
-        vector = embed(query)
-        groups = tuple(
-            self._group(
-                library,
-                namespace_first(
-                    self.index.search_spans(vector, CANDIDATES, self._spans[library.id])[0],
-                    lambda row: str(self.index.rows[row][4]),
-                    k,
-                ),
+        if rerank is not None and not self.index.has_texts:
+            raise LookupFailed(
+                f"{self.index.path.as_posix()} holds no texts to re-rank; update or build it "
+                "again with this version"
             )
-            for library in libraries
-        )
-        return Answer(query, "words", mathematics, k, groups)
+        vector = embed(query)
+        depth = k if rerank is None else max(k, RERANK_DEPTH)
+
+        def best(library: Library) -> list[Found]:
+            hits = namespace_first(
+                self.index.search_spans(vector, CANDIDATES, self._spans[library.id])[0],
+                lambda row: str(self.index.rows[row][4]),
+                depth,
+            )
+            if rerank is not None:
+                head = hits[:RERANK_DEPTH]
+                texts = [self.index.text(found.row) for found in head]
+                hits = reranked(head, rerank.scores(query, texts)) + hits[RERANK_DEPTH:]
+            return hits[:k]
+
+        groups = tuple(self._group(library, best(library)) for library in libraries)
+        reranker = None if rerank is None else rerank.model.id
+        return Answer(query, "words", mathematics, k, groups, reranker)
 
 
 def namespace_first(hits: Sequence[Hit], name: Callable[[int], str], k: int) -> list[Found]:
@@ -192,6 +224,15 @@ def namespace_first(hits: Sequence[Hit], name: Callable[[int], str], k: int) -> 
         return -(hit.score + NAMESPACE_BOOST * math.log1p(inside[name(hit.row)])), hit.row
 
     return [Found(hit.row, hit.score) for hit in sorted(hits, key=boosted)[:k]]
+
+
+def reranked(hits: Sequence[Found], scores: Sequence[float]) -> list[Found]:
+    """The hits in the order of their reranker scores, one score per hit, best first; ties
+    keep their order. Each hit keeps its similarity as its score."""
+    if len(scores) != len(hits) or not all(map(math.isfinite, scores)):
+        raise LookupFailed("the reranker did not give one finite score per hit")
+    order = sorted(range(len(hits)), key=lambda index: -scores[index])
+    return [hits[index] for index in order]
 
 
 def index_json(index: DenseIndex) -> dict[str, Any]:
@@ -232,6 +273,7 @@ def answer_json(answer: Answer, index: DenseIndex) -> dict[str, Any]:
         "mode": answer.mode,
         "mathematics": answer.mathematics,
         "per_library": answer.per_library,
+        "reranker": answer.reranker,
         "index": index_json(index),
         "groups": [
             {

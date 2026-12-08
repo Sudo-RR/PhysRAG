@@ -19,7 +19,7 @@
 
    Doc comments and statements are each cut to 1,500 characters, and the tokenizer keeps at most `--max-tokens` tokens (default 512).
 4. **Embed.** The model's own tokenizer and ONNX graph run on ONNX Runtime's CPU provider, shortest text first, one text per call unless `--batch-size` says otherwise (see [Measurements](#measurements)). The last hidden state is pooled (the first token's state, or the mean over real tokens, as the model specifies) and scaled to unit length.
-5. **Index.** The vectors go to `vectors.npy` (float32), the SHA-256 of each row's text to `text-digests.npy`, the rows' source, path, line, kind and name to `records.json`, and a `manifest.json` records the model's fingerprint, the representation, the extraction, each source's commit, rows and additive declarations, the files' SHA-256 and the measurements. This is index format version 2. The text digests let [`physrag dense update`](lookup.md#keeping-it-current) copy the vectors of texts an earlier index already holds. An index made before them, version 1, must be built again.
+5. **Index.** The vectors go to `vectors.npy` (float32), the SHA-256 of each row's text to `text-digests.npy`, the rows' source, path, line, kind and name to `records.json`, and a `manifest.json` records the model's fingerprint, the representation, the extraction, each source's commit, rows and additive declarations, the files' SHA-256 and the measurements. This is index format version 2. The text digests let [`physrag dense update`](lookup.md#keeping-it-current) copy the vectors of texts an earlier index already holds. An index made before them, version 1, must be built again. An index also keeps each row's text, in `texts.bin` (UTF-8, one after another) and `text-offsets.npy` (where each starts), for [re-ranking](lookup.md#re-ranking). These two are optional: an index of format version 2 made before them opens and searches as before, and the next `physrag dense update` adds them, copying every vector.
 6. **Search.** The query gets the model's query prefix, is embedded the same way, and is compared with every row by a matrix product over a read-only memory map. There is no approximation: this is the exact reference a faster index will be measured against. Ties go to the lower row.
 
 ## Additive declarations
@@ -52,6 +52,8 @@ Only pinned files are loaded (`src/physrag/dense/models.py`). [Threat T25](threa
 | --- | --- | --- | ---: | --- | ---: | --- |
 | `bge-small-en-v1.5` | MIT | `5c38ec7c405e` | 384 | first token | 133 MB | `Represent this sentence for searching relevant passages: ` |
 | `jina-embeddings-v2-base-code` | Apache-2.0 | `516f4baf13de` | 768 | mean | 642 MB | none |
+
+The lookup's optional reranker, `gte-reranker-modernbert-base` (Apache-2.0, revision `f7481e605550`, ONNX graph 599 MB), is pinned the same way and fetched with the same command ([Re-ranking](lookup.md#re-ranking)).
 
 Adding a model means pinning its revision, its files' sizes and digests, its pooling and its prefixes, after reading its licence and model card. Any model download needs a maintainer's approval first.
 

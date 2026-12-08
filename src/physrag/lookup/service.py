@@ -1,7 +1,7 @@
 """A lookup that stays open between queries, for a long-running server.
 
-The index is opened once, and the model once a query in words first needs it. Before each
-query the store is asked which index is live, so an index that ``physrag dense update``
+The index is opened once, and the models once a query in words first needs them. Before
+each query the store is asked which index is live, so an index that ``physrag dense update``
 switched to is used from the next query on, and the old one is let go.
 """
 
@@ -11,7 +11,7 @@ from collections.abc import Sequence
 from pathlib import Path
 from typing import Any
 
-from physrag.dense.commands import index_model, query_embedder
+from physrag.dense.commands import LazyReranker, index_model, query_embedder
 from physrag.dense.embed import Embedder, Vectors
 from physrag.dense.index import DenseIndex, DenseIndexError
 from physrag.dense.models import ModelError
@@ -36,15 +36,18 @@ class LookupService:
         verify: bool,
         threads: int | None,
         cache_dir: Path,
+        rerank: bool = False,
     ) -> None:
-        """Open the index now, so a server with no usable index stops at once. Raises one
-        of :data:`UNAVAILABLE`."""
+        """Open the index now, so a server with no usable index stops at once. With
+        ``rerank``, the pinned reranker reorders each library's best hits, and the index
+        must hold its texts. Raises one of :data:`UNAVAILABLE`."""
         self.index_dir = index_dir
         self.order = order
         self.sources = sources
         self.verify = verify
         self.threads = threads
         self.cache_dir = cache_dir
+        self.reranker = LazyReranker(threads=threads, cache_dir=cache_dir) if rerank else None
         self._path: Path | None = None
         self._embedder: Embedder | None = None
         self._index, self._lookup = self._open()
@@ -54,6 +57,11 @@ class LookupService:
         if path != self._path:
             index = DenseIndex(path, verify=self.verify)
             index_model(index)
+            if self.reranker is not None and not index.has_texts:
+                raise LookupFailed(
+                    f"{path.as_posix()} holds no texts to re-rank; update or build it again "
+                    "with this version"
+                )
             # Replacing the old index lets its memory maps go, so a later update can
             # delete its files, even on Windows.
             self._index, self._lookup = index, Lookup(index, self.order, self.sources)
@@ -79,6 +87,7 @@ class LookupService:
             mathematics=mathematics,
             per_library=per_library,
             embed=lambda query: self._embed(index, query),
+            rerank=self.reranker,
         )
         return answer_json(answer, index)
 

@@ -15,7 +15,7 @@ from physrag.dense.index import DenseIndex, DenseIndexError, build
 from physrag.dense.store import LOCK, POINTER, IndexStore, StoreError
 from physrag.dense.update import UpdateResult, update
 from physrag.registry.models import Source
-from support.dense import MECHANICS, DenseSources, tiny_embedder
+from support.dense import MECHANICS, DenseSources, strip_texts, tiny_embedder
 
 START = datetime.datetime(2026, 12, 5, 19, 30, tzinfo=datetime.UTC)
 
@@ -275,6 +275,18 @@ def test_a_sampled_live_index_is_replaced_by_a_whole_one(
     result = run(corpus, store)
     assert result.status == "updated"
     assert (result.count, result.embedded, result.reused) == (5, 3, 2)
+
+
+def test_a_live_index_without_texts_gains_them_from_copies(
+    corpus: DenseSources, store: IndexStore
+) -> None:
+    first = run(corpus, store)
+    strip_texts(first.index)
+    result = run(corpus, store)
+    assert result.status == "updated"
+    assert (result.count, result.embedded, result.reused) == (5, 0, 5)
+    assert DenseIndex(result.index, verify=True).has_texts
+    assert run(corpus, store).status == "current"
 
 
 def test_a_damaged_live_index_stops_the_update(corpus: DenseSources, store: IndexStore) -> None:

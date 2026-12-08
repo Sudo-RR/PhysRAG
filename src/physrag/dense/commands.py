@@ -16,10 +16,22 @@ from typing import Any, Final, TextIO
 
 from physrag.benchmark.common import canonical_json, clean, digest
 from physrag.benchmark.queries import QuerySet
-from physrag.dense import embed
+from physrag.dense import embed, rerank
 from physrag.dense.embed import Embedder
 from physrag.dense.index import DenseIndex, DenseIndexError, build, measurements
-from physrag.dense.models import MODELS, EmbeddingModel, ModelError, ModelFile, fetch, open_https
+from physrag.dense.models import (
+    MODELS,
+    RERANK_MODEL,
+    RERANKERS,
+    EmbeddingModel,
+    ModelError,
+    ModelFile,
+    RerankerModel,
+    fetch,
+    open_https,
+    pinned,
+)
+from physrag.dense.rerank import Reranker
 from physrag.dense.store import IndexStore, StoreError, live_index
 from physrag.dense.update import update
 from physrag.lookup.engine import Lookup, LookupFailed
@@ -42,6 +54,27 @@ def load_embedder(
     )
 
 
+def load_reranker(model: RerankerModel, models_dir: Path, threads: int | None) -> Reranker:
+    """The model's reranker. Tests replace this to run without the model's files."""
+    return rerank.load(model, models_dir, threads=threads)
+
+
+class LazyReranker:
+    """The pinned reranker, loaded the first time it scores, so a lookup by exact name
+    never loads it."""
+
+    def __init__(self, *, threads: int | None, cache_dir: Path) -> None:
+        self.model = RERANKERS[RERANK_MODEL]
+        self._threads = threads
+        self._models_dir = cache_dir / MODELS_CACHE
+        self._loaded: Reranker | None = None
+
+    def scores(self, query: str, texts: Sequence[str]) -> list[float]:
+        if self._loaded is None:
+            self._loaded = load_reranker(self.model, self._models_dir, self._threads)
+        return self._loaded.scores(query, texts)
+
+
 def fetch_models(model_ids: Sequence[str], *, cache_dir: Path, out: TextIO) -> int:
     """Fetch each named model's pinned files, checking every one."""
     models_dir = cache_dir / MODELS_CACHE
@@ -50,7 +83,7 @@ def fetch_models(model_ids: Sequence[str], *, cache_dir: Path, out: TextIO) -> i
         out.write(f"  {file.path}: {status}, {file.size} bytes, sha256 {file.sha256[:12]}…\n")
 
     for model_id in model_ids:
-        model = MODELS[model_id]
+        model = pinned()[model_id]
         out.write(f"{model.id} ({model.licence}) at {model.repository}@{model.revision[:12]}\n")
         try:
             directory = fetch(model, models_dir, opener=open_https, progress=report)

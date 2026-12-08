@@ -21,6 +21,7 @@ uv run physrag lookup "inner product space" --maths --json --index runs/lookup
 | `--json` | Print the answer as JSON, for agents. |
 | `--order`, `--config` | The order file and the source registry (defaults: `config/lookup.yaml`, `config/sources.yaml`). |
 | `--verify` | Check the index files' digests before searching. |
+| `--rerank` | Reorder each library's 10 best hits with a second model ([Re-ranking](#re-ranking)). Off by default. |
 
 The command needs the `dense` extra (`uv sync --extra dense`), as `physrag dense` does.
 
@@ -55,6 +56,7 @@ Physlib  physlib@22985cd1281c
 
 - **An exact name answers at once.** If the query, without leading and trailing spaces, is the full name of a declaration, the answer is that declaration, from every library that has it, and nothing else. The model is not loaded.
 - **Otherwise, words.** The query is embedded once, and each library's 200 nearest rows are found by exact search. Its hits are the best of those by similarity plus a small boost, 0.01 × ln(1 + n), for a declaration whose name is the namespace of n of the others. A query about a concept finds the declarations about it, and the concept itself gains from them: `LorentzGroup` from `LorentzGroup.boost`, `LorentzGroup.detRep` and the rest. The boost was chosen on the tuning queries ([Measuring quality](#measuring-quality)).
+- **`--rerank` reorders the best 10.** With it, a cross-encoder reads the query with each of a library's 10 best hits and scores the pair, and those 10 are shown in the order of its scores. Hits below them keep their places ([Re-ranking](#re-ranking)).
 - **Every library is searched,** whatever the others hold, and the groups come in the order. Deciding that a library has no answer would need a score cutoff, and a cutoff needs questions with known answers, which do not exist (ADR 0005).
 - **No claim of absence.** A library that the index holds nothing from says "no declarations in this index". A lookup never says a declaration does not exist: the index reads source text, and misses some.
 
@@ -87,7 +89,7 @@ uv run physrag dense rollback --store runs/lookup
 ```
 
 An update runs in five steps:
-1. **Check.** Each source's tracked ref, or the commit `--at` pins, is resolved to a commit. If the live index holds the whole of those sources at those commits, with the same roots, exclusions, model, extraction and token limit, the update stops there: "Up to date".
+1. **Check.** Each source's tracked ref, or the commit `--at` pins, is resolved to a commit. If the live index holds the whole of those sources at those commits, with the same roots, exclusions, model, extraction and token limit, and holds the declarations' texts, the update stops there: "Up to date".
 2. **Rebuild.** Otherwise every declaration is read again from source text. A text the live index already holds, found by the SHA-256 of the text, gets its vector copied; only the rest are embedded. Vectors are copied only from an index made with the same model, representation and token limit.
 3. **Check the new index.** It is written beside the live one, opened with every file's digest checked, and checked against the lookup order: every row must fall in some library.
 4. **Switch.** `current.json` names the live index and the one before it. It is replaced in one step, so a reader sees the old index or the new one, never a mix. An update that stops early, or a new index that fails its check, leaves the live index as it was.
@@ -144,6 +146,7 @@ The text output is for people. `--json` gives agents the same answer:
 | `mode` | `exact` or `words`. |
 | `mathematics`, `per_library` | As asked. |
 | `index` | The index's digest, model, row count and sample, if it is one. |
+| `reranker` | The model that reordered each library's best hits, with `--rerank` and a search in words; otherwise null. |
 | `groups` | One per library, in the order shown: `library`, `name`, `indexed`, `sources` (each with its `commit`) and `hits`. |
 | `hits` | `rank`, `library`, `source`, `commit`, `path`, `line`, `kind`, `name`, and `score`, the cosine similarity, or null for an exact name. The namespace boost is not in the score, so a hit can score less than the one after it. |
 
@@ -218,7 +221,7 @@ Like the MCP server, it follows the store's live index, keeps the model loaded b
 
 - **Declarations from source text.** As in baseline A, declarations made by macros, `variable` binders or most attributes are missing, and names come from `namespace` blocks, not elaboration. Mathlib's `@[to_additive]` declarations, such as `add_comm`, are named from the text by Mathlib's rules, and kept only if another file uses the name: 4,421 of 15,341 at Mathlib `e97ceade1435` ([details](dense-prototype.md#additive-declarations)). Extraction from elaborated environments is deferred (ADR 0005, decision 3).
 - **Quality is measured on one author's queries.** [Measuring quality](#measuring-quality) below counts how often 70 known answers come first. That measures this set only, not the lookup in general.
-- **Bounds:** a query of at most 1,000 characters, and at most 50 hits per library (T17).
+- **Bounds:** a query of at most 1,000 characters, and at most 50 hits per library. With `--rerank`, at most 10 pairs per library are scored, each cut to 512 tokens (T17).
 - **`physrag lookup` answers one query per run,** and pays each time to start Python, open the index and, for words, load the model. `physrag mcp` pays once.
 
 ## Measuring quality
@@ -295,7 +298,7 @@ The known-answer set above is small, and one author wrote it. [benchmarks/query-
 - **They were built from one index.** The committed files were built on 8 December 2026 from an index at Physlib `22985cd1281c` and Mathlib `e97ceade1435`, read by an extraction that includes Mathlib's `@[to_additive]` declarations. On an index without them, 5 Mathlib queries lose all their answers and count as misses. A rebuild changes what is measured, so build them again only in a pull request of its own.
 - **The words are theirs.** The files quote Mathlib's and Physlib's text, under the Apache License 2.0. Each file's header names its source and commit.
 
-**Baseline.** Measured on 8 December 2026 with the index the files were built at, read by this extraction: Physlib `22985cd1281c` and Mathlib `e97ceade1435`, 292,273 declarations, bge-small-en-v1.5.
+**Baseline.** Measured on 8 December 2026, before the namespace boost, on an index of the same commits read without Mathlib's `@[to_additive]` declarations: Physlib `22985cd1281c` and Mathlib `e97ceade1435`, 292,273 declarations, bge-small-en-v1.5. On it, an answer that only such a declaration gives counts as a miss.
 
 | File | Queries | First | In the top 5 | In the top 10 | Mean reciprocal rank | Held out | Their mean reciprocal rank |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -310,6 +313,56 @@ What they show:
 - **A third are missed.** For 610 queries, no answer is in the first 10 hits. Reordering those 10 cannot find them.
 - **Topic names are hardest.** Only 89 of the curriculum's 392 topic names, such as "bases" and "kernel of a linear map", find their declaration first.
 - **The Physlib set is the easiest,** probably because its passages describe their declarations in words close to the docstrings the index embeds.
+
+## Re-ranking
+
+`--rerank` reorders each library's 10 best hits with a cross-encoder: a model that reads the query and a declaration's text together and scores how well they match. `physrag lookup`, `physrag mcp`, `physrag serve` and `physrag quality` take it. It is off by default: it is slower, and it needs a 599 MB model.
+
+```bash
+uv run physrag dense fetch --model gte-reranker-modernbert-base
+uv run physrag dense update --store runs/lookup --source physlib --source mathlib
+uv run physrag lookup "Poisson bracket" --rerank --index runs/lookup
+```
+
+- **The model.** [gte-reranker-modernbert-base](https://huggingface.co/Alibaba-NLP/gte-reranker-modernbert-base), Apache-2.0, pinned as the embedding models are: revision `f7481e605550`, and the size and SHA-256 of its full-precision ONNX graph (598,803,940 bytes) and its `tokenizer.json` (T25). It runs on ONNX Runtime's CPU provider, one pair at a time. A pair longer than 512 tokens loses tokens from the longer of the two first, usually the declaration's text.
+- **What it reads.** The text the index embedded for each declaration: its kind and name, the name's words, its module, its doc comment and its statement ([representation v1](dense-prototype.md#how-it-works)). An index now keeps these texts, and each is checked against its SHA-256 when it is read. An index built before then has none, and `--rerank` refuses it; the next `physrag dense update` adds them and copies every vector, which took 21 seconds for 292,273 declarations. The texts add 80 MB to an index of 490 MB.
+- **What changes.** A library's 10 best hits after the namespace boost are put in the order of the reranker's scores; of two equal scores, the earlier hit stays first. Hits below the 10th keep their places, and every hit keeps its cosine similarity as its score. The answer names the model in `reranker`. An exact name is never re-ranked, and loads no model.
+- **Cost.** On the laptop of [Measurements](#measurements), with three libraries holding declarations, `--rerank` took 7.4 to 13.6 seconds a query in the runs below, the model's load included; the two slowest shared the laptop with test runs. The 70 known-answer queries took 602 seconds with it and 5 seconds without it. That suits an agent that asks a few questions, not a person typing.
+
+**Measured** on 8 December 2026, with the boost on in both columns, on the index of the [namespace boost](#measuring-quality)'s measurements: Physlib at `22985cd1281c` and Mathlib at `e97ceade1435`, 292,273 declarations, bge-small-en-v1.5. That index was read before Mathlib's `@[to_additive]` declarations were extracted, so it lacks them. The index the scheduled rebuild now makes has them, and has not been measured with `--rerank`.
+
+**The 70 known-answer queries.**
+
+| Queries | Boost alone: first / top 5 / top 10 | MRR | Re-ranked: first / top 5 / top 10 | MRR |
+| --- | ---: | ---: | ---: | ---: |
+| Tuning (42) | 17 / 32 / 34 | 0.574 | 23 / 31 / 34 | 0.641 |
+| Held out (28) | 12 / 20 / 22 | 0.535 | 12 / 20 / 22 | 0.556 |
+| All (70) | 29 / 52 / 56 | 0.558 | 35 / 51 / 56 | 0.607 |
+
+Tuning queries that moved: 11 rose, among them `lagrange-subgroup-order` from 9 to first and `derivative-of-sine` from 5 to first; 7 fell, most of all `higgs-potential` from 2 to 9 and `integration-by-parts` from 2 to 8. The top 10 cannot change: only its order does.
+
+**The query sets** of [Query sets](#query-sets): 1,756 queries, 866 of them held out. They were built from an index that has Mathlib's `@[to_additive]` declarations, so on this one an answer that only such a declaration gives counts as a miss in both columns. The boost alone does better here than the [baseline](#query-sets) above, which was measured without it.
+
+| File | Queries | Boost alone: first / top 5 / top 10 | MRR | Re-ranked: first / top 5 / top 10 | MRR |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| `mathlib-100.yaml` | 66 | 15 / 33 / 42 | 0.358 | 25 / 39 / 42 | 0.471 |
+| `mathlib-1000.yaml` | 204 | 72 / 124 / 144 | 0.456 | 99 / 136 / 144 | 0.563 |
+| `mathlib-undergrad.yaml` | 392 | 103 / 176 / 205 | 0.343 | 114 / 184 / 205 | 0.367 |
+| `mathlib-overview.yaml` | 488 | 203 / 304 / 326 | 0.502 | 214 / 308 / 326 | 0.518 |
+| `physlib-api-maps.yaml` | 606 | 302 / 446 / 473 | 0.596 | 354 / 459 / 473 | 0.657 |
+| All | 1,756 | 695 / 1,083 / 1,190 | 0.488 | 806 / 1,126 / 1,190 | 0.536 |
+| Held out | 866 | 354 / 528 / 578 | 0.492 | 400 / 555 / 578 | 0.534 |
+
+What they show:
+- **More answers come first in every file,** most in Mathlib's theorem lists: from 15 to 25 in `mathlib-100` and from 72 to 99 in `mathlib-1000`. Topic names gain least: 11 more in each of `mathlib-undergrad` and `mathlib-overview`.
+- **The held-out queries gain too:** from 354 to 400 first, and a mean reciprocal rank from 0.492 to 0.534.
+- **Not every query gains.** Of the 1,190 queries with an answer in the top 10, 366 rose, 215 fell and 609 kept their rank.
+- **Reordering cannot reach the other 566,** whose answers are not in the top 10 with or without it.
+
+**How it was chosen.**
+- **Model.** Three cross-encoders that run on ONNX Runtime were tried on the 42 tuning queries, with an index that also held Mathlib's `@[to_additive]` declarations, like the one the scheduled rebuild now makes, where the boost alone finds 17 / 32 / 35 (MRR 0.578). Each reordered the best 10, 30 or 100 hits, alone or blended with the dense ranks. gte-reranker-modernbert-base did best reordering the best 10 alone: 23 / 32 / 35 (MRR 0.646). The other two had a lower mean reciprocal rank than the boost alone in every setting tried, at best 0.551 (ms-marco-MiniLM-L6-v2) and 0.572 (mxbai-rerank-xsmall-v1).
+- **Depth.** On an earlier draft of the query sets (1,709 queries), reordering the best 10 put 776 answers first and 1,098 in the top 5; reordering the best 5 put 767 first and 1,051 in the top 5. Reordering cannot find an answer below the 10th hit.
+- **Precision.** The same model quantised to 8-bit integers (151 MB) did worse than the boost alone on that draft: 620 answers first (MRR 0.465), against 669 (MRR 0.485) for the boost alone and 776 (MRR 0.533) at full precision.
 
 ## Measurements
 

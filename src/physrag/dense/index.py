@@ -1,12 +1,17 @@
 """An exact-scan dense index: every declaration's vector, compared with every query.
 
-An index is a directory of four files:
+An index is a directory of these files:
 
 - ``vectors.npy``: one float32 unit vector per declaration, in NumPy's format;
 - ``text-digests.npy``: the SHA-256 of each declaration's text, 32 bytes per row;
+- ``texts.bin`` and ``text-offsets.npy``: each declaration's text in UTF-8, one after
+  another, and where each starts, with the end as a last entry, for re-ranking;
 - ``records.json``: each row's source, path, line, kind and name;
 - ``manifest.json``: the model's fingerprint, the representation, each source's commit
-  and its rows, the SHA-256 of the other three files, and measurements.
+  and its rows, the SHA-256 of the other files, and measurements.
+
+The texts are optional: an index built before they were added opens and searches as
+before, and reports that it has none.
 
 Rows are grouped by source, so a query limited to some sources scans only their rows.
 Search is a matrix product over blocks of rows read from a memory map: exact, with no
@@ -52,6 +57,8 @@ EMBED_CHUNK: Final = 4096
 SAMPLE_SEED: Final = "physrag-dense-sample-1"
 VECTORS: Final = "vectors.npy"
 DIGESTS: Final = "text-digests.npy"
+TEXTS: Final = "texts.bin"
+OFFSETS: Final = "text-offsets.npy"
 RECORDS: Final = "records.json"
 MANIFEST: Final = "manifest.json"
 DIGEST_BYTES: Final = 32
@@ -150,6 +157,15 @@ def text_digests(texts: Sequence[str]) -> NDArray[np.uint8]:
     """The SHA-256 of each text's UTF-8 bytes, one row of 32 bytes per text."""
     joined = b"".join(hashlib.sha256(text.encode()).digest() for text in texts)
     return np.frombuffer(joined, dtype=np.uint8).reshape(len(texts), DIGEST_BYTES)
+
+
+def _write_texts(texts: Sequence[str], texts_path: Path, offsets_path: Path) -> None:
+    """Write the texts in UTF-8, one after another, and where each starts."""
+    offsets = np.zeros(len(texts) + 1, dtype=np.int64)
+    with texts_path.open("wb") as handle:
+        for row, text in enumerate(texts):
+            offsets[row + 1] = offsets[row] + handle.write(text.encode())
+    np.save(offsets_path, offsets, allow_pickle=False)
 
 
 def reusable(previous: DenseIndex, embedder: Embedder) -> bool:
@@ -273,6 +289,7 @@ def build(
         del rows
         digests = text_digests(texts)
         np.save(partial / DIGESTS, digests, allow_pickle=False)
+        _write_texts(texts, partial / TEXTS, partial / OFFSETS)
         donor = previous if previous is not None and reusable(previous, embedder) else None
         reuse = _reuse_map(digests, donor)
         dimensions = embedder.model.dimensions
@@ -295,6 +312,8 @@ def build(
             "files": {
                 VECTORS: _sha256(partial / VECTORS),
                 DIGESTS: _sha256(partial / DIGESTS),
+                TEXTS: _sha256(partial / TEXTS),
+                OFFSETS: _sha256(partial / OFFSETS),
                 RECORDS: digest(records_bytes),
             },
         }
@@ -312,6 +331,8 @@ def build(
                 bytes={
                     VECTORS: (partial / VECTORS).stat().st_size,
                     DIGESTS: (partial / DIGESTS).stat().st_size,
+                    TEXTS: (partial / TEXTS).stat().st_size,
+                    OFFSETS: (partial / OFFSETS).stat().st_size,
                     RECORDS: len(records_bytes),
                 },
             ),
@@ -323,6 +344,25 @@ def build(
         shutil.rmtree(partial, ignore_errors=True)
         raise
     return manifest
+
+
+def _open_texts(
+    path: Path, manifest: Mapping[str, Any], count: int
+) -> tuple[NDArray[np.uint8], NDArray[np.int64]] | None:
+    """The index's texts and their offsets, checked to cover the texts file in order; None
+    if its manifest lists no texts, as in an index built before they were added."""
+    if TEXTS not in manifest["files"]:
+        return None
+    offsets = np.load(path / OFFSETS, mmap_mode="r", allow_pickle=False)
+    if offsets.dtype != np.int64 or offsets.shape != (count + 1,):
+        raise ValueError(f"text offsets are {offsets.dtype} {offsets.shape}")
+    size = (path / TEXTS).stat().st_size
+    steps = np.diff(offsets)
+    if offsets[0] != 0 or offsets[-1] != size or bool((steps < 0).any()):
+        raise ValueError("text offsets do not cover the texts in order")
+    if size == 0:
+        return np.empty(0, dtype=np.uint8), offsets
+    return np.memmap(path / TEXTS, dtype=np.uint8, mode="r"), offsets
 
 
 def _source_ranges(manifest: dict[str, Any], count: int) -> dict[str, tuple[int, int]]:
@@ -376,7 +416,9 @@ class DenseIndex:
             if not isinstance(table, list) or len(table) != count:
                 raise ValueError(f"the records do not hold {count} rows")
             ranges = _source_ranges(manifest, count)
-            expected = {name: str(manifest["files"][name]) for name in (RECORDS, VECTORS, DIGESTS)}
+            texts = _open_texts(path, manifest, count)
+            checked = (RECORDS, VECTORS, DIGESTS) + (() if texts is None else (TEXTS, OFFSETS))
+            expected = {name: str(manifest["files"][name]) for name in checked}
         except DocumentInvalid as invalid:
             problems = "; ".join(problem.message for problem in invalid.problems)
             raise DenseIndexError(f"{shown} is not a readable index: {problems}") from invalid
@@ -384,8 +426,7 @@ class DenseIndex:
             raise DenseIndexError(f"{shown} is not a readable index: {error}") from error
         if verify and (
             digest(records_text.encode()) != expected[RECORDS]
-            or _sha256(path / VECTORS) != expected[VECTORS]
-            or _sha256(path / DIGESTS) != expected[DIGESTS]
+            or any(_sha256(path / name) != expected[name] for name in checked[1:])
         ):
             raise DenseIndexError(f"{shown}: files do not match the manifest's digests")
         self.path = path
@@ -394,6 +435,27 @@ class DenseIndex:
         self.vectors: NDArray[np.float32] = vectors
         self.digests: NDArray[np.uint8] = digests
         self.ranges = ranges
+        self._texts = texts
+
+    @property
+    def has_texts(self) -> bool:
+        """Whether the index holds its declarations' texts, which re-ranking needs."""
+        return self._texts is not None
+
+    def text(self, row: int) -> str:
+        """The text that was embedded for ``row``, checked against its digest."""
+        if self._texts is None:
+            raise DenseIndexError(f"{self.path.as_posix()} holds no texts; build it again")
+        if not 0 <= row < len(self.rows):
+            raise DenseIndexError(f"row {row} is not in the index")
+        data, offsets = self._texts
+        raw = bytes(data[int(offsets[row]) : int(offsets[row + 1])])
+        if hashlib.sha256(raw).digest() != self.digests[row].tobytes():
+            raise DenseIndexError(f"{self.path.as_posix()}: the text of row {row} is damaged")
+        try:
+            return raw.decode()
+        except UnicodeDecodeError as error:
+            raise DenseIndexError(f"{self.path.as_posix()}: row {row} is not UTF-8") from error
 
     def search(
         self,

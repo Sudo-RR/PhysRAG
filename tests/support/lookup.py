@@ -14,13 +14,21 @@ import yaml
 from physrag.dense import commands as dense_commands
 from physrag.dense.embed import Embedder
 from physrag.dense.index import build
-from physrag.dense.models import MODELS, EmbeddingModel
+from physrag.dense.models import MODELS, EmbeddingModel, RerankerModel
+from physrag.dense.rerank import Reranker
 from physrag.dense.store import IndexStore
 from physrag.lookup.order import load_order
 from physrag.lookup.service import LookupService
 from physrag.registry.loader import load_registry
 from support.benchmark import registry_document, source_entry
-from support.dense import EXAMPLE_URL, SECOND_URL, DenseSources, tiny_embedder, write_model_files
+from support.dense import (
+    EXAMPLE_URL,
+    SECOND_URL,
+    DenseSources,
+    tiny_embedder,
+    tiny_reranker,
+    write_model_files,
+)
 
 ORDER = {
     "schema_version": 1,
@@ -69,11 +77,20 @@ def make_world(root: Path) -> World:
 
 
 class Models:
-    """The tiny model registered, and every load of it recorded."""
+    """The tiny model registered, the tiny reranker in place of the pinned one, and every
+    load of either recorded."""
 
     def __init__(self, world: World, monkeypatch: pytest.MonkeyPatch) -> None:
         self.loaded: list[int] = []
+        self.rerankers: list[tuple[str, Path, int | None]] = []
+        self.reranker = tiny_reranker()
         monkeypatch.setitem(MODELS, world.model.id, world.model)
+
+        def load_reranker(model: RerankerModel, models_dir: Path, threads: int | None) -> Reranker:
+            self.rerankers.append((model.id, models_dir, threads))
+            return self.reranker
+
+        monkeypatch.setattr(dense_commands, "load_reranker", load_reranker)
 
         def load(
             model: EmbeddingModel, _: Path, max_tokens: int, batch_size: int, __: int | None
@@ -93,7 +110,7 @@ def live_store(world: World, root: Path) -> IndexStore:
     return store
 
 
-def service_for(world: World, index_dir: Path) -> LookupService:
+def service_for(world: World, index_dir: Path, *, rerank: bool = False) -> LookupService:
     registry = load_registry(world.config)
     order = load_order(world.order, registry)
     return LookupService(
@@ -103,4 +120,5 @@ def service_for(world: World, index_dir: Path) -> LookupService:
         verify=True,
         threads=None,
         cache_dir=world.root / "cache",
+        rerank=rerank,
     )
