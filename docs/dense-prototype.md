@@ -7,7 +7,9 @@
 ## How it works
 
 1. **Read.** The Lean files under each source's roots, except the modules its `exclude` list leaves out, are read from Git objects at a pinned commit, by the same reader as baseline A (`src/physrag/benchmark/lean_files.py`). Nothing is checked out, built or run.
-2. **Find declarations.** Declarations are found as baseline A finds them, by reading the source text without elaborating it. Names made by macros or `variable` binders are invisible here.
+2. **Find declarations.** Declarations are found as baseline A finds them, by reading the source text without elaborating it. Names made by macros or `variable` binders are invisible here. Extraction v2, since 8 December 2026:
+   - declarations without a name, mostly anonymous instances, are left out;
+   - the declarations that Mathlib's `@[to_additive]` attribute makes, such as `add_comm` from `mul_comm`, are added, named by Mathlib's own rules ([below](#additive-declarations)).
 3. **Represent.** Each declaration becomes one text, representation v1 (`src/physrag/dense/records.py`):
    - its kind and full name;
    - the name split into words: `poissonBracket_comm` gives `poisson bracket comm`;
@@ -17,8 +19,30 @@
 
    Doc comments and statements are each cut to 1,500 characters, and the tokenizer keeps at most `--max-tokens` tokens (default 512).
 4. **Embed.** The model's own tokenizer and ONNX graph run on ONNX Runtime's CPU provider, shortest text first, one text per call unless `--batch-size` says otherwise (see [Measurements](#measurements)). The last hidden state is pooled (the first token's state, or the mean over real tokens, as the model specifies) and scaled to unit length.
-5. **Index.** The vectors go to `vectors.npy` (float32), the SHA-256 of each row's text to `text-digests.npy`, the rows' source, path, line, kind and name to `records.json`, and a `manifest.json` records the model's fingerprint, the representation, each source's commit and rows, the files' SHA-256 and the measurements. This is index format version 2. The text digests let [`physrag dense update`](lookup.md#keeping-it-current) copy the vectors of texts an earlier index already holds. An index made before them, version 1, must be built again.
+5. **Index.** The vectors go to `vectors.npy` (float32), the SHA-256 of each row's text to `text-digests.npy`, the rows' source, path, line, kind and name to `records.json`, and a `manifest.json` records the model's fingerprint, the representation, the extraction, each source's commit, rows and additive declarations, the files' SHA-256 and the measurements. This is index format version 2. The text digests let [`physrag dense update`](lookup.md#keeping-it-current) copy the vectors of texts an earlier index already holds. An index made before them, version 1, must be built again.
 6. **Search.** The query gets the model's query prefix, is embedded the same way, and is compared with every row by a matrix product over a read-only memory map. There is no approximation: this is the exact reference a faster index will be measured against. Ties go to the lower row.
+
+## Additive declarations
+
+Lean makes `add_comm` when it elaborates `@[to_additive] theorem mul_comm`. No file declares `add_comm`, so a reader of source text would not see it. `src/physrag/dense/additive.py` follows the attribute's rules, from Mathlib's `Mathlib/Tactic/Translate`, on the text:
+
+1. **Find** each `to_additive` attribute outside comments and strings:
+   - in an `@[...]` list followed by a named declaration, with only blank space, comments and other lists between them;
+   - in an `attribute [...]` command, whose names are looked up in the namespaces open where it stands;
+   - in an `insert_to_additive_translation` command.
+2. **Read** its arguments: `existing`, `self` or `none`; options in parentheses, which are skipped; an explicit name; a doc comment.
+3. **Name** the additive declaration as Mathlib's `targetName` does. `guessName`, with Mathlib's dictionaries as of commit `e97ceade1435`, renames the last part of the name. The namespace is translated through the translations the source itself declares, so `MonoidHom.map_mul` gives `AddMonoidHom.map_add`. An explicit name keeps the original's depth unless it starts with `_root_`.
+4. **Keep** it only if no file of the source declares that name and another file uses it: its full name, a suffix of two or more parts, or, if the namespace is unchanged, its last part. The maintainer chose this on 8 December 2026: a name nobody uses is the likeliest to be named wrong.
+
+Each kept declaration is a row of its own. It points at the declaration it is made from, with the same kind and module. Its doc comment is the attribute's, or else the original's with "product", "multiplicative" and "multiplication" in additive words. Its statement is the original's, with its name, the names the source translates, `∏`, `*`, `/`, `⁻¹` and the identity `1` in additive form; a `1` beside `+` or `-`, or in an exponent, is a number and stays. Powers and scalar actions are left as they are. The statement is only embedded, never shown, so these approximations affect ranking only.
+
+At Mathlib `e97ceade1435` (5 December 2026), 15,562 declarations carry the attribute in an `@[...]` list and commands name 188 more. That gives 15,341 additive names, of which 4,421 are kept. Physlib at `22985cd1281c` has none that another file uses. Not covered:
+- what the attribute makes besides the main declaration: structure fields, `simps` lemmas, equation lemmas;
+- attributes on `alias`, `example` and anonymous instances;
+- `to_additive_name_hint` commands, which change the rules within one file, and translations Mathlib registers in code;
+- a name that other files use only through dot notation, as in `f.map_add`, unless its namespace is unchanged.
+
+Reading the attributes takes time linear in a file's length, whatever the file holds, and the table of names a source uses holds at most 4,000,000 entries (threat T08).
 
 ## Models
 

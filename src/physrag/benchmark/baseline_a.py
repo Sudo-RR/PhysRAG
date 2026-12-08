@@ -63,6 +63,7 @@ _OPENS_SCOPE: Final = re.compile(r"(?:noncomputable\s+)?section\b|mutual\b")
 _END: Final = re.compile(r"end\b")
 _ATTRIBUTES_ONLY: Final = re.compile(r"\s*(?:@\[[^\]]*\]\s*)+")
 _COMMENT_TOKEN: Final = re.compile(r"/-|-/|--")
+_NAME_NEXT: Final = re.compile(r"[ \t]+(?P<name>[^\s:({\[⦃]+)")
 
 
 class BaselineError(Exception):
@@ -113,12 +114,18 @@ def declarations(text: str) -> list[Declaration]:
     scopes: list[str | None] = []
     depth = 0
     doc_start: int | None = None
-    for index, line in enumerate(text.split("\n")):
+    lines = text.split("\n")
+    for index, line in enumerate(lines):
         if depth == 0:
             stripped = line.strip()
             header = _HEADER.match(line)
             if header:
-                name = (header["name"] or "").rstrip(".")
+                name = header["name"] or ""
+                if not name and header["kind"] != "instance" and index + 1 < len(lines):
+                    # A long name may start the next line, indented.
+                    following = _NAME_NEXT.match(lines[index + 1])
+                    name = following["name"] if following else ""
+                name = name.rstrip(".")
                 prefix = ".".join(scope for scope in scopes if scope)
                 if name.startswith("_root_."):
                     name = name.removeprefix("_root_.")
