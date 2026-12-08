@@ -15,6 +15,7 @@ from physrag.benchmark.baseline_a import (
     run_baseline_a,
     terms,
 )
+from physrag.benchmark.common import excluded, root_module
 from physrag.benchmark.queries import QuerySet, parse_query_set
 from physrag.registry.loader import parse_registry
 from physrag.registry.models import Source
@@ -261,6 +262,7 @@ def test_the_corpus_records_what_was_read_and_skipped(
     assert example["commit"] == corpus.head
     assert example["url"] == EXAMPLE_URL
     assert example["roots"] == ["Example"]
+    assert example["exclude"] == []
     assert example["files"] == 2
     assert example["bytes"] == len(ROOT_FILE.encode()) + len(EXAMPLE_A.encode())
     assert example["declarations"] == 3
@@ -346,3 +348,20 @@ def test_runs_that_cannot_proceed_are_refused(
 ) -> None:
     with pytest.raises(BaselineError, match=message):
         run(corpus, **kwargs)
+
+
+def test_roots_cover_their_files_except_the_excluded_modules() -> None:
+    entry = source_entry(
+        "example", EXAMPLE_URL, "Example", subdirectory="lean", exclude=["Example.Old"]
+    )
+    (source,) = parse_registry(yaml.safe_dump(registry_document(entry))).sources
+    assert root_module(source, "lean/Example.lean") == "Example"
+    assert root_module(source, "lean/Example/New.lean") == "Example"
+    assert root_module(source, "lean/Example/Older.lean") == "Example"
+    for outside in ("lean/Example/Old.lean", "lean/Example/Old/Deep.lean", "Example/New.lean"):
+        assert root_module(source, outside) is None
+    assert root_module(source, "lean/Example/New.md") is None
+    assert excluded(source, "lean/Example/Old.lean")
+    assert excluded(source, "lean/Example/Old/Deep.lean")
+    assert not excluded(source, "lean/Example/Older.lean")
+    assert not excluded(source, "Example/Old.lean")

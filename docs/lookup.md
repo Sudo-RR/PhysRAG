@@ -1,6 +1,6 @@
 # Lookup
 
-`physrag lookup` finds a declaration by its full name or in words. It shows the best hits from each library in a set order: Physlib, then Physlib Alpha, then Mathlib, then Tau Ceti. It searches the [dense prototype](dense-prototype.md)'s index, and `physrag dense update` keeps that index current. `physrag mcp` gives agents the same lookup over the Model Context Protocol ([below](#for-agents-mcp)), and `physrag serve` over HTTP ([below](#over-http)). Both come from [ADR 0005](adr/0005-tiered-lookup.md), which is proposed.
+`physrag lookup` finds a declaration by its full name or in words. It shows the best hits from each library in a set order: Physlib, then Physlib Alpha, then Mathlib. It searches the [dense prototype](dense-prototype.md)'s index, and `physrag dense update` keeps that index current. `physrag mcp` gives agents the same lookup over the Model Context Protocol ([below](#for-agents-mcp)), and `physrag serve` over HTTP ([below](#over-http)). Both come from [ADR 0005](adr/0005-tiered-lookup.md), which is proposed.
 
 ## Use
 
@@ -40,8 +40,6 @@ Physlib Alpha  physlib@22985cd1281c
    3  0.7740  lemma ClassicalMechanics.CentralForce.poissonBracket_angularMomentumSq_angularMomentumZ  PhyslibAlpha/ClassicalMechanics/CentralForce/AngularMomentum.lean:204
 
 Mathlib  no declarations in this index
-
-Tau Ceti  no declarations in this index
 ```
 
 And `physrag lookup ClassicalMechanics.poissonBracket` printed:
@@ -69,7 +67,8 @@ Physlib  physlib@22985cd1281c
 | 1 | Physlib | `Physlib` | physlib |
 | 2 | Physlib Alpha | `PhyslibAlpha`, `QuantumInfo` | physlib |
 | 3 | Mathlib | `Mathlib` | mathlib |
-| 4 | Tau Ceti | `TauCeti` | tauceti |
+
+The registry leaves Physlib Alpha's `PhyslibAlpha.Mathematics.TauCeti` folder out of the index: Tau Ceti material, out by the maintainer's decision of 8 December 2026. A source's `exclude` list in [config/sources.yaml](../config/sources.yaml) names such modules, each with everything under it. An index built before a module was excluded still holds its rows; the lookup does not serve them, and the next update rebuilds without them.
 
 It also names the library a mathematics question puts first, `mathlib`, and the hits per library, 5. Each lookup reads it with the strict reader the registry uses, checks it against [its schema](../src/physrag/lookup/lookup.schema.json), and checks it against the registry:
 - library IDs are unique;
@@ -88,7 +87,7 @@ uv run physrag dense rollback --store runs/lookup
 ```
 
 An update runs in five steps:
-1. **Check.** Each source's tracked ref, or the commit `--at` pins, is resolved to a commit. If the live index holds the whole of those sources at those commits, with the same roots, model and token limit, the update stops there: "Up to date".
+1. **Check.** Each source's tracked ref, or the commit `--at` pins, is resolved to a commit. If the live index holds the whole of those sources at those commits, with the same roots, exclusions, model and token limit, the update stops there: "Up to date".
 2. **Rebuild.** Otherwise every declaration is read again from source text. A text the live index already holds, found by the SHA-256 of the text, gets its vector copied; only the rest are embedded. Vectors are copied only from an index made with the same model, representation and token limit.
 3. **Check the new index.** It is written beside the live one, opened with every file's digest checked, and checked against the lookup order: every row must fall in some library.
 4. **Switch.** `current.json` names the live index and the one before it. It is replaced in one step, so a reader sees the old index or the new one, never a mix. An update that stops early, or a new index that fails its check, leaves the live index as it was.
@@ -114,7 +113,7 @@ Only one update runs at a time. An update holds `update.lock` while it runs. A l
 ### The scheduled rebuild
 
 [.github/workflows/rebuild.yml](../.github/workflows/rebuild.yml) runs the update on GitHub every day at 04:17 UTC, and on demand from the Actions tab:
-- **Sources:** Physlib and Mathlib. Tau Ceti waits until an index of it has been built and timed. A run started by hand can name other sources.
+- **Sources:** Physlib and Mathlib. A run started by hand can name others from the registry.
 - **Storage:** the store is kept in the Actions cache between runs, one cache entry per run that made a new index. The run keeps one index (`--keep 1`). Older entries stay in the cache until GitHub evicts them: by default, after 7 days unused or once the repository's caches pass 10 GB.
 - **Download:** a run that makes a new index also uploads the store as the artifact `lookup-index`, kept for 3 days, to search locally.
 - **Report:** the run's summary shows the update report.
@@ -217,9 +216,8 @@ Like the MCP server, it follows the store's live index, keeps the model loaded b
 
 ## Limits
 
-- **Declarations from source text.** As in baseline A, declarations made by macros, `variable` binders or attributes are missing, and names come from `namespace` blocks, not elaboration. The largest gap is Mathlib's `@[to_additive]`, which makes the additive twin of a lemma, such as `add_comm` from `mul_comm`: it appears on 17,195 lines of Mathlib at `e97ceade1435` (5 December 2026). Extraction from elaborated environments is deferred (ADR 0005, decision 3).
-- **Tau Ceti is not indexed yet,** so its group says "no declarations in this index". `physrag dense index` or `physrag dense update` without `--source` would include it, read as source text as its policy allows, but no index of it has been built or timed yet. The scheduled rebuild leaves it out for now.
-- **Quality is measured on one author's queries.** [Measuring quality](#measuring-quality) below counts how often 70 known answers come first. That measures this set only, not the lookup in general.
+- **Declarations from source text.** As in baseline A, declarations made by macros or `variable` binders are missing, and names come from `namespace` blocks, not elaboration. Extraction from elaborated environments is deferred (ADR 0005, decision 3).
+- **No measure of quality.** With no labelled queries, nothing measures whether the right declarations come first.
 - **Bounds:** a query of at most 1,000 characters, and at most 50 hits per library (T17).
 - **`physrag lookup` answers one query per run,** and pays each time to start Python, open the index and, for words, load the model. `physrag mcp` pays once.
 

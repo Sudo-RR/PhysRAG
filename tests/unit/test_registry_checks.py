@@ -149,6 +149,17 @@ def test_root_modules_must_be_unique(document: dict[str, Any], source: dict[str,
     assert problems_in(document) == [("sources[0].roots[1].module", "'Example' is listed twice")]
 
 
+def test_excluded_modules_must_lie_inside_a_root(
+    document: dict[str, Any], source: dict[str, Any]
+) -> None:
+    source["exclude"] = ["Example.Old", "Example", "Other.Thing", "ExampleMore.Thing"]
+    assert problems_in(document) == [
+        ("sources[0].exclude[1]", "'Example' is not inside any of the roots"),
+        ("sources[0].exclude[2]", "'Other.Thing' is not inside any of the roots"),
+        ("sources[0].exclude[3]", "'ExampleMore.Thing' is not inside any of the roots"),
+    ]
+
+
 def test_document_globs_are_checked(document: dict[str, Any], source: dict[str, Any]) -> None:
     source["documents"] = ["../outside/*.md"]
     assert [location for location, _ in problems_in(document)] == ["sources[0].documents[0]"]

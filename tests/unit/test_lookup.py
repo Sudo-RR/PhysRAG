@@ -441,6 +441,29 @@ def test_the_index_must_agree_with_the_registry_and_the_order(world: World) -> N
         Lookup(index, order_of("Core"), [lib, maths])
 
 
+def test_rows_the_registry_now_excludes_are_not_served(world: World) -> None:
+    lib, maths, far = world.sources
+    narrowed = replace(lib, exclude=("Core.Mechanics",))
+    engine = Lookup(DenseIndex(world.index), order_of("Core", "Zeta"), [narrowed, maths, far])
+    exact = engine.find("Mechanics.inner", mathematics=False, embed=never_embed)
+    assert [(group.library.id, len(group.hits)) for group in exact.groups] == [
+        ("core", 0),
+        ("extra", 0),
+        ("maths", 1),
+    ]
+    embedder = tiny_embedder(world.model)
+    words = engine.find(
+        "Poisson bracket",
+        mathematics=False,
+        embed=lambda query: embedder.embed([query], query=True),
+        per_library=50,
+    )
+    core = words.groups[0]
+    assert {DenseIndex(world.index).rows[found.row][1] for found in core.hits} == {
+        "Zeta/Energy.lean"
+    }
+
+
 def test_bad_settings_are_reported(lookup: Runner, tmp_path: Path) -> None:
     broken = tmp_path / "lookup.yaml"
     broken.write_text(yaml.safe_dump({**ORDER, "per_library": 0}), encoding="utf-8")

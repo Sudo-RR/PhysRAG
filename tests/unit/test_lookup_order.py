@@ -72,7 +72,6 @@ def test_committed_order_is_adr_0005s_and_matches_the_registry() -> None:
         ("physlib", "Physlib"),
         ("physlib-alpha", "Physlib Alpha"),
         ("mathlib", "Mathlib"),
-        ("tauceti", "Tau Ceti"),
     ]
     assert order.libraries[1].roots == (
         LibraryRoot("physlib", "PhyslibAlpha"),
@@ -82,7 +81,6 @@ def test_committed_order_is_adr_0005s_and_matches_the_registry() -> None:
         "mathlib",
         "physlib",
         "physlib-alpha",
-        "tauceti",
     ]
     assert order.per_library == 5
 
