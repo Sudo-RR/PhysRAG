@@ -19,7 +19,7 @@ A control counts as **Built** only when a test shows it working, and that test i
 
 ## Who might attack
 
-- **Upstream repositories.** A contributor, a compromised maintainer account or a hostile fork. Any approved source can turn hostile. Tau Ceti is untrusted by policy.
+- **Upstream repositories.** A contributor, a compromised maintainer account or a hostile fork. Any approved source can turn hostile. Tau Ceti, untrusted by policy, was removed from the registry on 8 December 2026 because the maintainer does not trust it, so PhysRAG no longer fetches, reads or indexes it.
 - **Dependencies** named in a Lake manifest.
 - **The network and hosting:** the Git host, a mirror, a CDN or a cache bucket.
 - **Query senders** against a hosted deployment.
@@ -167,8 +167,9 @@ Status is one of:
   - The `tauceti_security` policy (§9.1) admits only annotated, unmoved tags on `main`'s first-parent history, at or behind the audit cursor and after the bootstrap.
   - Snapshots must come from the audit app. Toolchain tags must match their `lean-toolchain`.
   - `main` is source text only.
+  - Since 8 December 2026 Tau Ceti is not in the registry at all, so nothing fetches it. The policy stays in the code, and applies again only if a human adds Tau Ceti back (§9.2).
 - **Status:** Built
-- **Evidence:** `tests/unit/test_tauceti_policy.py::test_each_rule_refuses_its_tag`, `tests/unit/test_tauceti_policy.py::test_a_tag_that_moves_is_refused`, `tests/unit/test_tauceti_policy.py::test_cursor_off_the_mainline_makes_every_tag_ineligible`, `tests/unit/test_resolver.py::test_policy_selects_the_tag_that_is_built`
+- **Evidence:** `tests/unit/test_registry_loader.py::test_committed_registry_matches_the_specification`, `tests/unit/test_tauceti_policy.py::test_each_rule_refuses_its_tag`, `tests/unit/test_tauceti_policy.py::test_a_tag_that_moves_is_refused`, `tests/unit/test_tauceti_policy.py::test_cursor_off_the_mainline_makes_every_tag_ineligible`, `tests/unit/test_resolver.py::test_policy_selects_the_tag_that_is_built`
 - **Residual:**
   - **Trust on first use.** The ledger catches a tag that moves after PhysRAG first sees it, not before. CI starts with an empty ledger on every run.
   - **Nightly checks not re-run.** The policy trusts the audit app's tag as the record that Tau Ceti's nightly checks passed.

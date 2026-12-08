@@ -30,9 +30,11 @@ Asked how to handle the "if not there" steps and how much of the specification t
 - to return a grouped list, the best hits from every library in that order, rather than stopping at the first library with a hit;
 - a lookup tool for agents, on the command line and over MCP, rebuilt automatically when the libraries change, with Tau Ceti still handled safely. The benchmark program, the agent experiments and the production targets go.
 
+On 8 December 2026 the maintainer removed Tau Ceti from the lookup and from the source registry, because they do not trust it. The lookup now has three places, and PhysRAG no longer fetches, reads or indexes Tau Ceti.
+
 ### What already exists
 
-- **Tiers.** The source registry ([config/sources.yaml](../../config/sources.yaml)) already tags each root:
+- **Tiers.** The source registry ([config/sources.yaml](../../config/sources.yaml)) already tags each root (Tau Ceti's root, `TauCeti`, tagged external, was removed on 8 December 2026):
 
   | Source | Root | Tier |
   | --- | --- | --- |
@@ -40,7 +42,6 @@ Asked how to handle the "if not there" steps and how much of the specification t
   | physlib | `PhyslibAlpha` | alpha |
   | physlib | `QuantumInfo` | alpha |
   | mathlib | `Mathlib` | reviewed |
-  | tauceti | `TauCeti` | external |
 
 - **Search.** The dense prototype ([docs/dense-prototype.md](../dense-prototype.md), pull request 11) reads declarations from source text at pinned commits, embeds them, and searches them exactly, limited to chosen sources. On one laptop, a query over all 292,273 Physlib and Mathlib declarations took about 31 ms with bge-small and 60 to 66 ms with jina, and embedding the whole corpus is estimated at 2.3 hours and 10.6 hours.
 - **Why grouping needs no labels.** A search in words always returns its nearest neighbours: the prototype's smoke query "the of and" returned ten hits. Deciding that a library has "no" answer would need a score cutoff, and a cutoff needs example questions with known answers. Returning every library's best hits, in order, needs neither.
@@ -58,7 +59,6 @@ A query returns its hits grouped by library, in this order:
 | 1 | Physlib | `Physlib` |
 | 2 | Physlib Alpha | `PhyslibAlpha`, `QuantumInfo` |
 | 3 | Mathlib | `Mathlib` |
-| 4 | Tau Ceti | `TauCeti` |
 
 - **Each group** holds that library's best hits, 5 by default.
 - **A mathematics question** puts Mathlib first; the others keep their order. The caller, usually an agent, says when a question is mathematics. PhysRAG does not guess.
@@ -76,7 +76,7 @@ The order is a setting, with this as the default, so it can change without code.
 ### 3. Declarations come from source text first
 
 The lookup reads declarations from source text, as baseline A and the prototype do, rather than from elaborated environments:
-- **Gained:** nothing is built or run, so no isolated build workers are needed to start. Tau Ceti's `main` is read as text, as its policy allows, and never built.
+- **Gained:** nothing is built or run, so no isolated build workers are needed to start.
 - **Lost:** declarations made by macros or `variable` binders are missing, and a statement is the source text up to its first `:=`, not its elaborated type.
 
 Extraction from elaborated environments (§4.3, ADR 0002, ADR 0004 decision 3) stays the way to close that gap, and is deferred, not dropped.
