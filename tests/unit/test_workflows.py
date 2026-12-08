@@ -88,10 +88,12 @@ def test_the_rebuild_is_scheduled() -> None:
 def test_the_job_that_publishes_runs_nothing_from_the_repository() -> None:
     workflow = load(WORKFLOWS[[path.name for path in WORKFLOWS].index("rebuild.yml")])
     publish = workflow["jobs"]["publish"]
-    # Only after the rebuild job made a new index, and only on the default branch.
+    # Only after the rebuild job made a new index, only on the default branch, and only
+    # while a maintainer has turned publishing on.
     assert publish["needs"] == "rebuild"
     assert publish["if"] == (
         "needs.rebuild.outputs.status == 'updated' && github.ref == 'refs/heads/main'"
+        " && vars.PUBLISH_INDEX == 'true'"
     )
     # It takes the packaged index from the rebuild job, then runs only shell and gh: no
     # checkout, no uv, no Python and no PhysRAG code.

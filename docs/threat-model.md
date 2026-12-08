@@ -270,7 +270,7 @@ Status is one of:
     - One update runs at a time, under a lock file.
   - **Built, for the published index:**
     - The scheduled rebuild publishes only an index that `physrag dense package` has opened with every digest checked, whose model this version pins and whose rows fit the lookup order, and whose sources are all in the registry.
-    - Publishing is a separate job with its own token, the only one in any workflow that can write. It runs only after the rebuild job made a new index on the default branch, checks out nothing and runs no PhysRAG code or dependencies. It checks the tag against the index naming pattern and the files against the index's file names before it uploads them.
+    - Publishing is a separate job with its own token, the only one in any workflow that can write. It runs only after the rebuild job made a new index on the default branch, and only while a maintainer has set the repository variable `PUBLISH_INDEX` to `true`. It checks out nothing and runs no PhysRAG code or dependencies. It checks the tag against the index naming pattern and the files against the index's file names before it uploads them.
     - `gh` keeps a release a draft until all its files are uploaded, as its documentation says, and a download takes only published releases and uploaded files. A download writes beside the live index and switches only after the same checks as an update.
   - **Not built:** a signed index. A release shows where the files were served from, not who made them: anyone who can write to the repository can publish one.
   - **Stage 4:**
@@ -358,7 +358,7 @@ Status is one of:
 - **Threat:** code in a pull request runs in CI with a token that can write to the repository, or reads secrets.
 - **Control:**
   - Workflows use the `pull_request` trigger, never `pull_request_target` or `workflow_run`.
-  - The token is read-only, and checkout does not keep it. The one exception is the rebuild's publish job, which can write repository contents to make releases. It runs only in the scheduled workflow, only on the default branch, and checks out and runs nothing from the repository (T15).
+  - The token is read-only, and checkout does not keep it. The one exception is the rebuild's publish job, which can write repository contents to make releases. It runs only in the scheduled workflow, only on the default branch and only while a maintainer has turned it on, and checks out and runs nothing from the repository (T15).
   - No workflow uses secrets (§11.2).
   - A scheduled workflow, such as the rebuild of the lookup's index, runs only on its schedule or by hand, never for a pull request or a push, so it runs only merged code. The Actions cache it reads can be written only by runs on the default branch: GitHub scopes a pull request's cache entries to that pull request.
 - **Status:** Built

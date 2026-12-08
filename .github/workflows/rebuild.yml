@@ -8,7 +8,8 @@ name: Rebuild
 # A run on the default branch that made a new index publishes it as a GitHub release tagged
 # index-NAME, for `physrag dense download`. Only the publish job's token can write, and that
 # job checks out nothing and runs no PhysRAG code: it uploads the files the rebuild job
-# packaged and checked, then removes releases past the ones it keeps.
+# packaged and checked, then removes releases past the ones it keeps. It runs only while the
+# repository variable PUBLISH_INDEX is true.
 #
 # Git fetches objects; nothing from the repositories is checked out or run. The model's
 # files are fetched over HTTPS and checked against the digests pinned in
@@ -113,8 +114,12 @@ jobs:
     name: Publish the new index as a release
     needs: rebuild
     # Only an index made on the default branch is published. A run started by hand on
-    # another branch still uploads its index as an artifact of the run.
-    if: needs.rebuild.outputs.status == 'updated' && github.ref == 'refs/heads/main'
+    # another branch still uploads its index as an artifact of the run. Publishing is off
+    # until a maintainer sets the repository variable PUBLISH_INDEX to true, once ADR 0005
+    # is accepted: nothing irreversible may depend on a Proposed ADR (docs/adr/README.md).
+    if: >-
+      needs.rebuild.outputs.status == 'updated' && github.ref == 'refs/heads/main'
+      && vars.PUBLISH_INDEX == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 30
     # The one job whose token can write: it makes and removes releases. It checks out
