@@ -8,7 +8,7 @@
 # no longer has the SHA-256 recorded here, or if a query file is not listed.
 
 version: 1
-status: proposed
+status: frozen
 
 # Every configuration is measured on this index, and on no other.
 index:

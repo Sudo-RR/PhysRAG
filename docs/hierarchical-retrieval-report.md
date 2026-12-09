@@ -13,7 +13,7 @@ This is the report it asks for, written on 9 December 2026. [docs/lookup.md](loo
 
 **Nothing here changes a default.** `physrag lookup`, the MCP server and the HTTP server rank as they did before the experiment.
 
-**The evaluation is proposed, not frozen.** Its rules are in pull request #30, which waits for the maintainer to freeze it. Every figure below is measured against those proposed rules.
+**The evaluation is frozen.** Its rules are [benchmarks/lookup-evaluation-v1.yaml](../benchmarks/lookup-evaluation-v1.yaml). Pull request #30 proposed them on 9 December 2026, after Step 1's ceiling, which read only the tuning queries, and before every other measurement here. The maintainer froze them after the experiment, without changing them, so every figure below was measured under the frozen rules.
 
 ## Recommendation
 
@@ -28,8 +28,7 @@ This is the report it asks for, written on 9 December 2026. [docs/lookup.md](loo
 | Edges inside Mathlib, from City's export with Mathlib as a root | Defer: the maintainer's decision | Most misses are in Mathlib, and no compatible graph has such edges |
 | MathlibQR, an external benchmark | Measured once; see [External benchmarks](#external-benchmarks) | 179 of its 200 targets are in the index. With one top 10: Hit@10 45.9%, MRR@10 0.319. The overlay: 24 wins, 12 losses |
 
-**Not ready for the lookup's default.** The overlay should not become a default yet. Three things stand in the way:
-- the maintainer has not frozen the evaluation (#30);
+**Not ready for the lookup's default.** The overlay should not become a default yet. Two things stand in the way:
 - the gain is small: 0.007 of MRR@10 overall, 0.011 on Mathlib;
 - the overlay rests on City's build outputs, which GitHub keeps for 14 days, and on the maintainer trusting them ([threat model](threat-model.md) T26).
 
@@ -170,7 +169,7 @@ Nothing the lookup serves changed:
 - **The overlay** is read only by `physrag quality --overlay`. Leaving the option out ranks exactly as before.
 - **The routers and graph expansion** were never committed.
 
-Closing pull requests #29, #31, #32 and #33, and this report's, removes all of it.
+All of it came in through pull requests #29 and #31 to #34, and reverting their merge commits removes it.
 
 ## Reproducing
 

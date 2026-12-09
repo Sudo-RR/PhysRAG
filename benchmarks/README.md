@@ -26,7 +26,7 @@ Groundwork for D09 ([SPECIFICATION §10](../SPECIFICATION.md#10-benchmark-and-te
 
 ## The lookup's evaluation
 
-[lookup-evaluation-v1.yaml](lookup-evaluation-v1.yaml) fixes what the hierarchical retrieval experiment, asked for on 9 December 2026, measures and on what, before any of its methods is built ([docs/lookup.md](../docs/lookup.md#routing-by-hierarchy)). It is proposed: a maintainer freezes it by setting `status` to `frozen`.
+[lookup-evaluation-v1.yaml](lookup-evaluation-v1.yaml) fixes what the hierarchical retrieval experiment, asked for on 9 December 2026, measures and on what, before any of its methods is built ([docs/lookup.md](../docs/lookup.md#routing-by-hierarchy)). The maintainer froze it after the experiment had run, unchanged from what pull request #30 proposed. It was proposed after the experiment's first measurement, the routing ceiling of `physrag quality-oracle`, which reads only the tuning queries, and before every other.
 
 - **One index.** Every configuration is measured on the index of Physlib `22985cd1281c` and Mathlib `e97ceade1435`, 278,391 declarations embedded by bge-small-en-v1.5, named by its digest. Nothing is committed from it: a rebuild must match the digest.
 - **The committed queries.** The 70 known-answer queries and the 1,756 of the query sets, each file named by its SHA-256. A test fails if a file changes or a new query file appears, so a rebuild of the sets means version 2.
