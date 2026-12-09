@@ -5,6 +5,12 @@ name: Rebuild
 # reads the declarations again, embeds only texts the last index lacks, checks the new
 # index and switches to it. The store is kept in the Actions cache between runs.
 #
+# A run on the default branch that made a new index publishes it as a GitHub release tagged
+# index-NAME, for `physrag dense download`. Only the publish job's token can write, and that
+# job checks out nothing and runs no PhysRAG code: it uploads the files the rebuild job
+# packaged and checked, then removes releases past the ones it keeps. It runs only while the
+# repository variable PUBLISH_INDEX is true.
+#
 # Git fetches objects; nothing from the repositories is checked out or run. The model's
 # files are fetched over HTTPS and checked against the digests pinned in
 # src/physrag/dense/models.py, whether they come from the hub or the cache.
@@ -32,6 +38,8 @@ jobs:
     name: Rebuild the lookup index
     runs-on: ubuntu-latest
     timeout-minutes: 340
+    outputs:
+      status: ${{ steps.outcome.outputs.status }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -76,12 +84,17 @@ jobs:
         with:
           path: ${{ runner.temp }}/store
           key: lookup-index-${{ github.run_id }}
+      - name: Package the new index
+        if: steps.outcome.outputs.status == 'updated'
+        run: >-
+          uv run --locked --no-dev --extra dense
+          physrag dense package --store "$RUNNER_TEMP/store" --out "$RUNNER_TEMP/release"
       - name: Upload the new index
         if: steps.outcome.outputs.status == 'updated'
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: lookup-index
-          path: ${{ runner.temp }}/store
+          name: lookup-release
+          path: ${{ runner.temp }}/release
           retention-days: 3
           if-no-files-found: error
       - name: Summary
@@ -96,3 +109,68 @@ jobs:
             echo
             echo '</details>'
           } >> "$GITHUB_STEP_SUMMARY"
+
+  publish:
+    name: Publish the new index as a release
+    needs: rebuild
+    # Only an index made on the default branch is published. A run started by hand on
+    # another branch still uploads its index as an artifact of the run. Publishing is off
+    # until a maintainer sets the repository variable PUBLISH_INDEX to true, once ADR 0005
+    # is accepted: nothing irreversible may depend on a Proposed ADR (docs/adr/README.md).
+    if: >-
+      needs.rebuild.outputs.status == 'updated' && github.ref == 'refs/heads/main'
+      && vars.PUBLISH_INDEX == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    # The one job whose token can write: it makes and removes releases. It checks out
+    # nothing, installs nothing and runs no PhysRAG code, only the runner's gh.
+    permissions:
+      contents: write
+    steps:
+      - name: The packaged index
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: lookup-release
+          path: ${{ runner.temp }}/release
+      - name: Publish
+        working-directory: ${{ runner.temp }}/release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          tag="$(cat tag)"
+          if [[ ! "$tag" =~ ^index-[0-9]{8}T[0-9]{12}Z$ ]]; then
+            echo "not an index tag: $tag" >&2
+            exit 1
+          fi
+          files=()
+          for path in assets/*; do
+            case "${path#assets/}" in
+              manifest.json | records.json | vectors.npy) files+=("$path") ;;
+              text-digests.npy | texts.bin | text-offsets.npy) files+=("$path") ;;
+              *) echo "not an index file: $path" >&2; exit 1 ;;
+            esac
+          done
+          gh release create "$tag" "${files[@]}" --target "$GITHUB_SHA" --latest=false \
+            --title "Lookup index ${tag#index-}" --notes-file notes.md
+          echo "Published $GITHUB_SERVER_URL/$GH_REPO/releases/tag/$tag" >> "$GITHUB_STEP_SUMMARY"
+      - name: Remove old releases
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          # Keeps the 7 newest, and every one made in the last 30 days (SPECIFICATION §8.3).
+          KEEP: 7
+          KEEP_DAYS: 30
+        run: |
+          set -euo pipefail
+          cutoff="index-$(date -u -d "$KEEP_DAYS days ago" +%Y%m%dT%H%M%S)000000Z"
+          gh release list --limit 1000 --json tagName \
+            --jq '.[].tagName | select(test("^index-[0-9]{8}T[0-9]{12}Z$"))' \
+            | sort -r | tail -n "+$((KEEP + 1))" \
+            | while read -r tag; do
+                if [[ "$tag" < "$cutoff" ]]; then
+                  gh release delete "$tag" --cleanup-tag --yes
+                  echo "Removed $tag" >> "$GITHUB_STEP_SUMMARY"
+                fi
+              done
