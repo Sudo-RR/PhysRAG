@@ -539,7 +539,7 @@ Imports are not counted: they say what a module can use, not what it uses. An ov
   - 2,183 are other names: private ones, ones renamed between the two Mathlib revisions, and ones the index leaves out.
 - **Size and speed:** `physrag overlay` took 7 seconds on the laptop of [Measurements](#measurements), and the overlay file is 2.0 MB.
 
-**Choosing the prior.** Only the tuning queries of the evaluation proposed in pull request #30 were used. 584 of them have their answer in Mathlib:
+**Choosing the prior.** Only the tuning queries of [the lookup's evaluation](../benchmarks/README.md#the-lookups-evaluation) were used. 584 of them have their answer in Mathlib:
 - 222 have an answer that Physlib, PhyslibAlpha or QuantumInfo refers to ("used"): 102 from `mathlib-undergrad`, 91 from `mathlib-overview`, 14 from the known answers, 10 from `mathlib-1000` and 5 from `mathlib-100`.
 - 362 have none ("not used").
 
