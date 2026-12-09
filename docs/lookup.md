@@ -420,6 +420,8 @@ uv run physrag quality-oracle --index runs/lookup \
 
 An experiment the maintainer asked for on 9 December 2026: would the lookup rank better if it first chose where in Physlib or Mathlib to look, and then searched only there? Before anything is built to make that choice, `physrag quality-oracle` measures how much a perfect choice could gain. It changes nothing in the lookup. It needs the Git objects that `physrag quality-sets` keeps in `--cache-dir`, and fetches them if they are missing.
 
+[The experiment's report](hierarchical-retrieval-report.md) sums up its four steps and what to keep from them.
+
 **The hierarchy.** Each declaration gets a label at every level below. Each label comes from what the index or its sources already hold:
 
 | Level | A declaration's label | For example |
