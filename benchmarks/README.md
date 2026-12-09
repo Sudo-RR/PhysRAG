@@ -9,6 +9,7 @@ Groundwork for D09 ([SPECIFICATION §10](../SPECIFICATION.md#10-benchmark-and-te
 - **There are no evaluation queries yet.** [queries/smoke.yaml](queries/smoke.yaml) only checks that the runners work, and is never scored.
 - **The lookup has known-answer queries** in [known-answers.yaml](known-answers.yaml), added on 8 December 2026 at the maintainer's request. `physrag quality` uses them to measure ranking changes ([docs/lookup.md](../docs/lookup.md#measuring-quality)). They are one author's set, outside the program above.
 - **The lookup also has query sets written by others**, in [query-sets](query-sets/): 1,756 known-answer queries that `physrag quality-sets` builds from Mathlib's theorem lists and Physlib's API maps ([docs/lookup.md](../docs/lookup.md#query-sets)). Their rules are proposed, not frozen. They too are outside the program above.
+- **The lookup's evaluation is proposed for freezing.** [lookup-evaluation-v1.yaml](lookup-evaluation-v1.yaml) fixes the index, the query files and the measures of the hierarchical retrieval experiment of 9 December 2026. See [The lookup's evaluation](#the-lookups-evaluation).
 - **The external category waits for labels.** Tau Ceti alone supplies 4 tasks. The rest are to come from Physlib tasks that reuse Tau Ceti material, which a person labels. The tooling exists; [labels/external-reuse.yaml](labels/external-reuse.yaml) is empty, and who labels is not yet decided. See [External reuse tasks](#external-reuse-tasks).
 
 | Path | What it is |
@@ -18,9 +19,25 @@ Groundwork for D09 ([SPECIFICATION §10](../SPECIFICATION.md#10-benchmark-and-te
 | [queries/smoke.yaml](queries/smoke.yaml) | Seven smoke queries |
 | [known-answers.yaml](known-answers.yaml) | 70 known-answer queries for the lookup, by one author |
 | [query-sets/](query-sets/) | 1,756 known-answer queries for the lookup, from Mathlib's and Physlib's own files (proposed rules) |
+| [lookup-evaluation-v1.yaml](lookup-evaluation-v1.yaml) | The lookup's evaluation, version 1 (proposed): its index, query files and measures |
 | [rules.schema.json](../src/physrag/benchmark/rules.schema.json), [labels.schema.json](../src/physrag/benchmark/labels.schema.json), [tasks.schema.json](../src/physrag/benchmark/tasks.schema.json), [queries.schema.json](../src/physrag/benchmark/queries.schema.json) | The formats |
 | `physrag benchmark tasks` | Lists candidate tasks from Git history and draws them |
 | `physrag benchmark baseline-a` | Runs baseline A on pinned commits |
+
+## The lookup's evaluation
+
+[lookup-evaluation-v1.yaml](lookup-evaluation-v1.yaml) fixes what the hierarchical retrieval experiment, asked for on 9 December 2026, measures and on what, before any of its methods is built ([docs/lookup.md](../docs/lookup.md#routing-by-hierarchy)). It is proposed: a maintainer freezes it by setting `status` to `frozen`.
+
+- **One index.** Every configuration is measured on the index of Physlib `22985cd1281c` and Mathlib `e97ceade1435`, 278,391 declarations embedded by bge-small-en-v1.5, named by its digest. Nothing is committed from it: a rebuild must match the digest.
+- **The committed queries.** The 70 known-answer queries and the 1,756 of the query sets, each file named by its SHA-256. A test fails if a file changes or a new query file appears, so a rebuild of the sets means version 2.
+- **Two halves.** The 932 tuning queries settle every choice of method and parameter. The 894 held-out queries are measured once for each configuration, at the end, after every choice is fixed. Nothing is chosen from them.
+- **The held-out half has been seen before.** Its totals were reported for three earlier changes: the namespace boost, rank fusion with a lexical score, and re-ranking. Each was chosen on the tuning queries, and the held-out totals were then measured once. A fresh test set, from queries that appear after the index's commits, was too small on 9 December: four of Physlib's API maps had changed, by 38 added lines, and none of Mathlib's lists.
+- **The measures.** For each configuration, per file and over all files:
+  - the answer found first, in the top 5 and in the top 10 of its library's hits, and the mean reciprocal rank over those 10;
+  - the same over one top 10 of every library's hits, for comparison with other search engines;
+  - whether an answer is among the first 20, 50, 100 and 200 candidates;
+  - how many queries rose, fell or stayed against the lookup as it is;
+  - warm median and 95th-percentile time per query, peak memory, and the size of anything added to the index.
 
 ## Running
 

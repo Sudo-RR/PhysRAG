@@ -1,0 +1,64 @@
+# The evaluation of the lookup's ranking, version 1: what the experiment the maintainer asked
+# for on 9 December 2026 (hierarchical retrieval) measures, and on what. benchmarks/README.md,
+# "The lookup's evaluation", explains each field. Benchmark rules need independent human
+# review (SPECIFICATION §9.2).
+#
+# Status "proposed" until a maintainer sets it to "frozen". After that, never edit this file
+# or a file it lists: write v2. tests/unit/test_lookup_evaluation.py fails if a listed file
+# no longer has the SHA-256 recorded here, or if a query file is not listed.
+
+version: 1
+status: proposed
+
+# Every configuration is measured on this index, and on no other.
+index:
+  digest: sha256:779ff9e4ce93e7b69ac60d815927a16c05bc1404916b8398179eefb6df6195c8
+  declarations: 278391
+  model: bge-small-en-v1.5
+  commits:
+    physlib: 22985cd1281c320ebf6a3dc30a2032c5b55ae83d
+    mathlib: e97ceade1435e4c0bcdcc604f771a524fa375b94
+
+# The queries and their answers, as committed on 8 December 2026.
+queries:
+  - path: benchmarks/known-answers.yaml
+    sha256: d55a7cdc81bb0d62e02e1d761c840d7fa3be6cf5fe6a5bd5ef74853d2d3bcf20
+  - path: benchmarks/query-sets/mathlib-100.yaml
+    sha256: ddcdce7e7df3ab6d7b26b0db6816c624e169f70348156001e2869a39036c5006
+  - path: benchmarks/query-sets/mathlib-1000.yaml
+    sha256: 11852e30bfccaa60bf1b944878e27b643a6009c601b17b00a18e11d2df736ddd
+  - path: benchmarks/query-sets/mathlib-overview.yaml
+    sha256: 38fe79c079e175d43caa46bdbaaf39608b40a999606f0bcdbf3e66bbe13b0dc8
+  - path: benchmarks/query-sets/mathlib-undergrad.yaml
+    sha256: 0ca19667db19bcd5cea44da483a41abd499db1f441f454e08d2d7c134e647d62
+  - path: benchmarks/query-sets/physlib-api-maps.yaml
+    sha256: ee03b8b03d24b931076bd17804351ef11c687f74701d3b6e185a80d0cf0012ce
+
+# A query is held out when the first byte of SHA-256 of its ID is odd: 894 of the 1,826.
+held_out: first byte of SHA-256 of the ID is odd
+
+# The tuning queries settle every choice of method and parameter. The held-out queries are
+# measured once for each configuration, at the end of the experiment, after every choice is
+# fixed; nothing is chosen from them.
+use:
+  tuning: every choice
+  held_out: once per configuration, at the end
+
+# What is measured, for each configuration, per file and over all files.
+measures:
+  library_depth: 10 # hits asked of the answer's library, as physrag quality asks
+  global_depth: 10 # one top 10 over every library, for comparison with other search engines
+  candidate_depths: [20, 50, 100, 200] # is an answer among the first n candidates
+  metrics:
+    - found in the top 1, 5 and 10
+    - mean reciprocal rank over the top 10
+    - queries whose rank rose, fell or stayed, against configuration A
+    - warm median and 95th-percentile time per query, peak memory, and the size of anything
+      added to the index
+  configurations:
+    A: the lookup as it is
+    oracle: routing that knows the answer's branch; a ceiling, never a result
+    B: learned or prototype routing
+    C: the Mathlib that Physlib uses, as a prior
+    D: expansion along a dependency graph
+    E: the components that helped, together
