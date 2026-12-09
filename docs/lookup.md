@@ -508,6 +508,73 @@ What it shows:
 
 Not tried: a low-rank similarity for each branch, which the experiment's brief tries only if routing works.
 
+## Mathlib that Physlib uses
+
+An experiment, off unless asked for: the lookup can lift, a little, the Mathlib declarations that Physlib's own declarations refer to. Only `physrag quality --overlay` uses it. `physrag lookup`, the MCP server and the HTTP server do not.
+
+```bash
+uv run physrag overlay --native runs/native-full-evidence --out runs/overlay.json
+uv run physrag quality --index runs/lookup --overlay runs/overlay.json
+```
+
+**The data.** [Physlib City](https://github.com/Sudo-RR/Physlib-knowledge-graph)'s workflow `elaborated-pilot.yml` uploads an artifact, `native-full-evidence`, kept for 14 days. For each declaration under the roots Physlib, PhyslibAlpha and QuantumInfo, it lists the declarations its type and its value refer to directly. `--native` takes a downloaded, extracted copy. `physrag overlay` checks it against its `native.sha256` and keeps, for each Mathlib declaration referred to:
+- its module;
+- for each root, how many declarations refer to it: by type, by value, and by either.
+
+Imports are not counted: they say what a module can use, not what it uses. An overlay is pinned: `physrag quality` refuses it unless the index holds Physlib at the overlay's revision. [Threat model](threat-model.md) T26 says how the artifact is treated as untrusted.
+
+**The prior.** A Mathlib row whose declaration n declarations of the three roots refer to gains 0.01 × min(1, ln(1 + n) / ln(33)), at most 0.01. The gain is added only when the lookup orders Mathlib's best 200 candidates, beside the namespace boost. So it never adds or removes a candidate, and an exact name is answered before any ranking.
+
+**The overlay measured.** On 9 December 2026, with the maintainer's approval, City's artifact was downloaded from its scheduled run of 6 December 2026 (run 47640708366, City commit `dc3edc8997f5`). It was built from Physlib `22985cd1281c`, the evaluation index's revision, against Mathlib `fc4f59e577fe`, the Mathlib Physlib pins. The index holds Mathlib `e97ceade1435`, so names that changed in between do not join.
+
+- **Declarations read:** 35,807 (Physlib 15,709, PhyslibAlpha 17,085, QuantumInfo 3,013).
+- **Mathlib declarations they refer to:** 16,727.
+- **By root:** Physlib refers to 9,660 (2,156 by type, 9,586 by value); PhyslibAlpha to 11,214; QuantumInfo to 5,868. 7,067 are referred to by PhyslibAlpha or QuantumInfo but not by Physlib.
+- **How often:** the median declaration has 3 referrers; 5,178 have one; 2,729 have at least 32, where the prior stops growing.
+- **Joined to the index:** 12,413 of the 16,727 names are Mathlib rows of the index (74.2%). Of the rest:
+  - 1,153 are instances;
+  - 978 are generated (names such as `proof_1`, `match_1`, `eq_1` or a leading `_`);
+  - 2,183 are other names: private ones, ones renamed between the two Mathlib revisions, and ones the index leaves out.
+- **Size and speed:** `physrag overlay` took 7 seconds on the laptop of [Measurements](#measurements), and the overlay file is 2.0 MB.
+
+**Choosing the prior.** Only the tuning queries of the evaluation proposed in pull request #30 were used. 584 of them have their answer in Mathlib:
+- 222 have an answer that Physlib, PhyslibAlpha or QuantumInfo refers to ("used"): 102 from `mathlib-undergrad`, 91 from `mathlib-overview`, 14 from the known answers, 10 from `mathlib-1000` and 5 from `mathlib-100`.
+- 362 have none ("not used").
+
+None of these queries is asked in a physics context. They are mathematics, so "not used" stands in for the brief's new-physics queries that need Mathlib which Physlib has not used yet.
+
+Each try, on the 584 queries:
+- **Bounded priors,** added to the similarity before the best 200 are chosen. The prior was w × 1 for a declaration used at all, or w × min(1, ln(1 + n) / ln(33)), with n counting all three roots or Physlib alone. w was 0.005, 0.01 or 0.02.
+- **Candidate fusion:** each row scores 1/(60 + its rank in Mathlib) plus v/(60 + its rank among the used rows), with v 0.5 or 1.
+
+Wins and losses count queries whose reciprocal rank in the top 10 rose or fell.
+
+| Configuration | First | Top 5 | Top 10 | Top 200 | Mean reciprocal rank | Used | Not used | Wins / losses |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| The lookup | 180 | 330 | 373 | 474 | 0.416 | 0.421 | 0.413 | |
+| Used at all, w 0.005 | 188 | 332 | 378 | 478 | 0.429 | 0.461 | 0.409 | 40 / 8 |
+| Used at all, w 0.01 | 189 | 335 | 380 | 481 | 0.431 | 0.472 | 0.405 | 44 / 19 |
+| Used at all, w 0.02 | 190 | 337 | 385 | 484 | 0.435 | 0.514 | 0.386 | 65 / 44 |
+| ln(1 + n), w 0.005 | 189 | 332 | 376 | 478 | 0.428 | 0.454 | 0.412 | 32 / 4 |
+| ln(1 + n), w 0.01 | 190 | 332 | 379 | 480 | 0.432 | 0.467 | 0.410 | 44 / 10 |
+| ln(1 + n), w 0.02 | 198 | 339 | 386 | 484 | 0.443 | 0.512 | 0.401 | 61 / 20 |
+| ln(1 + n), Physlib alone, w 0.005 | 186 | 331 | 376 | 477 | 0.425 | 0.444 | 0.413 | 23 / 3 |
+| ln(1 + n), Physlib alone, w 0.01 | 189 | 333 | 378 | 477 | 0.429 | 0.459 | 0.411 | 36 / 8 |
+| ln(1 + n), Physlib alone, w 0.02 | 197 | 335 | 386 | 478 | 0.441 | 0.498 | 0.405 | 54 / 16 |
+| Fusion, v 0.5 | 136 | 292 | 373 | 488 | 0.347 | 0.557 | 0.218 | 73 / 177 |
+| Fusion, v 1 | 111 | 201 | 287 | 491 | 0.265 | 0.571 | 0.077 | 81 / 237 |
+| **Kept:** ln(1 + n), w 0.01, among the best 200 | 190 | 332 | 378 | 474 | 0.431 | 0.466 | 0.410 | |
+
+What it shows:
+- **Fusion is a filter in all but name.** It lifts the used answers, but the queries whose answer Physlib never used fall from 0.413 to 0.218 or 0.077.
+- **A bounded prior helps the used answers and costs the others a little.** The cost grows with w.
+- **The weight was chosen by a rule fixed before the held-out queries were measured:** the highest mean reciprocal rank on the 584 queries, among priors that cost the "not used" queries at most 0.005. That is ln(1 + n) with w 0.01.
+- **Where the prior is added barely matters.** Added among the best 200 rather than before they are chosen, it ranks 565 of the 584 queries the same, without touching the index's search. It loses the 6 answers the prior brought into the best 200, and 0.001 of mean reciprocal rank. That variant is the one kept.
+
+Not tried:
+- **Searching the Mathlib that the query's physics framework uses,** the brief's first step for mathematics asked in a physics context. No query set says which framework a query comes from.
+- **The prior with `--rerank`.** The reranker reorders the first 10 hits after the prior has ordered them.
+
 ## Measurements
 
 Taken on 5 December 2026 on the laptop of [docs/dense-prototype.md](dense-prototype.md), with bge-small-en-v1.5: two runs of 20 queries of each kind, in one process per run. Ranges give both runs. The full-size index is the prototype's synthetic one: the real records of Physlib and Mathlib, with random vectors, so its timings are real but its hits are not.

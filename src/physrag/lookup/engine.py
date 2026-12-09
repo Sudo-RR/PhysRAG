@@ -19,7 +19,7 @@ from __future__ import annotations
 
 import math
 from collections import Counter
-from collections.abc import Callable, Sequence
+from collections.abc import Callable, Mapping, Sequence
 from dataclasses import dataclass
 from typing import Any, Final, Literal, Protocol
 
@@ -163,9 +163,12 @@ class Lookup:
         embed: Callable[[str], Vectors],
         per_library: int | None = None,
         rerank: Rerank | None = None,
+        prior: Mapping[int, float] | None = None,
     ) -> Answer:
         """Answer the query. ``embed`` turns it into a query vector, and is called only for
-        a search in words, as is ``rerank``. ``per_library`` defaults to the order's."""
+        a search in words, as is ``rerank``. ``per_library`` defaults to the order's.
+        ``prior`` adds to the ranking score of the rows it names, as :func:`namespace_first`
+        says; an exact name is answered without it."""
         query = text.strip()
         if not query:
             raise QueryInvalid("the query is empty")
@@ -197,6 +200,7 @@ class Lookup:
                 self.index.search_spans(vector, CANDIDATES, self._spans[library.id])[0],
                 lambda row: str(self.index.rows[row][4]),
                 depth,
+                prior,
             )
             if rerank is not None:
                 head = hits[:RERANK_DEPTH]
@@ -209,9 +213,15 @@ class Lookup:
         return Answer(query, "words", mathematics, k, groups, reranker)
 
 
-def namespace_first(hits: Sequence[Hit], name: Callable[[int], str], k: int) -> list[Found]:
+def namespace_first(
+    hits: Sequence[Hit],
+    name: Callable[[int], str],
+    k: int,
+    prior: Mapping[int, float] | None = None,
+) -> list[Found]:
     """The best ``k`` of ``hits``, ranked by similarity plus :data:`NAMESPACE_BOOST` times
-    ln(1 + n), where n is the number of other hits inside the hit's name as a namespace.
+    ln(1 + n), where n is the number of other hits inside the hit's name as a namespace,
+    plus the hit's row's ``prior``, if any.
 
     A query about a concept finds the declarations about it, and the concept itself
     gains from them: ``LorentzGroup`` from ``LorentzGroup.boost``, ``LorentzGroup.detRep``
@@ -224,8 +234,11 @@ def namespace_first(hits: Sequence[Hit], name: Callable[[int], str], k: int) -> 
         for end in range(1, len(parts)):
             inside[".".join(parts[:end])] += 1
 
+    lifts = prior or {}
+
     def boosted(hit: Hit) -> tuple[float, int]:
-        return -(hit.score + NAMESPACE_BOOST * math.log1p(inside[name(hit.row)])), hit.row
+        boost = NAMESPACE_BOOST * math.log1p(inside[name(hit.row)])
+        return -(hit.score + boost + lifts.get(hit.row, 0.0)), hit.row
 
     return [Found(hit.row, hit.score) for hit in sorted(hits, key=boosted)[:k]]
 

@@ -179,10 +179,14 @@ def summary(results: Sequence[Result]) -> dict[str, Any]:
 
 
 def report_json(
-    results: Sequence[Result], index: Mapping[str, Any], reranker: str | None = None
+    results: Sequence[Result],
+    index: Mapping[str, Any],
+    reranker: str | None = None,
+    overlay: Mapping[str, Any] | None = None,
 ) -> dict[str, Any]:
     """The whole measurement as a JSON document: totals per split, and every query.
-    ``reranker`` names the model that reordered the hits, if one did."""
+    ``reranker`` names the model that reordered the hits, if one did, and ``overlay``
+    describes the Physlib-used Mathlib overlay that lifted some, if one did."""
     tuning = [r for r in results if not r.known.held_out]
     held_out = [r for r in results if r.known.held_out]
     return {
@@ -191,6 +195,7 @@ def report_json(
         "depth": DEPTH,
         "index": dict(index),
         "reranker": reranker,
+        "overlay": None if overlay is None else dict(overlay),
         "tuning": summary(tuning),
         "held_out": summary(held_out),
         "all": summary(results),
@@ -225,6 +230,12 @@ def render(report: Mapping[str, Any], known: Sequence[KnownAnswer], out: TextIO)
     )
     if report["reranker"] is not None:
         out.write(f"Re-ranked by {clean(str(report['reranker']))}.\n")
+    overlay = report["overlay"]
+    if overlay is not None:
+        out.write(
+            f"Mathlib that Physlib {clean(str(overlay['physlib']))[:12]} uses lifted by up to "
+            f"{overlay['weight']}: {int(overlay['declarations']):,} declarations.\n"
+        )
     out.write(f"Rank of the first accepted answer in its library's first {DEPTH} hits.\n\n")
     out.write(_totals_line("Tuning", report["tuning"]) + "\n")
     out.write(_totals_line("Held out", report["held_out"]) + "\n")

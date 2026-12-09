@@ -173,6 +173,7 @@ def build_parser() -> argparse.ArgumentParser:
     _add_quality(commands)
     _add_quality_sets(commands)
     _add_quality_oracle(commands)
+    _add_overlay(commands)
     return parser
 
 
@@ -291,6 +292,12 @@ def _add_quality(commands: argparse._SubParsersAction[argparse.ArgumentParser]) 
     quality.add_argument(
         "--json", action="store_true", help="print every query's result, held out or not"
     )
+    quality.add_argument(
+        "--overlay",
+        type=Path,
+        help="an overlay from physrag overlay: lift the Mathlib that Physlib uses a little "
+        "(experimental)",
+    )
 
 
 def _add_rerank(parser: argparse.ArgumentParser) -> None:
@@ -371,6 +378,32 @@ def _add_quality_oracle(commands: argparse._SubParsersAction[argparse.ArgumentPa
         "(default: %(default)s)",
     )
     oracle.add_argument("--json", action="store_true", help="print every query's ranks")
+
+
+def _add_overlay(commands: argparse._SubParsersAction[argparse.ArgumentParser]) -> None:
+    overlay = commands.add_parser(
+        "overlay",
+        help="count the Mathlib declarations Physlib refers to, from Physlib City's native "
+        "metadata, for physrag quality --overlay (experimental)",
+    )
+    overlay.add_argument(
+        "--native",
+        type=Path,
+        required=True,
+        help="a downloaded and extracted native-full-evidence artifact of Physlib City: "
+        "native.jsonl, native.sha256 and provenance.json",
+    )
+    overlay.add_argument("--out", type=Path, required=True, help="the overlay file to write")
+    overlay.add_argument(
+        "--source",
+        default="physlib",
+        help="the registry source whose index commit must match (default: %(default)s)",
+    )
+    overlay.add_argument(
+        "--library",
+        default="mathlib",
+        help="the lookup library whose rows the overlay lifts (default: %(default)s)",
+    )
 
 
 def _add_service_options(parser: argparse.ArgumentParser) -> None:
@@ -1124,6 +1157,7 @@ def _start_service(args: argparse.Namespace, err: TextIO, command: str) -> Looku
     """Open the lookup for a command that keeps it open, or report why it cannot open, on
     ``err``, and return the command's exit status."""
     try:
+        from physrag.lookup.overlay import load_overlay
         from physrag.lookup.service import UNAVAILABLE, LookupService  # needs the dense extra
     except ImportError as error:
         err.write(
@@ -1140,6 +1174,8 @@ def _start_service(args: argparse.Namespace, err: TextIO, command: str) -> Looku
     except OrderInvalid as invalid:
         return _report_problems(args.order.as_posix(), invalid.problems, err)
     try:
+        # Only physrag quality takes an overlay.
+        overlay_path: Path | None = getattr(args, "overlay", None)
         return LookupService(
             args.index,
             order,
@@ -1148,6 +1184,7 @@ def _start_service(args: argparse.Namespace, err: TextIO, command: str) -> Looku
             threads=args.threads,
             cache_dir=args.cache_dir,
             rerank=args.rerank,
+            overlay=None if overlay_path is None else load_overlay(overlay_path),
         )
     except UNAVAILABLE as error:
         err.write(f"error: {error}\n")
@@ -1222,7 +1259,7 @@ def quality_command(args: argparse.Namespace, out: TextIO, err: TextIO) -> int:
             lambda text, maths, depth: service.answer(text, mathematics=maths, per_library=depth),
         )
         reranker = None if service.reranker is None else service.reranker.model.id
-        report = quality.report_json(results, service.status(), reranker)
+        report = quality.report_json(results, service.status(), reranker, service.overlay_status())
     except UNAVAILABLE as error:
         err.write(f"error: {error}\n")
         return 1
@@ -1318,6 +1355,27 @@ def quality_oracle_command(
     )
 
 
+def overlay_command(args: argparse.Namespace, out: TextIO, err: TextIO) -> int:
+    """Run ``physrag overlay``: read Physlib City's native metadata and write the overlay."""
+    from physrag.lookup.overlay import ROOTS, OverlayError, read_native, save_overlay
+
+    try:
+        overlay = read_native(args.native, source=args.source, library=args.library)
+        save_overlay(overlay, args.out)
+    except OverlayError as error:
+        err.write(f"error: {error}\n")
+        return 1
+    out.write(
+        f"{len(overlay.declarations):,} Mathlib declarations referred to by Physlib "
+        f"{overlay.physlib[:12]}, built against Mathlib {overlay.mathlib[:12]}:\n"
+    )
+    for root in ROOTS:
+        count = sum(1 for uses in overlay.declarations.values() if root in uses.counts)
+        out.write(f"  {root}: {count:,}\n")
+    out.write(f"Wrote {args.out.as_posix()}.\n")
+    return 0
+
+
 def main(argv: Sequence[str] | None = None) -> int:
     # Before anything is written. physrag mcp writes its replies to the bytes beneath standard
     # output, which this leaves alone.
@@ -1376,4 +1434,6 @@ def main(argv: Sequence[str] | None = None) -> int:
         return quality_sets_command(args, sys.stdout)
     if args.command == "quality-oracle":
         return quality_oracle_command(args, sys.stdout, sys.stderr)
+    if args.command == "overlay":
+        return overlay_command(args, sys.stdout, sys.stderr)
     raise AssertionError(f"unhandled command: {args.command}")  # pragma: no cover

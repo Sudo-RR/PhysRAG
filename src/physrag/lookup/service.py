@@ -18,9 +18,10 @@ from physrag.dense.models import ModelError
 from physrag.dense.store import StoreError, live_index
 from physrag.lookup.engine import Lookup, LookupFailed, answer_json, index_json
 from physrag.lookup.order import LookupOrder
+from physrag.lookup.overlay import Overlay, OverlayError, overlay_prior, overlay_summary
 from physrag.registry.models import Source
 
-UNAVAILABLE = (DenseIndexError, ModelError, LookupFailed, StoreError)
+UNAVAILABLE = (DenseIndexError, ModelError, LookupFailed, StoreError, OverlayError)
 """What :meth:`LookupService.answer` raises when it cannot answer."""
 
 
@@ -37,10 +38,13 @@ class LookupService:
         threads: int | None,
         cache_dir: Path,
         rerank: bool = False,
+        overlay: Overlay | None = None,
     ) -> None:
         """Open the index now, so a server with no usable index stops at once. With
         ``rerank``, the pinned reranker reorders each library's best hits, and the index
-        must hold its texts. Raises one of :data:`UNAVAILABLE`."""
+        must hold its texts. With ``overlay``, its prior lifts the Mathlib that Physlib uses,
+        and every index opened must hold Physlib at the overlay's revision. Raises one of
+        :data:`UNAVAILABLE`."""
         self.index_dir = index_dir
         self.order = order
         self.sources = sources
@@ -48,6 +52,8 @@ class LookupService:
         self.threads = threads
         self.cache_dir = cache_dir
         self.reranker = LazyReranker(threads=threads, cache_dir=cache_dir) if rerank else None
+        self.overlay = overlay
+        self._prior: dict[int, float] | None = None
         self._path: Path | None = None
         self._embedder: Embedder | None = None
         self._index, self._lookup = self._open()
@@ -62,9 +68,11 @@ class LookupService:
                     f"{path.as_posix()} holds no texts to re-rank; update or build it again "
                     "with this version"
                 )
+            lookup = Lookup(index, self.order, self.sources)
+            prior = None if self.overlay is None else overlay_prior(self.overlay, lookup)
             # Replacing the old index lets its memory maps go, so a later update can
             # delete its files, even on Windows.
-            self._index, self._lookup = index, Lookup(index, self.order, self.sources)
+            self._index, self._lookup, self._prior = index, lookup, prior
             self._path = path
         return self._index, self._lookup
 
@@ -88,6 +96,7 @@ class LookupService:
             per_library=per_library,
             embed=lambda query: self._embed(index, query),
             rerank=self.reranker,
+            prior=self._prior,
         )
         return answer_json(answer, index)
 
@@ -95,3 +104,7 @@ class LookupService:
         """The live index, as an answer describes it. Raises one of :data:`UNAVAILABLE`."""
         index, _ = self._open()
         return index_json(index)
+
+    def overlay_status(self) -> dict[str, Any] | None:
+        """The overlay the answers are ranked with, as a quality report records it."""
+        return None if self.overlay is None else overlay_summary(self.overlay)
