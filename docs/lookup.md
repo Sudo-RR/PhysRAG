@@ -563,13 +563,33 @@ Wins and losses count queries whose reciprocal rank in the top 10 rose or fell.
 | ln(1 + n), Physlib alone, w 0.02 | 197 | 335 | 386 | 478 | 0.441 | 0.498 | 0.405 | 54 / 16 |
 | Fusion, v 0.5 | 136 | 292 | 373 | 488 | 0.347 | 0.557 | 0.218 | 73 / 177 |
 | Fusion, v 1 | 111 | 201 | 287 | 491 | 0.265 | 0.571 | 0.077 | 81 / 237 |
-| **Kept:** ln(1 + n), w 0.01, among the best 200 | 190 | 332 | 378 | 474 | 0.431 | 0.466 | 0.410 | |
+| **Kept:** ln(1 + n), w 0.01, among the best 200 | 190 | 332 | 378 | 474 | 0.431 | 0.466 | 0.410 | 43 / 9 |
 
 What it shows:
 - **Fusion is a filter in all but name.** It lifts the used answers, but the queries whose answer Physlib never used fall from 0.413 to 0.218 or 0.077.
 - **A bounded prior helps the used answers and costs the others a little.** The cost grows with w.
 - **The weight was chosen by a rule fixed before the held-out queries were measured:** the highest mean reciprocal rank on the 584 queries, among priors that cost the "not used" queries at most 0.005. That is ln(1 + n) with w 0.01.
 - **Where the prior is added barely matters.** Added among the best 200 rather than before they are chosen, it ranks 565 of the 584 queries the same, without touching the index's search. It loses the 6 answers the prior brought into the best 200, and 0.001 of mean reciprocal rank. That variant is the one kept.
+
+**Measured once on the held-out queries.** The weight was pushed in commit `b5ab3a8` first, so the held-out figures could not change the choice. `physrag quality` then ran on the six query files, with and without `--overlay`. Its baseline matches the lookup's recorded figures. "Used" means an answer named in the overlay. The Physlib and Physlib Alpha queries rank exactly as before: 348 tuning and 290 held out.
+
+| Queries | Count | Hit@1 | Hit@5 | Hit@10 | MRR@10 | Wins / losses |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Tuning, all | 932 | 38.3% → 39.4% | 63.3% → 63.5% | 69.7% → 70.3% | 0.489 → 0.499 | 43 / 9 |
+| Tuning, Mathlib | 584 | 30.8% → 32.5% | 56.5% → 56.8% | 63.9% → 64.7% | 0.416 → 0.431 | 43 / 9 |
+| Held out, all | 894 | 41.1% → 41.8% | 62.3% → 63.5% | 68.3% → 69.2% | 0.498 → 0.505 | 41 / 7 |
+| Held out, Mathlib | 604 | 36.1% → 37.3% | 55.8% → 57.6% | 62.6% → 63.9% | 0.443 → 0.454 | 41 / 7 |
+| Held out, Mathlib, used | 208 | 33.7% → 37.0% | 51.0% → 56.7% | 58.2% → 62.5% | 0.410 → 0.445 | 41 / 3 |
+| Held out, Mathlib, not used | 396 | 37.4% → 37.4% | 58.3% → 58.1% | 64.9% → 64.6% | 0.460 → 0.458 | 0 / 4 |
+
+On the held-out queries the gain is smaller than on the tuning queries, and of the same kind. Mean reciprocal rank rises by 0.007 overall and by 0.011 on Mathlib. The queries whose answer Physlib never used lose 0.002: four fall and none rises. The experiment's targets, a mean reciprocal rank of 0.65 and 85% in the top 10, remain far off.
+
+**Cost.** The cost was measured through the lookup service: 300 tuning queries after 10 to warm up, twice without the overlay and twice with it.
+- **Speed:** a query took 31 ms at the median either way. The 95th percentile varied from run to run, between 38 and 57 ms, with or without the overlay.
+- **Memory:** the overlay adds 11 MB to the process's peak, 924 MB against 913 MB.
+- **Opening:** opening the index and computing the prior took under a second.
+
+**Rolling back.** Leave out `--overlay`. Nothing else reads an overlay, and without one the lookup ranks exactly as before.
 
 Not tried:
 - **Searching the Mathlib that the query's physics framework uses,** the brief's first step for mathematics asked in a physics context. No query set says which framework a query comes from.
