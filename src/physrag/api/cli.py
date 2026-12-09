@@ -172,6 +172,7 @@ def build_parser() -> argparse.ArgumentParser:
     _add_serve(commands)
     _add_quality(commands)
     _add_quality_sets(commands)
+    _add_quality_oracle(commands)
     return parser
 
 
@@ -332,6 +333,44 @@ def _add_quality_sets(commands: argparse._SubParsersAction[argparse.ArgumentPars
         default=DEFAULT_CACHE,
         help="where fetched Git objects are kept (default: %(default)s)",
     )
+
+
+def _add_quality_oracle(commands: argparse._SubParsersAction[argparse.ArgumentParser]) -> None:
+    oracle = commands.add_parser(
+        "quality-oracle",
+        help="diagnose routing: rank each tuning query's answer within the branches of the "
+        "hierarchy that hold it (needs the dense extra)",
+    )
+    oracle.add_argument(
+        "--index",
+        type=Path,
+        required=True,
+        help="a store from physrag dense update, whose live index is followed, or an index "
+        "directory",
+    )
+    oracle.add_argument(
+        "--queries",
+        type=Path,
+        action="append",
+        help=f"known-answer file, repeatable (default: {DEFAULT_KNOWN_ANSWERS.as_posix()})",
+    )
+    oracle.add_argument(
+        "--order", type=Path, default=DEFAULT_ORDER, help="lookup order file (default: %(default)s)"
+    )
+    oracle.add_argument(
+        "--config", type=Path, default=DEFAULT_REGISTRY, help="registry file (default: %(default)s)"
+    )
+    oracle.add_argument(
+        "--threads", type=_positive, help="CPU threads for the model (default: all)"
+    )
+    oracle.add_argument(
+        "--cache-dir",
+        type=Path,
+        default=DEFAULT_CACHE,
+        help="where models and the Git objects of physrag quality-sets are kept "
+        "(default: %(default)s)",
+    )
+    oracle.add_argument("--json", action="store_true", help="print every query's ranks")
 
 
 def _add_service_options(parser: argparse.ArgumentParser) -> None:
@@ -1230,6 +1269,55 @@ def quality_sets_command(
     )
 
 
+def quality_oracle_command(
+    args: argparse.Namespace,
+    out: TextIO,
+    err: TextIO,
+    *,
+    protocols: tuple[str, ...] = ("https",),
+    url_map: Mapping[str, str] | None = None,
+) -> int:
+    """Run ``physrag quality-oracle``. ``protocols`` and ``url_map`` are for tests."""
+    try:
+        from physrag.lookup.oracle import run_oracle  # needs the dense extra
+    except ImportError as error:
+        err.write(
+            f"physrag quality-oracle needs the dense extra; {error.name} is missing. "
+            "Install it with: uv sync --extra dense\n"
+        )
+        return 2
+    try:
+        registry = load_registry(args.config)
+    except RegistryInvalid as invalid:
+        return _report_problems(args.config.as_posix(), invalid.problems, err)
+    try:
+        order = load_order(args.order, registry)
+    except OrderInvalid as invalid:
+        return _report_problems(args.order.as_posix(), invalid.problems, err)
+    from physrag.lookup import quality
+
+    queries = []
+    for path in args.queries or [DEFAULT_KNOWN_ANSWERS]:
+        try:
+            known = quality.load_known_answers(path, order)
+        except quality.KnownAnswersInvalid as invalid:
+            return _report_problems(path.as_posix(), invalid.problems, err)
+        queries += [(path.as_posix(), query) for query in known]
+    return run_oracle(
+        args.index,
+        queries,
+        order=order,
+        sources=registry.sources,
+        threads=args.threads,
+        cache_dir=args.cache_dir,
+        as_json=args.json,
+        out=out,
+        err=err,
+        protocols=protocols,
+        url_map=url_map,
+    )
+
+
 def main(argv: Sequence[str] | None = None) -> int:
     # Before anything is written. physrag mcp writes its replies to the bytes beneath standard
     # output, which this leaves alone.
@@ -1286,4 +1374,6 @@ def main(argv: Sequence[str] | None = None) -> int:
         return quality_command(args, sys.stdout, sys.stderr)
     if args.command == "quality-sets":
         return quality_sets_command(args, sys.stdout)
+    if args.command == "quality-oracle":
+        return quality_oracle_command(args, sys.stdout, sys.stderr)
     raise AssertionError(f"unhandled command: {args.command}")  # pragma: no cover

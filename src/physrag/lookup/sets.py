@@ -321,16 +321,22 @@ class _Upstream:
             raise SetsFailed(f"{self.source.id}:{path} is not valid UTF-8") from None
 
     def api_maps(self) -> list[str]:
-        maps = sorted(
-            entry.path
-            for entry in self.repository.list_files(self.commit)
-            if entry.kind == "blob"
-            and PurePosixPath(entry.path).name == API_MAP
-            and not any(part.startswith(".") for part in PurePosixPath(entry.path).parts)
-        )
-        if len(maps) > MAX_API_MAPS:
-            raise SetsFailed(f"{len(maps)} API maps; the limit is {MAX_API_MAPS}")
-        return maps
+        return list_api_maps(self.repository, self.commit)
+
+
+def list_api_maps(repository: CachedRepository, commit: str) -> list[str]:
+    """The paths of the files named ``API-map.md`` at ``commit``, outside hidden
+    directories, in order. Raise :class:`SetsFailed` past :data:`MAX_API_MAPS`."""
+    maps = sorted(
+        entry.path
+        for entry in repository.list_files(commit)
+        if entry.kind == "blob"
+        and PurePosixPath(entry.path).name == API_MAP
+        and not any(part.startswith(".") for part in PurePosixPath(entry.path).parts)
+    )
+    if len(maps) > MAX_API_MAPS:
+        raise SetsFailed(f"{len(maps)} API maps; the limit is {MAX_API_MAPS}")
+    return maps
 
 
 def _header(read: str, upstream: _Upstream, digest: str, found: QuerySet) -> list[str]:
