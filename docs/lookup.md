@@ -463,9 +463,50 @@ What it shows:
 - **A branch can push an answer down.** The namespace boost counts only the branch's candidates, so a smaller branch can boost a different hit. At the namespace level 25 answers fell, 3 of them out of the top 10; at the framework level, 5 fell and none left the top 10.
 - **Most misses are within reach of a router.** Of the 282 queries whose answer the lookup does not put in the top 10, 124 have none in their library's 200 nearest rows. Knowing the framework brings 94 of those within 200.
 
-**What it means.** The experiment aims at a mean reciprocal rank of 0.65 and 85% in the top 10. Perfect routing to a framework or a namespace comes close to that on the tuning queries, but no closer: a router that is sometimes wrong, or that keeps a pool of hits from everywhere so that it can be, will gain less. A router is worth building at the framework or namespace level; one that picks only the subject is not. The ranking within a branch needs work of its own.
+**What it means.** The experiment aims at a mean reciprocal rank of 0.65 and 85% in the top 10. Perfect routing to a framework or a namespace comes close to that on the tuning queries, but no closer: a router that is sometimes wrong, or that keeps a pool of hits from everywhere so that it can be, will gain less. A router is worth building at the framework or namespace level; one that picks only the subject is not. The ranking within a branch needs work of its own. [Routers tried](#routers-tried) says what came of building one.
 
 **Not used yet.** Physlib City's roles of declarations wait on the maintainer's decision whether to trust and download its build outputs. Mathlib's `overview.yaml` and `undergrad.yaml` name subjects too, but their leaves are the answers of two query sets, so labels taken from them would give those answers away.
+
+### Routers tried
+
+On 9 December 2026, three routers were tried on the same index and the same 932 tuning queries. Each uses only the query's vector and the index. None is used: each made the lookup worse. The held-out queries were not measured, since nothing passed the tuning queries.
+
+**The routers.** Each ranks the frameworks, subjects or namespaces of the answer's library for a query:
+- **Prototype:** the mean vector of each branch's declarations, ranked by its similarity to the query.
+- **Neighbour votes:** how many of the library's 200 rows most similar to the query each branch holds.
+- **Linear:** for each library, a softmax regression from a declaration's vector to its framework. It is trained on the index's own rows, never on a query, with an L2 penalty of 0.0001 or 0.001 and 12 passes of Adam. Training took about 4.5 minutes for each penalty on the laptop of [Measurements](#measurements).
+
+How often each put the answer's framework first, in its first 3 and in its first 10, out of Mathlib's 1,363 frameworks or the other libraries' fewer:
+
+| Router | First | In the first 3 | In the first 10 |
+| --- | ---: | ---: | ---: |
+| Prototype | 39.3% | 56.0% | 69.3% |
+| Neighbour votes | 42.8% | 64.2% | 84.9% |
+| Linear, penalty 0.0001 | 44.0% | 60.2% | 74.6% |
+| Linear, penalty 0.001 | 42.1% | 57.7% | 72.7% |
+
+**Using them.** Each was tried in a way that never leaves out a row the lookup would rank:
+- **As a prior added to the similarity.** Either w times the query's similarity to the row's branch prototype, with w from 0.05 to 0.5. Or β times ln(1 + the other rows of its branch among the 200 or 1,000 most similar), with β from 0.005 to 0.04.
+- **By fusing ranks.** Each row scores 1/(60 + its rank in its library) plus 1/(60 + its rank within the routed branches), or half that. The routed branches were the router's first 1 or 3, or, with a perfect router, the answers' own. The routed branches' best 200 join the library's best 200, each ranked as the lookup ranks. With the linear router, a query was routed only when the router's probability for its first framework passed a threshold, from 0 to 0.9.
+
+The best of each, and fusion with a perfect router:
+
+| Configuration | First | In the top 5 | In the top 10 | In the top 200 | Mean reciprocal rank |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| The lookup | 357 | 590 | 650 | 808 | 0.489 |
+| Prototype prior, framework, w 0.05 | 356 | 586 | 650 | 807 | 0.488 |
+| Neighbour votes as a prior, subject, 200 rows, β 0.005 | 357 | 581 | 642 | 808 | 0.486 |
+| Fusion, neighbour votes' first 3 subjects, second term halved | 322 | 518 | 574 | 806 | 0.436 |
+| Fusion, linear router (penalty 0.001) when at least 90% sure: 171 queries routed, 144 rightly | 354 | 576 | 636 | 809 | 0.481 |
+| Fusion, perfect router, framework | 480 | 709 | 769 | 894 | 0.619 |
+| Fusion, perfect router, namespace | 506 | 744 | 791 | 888 | 0.651 |
+
+What it shows:
+- **The fusion works; the routers do not.** With a perfect router, fusing keeps nearly all of the oracle's gain: a mean reciprocal rank of 0.619 and 0.651, against 0.625 and 0.642 for searching the branch alone. Every router tried loses with it.
+- **A router that reads the query's vector is right where it is least needed.** Neighbour votes put the answer's framework first for 399 queries. The lookup already did well on those (mean reciprocal rank 0.600), and a perfect router would add only 0.04 there. On the other 533 the lookup is weaker (0.407) and a perfect router would add 0.20, but there the router picks the wrong framework. Confidence does not help: the linear router, when at least 90% sure, was right 144 times out of 171 and still lost.
+- **So routing by the query's vector is dropped.** The gain the oracle found is real. Reaching it needs something the 384 numbers of the query's vector do not hold, such as the context an agent works in, or how Physlib uses Mathlib and how declarations depend on each other (Steps 3 and 4 of the experiment).
+
+Not tried: a low-rank similarity for each branch, which the experiment's brief tries only if routing works.
 
 ## Measurements
 
