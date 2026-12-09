@@ -1,0 +1,80 @@
+targets: 200; in the index's Mathlib by full name: 179; missing: 21
+  missing by kind: {'instance': 14, 'theorem': 3, 'structure': 2, 'class': 1, 'def': 1}
+    instance  T4Space.of_paracompactSpace_t2Space  (Mathlib/Topology/Compactness/Paracompact.lean:300)
+    theorem   GCDMonoid.gcd_mul_lcm  (Mathlib/Algebra/GCDMonoid/Basic.lean:303)
+    instance  LieAlgebra.ofAssociativeAlgebra  (Mathlib/Algebra/Lie/OfAssociative.lean)
+    structure CategoryTheory.FundamentalGroupoid  (Mathlib/AlgebraicTopology/FundamentalGroupoid/Basic.lean:237)
+    structure SimplicialObject.Augmented.ExtraDegeneracy  (Mathlib/AlgebraicTopology/ExtraDegeneracy.lean:64)
+    instance  SSet.instQuasicategoryOfKanComplex  (Mathlib/AlgebraicTopology/Quasicategory/Basic.lean:58)
+    instance  ContinuousLinearMap.instCStarRingId  (Mathlib/Analysis/InnerProductSpace/Adjoint.lean)
+    instance  instFintypeSimpleGraphOfDecidableEq  (Mathlib/Combinatorics/SimpleGraph/Basic.lean:114)
+    instance  Condensed.instAB4CondensedMod  (Mathlib/Condensed/AB.lean:64)
+    instance  ENNReal.instCommSemiring  (Mathlib/Data/ENNReal/Basic.lean)
+    instance  MulAction.isMinimal_of_pretransitive  (Mathlib/Dynamics/Minimal.lean:58)
+    class     IsSolvable  (Mathlib/GroupTheory/Solvable.lean:104)
+    def       InformationTheory.UniquelyDecodable  (Mathlib/InformationTheory/Coding/UniquelyDecodable.lean:35)
+    instance  Hamming.instPseudoMetricSpace  (Mathlib/InformationTheory/Hamming.lean)
+    theorem   InformationTheory.kraft_mcmillan_inequality  (Mathlib/InformationTheory/Coding/KraftMcMillan.lean:147)
+    instance  instAlgebraCliffordAlgebra  (Mathlib/LinearAlgebra/CliffordAlgebra/Basic.lean)
+    instance  FirstOrder.Language.Ultraproduct.structure  (Mathlib/ModelTheory/Ultraproducts.lean)
+    instance  NumberField.RingOfIntegers.instIsDedekindDomain  (Mathlib/NumberTheory/NumberField/Basic.lean)
+    instance  ProbabilityTheory.PMF.instFunLike  (Mathlib/Probability/ProbabilityMassFunction/Basic.lean:51)
+    instance  Representation.IntertwiningMap.instLinearMapClass  (Mathlib/RepresentationTheory/Intertwining.lean)
+    theorem   Ordinal.add_eq_zero_iff  (Mathlib/SetTheory/Ordinal/Arithmetic.lean)
+queries: 946; with a target in the index: 849
+queries that are a declaration's full name, which the lookup answers by name: 0
+embedded in 12.6s
+overlay: 12413 Mathlib rows lifted; targets lifted: 32
+
+global
+  all 946, missing counted as misses      946  Hit@1  22.6%  Hit@5  36.4%  Hit@10  41.2%  MRR@10 0.286  in 200  56.4%
+  targets in the index                    849  Hit@1  25.2%  Hit@5  40.5%  Hit@10  45.9%  MRR@10 0.319  in 200  62.9%
+  q1a_lean                                178  Hit@1  25.3%  Hit@5  42.1%  Hit@10  46.6%  MRR@10 0.330  in 200  60.1%
+  q1b_latex                               179  Hit@1  17.9%  Hit@5  27.4%  Hit@10  30.2%  MRR@10 0.218  in 200  47.5%
+  q1c_natural                             178  Hit@1  24.2%  Hit@5  38.8%  Hit@10  46.1%  MRR@10 0.306  in 200  68.5%
+  q2_slogan                               176  Hit@1  19.3%  Hit@5  35.8%  Hit@10  43.2%  MRR@10 0.267  in 200  63.6%
+  q3_nickname                             118  Hit@1  49.2%  Hit@5  72.0%  Hit@10  78.0%  MRR@10 0.587  in 200  87.3%
+  q4_special_case                          20  Hit@1  10.0%  Hit@5  15.0%  Hit@10  15.0%  MRR@10 0.110  in 200  25.0%
+  Easy                                    450  Hit@1  22.7%  Hit@5  36.4%  Hit@10  41.6%  MRR@10 0.286  in 200  57.8%
+  Hard                                    399  Hit@1  28.1%  Hit@5  45.1%  Hit@10  50.9%  MRR@10 0.355  in 200  68.7%
+  kind theorem                            317  Hit@1  19.9%  Hit@5  39.7%  Hit@10  47.6%  MRR@10 0.282  in 200  70.7%
+  kind structure                          183  Hit@1  29.0%  Hit@5  41.0%  Hit@10  45.9%  MRR@10 0.345  in 200  55.7%
+  kind class                              139  Hit@1  20.9%  Hit@5  32.4%  Hit@10  37.4%  MRR@10 0.266  in 200  53.2%
+  kind def                                125  Hit@1  29.6%  Hit@5  40.8%  Hit@10  41.6%  MRR@10 0.344  in 200  56.0%
+  kind instance                            50  Hit@1  40.0%  Hit@5  56.0%  Hit@10  60.0%  MRR@10 0.461  in 200  70.0%
+
+mathlib
+  all 946, missing counted as misses      946  Hit@1  22.9%  Hit@5  37.1%  Hit@10  41.9%  MRR@10 0.290  in 200  56.7%
+  targets in the index                    849  Hit@1  25.6%  Hit@5  41.3%  Hit@10  46.6%  MRR@10 0.323  in 200  63.1%
+  q1a_lean                                178  Hit@1  25.3%  Hit@5  42.1%  Hit@10  46.6%  MRR@10 0.330  in 200  60.1%
+  q1b_latex                               179  Hit@1  17.9%  Hit@5  27.4%  Hit@10  30.2%  MRR@10 0.218  in 200  48.0%
+  q1c_natural                             178  Hit@1  24.7%  Hit@5  41.0%  Hit@10  47.2%  MRR@10 0.311  in 200  68.5%
+  q2_slogan                               176  Hit@1  20.5%  Hit@5  36.4%  Hit@10  45.5%  MRR@10 0.280  in 200  64.2%
+  q3_nickname                             118  Hit@1  49.2%  Hit@5  73.7%  Hit@10  78.0%  MRR@10 0.588  in 200  87.3%
+  q4_special_case                          20  Hit@1  10.0%  Hit@5  15.0%  Hit@10  15.0%  MRR@10 0.110  in 200  25.0%
+  Easy                                    450  Hit@1  22.9%  Hit@5  36.9%  Hit@10  41.8%  MRR@10 0.289  in 200  57.8%
+  Hard                                    399  Hit@1  28.6%  Hit@5  46.4%  Hit@10  52.1%  MRR@10 0.361  in 200  69.2%
+  kind theorem                            317  Hit@1  19.9%  Hit@5  39.7%  Hit@10  47.9%  MRR@10 0.283  in 200  70.7%
+  kind structure                          183  Hit@1  30.1%  Hit@5  43.7%  Hit@10  47.0%  MRR@10 0.355  in 200  55.7%
+  kind class                              139  Hit@1  20.9%  Hit@5  32.4%  Hit@10  37.4%  MRR@10 0.266  in 200  54.0%
+  kind def                                125  Hit@1  30.4%  Hit@5  42.4%  Hit@10  44.0%  MRR@10 0.355  in 200  56.8%
+  kind instance                            50  Hit@1  40.0%  Hit@5  56.0%  Hit@10  60.0%  MRR@10 0.461  in 200  70.0%
+
+mathlib+overlay
+  all 946, missing counted as misses      946  Hit@1  23.2%  Hit@5  37.6%  Hit@10  42.6%  MRR@10 0.293  in 200  56.7%
+  targets in the index                    849  Hit@1  25.8%  Hit@5  41.9%  Hit@10  47.5%  MRR@10 0.326  in 200  63.1%
+  q1a_lean                                178  Hit@1  25.3%  Hit@5  43.3%  Hit@10  47.8%  MRR@10 0.331  in 200  60.1%
+  q1b_latex                               179  Hit@1  17.9%  Hit@5  27.9%  Hit@10  30.7%  MRR@10 0.219  in 200  48.0%
+  q1c_natural                             178  Hit@1  25.3%  Hit@5  41.0%  Hit@10  48.3%  MRR@10 0.316  in 200  68.5%
+  q2_slogan                               176  Hit@1  21.0%  Hit@5  37.5%  Hit@10  46.6%  MRR@10 0.287  in 200  64.2%
+  q3_nickname                             118  Hit@1  49.2%  Hit@5  73.7%  Hit@10  78.0%  MRR@10 0.591  in 200  87.3%
+  q4_special_case                          20  Hit@1  10.0%  Hit@5  15.0%  Hit@10  15.0%  MRR@10 0.110  in 200  25.0%
+  Easy                                    450  Hit@1  22.9%  Hit@5  37.6%  Hit@10  43.1%  MRR@10 0.292  in 200  57.8%
+  Hard                                    399  Hit@1  29.1%  Hit@5  46.9%  Hit@10  52.4%  MRR@10 0.365  in 200  69.2%
+  kind theorem                            317  Hit@1  19.2%  Hit@5  39.7%  Hit@10  48.3%  MRR@10 0.278  in 200  70.7%
+  kind structure                          183  Hit@1  31.7%  Hit@5  45.4%  Hit@10  49.2%  MRR@10 0.371  in 200  55.7%
+  kind class                              139  Hit@1  20.9%  Hit@5  33.8%  Hit@10  38.1%  MRR@10 0.269  in 200  54.0%
+  kind def                                125  Hit@1  30.4%  Hit@5  42.4%  Hit@10  44.8%  MRR@10 0.355  in 200  56.8%
+  kind instance                            50  Hit@1  42.0%  Hit@5  56.0%  Hit@10  60.0%  MRR@10 0.475  in 200  70.0%
+
+overlay against Mathlib alone: 24 wins, 12 losses

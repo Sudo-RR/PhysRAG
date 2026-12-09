@@ -1,0 +1,9 @@
+opened in 7.2s
+932 tuning queries
+scores in 15.4s
+router right 399
+  lookup         first  200 top5  293 top10  316 top200  381 MRR 0.600
+  perfect route  first  218 top5  304 top10  331 top200  389 MRR 0.640
+router wrong 533
+  lookup         first  157 top5  297 top10  334 top200  427 MRR 0.407
+  perfect route  first  262 top5  405 top10  438 top200  505 MRR 0.605

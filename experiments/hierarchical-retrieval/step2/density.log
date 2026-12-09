@@ -1,0 +1,40 @@
+opened in 12.1s
+932 tuning queries
+scores in 18.1s
+
+routing recall by neighbour votes (answer's branch among the B branches with most of the top K)
+  subject    K=  200 @1:0.586  @3:0.832  @5:0.912  @10:0.980  @20:0.998
+  subject    K= 1000 @1:0.471  @3:0.765  @5:0.857  @10:0.956  @20:0.997
+  framework  K=  200 @1:0.428  @3:0.642  @5:0.736  @10:0.849  @20:0.909
+  framework  K= 1000 @1:0.292  @3:0.501  @5:0.584  @10:0.714  @20:0.826
+  namespace  K=  200 @1:0.324  @3:0.595  @5:0.718  @10:0.824  @20:0.894
+  namespace  K= 1000 @1:0.266  @3:0.479  @5:0.591  @10:0.716  @20:0.821
+
+end to end: cosine + beta * ln(1 + other rows of its branch among the library's K nearest)
+  cosine only                                first  357 top5  590 top10  650 top200  808 MRR 0.489
+  subject K=200 beta=0.005                   first  357 top5  581 top10  642 top200  808 MRR 0.486
+  subject K=200 beta=0.01                    first  352 top5  575 top10  637 top200  808 MRR 0.481
+  subject K=200 beta=0.02                    first  340 top5  555 top10  615 top200  808 MRR 0.465
+  subject K=200 beta=0.04                    first  326 top5  519 top10  588 top200  808 MRR 0.442
+  subject K=1000 beta=0.005                  first  353 top5  585 top10  639 top200  806 MRR 0.484
+  subject K=1000 beta=0.01                   first  350 top5  578 top10  637 top200  802 MRR 0.480
+  subject K=1000 beta=0.02                   first  335 top5  555 top10  613 top200  779 MRR 0.462
+  subject K=1000 beta=0.04                   first  308 top5  517 top10  577 top200  739 MRR 0.427
+  framework K=200 beta=0.005                 first  352 top5  580 top10  637 top200  808 MRR 0.481
+  framework K=200 beta=0.01                  first  346 top5  570 top10  626 top200  808 MRR 0.472
+  framework K=200 beta=0.02                  first  329 top5  530 top10  594 top200  808 MRR 0.446
+  framework K=200 beta=0.04                  first  299 top5  487 top10  535 top200  808 MRR 0.404
+  framework K=1000 beta=0.005                first  352 top5  580 top10  636 top200  801 MRR 0.481
+  framework K=1000 beta=0.01                 first  343 top5  570 top10  625 top200  786 MRR 0.469
+  framework K=1000 beta=0.02                 first  318 top5  523 top10  576 top200  758 MRR 0.434
+  framework K=1000 beta=0.04                 first  283 top5  440 top10  500 top200  677 MRR 0.376
+  namespace K=200 beta=0.005                 first  347 top5  574 top10  643 top200  808 MRR 0.479
+  namespace K=200 beta=0.01                  first  334 top5  561 top10  632 top200  808 MRR 0.465
+  namespace K=200 beta=0.02                  first  313 top5  510 top10  588 top200  808 MRR 0.428
+  namespace K=200 beta=0.04                  first  266 top5  419 top10  509 top200  808 MRR 0.361
+  namespace K=1000 beta=0.005                first  343 top5  571 top10  649 top200  813 MRR 0.477
+  namespace K=1000 beta=0.01                 first  334 top5  553 top10  633 top200  801 MRR 0.465
+  namespace K=1000 beta=0.02                 first  306 top5  509 top10  579 top200  775 MRR 0.421
+  namespace K=1000 beta=0.04                 first  251 top5  419 top10  474 top200  685 MRR 0.346
+
+done in 127.6s

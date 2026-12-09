@@ -1,0 +1,17 @@
+opened in 6.4s
+932 tuning queries
+scores in 14.7s
+
+graph: 8661 referring declarations not in the index
+  type edges joined: 379734; by library pair: {('physlib', 'mathlib'): 89954, ('physlib', 'physlib'): 46672, ('physlib-alpha', 'physlib'): 14763, ('physlib-alpha', 'physlib-alpha'): 49189, ('physlib-alpha', 'mathlib'): 179156}
+  value edges joined: 807063; by library pair: {('physlib', 'mathlib'): 228383, ('physlib', 'physlib'): 72360, ('physlib', 'physlib-alpha'): 4, ('physlib-alpha', 'physlib'): 19626, ('physlib-alpha', 'physlib-alpha'): 80641, ('physlib-alpha', 'mathlib'): 406049}
+
+tuning queries with an answer: 932; missed by the lookup's 200: 124
+  mathlib misses: 110
+    one hop from the first  10: same library   0, from physics hits  17
+    one hop from the first  50: same library   0, from physics hits  29
+    one hop from the first 200: same library   0, from physics hits  37
+  physics misses: 14
+    one hop from the first  10: same library   5, from physics hits   0
+    one hop from the first  50: same library   7, from physics hits   0
+    one hop from the first 200: same library  11, from physics hits   0

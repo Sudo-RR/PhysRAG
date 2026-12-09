@@ -1,0 +1,43 @@
+opened in 6.2s
+932 tuning queries
+scores in 15.5s
+
+routing recall within the answer's library (answer's branch among the top B by prototype)
+  subject    branches/library median    31  @1:0.469  @3:0.682  @5:0.806  @10:0.912  @20:0.975  @50:1.000
+  framework  branches/library median  1363  @1:0.393  @3:0.560  @5:0.621  @10:0.693  @20:0.781  @50:0.874
+  namespace  branches/library median  7846  @1:0.205  @3:0.348  @5:0.409  @10:0.506  @20:0.587  @50:0.705
+
+end to end within the answer's library (namespace boost after)
+  cosine only, pool 200                    first  357 top5  590 top10  650 top200  808 MRR 0.489
+  subject w=0.05 pool=1000 routed=0        first  355 top5  588 top10  650 top200  807 MRR 0.488
+  subject w=0.1 pool=1000 routed=0         first  354 top5  587 top10  649 top200  806 MRR 0.487
+  subject w=0.2 pool=1000 routed=0         first  355 top5  585 top10  644 top200  807 MRR 0.486
+  subject w=0.3 pool=1000 routed=0         first  350 top5  580 top10  644 top200  802 MRR 0.483
+  subject w=0.5 pool=1000 routed=0         first  351 top5  572 top10  645 top200  799 MRR 0.481
+  framework w=0.05 pool=1000 routed=0      first  356 top5  586 top10  650 top200  807 MRR 0.488
+  framework w=0.1 pool=1000 routed=0       first  350 top5  581 top10  646 top200  807 MRR 0.483
+  framework w=0.2 pool=1000 routed=0       first  352 top5  580 top10  637 top200  806 MRR 0.481
+  framework w=0.3 pool=1000 routed=0       first  348 top5  577 top10  635 top200  798 MRR 0.477
+  framework w=0.5 pool=1000 routed=0       first  343 top5  561 top10  617 top200  792 MRR 0.467
+  namespace w=0.05 pool=1000 routed=0      first  348 top5  586 top10  643 top200  805 MRR 0.482
+  namespace w=0.1 pool=1000 routed=0       first  347 top5  576 top10  641 top200  800 MRR 0.478
+  namespace w=0.2 pool=1000 routed=0       first  334 top5  563 top10  629 top200  797 MRR 0.462
+  namespace w=0.3 pool=1000 routed=0       first  321 top5  537 top10  615 top200  786 MRR 0.443
+  namespace w=0.5 pool=1000 routed=0       first  287 top5  482 top10  563 top200  768 MRR 0.401
+  subject w=0.05 pool=1000 routed=5        first  355 top5  588 top10  650 top200  807 MRR 0.488
+  subject w=0.1 pool=1000 routed=5         first  354 top5  587 top10  649 top200  806 MRR 0.487
+  subject w=0.2 pool=1000 routed=5         first  355 top5  585 top10  644 top200  807 MRR 0.486
+  subject w=0.3 pool=1000 routed=5         first  350 top5  580 top10  644 top200  802 MRR 0.483
+  subject w=0.5 pool=1000 routed=5         first  351 top5  572 top10  645 top200  799 MRR 0.481
+  framework w=0.05 pool=1000 routed=5      first  356 top5  586 top10  650 top200  807 MRR 0.488
+  framework w=0.1 pool=1000 routed=5       first  350 top5  581 top10  646 top200  807 MRR 0.483
+  framework w=0.2 pool=1000 routed=5       first  352 top5  580 top10  637 top200  806 MRR 0.481
+  framework w=0.3 pool=1000 routed=5       first  348 top5  577 top10  635 top200  798 MRR 0.477
+  framework w=0.5 pool=1000 routed=5       first  343 top5  561 top10  617 top200  792 MRR 0.467
+  namespace w=0.05 pool=1000 routed=5      first  348 top5  586 top10  643 top200  805 MRR 0.482
+  namespace w=0.1 pool=1000 routed=5       first  347 top5  576 top10  641 top200  800 MRR 0.478
+  namespace w=0.2 pool=1000 routed=5       first  334 top5  563 top10  629 top200  797 MRR 0.462
+  namespace w=0.3 pool=1000 routed=5       first  321 top5  537 top10  615 top200  786 MRR 0.443
+  namespace w=0.5 pool=1000 routed=5       first  287 top5  482 top10  563 top200  768 MRR 0.401
+
+done in 168.6s

@@ -167,7 +167,7 @@ What it shows:
 Nothing the lookup serves changed:
 - **The oracle** is a separate command.
 - **The overlay** is read only by `physrag quality --overlay`. Leaving the option out ranks exactly as before.
-- **The routers and graph expansion** were never committed.
+- **The routers and graph expansion** are not built into PhysRAG. Only the experiment's scripts, in [experiments/hierarchical-retrieval](../experiments/hierarchical-retrieval/README.md), try them.
 
 All of it came in through pull requests #29 and #31 to #34, and reverting their merge commits removes it.
 
@@ -182,7 +182,7 @@ uv run physrag quality --index runs/lookup --overlay runs/overlay.json
 
 **Commands for the other figures.**
 - `quality-oracle` and `quality` take `--queries` once for each of the six query files.
-- The routers, the graph expansion, the held-out candidate recall, the API-map check and MathlibQR were measured with scratch scripts. Those scripts use `physrag.lookup` and are not committed. They are kept with their logs on the maintainer's laptop, beside the evaluation index.
+- The routers, the graph expansion, the held-out candidate recall, the API-map check and MathlibQR were measured with the scripts in [experiments/hierarchical-retrieval](../experiments/hierarchical-retrieval/README.md). Its README lists each script, the inputs it needs and the log it wrote.
 
 ## Not done
 

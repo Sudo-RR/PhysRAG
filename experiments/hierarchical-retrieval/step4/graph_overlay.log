@@ -1,0 +1,24 @@
+opened in 5.4s
+932 tuning queries
+scores in 16.0s
+
+graph: 8661 referring declarations not in the index
+  type edges joined: 379734; by library pair: {('physlib', 'mathlib'): 89954, ('physlib', 'physlib'): 46672, ('physlib-alpha', 'physlib'): 14763, ('physlib-alpha', 'physlib-alpha'): 49189, ('physlib-alpha', 'mathlib'): 179156}
+  value edges joined: 807063; by library pair: {('physlib', 'mathlib'): 228383, ('physlib', 'physlib'): 72360, ('physlib', 'physlib-alpha'): 4, ('physlib-alpha', 'physlib'): 19626, ('physlib-alpha', 'physlib-alpha'): 80641, ('physlib-alpha', 'mathlib'): 406049}
+
+tuning queries with an answer: 932; missed by the lookup's 200: 124
+  mathlib misses: 110
+    one hop from the first  10: same library   0, from physics hits  17
+    one hop from the first  50: same library   0, from physics hits  29
+    one hop from the first 200: same library   0, from physics hits  37
+  physics misses: 14
+    one hop from the first  10: same library   5, from physics hits   0
+    one hop from the first  50: same library   7, from physics hits   0
+    one hop from the first 200: same library  11, from physics hits   0
+
+with the overlay (tuning, Mathlib queries)
+  overlay alone                            first  190 top5  332 top10  378 top200  474 MRR 0.431
+  overlay + cross-library, k 10, beta 0.01 first  190 top5  335 top10  379 top200  476 MRR 0.431   against the overlay alone: 12 wins, 14 losses
+  overlay + cross-library, k 10, beta 0.02 first  191 top5  337 top10  382 top200  475 MRR 0.434   against the overlay alone: 24 wins, 19 losses
+  overlay + cross-library, k 50, beta 0.01 first  191 top5  337 top10  381 top200  482 MRR 0.433   against the overlay alone: 15 wins, 17 losses
+  overlay + cross-library, k 50, beta 0.02 first  192 top5  336 top10  385 top200  481 MRR 0.436   against the overlay alone: 29 wins, 22 losses

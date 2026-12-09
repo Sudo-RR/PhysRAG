@@ -1,0 +1,3 @@
+lemma LocalGaugeData.eval_surjective | local gauge data eval surjective | Physlib.ClassicalFieldTheory.GaugeTheory.LocalGaugeData.Basic | Every global gauge transformation is the value of a jet, namely its constant jet. | lemma eval_surjective : Function.Surjective jets.eval
+tuning: 327 queries; query verbatim in an answer's indexed text: 0 (0.0%); every query word in it: 11 (3.4%); at least half: 28.4%; median share 0.37
+held out: 279 queries; query verbatim in an answer's indexed text: 0 (0.0%); every query word in it: 5 (1.8%); at least half: 31.5%; median share 0.40

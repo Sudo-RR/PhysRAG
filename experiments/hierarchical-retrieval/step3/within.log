@@ -1,0 +1,51 @@
+opened in 5.6s
+932 tuning queries
+scores in 16.3s
+
+overlay: 35807 records, 0 malformed, 16727 Mathlib declarations referred to
+  Physlib       refers to   9660 Mathlib declarations; references by type  246764, by value  564067
+  PhyslibAlpha  refers to  11214 Mathlib declarations; references by type  493657, by value  926976
+  QuantumInfo   refers to   5868 Mathlib declarations; references by type   61850, by value  171867
+  referred to by PhyslibAlpha or QuantumInfo but not Physlib: 7067
+join: 12413 of 16727 referred-to names are Mathlib rows of the index (74.2%); the index has 250544 Mathlib rows
+  not in the index: {'other': 2183, 'instance (inst...)': 1153, 'auxiliary (_x, proof_n, match_n, eq_n)': 978}
+  by uses: 42.2% of (user, Mathlib declaration) pairs join
+  index rows under QuantumInfo/: 2451
+  Mathlib rows used by Physlib: 6975; by any of the three: 12413
+
+Mathlib tuning queries: 584 with an answer in the index (0 without);
+  222 have an answer Physlib, PhyslibAlpha or QuantumInfo refers to; 362 have none
+  reused, by file: {'known-answers.yaml': 14, 'mathlib-100.yaml': 5, 'mathlib-1000.yaml': 10, 'mathlib-undergrad.yaml': 102, 'mathlib-overview.yaml': 91}
+
+  the lookup                                  
+      all       first  180 top5  330 top10  373 top200  474 MRR 0.416
+      reused    first   72 top5  123 top10  134 top200  169 MRR 0.421
+      not used  first  108 top5  207 top10  239 top200  305 MRR 0.413
+  within the 200: log uses, capped at 32, beta 0.005
+      all       first  189 top5  332 top10  376 top200  474 MRR 0.428
+      reused    first   81 top5  127 top10  139 top200  169 MRR 0.454
+      not used  first  108 top5  205 top10  237 top200  305 MRR 0.412
+  before the 200: log uses, capped at 32, beta 0.005
+      all       first  189 top5  332 top10  376 top200  478 MRR 0.428
+      reused    first   81 top5  127 top10  139 top200  173 MRR 0.454
+      not used  first  108 top5  205 top10  237 top200  305 MRR 0.412
+    same rank for 575 of 584 queries
+  within the 200: log uses, capped at 32, beta 0.01
+      all       first  190 top5  332 top10  378 top200  474 MRR 0.431
+      reused    first   83 top5  129 top10  141 top200  169 MRR 0.466
+      not used  first  107 top5  203 top10  237 top200  305 MRR 0.410
+  before the 200: log uses, capped at 32, beta 0.01
+      all       first  190 top5  332 top10  379 top200  480 MRR 0.432
+      reused    first   83 top5  130 top10  142 top200  176 MRR 0.467
+      not used  first  107 top5  202 top10  237 top200  304 MRR 0.410
+    same rank for 565 of 584 queries
+  within the 200: log uses, capped at 32, beta 0.02
+      all       first  198 top5  338 top10  385 top200  474 MRR 0.442
+      reused    first   96 top5  137 top10  148 top200  169 MRR 0.509
+      not used  first  102 top5  201 top10  237 top200  305 MRR 0.401
+  before the 200: log uses, capped at 32, beta 0.02
+      all       first  198 top5  339 top10  386 top200  484 MRR 0.443
+      reused    first   96 top5  138 top10  149 top200  180 MRR 0.512
+      not used  first  102 top5  201 top10  237 top200  304 MRR 0.401
+    same rank for 548 of 584 queries
+done in 15s
