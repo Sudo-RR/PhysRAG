@@ -595,6 +595,87 @@ Not tried:
 - **Searching the Mathlib that the query's physics framework uses,** the brief's first step for mathematics asked in a physics context. No query set says which framework a query comes from.
 - **The prior with `--rerank`.** The reranker reorders the first 10 hits after the prior has ordered them.
 
+## Expanding along dependencies
+
+Step 4 of the experiment's brief asked whether a declaration dependency graph helps the lookup find answers its 200 candidates miss. The answer, on 9 December 2026: not by enough to keep, given the only graph that fits the index. Nothing here is built into PhysRAG.
+
+**The sources.** Each was checked for its revision, the meaning of its edges, its coverage and its licence:
+
+| Source | What it holds | Revision | Edges | Licence | Used |
+| --- | --- | --- | --- | --- | --- |
+| Physlib City's native metadata, as in [Mathlib that Physlib uses](#mathlib-that-physlib-uses) | The direct references of every Physlib, PhyslibAlpha and QuantumInfo declaration | Physlib `22985cd1281c`, the index's; Mathlib `fc4f59e577fe`, Physlib's pin | By type and by value, kept apart. None inside Mathlib | Apache-2.0 | Yes |
+| [MathlibGraph](https://huggingface.co/datasets/CloK-Lab/MathlibGraph) | 308,129 Mathlib declarations, 8,436,366 edges | Mathlib `534cf0b`, 2 February 2026: ten months older than the index's | Source to target only. 74.2% are synthesized rather than read from Lean, and its summary says that splitting statement from proof edges "requires Lean extraction not in current dataset" | Apache-2.0 | No: too old, and its edges cannot be kept apart by kind. Its 584 MB edge file was not downloaded |
+| [result-graph](https://github.com/PierreSenellart/result-graph) | The extractor City runs, for a project already built | Any | Statement and proof, kept apart | Apache-2.0 | No: a tool, not data. A graph of Mathlib means importing all of Mathlib in Lean, which the brief says not to start unasked |
+| [LeanAtlas](https://github.com/VANvonZHANG/LeanAtlas) | A Neo4j graph of Mathlib and a web explorer | Built locally from a Mathlib checkout, in about an hour | Kernel dependencies, and extends, instance, field and constructor relations | MIT | No: it needs that build and a graph server, and no copy is hosted |
+| [mathlib-graph](https://github.com/MatthewBhattacharya/mathlib-graph) | A DuckDB atlas of Mathlib | Not checked | 387K edges | None | No: no licence |
+
+**The graph.** City's references were joined to the index by exact name:
+- **Declarations:** 27,146 of the 35,807 referring declarations are rows of the index. The other 8,661 have generated or private names.
+- **Edges:** 379,734 by type and 807,063 by value reach a row the index serves:
+  - Physlib to Physlib: 46,672 and 72,360;
+  - Physlib to Mathlib: 89,954 and 228,383;
+  - PhyslibAlpha to Physlib: 14,763 and 19,626;
+  - PhyslibAlpha to PhyslibAlpha: 49,189 and 80,641;
+  - PhyslibAlpha to Mathlib: 179,156 and 406,049.
+
+  Kept as adjacency lists in memory; no graph server.
+- **Headroom:** of the 932 tuning queries, the lookup's 200 candidates miss the answer of 124: 110 in Mathlib and 14 in Physlib or Physlib Alpha.
+  - **Mathlib misses:** one hop along references from the lookup's first 10, 50 or 200 Physlib and Physlib Alpha hits reaches 17, 29 or 37 of the 110.
+  - **Physlib and Physlib Alpha misses:** one hop either way from the first 10, 50 or 200 hits in the answer's own library reaches 5, 7 or 11 of the 14.
+  - **No Mathlib edges:** the graph has no edges inside Mathlib, so nothing reaches a Mathlib answer from Mathlib hits.
+
+**Expansion tried,** on the tuning queries only. The seeds were the lookup's first k hits, k 10 or 50. Their neighbours joined the 200 candidates, and each neighbour gained β / ln(e + d), where d counts the declarations that refer to it, so constants used everywhere gain little. β was 0.01, 0.02 or 0.05, and there were two kinds:
+- **Same library:** neighbours either way, for every query.
+- **Cross-library:** for a Mathlib query, the Mathlib declarations that the first k hits in Physlib and in Physlib Alpha refer to.
+
+| Expansion | Mathlib queries: top 10 / top 200 / MRR | Physlib and Alpha queries: MRR | Wins / losses |
+| --- | --- | ---: | ---: |
+| None: the lookup | 373 / 474 / 0.416 | 0.613 | |
+| Cross-library, k 10, β 0.01 | 378 / 475 / 0.419 | 0.613 | 19 / 8 |
+| Cross-library, k 10, β 0.02 | 381 / 476 / 0.423 | 0.613 | 28 / 14 |
+| Cross-library, k 10, β 0.05 | 383 / 475 / 0.426 | 0.613 | 32 / 30 |
+| Cross-library, k 50, β 0.01 | 379 / 479 / 0.421 | 0.613 | 23 / 9 |
+| Cross-library, k 50, β 0.02 | 381 / 480 / 0.425 | 0.613 | 32 / 18 |
+| Cross-library, k 50, β 0.05 | 383 / 481 / 0.420 | 0.613 | 35 / 41 |
+| Same library, k 10, β 0.01 | 373 / 474 / 0.416 | 0.605 | 20 / 33 |
+| Same library, k 10, β 0.02 | 373 / 474 / 0.416 | 0.605 | 31 / 44 |
+| Same library, k 10, β 0.05 | 373 / 474 / 0.416 | 0.562 | 35 / 84 |
+| Same library, k 50, β 0.01 | 373 / 474 / 0.416 | 0.604 | 16 / 33 |
+| Same library, k 50, β 0.02 | 373 / 474 / 0.416 | 0.599 | 24 / 48 |
+| Same library, k 50, β 0.05 | 373 / 474 / 0.416 | 0.554 | 33 / 86 |
+
+Both kinds together added up as the two separately. Then cross-library expansion was tried on top of [the overlay's prior](#mathlib-that-physlib-uses), the option that Step 3 kept. Wins and losses are counted here against the overlay alone:
+
+| On the Mathlib tuning queries | Top 10 | Top 200 | MRR | Wins / losses |
+| --- | ---: | ---: | ---: | ---: |
+| The overlay alone | 378 | 474 | 0.431 | |
+| With cross-library, k 10, β 0.01 | 379 | 476 | 0.431 | 12 / 14 |
+| With cross-library, k 10, β 0.02 | 382 | 475 | 0.434 | 24 / 19 |
+| With cross-library, k 50, β 0.01 | 381 | 482 | 0.433 | 15 / 17 |
+| With cross-library, k 50, β 0.02 | 385 | 481 | 0.436 | 29 / 22 |
+
+What it shows:
+- **Expanding within Physlib hurts.** Every setting lowered the Physlib and Alpha queries' mean reciprocal rank, from 0.613 to between 0.554 and 0.605. Their misses are few, and the neighbours of good hits crowd out good hits.
+- **Expanding from Physlib into Mathlib helps a little on its own.** It adds up to 0.009 of mean reciprocal rank, at about two wins per loss. It brings at most 7 of the 110 missed Mathlib answers among the candidates, although one hop reaches up to 37 of them.
+- **Beside the overlay, it adds nothing clear.** The two carry the same signal, which Mathlib Physlib uses, and the overlay carries it more cheaply. So no expansion is kept, and the held-out queries were not measured.
+- **Personalised PageRank was not tried.** The brief tries it only if simple expansion leaves measurable headroom. Here Mathlib nodes have no outgoing edges, so PageRank could add only Physlib-to-Physlib-to-Mathlib paths to what one hop already gives, and one hop's gain beside the overlay is within noise.
+- **Type and value edges were not tried apart.** The graph keeps them apart, but each expansion followed both.
+
+**What would change this: edges inside Mathlib, at Physlib's Mathlib revision.** Most misses are in Mathlib (110 of 124), and this graph cannot walk from a Mathlib hit. The source that would fit is City's own export, `scripts/native-lean-metadata.lean`, run with Mathlib as a root in City's workflow:
+- it is at the same revision and from the same extractor;
+- it keeps type and value apart;
+- it needs no new tool.
+
+It is the maintainer's decision, as a change to City. Its output would need checking for size first: City's Physlib export averages 8 KB a declaration, and the index holds 250,544 Mathlib declarations.
+
+**Linking City's Mathlib stations to an explorer.** The brief asked for verified deep links from City's Mathlib stations to an existing Mathlib explorer.
+- **Mathlib's own documentation works now.** It has one anchor per declaration, at `https://leanprover-community.github.io/mathlib4_docs/<module, dots as slashes>.html#<full name>`. Eight declarations drawn at random from the overlay all had their anchor on 9 December 2026.
+- **Those links need checking when they are made.** The documentation follows Mathlib's `master` branch, not Physlib's pinned revision. So a link should be made only after its anchor is found on the page, with a source link at the pinned commit as the fallback. City's knowledge-base plan asks for that: "External search links only with verified identifier/revision contracts."
+- **Reverse links are not supported.** Mathlib's documentation offers no way to link back. result-graph can add figures to documentation that its user builds, not to Mathlib's published pages.
+- **LeanAtlas's deep links are not usable yet.** They are module-level views encoded in the page address, and need a hosted copy that does not exist. Its declaration pages need its server.
+
+This work belongs in City, not PhysRAG. No retrieval waits on it.
+
 ## Measurements
 
 Taken on 5 December 2026 on the laptop of [docs/dense-prototype.md](dense-prototype.md), with bge-small-en-v1.5: two runs of 20 queries of each kind, in one process per run. Ranges give both runs. The full-size index is the prototype's synthetic one: the real records of Physlib and Mathlib, with random vectors, so its timings are real but its hits are not.
