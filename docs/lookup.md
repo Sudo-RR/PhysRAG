@@ -411,6 +411,62 @@ What it shows:
 - **No twin comes first.** No re-ranked first hit among the 70 is the multiplicative twin of an additive answer, such as `mul_comm` for `add_comm`, or the reverse.
 - **The query sets, boost alone,** find 13 more answers in the top 10 than on the older index, and the same number first.
 
+## Routing by hierarchy
+
+```bash
+uv run physrag quality-oracle --index runs/lookup \
+  --queries benchmarks/known-answers.yaml --queries benchmarks/query-sets/physlib-api-maps.yaml
+```
+
+An experiment the maintainer asked for on 9 December 2026: would the lookup rank better if it first chose where in Physlib or Mathlib to look, and then searched only there? Before anything is built to make that choice, `physrag quality-oracle` measures how much a perfect choice could gain. It changes nothing in the lookup. It needs the Git objects that `physrag quality-sets` keeps in `--cache-dir`, and fetches them if they are missing.
+
+**The hierarchy.** Each declaration gets a label at every level below. Each label comes from what the index or its sources already hold:
+
+| Level | A declaration's label | For example |
+| --- | --- | --- |
+| global | The whole index | |
+| library | Its library in the lookup order | Mathlib |
+| role | Its library and the role of its kind: structure (`structure`, `inductive`), interface (`class`), instance, definition (`def`, `abbrev`, `opaque`, `axiom`) or property (`theorem`, `lemma`) | Mathlib property |
+| subject | The first folder below its root | `Mathlib/Algebra` |
+| framework | The first two folders below its root, or its file if it is less deep | `Mathlib/Algebra/Group` |
+| namespace | Its name without the last part, the same in every library | `Matrix`, for `Matrix.det_mul` |
+| API map | The nearest folder above its file that holds an `API-map.md` | A Physlib folder |
+| module | Its file | `Mathlib/Algebra/Group/Basic` |
+
+The levels overlap rather than nest: a namespace crosses folders and libraries, and an API map covers a folder of any depth. Only Physlib has API maps, so a Mathlib declaration has no label at that level.
+
+**The oracle.** For each tuning query and each level, the oracle searches only the rows that share a label with one of the query's accepted answers. It ranks them as the lookup ranks a library's rows: the 200 most similar, reordered by the namespace boost. If no answer has a label at a level, it searches the answer's library, and the query counts as a fallback. The oracle reads the answers, so its figures are a ceiling for a router that always picks the right branch, not a score of the lookup. Held-out queries are never measured.
+
+**Checked against `physrag quality`.** At the library level the oracle searches as the lookup does. On the index below, it gave each of the 932 tuning queries the rank `physrag quality` recorded for it.
+
+**Measured** on 9 December 2026 on the index of [On the current index](#on-the-current-index): Physlib at `22985cd1281c`, Mathlib at `e97ceade1435`, 278,391 declarations, bge-small-en-v1.5. The queries are the tuning queries of the known-answer set and of the five query sets: 932. The run took 68 seconds on the laptop of [Measurements](#measurements). Rows is the median number of rows a query's branch holds.
+
+| Level | Rows | First | In the top 5 | In the top 10 | In the top 20 | In the top 50 | In the top 100 | In the top 200 | Mean reciprocal rank |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| global | 278,391 | 332 | 554 | 619 | 678 | 736 | 760 | 783 | 0.459 |
+| library (the lookup) | 250,544 | 357 | 590 | 650 | 703 | 761 | 784 | 808 | 0.489 |
+| role | 15,998 | 426 | 647 | 709 | 757 | 799 | 827 | 852 | 0.561 |
+| subject | 7,108 | 411 | 656 | 722 | 771 | 816 | 837 | 857 | 0.553 |
+| framework | 393 | 483 | 719 | 780 | 826 | 876 | 891 | 902 | 0.625 |
+| namespace | 330 | 493 | 739 | 792 | 834 | 870 | 884 | 903 | 0.642 |
+| API map | 250,544 | 388 | 613 | 676 | 734 | 786 | 802 | 820 | 0.519 |
+| module | 34 | 579 | 817 | 865 | 910 | 930 | 931 | 932 | 0.731 |
+
+At the API-map level, 646 queries fell back to their library: all 584 Mathlib queries, all 34 Physlib Alpha queries, and 28 of the 314 Physlib queries. On the 327 tuning queries of `physlib-api-maps.yaml`, 50 of them fallbacks, the API map put 282 answers in the top 10, against 256 for the lookup (mean reciprocal rank 0.681 against 0.599).
+
+What it shows:
+- **One top 10 for all libraries loses little.** Ranking every library's rows together, as a comparison with other search engines would, puts 619 answers in the top 10 against 650 in their own library's group.
+- **Knowing the subject gains little.** 72 more answers are in the top 10, and the mean reciprocal rank rises from 0.489 to 0.553. Mathlib's subjects are large: the median query's subject holds 7,108 rows.
+- **Knowing the framework or the namespace gains most.** 130 and 142 more answers are in the top 10: 83.7% and 85.0% of the queries, against 69.7%. The mean reciprocal rank rises to 0.625 and 0.642. Their branches hold a few hundred rows.
+- **The role alone gains about as much as the subject:** 59 more answers in the top 10, and a mean reciprocal rank of 0.561. Whether a query asks for a definition, a structure or a theorem may be easier to tell than where its answer sits.
+- **Routing cannot rank within a branch.** Searching only the answer's own file, a median of 34 rows, still leaves 67 answers out of the top 10, and puts 579 of the 932 first.
+- **A branch can push an answer down.** The namespace boost counts only the branch's candidates, so a smaller branch can boost a different hit. At the namespace level 25 answers fell, 3 of them out of the top 10; at the framework level, 5 fell and none left the top 10.
+- **Most misses are within reach of a router.** Of the 282 queries whose answer the lookup does not put in the top 10, 124 have none in their library's 200 nearest rows. Knowing the framework brings 94 of those within 200.
+
+**What it means.** The experiment aims at a mean reciprocal rank of 0.65 and 85% in the top 10. Perfect routing to a framework or a namespace comes close to that on the tuning queries, but no closer: a router that is sometimes wrong, or that keeps a pool of hits from everywhere so that it can be, will gain less. A router is worth building at the framework or namespace level; one that picks only the subject is not. The ranking within a branch needs work of its own.
+
+**Not used yet.** Physlib City's roles of declarations wait on the maintainer's decision whether to trust and download its build outputs. Mathlib's `overview.yaml` and `undergrad.yaml` name subjects too, but their leaves are the answers of two query sets, so labels taken from them would give those answers away.
+
 ## Measurements
 
 Taken on 5 December 2026 on the laptop of [docs/dense-prototype.md](dense-prototype.md), with bge-small-en-v1.5: two runs of 20 queries of each kind, in one process per run. Ranges give both runs. The full-size index is the prototype's synthetic one: the real records of Physlib and Mathlib, with random vectors, so its timings are real but its hits are not.

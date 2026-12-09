@@ -51,7 +51,7 @@ flowchart LR
 
 | Boundary | What crosses it | Rule |
 | --- | --- | --- |
-| B1 | Upstream bytes enter the fetcher | Read as data. Nothing upstream runs here. In Stage 1, `physrag sources resolve`, `physrag benchmark`, `physrag dense` and `physrag quality-sets` play the fetcher; `physrag dense update` also runs as a scheduled GitHub workflow. |
+| B1 | Upstream bytes enter the fetcher | Read as data. Nothing upstream runs here. In Stage 1, `physrag sources resolve`, `physrag benchmark`, `physrag dense`, `physrag quality-sets` and `physrag quality-oracle` play the fetcher; `physrag dense update` also runs as a scheduled GitHub workflow. |
 | B2 | Fetched sources enter the builder | The only place upstream code may run, and only in isolation. |
 | B3 | Build and extraction output leaves the builder | Untrusted data: it came out of a box that ran upstream code. |
 | B4 | Validated snapshots reach the server | Immutable, checksummed and signed. In Stage 1, the scheduled rebuild's publish job publishes the lookup's index as a GitHub release, checksummed but not signed, and `physrag dense download` checks it before it goes live in a user's store. |
@@ -130,8 +130,9 @@ Status is one of:
   - `transfer.fsckObjects` checks every object received.
   - Files are read from Git objects, regular files only, under size caps. Baseline A skips links, submodules, files over 4 MiB and paths with unprintable characters, and records each file it skips.
   - `physrag quality-sets` reads four YAML files and the `API-map.md` files outside hidden folders, each at most 1 MiB and as UTF-8, and at most 1,000 maps. It stops at the first file it cannot read.
+  - `physrag quality-oracle` reads only the names of the files at the index's commits, from the clones `physrag quality-sets` keeps, to find the folders that hold an `API-map.md`. It reads no file's contents.
 - **Status:** Built
-- **Evidence:** `tests/unit/test_git.py::test_large_files_and_non_files_are_refused`, `tests/unit/test_resolver.py::test_oversized_and_linked_files_are_refused`, `tests/unit/test_baseline_a.py::test_the_corpus_records_what_was_read_and_skipped`, `tests/unit/test_query_sets.py::test_a_missing_or_undecodable_file_fails`, `tests/unit/test_query_sets.py::test_api_maps_are_found_outside_hidden_folders`
+- **Evidence:** `tests/unit/test_git.py::test_large_files_and_non_files_are_refused`, `tests/unit/test_resolver.py::test_oversized_and_linked_files_are_refused`, `tests/unit/test_baseline_a.py::test_the_corpus_records_what_was_read_and_skipped`, `tests/unit/test_query_sets.py::test_a_missing_or_undecodable_file_fails`, `tests/unit/test_query_sets.py::test_api_maps_are_found_outside_hidden_folders`, `tests/unit/test_quality_oracle.py::test_physrag_quality_oracle_reads_no_upstream_file`
 
 ### T04: Hostile names and text reaching terminals and reports
 

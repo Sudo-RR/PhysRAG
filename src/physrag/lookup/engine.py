@@ -143,6 +143,10 @@ class Lookup:
         self._spans = spans
         self._names = names
 
+    def spans(self, library: str) -> tuple[Span, ...]:
+        """The ranges of rows that the library with this ID serves, in order."""
+        return tuple(self._spans[library])
+
     def _group(self, library: Library, hits: Sequence[Found]) -> Group:
         spans = self._spans[library.id]
         sources = dict.fromkeys(str(self.index.rows[low][0]) for low, _ in spans)
