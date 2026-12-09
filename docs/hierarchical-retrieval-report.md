@@ -26,7 +26,7 @@ This is the report it asks for, written on 9 December 2026. [docs/lookup.md](loo
 | A low-rank metric for each branch | Defer | The brief tries it only once routing works, and routing did not work |
 | Personalised PageRank | Defer | The brief tries it only if simple expansion leaves headroom, and it left none |
 | Edges inside Mathlib, from City's export with Mathlib as a root | Defer: the maintainer's decision | Most misses are in Mathlib, and no compatible graph has such edges |
-| MathlibQR | Defer: needs approval to download | It is public, under Apache-2.0, and fits the lookup. It is not measured yet |
+| MathlibQR, an external benchmark | Measured once; see [External benchmarks](#external-benchmarks) | 179 of its 200 targets are in the index. With one top 10: Hit@10 45.9%, MRR@10 0.319. The overlay: 24 wins, 12 losses |
 
 **Not ready for the lookup's default.** The overlay should not become a default yet. Three things stand in the way:
 - the maintainer has not frozen the evaluation (#30);
@@ -123,12 +123,41 @@ These are the held-out queries unless a line says otherwise.
 - **MathlibQR** comes from LeanSearch v2, [frenzymath/LeanSearch-v2](https://github.com/frenzymath/LeanSearch-v2) (Apache-2.0).
   - **What it holds:** `benchmark/MathlibQR.json`, 115,281 bytes, last changed in commit `94f4888cbaf9` on 18 May 2026. It has 946 queries for 200 Mathlib declarations, in up to six styles.
   - **Its corpus:** Mathlib v4.28.0-rc1.
-  - **Not measured:** downloading it needs the maintainer's approval.
-  - **How a run would go.** It would:
-    - first count how many of the 200 declarations the index holds under the same name, and report the rest as missing targets;
-    - then score with one top 10 for all libraries.
+  - **Measured once,** on 9 December 2026, with the maintainer's approval to download it. Its blob hash matched GitHub's. No setting was chosen from it. Its companion list of 171 declarations, `MathlibQR_shared171.json`, was not downloaded.
 
-    Its published scores come from other models and other corpora, so they are context, not a head-to-head comparison.
+**Missing targets.** 179 of the 200 declarations are Mathlib rows of the index under the same full name, so 849 of the 946 queries can be answered. Of the 21 missing:
+- **10 have names of the form Lean gives an instance written without a name,** such as `instAlgebraCliffordAlgebra`. The index leaves out declarations without a written name (`src/physrag/dense/records.py`).
+- **11 have a written name that the index does not hold** at Mathlib `e97ceade1435`, though the index holds their files. For example, the index holds `Group.IsSolvable` in the same file, where MathlibQR names `IsSolvable`. The join is by exact name, so none was substituted, and the rest were not traced.
+
+None of the 946 queries is a declaration's full name, so the lookup's exact-name path plays no part.
+
+**Results.** "One top 10" ranks all 278,391 rows together, the brief's budget for external comparison. "Mathlib's top 10" is how the lookup answers, with each library's hits apart.
+
+| On MathlibQR | Queries | Hit@1 | Hit@5 | Hit@10 | MRR@10 | Among the 200 candidates |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| One top 10, missing targets counted as misses | 946 | 22.6% | 36.4% | 41.2% | 0.286 | 56.4% |
+| One top 10 | 849 | 25.2% | 40.5% | 45.9% | 0.319 | 62.9% |
+| Mathlib's top 10 (A) | 849 | 25.6% | 41.3% | 46.6% | 0.323 | 63.1% |
+| Mathlib's top 10 with the overlay (E) | 849 | 25.8% | 41.9% | 47.5% | 0.326 | 63.1% |
+
+The overlay lifts 32 of the 179 targets. Against A it wins 24 queries and loses 12.
+
+By query style, with one top 10, on the 849:
+
+| Style | Queries | Hit@10 | MRR@10 |
+| --- | ---: | ---: | ---: |
+| Nickname | 118 | 78.0% | 0.587 |
+| Lean-flavoured | 178 | 46.6% | 0.330 |
+| Plain English | 178 | 46.1% | 0.306 |
+| Slogan | 176 | 43.2% | 0.267 |
+| LaTeX | 179 | 30.2% | 0.218 |
+| Special case | 20 | 15.0% | 0.110 |
+
+What it shows:
+- **The lookup does worse here than on its own evaluation.** Mathlib's top 10 gives an MRR@10 of 0.323 here, against 0.443 for the evaluation's 604 held-out Mathlib queries.
+- **Short names are found; descriptions are not.** A target's common name, such as "Galois connection", finds it in the top 10 78% of the time. Its LaTeX statement does 30% of the time, and a special case of it 15%.
+- **"Hard" targets scored higher than "easy" ones:** an MRR@10 of 0.355 against 0.286. That was not looked into.
+- **No comparison with LeanSearch v2's published scores.** Those come from other models and another Mathlib revision. This index also misses 21 targets, so the scores are not comparable.
 - **LeanExplore Bench:** no public query set was found.
   - **What LeanExplore is:** a search engine for Lean declarations, [lean-explore/lean-explore](https://github.com/lean-explore/lean-explore) (Apache-2.0).
   - **Its repository:** it holds no retrieval queries; its only benchmark files test its parser.
@@ -154,7 +183,7 @@ uv run physrag quality --index runs/lookup --overlay runs/overlay.json
 
 **Commands for the other figures.**
 - `quality-oracle` and `quality` take `--queries` once for each of the six query files.
-- The routers, the graph expansion, the held-out candidate recall and the API-map check were measured with scratch scripts. Those scripts use `physrag.lookup` and are not committed. They are kept with their logs on the maintainer's laptop, beside the evaluation index.
+- The routers, the graph expansion, the held-out candidate recall, the API-map check and MathlibQR were measured with scratch scripts. Those scripts use `physrag.lookup` and are not committed. They are kept with their logs on the maintainer's laptop, beside the evaluation index.
 
 ## Not done
 
