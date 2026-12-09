@@ -53,7 +53,7 @@ flowchart LR
 | --- | --- | --- |
 | B1 | Upstream bytes enter the fetcher | Read as data. Nothing upstream runs here. In Stage 1, `physrag sources resolve`, `physrag benchmark`, `physrag dense`, `physrag quality-sets` and `physrag quality-oracle` play the fetcher; `physrag dense update` also runs as a scheduled GitHub workflow. |
 | B2 | Fetched sources enter the builder | The only place upstream code may run, and only in isolation. |
-| B3 | Build and extraction output leaves the builder | Untrusted data: it came out of a box that ran upstream code. |
+| B3 | Build and extraction output leaves the builder | Untrusted data: it came out of a box that ran upstream code. In Stage 1, `physrag overlay` reads Physlib City's declaration metadata, which City's CI extracted (T26). |
 | B4 | Validated snapshots reach the server | Immutable, checksummed and signed. In Stage 1, the scheduled rebuild's publish job publishes the lookup's index as a GitHub release, checksummed but not signed, and `physrag dense download` checks it before it goes live in a user's store. |
 | B5 | Results reach agents; queries reach the server | Retrieved text is data, never instructions. Queries are bounded. In Stage 1, `physrag lookup`, `physrag mcp` and `physrag serve` cross it on the user's own machine: the MCP server talks over standard input and output only, and `physrag serve` listens on 127.0.0.1 unless told otherwise. |
 | B6 | People and agents change PhysRAG's code and configuration | Reviewed pull requests; humans own trust settings. |
@@ -87,6 +87,7 @@ flowchart LR
 | T23 | Malformed or hostile registry entries and benchmark files | Built |
 | T24 | Leaked or tuned benchmarks | Partly built |
 | T25 | Tampered or substituted model and index files | Partly built |
+| T26 | Hostile or stale Physlib City metadata | Partly built |
 
 ## Threats
 
@@ -434,6 +435,29 @@ Status is one of:
   - **Not built:** a check that a model's weights are benign. A pinned digest fixes which weights run, not what they do; the evaluation harness (Stage 3) measures ranking quality on held-out tasks. A signed index is Stage 3 work under T15: a published index's digests show it is whole, not who made it.
 - **Status:** Partly built
 - **Evidence:** `tests/unit/test_dense_models.py::test_every_model_is_pinned_to_checked_files`, `tests/unit/test_dense_models.py::test_wrong_downloads_are_refused_and_never_kept`, `tests/unit/test_dense_models.py::test_read_verified_checks_size_and_digest`, `tests/unit/test_dense_models.py::test_only_https_is_opened_or_followed`, `tests/unit/test_dense_embed.py::test_load_builds_from_checked_bytes_on_the_cpu`, `tests/unit/test_dense_rerank.py::test_the_reranker_is_pinned_to_checked_files`, `tests/unit/test_dense_rerank.py::test_load_builds_from_checked_bytes_on_the_cpu`, `tests/unit/test_dense_index.py::test_a_damaged_text_is_caught_when_read`, `tests/unit/test_cli_dense.py::test_search_reports_index_and_model_errors`, `tests/unit/test_dense_index.py::test_damaged_indexes_are_refused`, `tests/unit/test_dense_index.py::test_verify_catches_changed_files`, `tests/unit/test_dense_index.py::test_vectors_from_another_model_or_setting_are_not_reused`, `tests/unit/test_dense_update.py::test_a_damaged_live_index_stops_the_update`, `tests/unit/test_dense_store.py::test_a_damaged_pointer_is_refused`, `tests/unit/test_dense_download.py::test_tampered_releases_are_refused_and_the_live_index_kept`, `tests/unit/test_dense_download.py::test_a_malformed_listing_is_refused`, `tests/unit/test_dense_download.py::test_releases_past_the_size_caps_are_refused`, `tests/unit/test_dense_download.py::test_a_file_the_release_lacks_is_refused`, `tests/unit/test_dense_download.py::test_the_command_refuses_an_index_this_version_cannot_use`
+
+### T26: Hostile or stale Physlib City metadata
+
+- **Boundary:** B3
+- **Threat:** `physrag overlay` reads Physlib City's `native-full-evidence` artifact. City's CI made it by building Physlib with `lake`, after `lake exe cache get` downloaded Mathlib's build cache: a build that [ADR 0002](adr/0002-upstream-build-caches.md), as proposed, does not allow for PhysRAG's own records. The artifact can be:
+  - malformed or oversized;
+  - swapped after the run;
+  - built from another Physlib revision than the index's;
+  - crafted, with counts that lift chosen Mathlib declarations in the ranking.
+- **Control:**
+  - **Built:**
+    - PhysRAG never fetches or runs the artifact. The maintainer chooses a run, downloads it and extracts it; on 9 December 2026 they chose to use City's data only as an optional ranking signal.
+    - `physrag overlay` parses the artifact as JSON only, with caps:
+      - 1 GiB on `native.jsonl`;
+      - 4 MiB on each of its lines;
+      - 64 KiB on `native.sha256` and `provenance.json`.
+    - Every record and reference is checked field by field. An unknown root, a declaration listed twice, or a Mathlib declaration placed in two modules stops it.
+    - `native.jsonl` must match the SHA-256 in `native.sha256`, and the revisions in `provenance.json` must be full commit hashes.
+    - An overlay file is read back with a 64 MiB cap and strict checks of its structure and counts.
+    - Only `physrag quality --overlay` uses an overlay, and only with an index that holds Physlib at the overlay's revision. A row's lift is at most 0.01, and it is added only when the lookup orders a library's best 200 candidates. So an overlay can reorder candidates, but never add or remove one, and an exact name is answered before any ranking.
+  - **Not built:** proof of who made the artifact. Its checksum comes from the same run, so it shows the file is whole, not that City made it.
+- **Status:** Partly built
+- **Evidence:** `tests/unit/test_lookup_overlay.py::test_a_bad_artifact_is_refused`, `tests/unit/test_lookup_overlay.py::test_sizes_are_bounded`, `tests/unit/test_lookup_overlay.py::test_a_bad_overlay_is_refused`, `tests/unit/test_lookup_overlay.py::test_an_overlay_that_does_not_fit_the_index_is_refused`, `tests/unit/test_lookup_overlay.py::test_the_lift_is_bounded_by_the_weight`, `tests/unit/test_lookup_overlay.py::test_the_lookup_orders_its_candidates_with_the_prior`, `tests/unit/test_lookup_overlay.py::test_physrag_quality_refuses_an_overlay_that_does_not_fit`
 
 ## Keeping this current
 
