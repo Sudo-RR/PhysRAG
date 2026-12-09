@@ -1,0 +1,80 @@
+opened in 6.1s
+932 tuning queries
+scores in 17.8s
+
+overlay: 35807 records, 0 malformed, 16727 Mathlib declarations referred to
+  Physlib       refers to   9660 Mathlib declarations; references by type  246764, by value  564067
+  PhyslibAlpha  refers to  11214 Mathlib declarations; references by type  493657, by value  926976
+  QuantumInfo   refers to   5868 Mathlib declarations; references by type   61850, by value  171867
+  referred to by PhyslibAlpha or QuantumInfo but not Physlib: 7067
+join: 12413 of 16727 referred-to names are Mathlib rows of the index (74.2%); the index has 250544 Mathlib rows
+  not in the index: {'other': 2183, 'instance (inst...)': 1153, 'auxiliary (_x, proof_n, match_n, eq_n)': 978}
+  by uses: 42.2% of (user, Mathlib declaration) pairs join
+  index rows under QuantumInfo/: 2451
+  Mathlib rows used by Physlib: 6975; by any of the three: 12413
+
+Mathlib tuning queries: 584 with an answer in the index (0 without);
+  222 have an answer Physlib, PhyslibAlpha or QuantumInfo refers to; 362 have none
+  reused, by file: {'known-answers.yaml': 14, 'mathlib-100.yaml': 5, 'mathlib-1000.yaml': 10, 'mathlib-undergrad.yaml': 102, 'mathlib-overview.yaml': 91}
+
+  the lookup                                  
+      all       first  180 top5  330 top10  373 top200  474 MRR 0.416
+      reused    first   72 top5  123 top10  134 top200  169 MRR 0.421
+      not used  first  108 top5  207 top10  239 top200  305 MRR 0.413
+  prior: used at all, beta 0.005              
+      all       first  188 top5  332 top10  378 top200  478 MRR 0.429
+      reused    first   82 top5  128 top10  141 top200  173 MRR 0.461
+      not used  first  106 top5  204 top10  237 top200  305 MRR 0.409
+  prior: used at all, beta 0.01               
+      all       first  189 top5  335 top10  380 top200  481 MRR 0.431
+      reused    first   84 top5  133 top10  143 top200  177 MRR 0.472
+      not used  first  105 top5  202 top10  237 top200  304 MRR 0.405
+  prior: used at all, beta 0.02               
+      all       first  190 top5  337 top10  385 top200  484 MRR 0.435
+      reused    first   94 top5  138 top10  152 top200  180 MRR 0.514
+      not used  first   96 top5  199 top10  233 top200  304 MRR 0.386
+  prior: log uses, capped at 32, beta 0.005   
+      all       first  189 top5  332 top10  376 top200  478 MRR 0.428
+      reused    first   81 top5  127 top10  139 top200  173 MRR 0.454
+      not used  first  108 top5  205 top10  237 top200  305 MRR 0.412
+  prior: log uses, capped at 32, beta 0.01    
+      all       first  190 top5  332 top10  379 top200  480 MRR 0.432
+      reused    first   83 top5  130 top10  142 top200  176 MRR 0.467
+      not used  first  107 top5  202 top10  237 top200  304 MRR 0.410
+  prior: log uses, capped at 32, beta 0.02    
+      all       first  198 top5  339 top10  386 top200  484 MRR 0.443
+      reused    first   96 top5  138 top10  149 top200  180 MRR 0.512
+      not used  first  102 top5  201 top10  237 top200  304 MRR 0.401
+  prior: log uses by Physlib only, capped, beta 0.005
+      all       first  186 top5  331 top10  376 top200  477 MRR 0.425
+      reused    first   78 top5  124 top10  137 top200  172 MRR 0.444
+      not used  first  108 top5  207 top10  239 top200  305 MRR 0.413
+  prior: log uses by Physlib only, capped, beta 0.01
+      all       first  189 top5  333 top10  378 top200  477 MRR 0.429
+      reused    first   82 top5  127 top10  140 top200  172 MRR 0.459
+      not used  first  107 top5  206 top10  238 top200  305 MRR 0.411
+  prior: log uses by Physlib only, capped, beta 0.02
+      all       first  197 top5  335 top10  386 top200  478 MRR 0.441
+      reused    first   93 top5  132 top10  149 top200  174 MRR 0.498
+      not used  first  104 top5  203 top10  237 top200  304 MRR 0.405
+  fusion with the used subset, weight 0.5     
+      all       first  136 top5  292 top10  373 top200  488 MRR 0.347
+      reused    first  104 top5  149 top10  158 top200  185 MRR 0.557
+      not used  first   32 top5  143 top10  215 top200  303 MRR 0.218
+  fusion with the used subset, weight 1.0     
+      all       first  111 top5  201 top10  287 top200  491 MRR 0.265
+      reused    first  107 top5  152 top10  164 top200  192 MRR 0.571
+      not used  first    4 top5   49 top10  123 top200  299 MRR 0.077
+
+  paired against the lookup, ('used at all', 0.005): 40 wins, 8 losses
+  paired against the lookup, ('used at all', 0.01): 44 wins, 19 losses
+  paired against the lookup, ('used at all', 0.02): 65 wins, 44 losses
+  paired against the lookup, ('log uses, capped at 32', 0.005): 32 wins, 4 losses
+  paired against the lookup, ('log uses, capped at 32', 0.01): 44 wins, 10 losses
+  paired against the lookup, ('log uses, capped at 32', 0.02): 61 wins, 20 losses
+  paired against the lookup, ('log uses by Physlib only, capped', 0.005): 23 wins, 3 losses
+  paired against the lookup, ('log uses by Physlib only, capped', 0.01): 36 wins, 8 losses
+  paired against the lookup, ('log uses by Physlib only, capped', 0.02): 54 wins, 16 losses
+  paired against the lookup, ('fusion', 0.5): 73 wins, 177 losses
+  paired against the lookup, ('fusion', 1.0): 81 wins, 237 losses
+done in 21s

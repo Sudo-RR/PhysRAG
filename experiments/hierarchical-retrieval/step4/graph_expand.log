@@ -1,0 +1,58 @@
+opened in 5.8s
+932 tuning queries
+scores in 17.7s
+
+graph: 8661 referring declarations not in the index
+  type edges joined: 379734; by library pair: {('physlib', 'mathlib'): 89954, ('physlib', 'physlib'): 46672, ('physlib-alpha', 'physlib'): 14763, ('physlib-alpha', 'physlib-alpha'): 49189, ('physlib-alpha', 'mathlib'): 179156}
+  value edges joined: 807063; by library pair: {('physlib', 'mathlib'): 228383, ('physlib', 'physlib'): 72360, ('physlib', 'physlib-alpha'): 4, ('physlib-alpha', 'physlib'): 19626, ('physlib-alpha', 'physlib-alpha'): 80641, ('physlib-alpha', 'mathlib'): 406049}
+
+tuning queries with an answer: 932; missed by the lookup's 200: 124
+  mathlib misses: 110
+    one hop from the first  10: same library   0, from physics hits  17
+    one hop from the first  50: same library   0, from physics hits  29
+    one hop from the first 200: same library   0, from physics hits  37
+  physics misses: 14
+    one hop from the first  10: same library   5, from physics hits   0
+    one hop from the first  50: same library   7, from physics hits   0
+    one hop from the first 200: same library  11, from physics hits   0
+
+bounded expansion (tuning)
+  the lookup                               mathlib first  180 top5  330 top10  373 top200  474 MRR 0.416
+                                           physics first  177 top5  260 top10  277 top200  334 MRR 0.613
+  cross-library only, k 10, beta 0.01      mathlib first  181 top5  333 top10  378 top200  475 MRR 0.419
+                                           physics first  177 top5  260 top10  277 top200  334 MRR 0.613   19 wins, 8 losses
+  cross-library only, k 10, beta 0.02      mathlib first  184 top5  335 top10  381 top200  476 MRR 0.423
+                                           physics first  177 top5  260 top10  277 top200  334 MRR 0.613   28 wins, 14 losses
+  cross-library only, k 10, beta 0.05      mathlib first  187 top5  337 top10  383 top200  475 MRR 0.426
+                                           physics first  177 top5  260 top10  277 top200  334 MRR 0.613   32 wins, 30 losses
+  cross-library only, k 50, beta 0.01      mathlib first  183 top5  333 top10  379 top200  479 MRR 0.421
+                                           physics first  177 top5  260 top10  277 top200  334 MRR 0.613   23 wins, 9 losses
+  cross-library only, k 50, beta 0.02      mathlib first  186 top5  335 top10  381 top200  480 MRR 0.425
+                                           physics first  177 top5  260 top10  277 top200  334 MRR 0.613   32 wins, 18 losses
+  cross-library only, k 50, beta 0.05      mathlib first  180 top5  334 top10  383 top200  481 MRR 0.420
+                                           physics first  177 top5  260 top10  277 top200  334 MRR 0.613   35 wins, 41 losses
+  same library only, k 10, beta 0.01       mathlib first  180 top5  330 top10  373 top200  474 MRR 0.416
+                                           physics first  174 top5  258 top10  276 top200  335 MRR 0.605   20 wins, 33 losses
+  same library only, k 10, beta 0.02       mathlib first  180 top5  330 top10  373 top200  474 MRR 0.416
+                                           physics first  175 top5  257 top10  277 top200  335 MRR 0.605   31 wins, 44 losses
+  same library only, k 10, beta 0.05       mathlib first  180 top5  330 top10  373 top200  474 MRR 0.416
+                                           physics first  157 top5  242 top10  266 top200  334 MRR 0.562   35 wins, 84 losses
+  same library only, k 50, beta 0.01       mathlib first  180 top5  330 top10  373 top200  474 MRR 0.416
+                                           physics first  174 top5  257 top10  275 top200  335 MRR 0.604   16 wins, 33 losses
+  same library only, k 50, beta 0.02       mathlib first  180 top5  330 top10  373 top200  474 MRR 0.416
+                                           physics first  173 top5  255 top10  274 top200  335 MRR 0.599   24 wins, 48 losses
+  same library only, k 50, beta 0.05       mathlib first  180 top5  330 top10  373 top200  474 MRR 0.416
+                                           physics first  155 top5  242 top10  260 top200  335 MRR 0.554   33 wins, 86 losses
+  both, k 10, beta 0.01                    mathlib first  181 top5  333 top10  378 top200  475 MRR 0.419
+                                           physics first  174 top5  258 top10  276 top200  335 MRR 0.605   39 wins, 41 losses
+  both, k 10, beta 0.02                    mathlib first  184 top5  335 top10  381 top200  476 MRR 0.423
+                                           physics first  175 top5  257 top10  277 top200  335 MRR 0.605   59 wins, 58 losses
+  both, k 10, beta 0.05                    mathlib first  187 top5  337 top10  383 top200  475 MRR 0.426
+                                           physics first  157 top5  242 top10  266 top200  334 MRR 0.562   67 wins, 114 losses
+  both, k 50, beta 0.01                    mathlib first  183 top5  333 top10  379 top200  479 MRR 0.421
+                                           physics first  174 top5  257 top10  275 top200  335 MRR 0.604   39 wins, 42 losses
+  both, k 50, beta 0.02                    mathlib first  186 top5  335 top10  381 top200  480 MRR 0.425
+                                           physics first  173 top5  255 top10  274 top200  335 MRR 0.599   56 wins, 66 losses
+  both, k 50, beta 0.05                    mathlib first  180 top5  334 top10  383 top200  481 MRR 0.420
+                                           physics first  155 top5  242 top10  260 top200  335 MRR 0.554   68 wins, 127 losses
+done in 91s

@@ -1,0 +1,21 @@
+opened in 7.4s
+932 tuning queries
+scores in 14.4s
+
+linear framework router, l2=0.0001, trained in 258s
+  routing recall @1:0.440  @3:0.602  @5:0.661  @10:0.746  @20:0.795
+  route if p >= 0.0:  932 routed,  410 right   first  237 top5  377 top10  450 top200  804 MRR 0.320
+  route if p >= 0.3:  786 routed,  390 right   first  267 top5  415 top10  481 top200  803 MRR 0.357
+  route if p >= 0.5:  588 routed,  347 right   first  301 top5  483 top10  536 top200  808 MRR 0.406
+  route if p >= 0.7:  421 routed,  287 right   first  326 top5  523 top10  579 top200  811 MRR 0.440
+  route if p >= 0.9:  258 routed,  197 right   first  349 top5  563 top10  621 top200  810 MRR 0.473
+
+linear framework router, l2=0.001, trained in 274s
+  routing recall @1:0.421  @3:0.577  @5:0.642  @10:0.727  @20:0.782
+  route if p >= 0.0:  932 routed,  392 right   first  230 top5  355 top10  423 top200  799 MRR 0.305
+  route if p >= 0.3:  632 routed,  352 right   first  281 top5  451 top10  499 top200  805 MRR 0.379
+  route if p >= 0.5:  439 routed,  289 right   first  318 top5  516 top10  568 top200  810 MRR 0.431
+  route if p >= 0.7:  307 routed,  229 right   first  342 top5  554 top10  610 top200  808 MRR 0.463
+  route if p >= 0.9:  171 routed,  144 right   first  354 top5  576 top10  636 top200  809 MRR 0.481
+
+done

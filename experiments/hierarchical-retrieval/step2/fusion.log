@@ -1,0 +1,26 @@
+opened in 5.6s
+932 tuning queries
+scores in 14.2s
+
+rank fusion: 1/(60 + library rank) + weight/(60 + rank within the routed branches)
+  library only                                 first  357 top5  590 top10  650 top200  808 MRR 0.489
+  framework oracle B=0 weight=0.5              first  466 top5  677 top10  727 top200  880 MRR 0.596
+  framework oracle B=0 weight=1.0              first  480 top5  709 top10  769 top200  894 MRR 0.619
+  framework votes B=1 weight=0.5               first  218 top5  321 top10  430 top200  809 MRR 0.289
+  framework votes B=1 weight=1.0               first  218 top5  304 top10  330 top200  802 MRR 0.274
+  framework votes B=3 weight=0.5               first  269 top5  425 top10  472 top200  806 MRR 0.360
+  framework votes B=3 weight=1.0               first  265 top5  425 top10  474 top200  811 MRR 0.357
+  namespace oracle B=0 weight=0.5              first  499 top5  712 top10  758 top200  875 MRR 0.633
+  namespace oracle B=0 weight=1.0              first  506 top5  744 top10  791 top200  888 MRR 0.651
+  namespace votes B=1 weight=0.5               first  152 top5  255 top10  382 top200  809 MRR 0.220
+  namespace votes B=1 weight=1.0               first  151 top5  224 top10  246 top200  806 MRR 0.196
+  namespace votes B=3 weight=0.5               first  262 top5  391 top10  444 top200  808 MRR 0.343
+  namespace votes B=3 weight=1.0               first  264 top5  392 top10  436 top200  815 MRR 0.344
+  subject oracle B=0 weight=0.5                first  416 top5  643 top10  699 top200  832 MRR 0.549
+  subject oracle B=0 weight=1.0                first  415 top5  653 top10  718 top200  847 MRR 0.554
+  subject votes B=1 weight=0.5                 first  257 top5  395 top10  460 top200  807 MRR 0.343
+  subject votes B=1 weight=1.0                 first  255 top5  391 top10  432 top200  807 MRR 0.337
+  subject votes B=3 weight=0.5                 first  322 top5  518 top10  574 top200  806 MRR 0.436
+  subject votes B=3 weight=1.0                 first  322 top5  518 top10  574 top200  810 MRR 0.436
+
+done in 88.3s

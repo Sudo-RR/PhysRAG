@@ -1,0 +1,4884 @@
+{
+  "all": {
+    "found_in_1": 303,
+    "found_in_10": 478,
+    "found_in_5": 448,
+    "mean_reciprocal_rank": 0.6006,
+    "queries": 606
+  },
+  "depth": 10,
+  "held_out": {
+    "found_in_1": 140,
+    "found_in_10": 222,
+    "found_in_5": 209,
+    "mean_reciprocal_rank": 0.6027,
+    "queries": 279
+  },
+  "index": {
+    "count": 278391,
+    "digest": "sha256:779ff9e4ce93e7b69ac60d815927a16c05bc1404916b8398179eefb6df6195c8",
+    "model": "bge-small-en-v1.5",
+    "sample": null
+  },
+  "kind": "lookup-quality",
+  "overlay": null,
+  "queries": [
+    {
+      "first": "LocalGaugeData.eval_surjective",
+      "found": "LocalGaugeData.eval_surjective",
+      "held_out": false,
+      "id": "api-gaugetheory-ddcdbc5c9d",
+      "library": "physlib",
+      "rank": 1
+    },
+    {
+      "first": "SULieAlgebra.conj_lie",
+      "found": null,
+      "held_out": true,
+      "id": "api-gaugetheory-309f42d093",
+      "library": "physlib",
+      "rank": null
+    },
+    {
+      "first": "SpaceTimeAlgebra.iteratedPDeriv_mul",
+      "found": null,
+      "held_out": true,
+      "id": "api-gaugetheory-a26b22bdc9",
+      "library": "physlib",
+      "rank": null
+    },
+    {
+      "first": "SpaceTimeAlgebra.constantCoeff_iteratedPDeriv",
+      "found": null,
+      "held_out": true,
+      "id": "api-gaugetheory-946ec7ff22",
+      "library": "physlib",
+      "rank": null
+    },
+    {
+      "first": "LocalGaugeData",
+      "found": "LocalGaugeData.Hom.lie_adjoint",
+      "held_out": false,
+      "id": "api-gaugetheory-2a21e7a789",
+      "library": "physlib",
+      "rank": 2
+    },
+    {
+      "first": "HasVarAdjDerivAt",
+      "found": null,
+      "held_out": false,
+      "id": "api-gaugetheory-632eb099fc",
+      "library": "physlib",
+      "rank": null
+    },
+    {
+      "first": "LocalGaugeData",
+      "found": null,
+      "held_out": true,
+      "id": "api-gaugetheory-a1cc474295",
+      "library": "physlib",
+      "rank": null
+    },
+    {
+      "first": "Electromagnetism.ElectromagneticPotential.gaugeTransform_zero",
+      "found": "Electromagnetism.ElectromagneticPotential.gaugeTransform",
+      "held_out": true,
+      "id": "api-gaugetheory-f2dd76bccd",
+      "library": "physlib",
+      "rank": 3
+    },
+    {
+      "first": "Electromagnetism.ElectromagneticPotential.toFieldStrength_gaugeTransform",
+      "found": "Electromagnetism.ElectromagneticPotential.toFieldStrength_gaugeTransform",
+      "held_out": true,
+      "id": "api-gaugetheory-68b894f21e",
+      "library": "physlib",
+      "rank": 1
+    },
+    {
+      "first": "Electromagnetism.ElectromagneticPotential.toFieldStrength_ofGradient",
+      "found": "Electromagnetism.ElectromagneticPotential.toFieldStrength_ofGradient",
+      "held_out": true,
+      "id": "api-gaugetheory-337920cad6",
+      "library": "physlib",
+      "rank": 1
+    },
+    {
+      "first": "Electromagnetism.ElectromagneticPotential.gaugeTransform_gaugeTransform",
+      "found": "Electromagnetism.ElectromagneticPotential.gaugeTransform_gaugeTransform",
+      "held_out": false,
+      "id": "api-gaugetheory-4768c0cf1e",
+      "library": "physlib",
+      "rank": 1
+    },
+    {
+      "first": "LorentzGroup.toClosedSubgroup",
+      "found": null,
+      "held_out": true,
+      "id": "api-gaugetheory-30d252cbf8",
+      "library": "physlib",
+      "rank": null
+    },
+    {
+      "first": "GlobalGaugeGroup.ofSubmonoid",
+      "found": "GlobalGaugeGroup",
+      "held_out": true,
+      "id": "api-gaugetheory-f5a270270c",
+      "library": "physlib",
+      "rank": 2
+    },
+    {
+      "first": "UnitaryOneParameterGroup",
+      "found": "GlobalGaugeGroup.mem_ofSubmonoid_iff_of_star_mem",
+      "held_out": false,
+      "id": "api-gaugetheory-dc7fc09302",
+      "library": "physlib",
+      "rank": 2
+    },
+    {
+      "first": "StandardModel.gaugeGroupℤ₆SU3OfRoot",
+      "found": "StandardModel.gaugeGroupℤ₆SubGroup",
+      "held_out": true,
+      "id": "api-gaugetheory-5b4ed3cae2",
+      "library": "physlib",
+      "rank": 9
+    },
+    {
+      "first": "LocalOperator",
+      "found": "LocalOperator",
+      "held_out": false,
+      "id": "api-greenoperator-47797bf000",
+      "library": "physlib-alpha",
+      "rank": 1
+    },
+    {
+      "first": "GreenOperator.GreenOperators.retarded_compact_of_causalPropagator_eq_zero",
+      "found": "GreenOperator.RetardedGreenOperator",
+      "held_out": true,
+      "id": "api-greenoperator-534ad85f01",
+      "library": "physlib-alpha",
+      "rank": 3
+    },
+    {
+      "first": "CausalRelation.IsSpacelikeCompact",
+      "found": "CausalRelation.IsSpacelikeCompact",
+      "held_out": false,
+      "id": "api-greenoperator-b5e530014c",
+      "library": "physlib-alpha",
+      "rank": 1
+    },
+    {
+      "first": "GreenOperator.GreenOperators.retarded_compact_of_causalPropagator_eq_zero",
+      "found": "GreenOperator.GreenOperators.retarded_compact_of_causalPropagator_eq_zero",
+      "held_out": true,
+      "id": "api-greenoperator-9904b9dddf",
+      "library": "physlib-alpha",
+      "rank": 1
+    },
+    {
+      "first": "CausalRelation.IsPastCompact",
+      "found": "CausalRelation.IsPastCompact",
+      "held_out": false,
+      "id": "api-greenoperator-5527051bc2",
+      "library": "physlib-alpha",
+      "rank": 1
+    },
+    {
+      "first": "CausalRelation.HasCompactCausalDiamonds",
+      "found": "GreenOperator.PastLocalization",
+      "held_out": false,
+      "id": "api-greenoperator-f4cf82d93c",
+      "library": "physlib-alpha",
+      "rank": 7
+    },
+    {
+      "first": "GreenOperator.GreenOperators.toSolutionSpace_surjective",
+      "found": "GreenOperator.GreenOperators.toSolutionSpace_surjective",
+      "held_out": false,
+      "id": "api-greenoperator-6ed82177a5",
+      "library": "physlib-alpha",
+      "rank": 1
+    },
+    {
+      "first": "CausalRelation.HasCompactCausalDiamonds",
+      "found": null,
+      "held_out": true,
+      "id": "api-greenoperator-9ace832dba",
+      "library": "physlib-alpha",
+      "rank": null
+    },
+    {
+      "first": "KleinGordon.Spacetime.greenOperators",
+      "found": "KleinGordon.Spacetime.greenOperators",
+      "held_out": false,
+      "id": "api-greenoperator-b935cc45af",
+      "library": "physlib-alpha",
+      "rank": 1
+    },
+    {
+      "first": "KleinGordon.Solution.retardedDistribution_unique",
+      "found": null,
+      "held_out": true,
+      "id": "api-greenoperator-f0cd1890c7",
+      "library": "physlib-alpha",
+      "rank": null
+    },
+    {
+      "first": "KleinGordon.Spacetime.retardedPointSource_apply",
+      "found": null,
+      "held_out": true,
+      "id": "api-kleingordon-6fb195aa43",
+      "library": "physlib-alpha",
+      "rank": null
+    },
+    {
+      "first": "KleinGordon.Solution.propagator_support",
+      "found": "KleinGordon.tsupport_solution_subset",
+      "held_out": false,
+      "id": "api-kleingordon-b1a48d8588",
+      "library": "physlib-alpha",
+      "rank": 9
+    },
+    {
+      "first": "KleinGordon.Spacetime.retardedGreenOperator",
+      "found": null,
+      "held_out": false,
+      "id": "api-kleingordon-e18b2ce36a",
+      "library": "physlib-alpha",
+      "rank": null
+    },
+    {
+      "first": "TimeSlice.supportedSource_iterate_dt",
+      "found": null,
+      "held_out": true,
+      "id": "api-kleingordon-b14425e6fa",
+      "library": "physlib-alpha",
+      "rank": null
+    },
+    {
+      "first": "WaveEquation.Kirchhoff.wavePropagator_eq_zero_of_near_of_pos",
+      "found": null,
+      "held_out": true,
+      "id": "api-kleingordon-dfc8e9523c",
+      "library": "physlib-alpha",
+      "rank": null
+    },
+    {
+      "first": "WaveEquation.Kirchhoff.retardedPotential",
+      "found": "KleinGordon.solution_mass_three_besselJ1",
+      "held_out": false,
+      "id": "api-kleingordon-efa6a7a1a8",
+      "library": "physlib-alpha",
+      "rank": 10
+    },
+    {
+      "first": "ker_sigma_le_ker_conj_rpow",
+      "found": null,
+      "held_out": true,
+      "id": "api-kleingordon-4e3e71920f",
+      "library": "physlib-alpha",
+      "rank": null
+    },
+    {
+      "first": "ClassicalMechanics.ConfigurationSpace",
+      "found": "ClassicalMechanics.ConfigurationSpace",
+      "held_out": false,
+      "id": "api-configurationspace-8be2bbf17e",
+      "library": "physlib",
+      "rank": 1
+    },
+    {
+      "first": "ClassicalMechanics.HarmonicOscillator.Trajectory.contMDiff_iff_contDiff_coord",
+      "found": null,
+      "held_out": false,
+      "id": "api-configurationspace-1a9b31ec7b",
+      "library": "physlib",
+      "rank": null
+    },
+    {
+      "first": "ClassicalMechanics.DampedHarmonicOscillator",
+      "found": "ClassicalMechanics.DampedHarmonicOscillator",
+      "held_out": true,
+      "id": "api-dampedharmonicoscillator-ec1b653ab0",
+      "library": "physlib",
+      "rank": 1
+    },
+    {
+      "first": "ClassicalMechanics.HarmonicOscillator.equationOfMotion_iff_gradLagrangian_zero",
+      "found": "ClassicalMechanics.DampedHarmonicOscillator.EquationOfMotion",
+      "held_out": false,
+      "id": "api-dampedharmonicoscillator-c69cabc5cc",
+      "library": "physlib",
+      "rank": 5
+    },
+    {
+      "first": "ClassicalMechanics.FreeParticle.NewtonsSecondLaw",
+      "found": null,
+      "held_out": true,
+      "id": "api-dampedharmonicoscillator-893062a6d2",
+      "library": "physlib",
+      "rank": null
+    },
+    {
+      "first": "ClassicalMechanics.DampedHarmonicOscillator.IsUndamped",
+      "found": "ClassicalMechanics.DampedHarmonicOscillator.toUndamped_equationOfMotion",
+      "held_out": true,
+      "id": "api-dampedharmonicoscillator-caa565347e",
+      "library": "physlib",
+      "rank": 2
+    },
+    {
+      "first": "ClassicalMechanics.HarmonicOscillator.kineticEnergy",
+      "found": "ClassicalMechanics.HarmonicOscillator.kineticEnergy",
+      "held_out": true,
+      "id": "api-dampedharmonicoscillator-32ba94f53b",
+      "library": "physlib",
+      "rank": 1
+    },
+    {
+      "first": "ClassicalMechanics.HarmonicOscillator.potentialEnergy",
+      "found": "ClassicalMechanics.HarmonicOscillator.potentialEnergy",
+      "held_out": false,
+      "id": "api-dampedharmonicoscillator-31c0a6452e",
+      "library": "physlib",
+      "rank": 1
+    },
+    {
+      "first": "ClassicalMechanics.DampedHarmonicOscillator.energy_not_conserved",
+      "found": "ClassicalMechanics.DampedHarmonicOscillator.energy_not_conserved",
+      "held_out": true,
+      "id": "api-dampedharmonicoscillator-61ea99ea80",
+      "library": "physlib",
+      "rank": 1
+    },
+    {
+      "first": "ClassicalMechanics.DampedHarmonicOscillator.discriminant_eq_four_mul_m_sq_mul_decayRate_sq_sub_ω_sq",
+      "found": "ClassicalMechanics.DampedHarmonicOscillator.discriminant",
+      "held_out": true,
+      "id": "api-dampedharmonicoscillator-05815aea9d",
+      "library": "physlib",
+      "rank": 2
+    },
+    {
+      "first": "ClassicalMechanics.HarmonicOscillator.InitialConditions",
+      "found": "ClassicalMechanics.DampedHarmonicOscillator.InitialConditions",
+      "held_out": false,
+      "id": "api-dampedharmonicoscillator-2286c7304c",
+      "library": "physlib",
+      "rank": 3
+    },
+    {
+      "first": "ClassicalMechanics.DampedHarmonicOscillator.criticallyDampedBase",
+      "found": "ClassicalMechanics.DampedHarmonicOscillator.trajectory",
+      "held_out": false,
+      "id": "api-dampedharmonicoscillator-956b4d4fcb",
+      "library": "physlib",
+      "rank": 8
+    },
+    {
+      "first": "ClassicalMechanics.DampedHarmonicOscillator.trajectory_equationOfMotion",
+      "found": "ClassicalMechanics.DampedHarmonicOscillator.trajectory_equationOfMotion",
+      "held_out": false,
+      "id": "api-dampedharmonicoscillator-1ec12db54f",
+      "library": "physlib",
+      "rank": 1
+    },
+    {
+      "first": "ClassicalMechanics.HarmonicOscillator.InitialConditions.trajectories_unique",
+      "found": "ClassicalMechanics.DampedHarmonicOscillator.trajectories_unique",
+      "held_out": true,
+      "id": "api-dampedharmonicoscillator-184a36ae62",
+      "library": "physlib",
+      "rank": 3
+    },
+    {
+      "first": "ClassicalMechanics.DampedHarmonicOscillator.lagrangian",
+      "found": "ClassicalMechanics.DampedHarmonicOscillator.lagrangian",
+      "held_out": true,
+      "id": "api-dampedharmonicoscillator-e71f914db8",
+      "library": "physlib",
+      "rank": 1
+    },
+    {
+      "first": "ClassicalMechanics.euler_lagrange_varGradient",
+      "found": "ClassicalMechanics.DampedHarmonicOscillator.gradLagrangian_eq_force",
+      "held_out": true,
+      "id": "api-dampedharmonicoscillator-12ba538d6e",
+      "library": "physlib",
+      "rank": 4
+    },
+    {
+      "first": "ClassicalMechanics.ConfigurationSpace",
+      "found": "ClassicalMechanics.ConfigurationSpace",
+      "held_out": true,
+      "id": "api-hamiltonianmechanics-e54917be11",
+      "library": "physlib",
+      "rank": 1
+    },
+    {
+      "first": "ClassicalMechanics.PhaseSpace",
+      "found": "ClassicalMechanics.PhaseSpace",
+      "held_out": true,
+      "id": "api-hamiltonianmechanics-6c08dc8e41",
+      "library": "physlib",
+      "rank": 1
+    },
+    {
+      "first": "ClassicalMechanics.PhaseSpace",
+      "found": null,
+      "held_out": false,
+      "id": "api-hamiltonianmechanics-60240e2a72",
+      "library": "physlib",
+      "rank": null
+    },
+    {
+      "first": "Lorentz.CoVector.innerProductSpace",
+      "found": "ClassicalMechanics.PhaseSpace.innerProductSpaceDiffeomorph",
+      "held_out": false,
+      "id": "api-hamiltonianmechanics-a879a862b4",
+      "library": "physlib",
+      "rank": 6
+    },
+    {
+      "first": "ClassicalMechanics.HamiltonianSystem",
+      "found": "ClassicalMechanics.HamiltonianSystem",
+      "held_out": true,
+      "id": "api-hamiltonianmechanics-a4fda12d54",
+      "library": "physlib",
+      "rank": 1
+    },
+    {
+      "first": "ClassicalMechanics.PhaseSpace.ofNormedSpace",
+      "found": null,
+      "held_out": true,
+      "id": "api-hamiltonianmechanics-40aeaa04e7",
+      "library": "physlib",
+      "rank": null
+    },
+    {
+      "first": "ClassicalMechanics.hamiltons_equations_varGradient",
+      "found": "ClassicalMechanics.hamiltons_equations_varGradient",
+      "held_out": true,
+      "id": "api-hamiltonianmechanics-4a245f495c",
+      "library": "physlib",
+      "rank": 1
+    },
+    {
+      "first": "ClassicalMechanics.HamiltonianSystem.ofNormedSpace",
+      "found": null,
+      "held_out": false,
+      "id": "api-hamiltonianmechanics-50aba25349",
+      "library": "physlib",
+      "rank": null
+    },
+    {
+      "first": "ClassicalMechanics.CentralForce.hamiltonian",
+      "found": "ClassicalMechanics.CentralForce.hamiltonian",
+      "held_out": false,
+      "id": "api-hamiltonianmechanics-ce7a355558",
+      "library": "physlib-alpha",
+      "rank": 1
+    },
+    {
+      "first": "ClassicalMechanics.HamiltonianSystem.ofInnerProductSpace",
+      "found": "ClassicalMechanics.poissonBracket",
+      "held_out": false,
+      "id": "api-hamiltonianmechanics-71a6f0dfd7",
+      "library": "physlib",
+      "rank": 4
+    },
+    {
+      "first": "Physlib.Wirtinger.dWirtingerAntiCoord_mul_apply",
+      "found": "ClassicalMechanics.poissonBracket_mul_left",
+      "held_out": false,
+      "id": "api-hamiltonianmechanics-7f8713abe5",
+      "library": "physlib",
+      "rank": 5
+    },
+    {
+      "first": "ClassicalMechanics.observable_eq_of_poissonBracket_eq_zero",
+      "found": "ClassicalMechanics.deriv_comp_eq_poissonBracket",
+      "held_out": false,
+      "id": "api-hamiltonianmechanics-576dfa6a5c",
+      "library": "physlib",
+      "rank": 2
+    },
+    {
+      "first": "ClassicalMechanics.PhaseSpace",
+      "found": null,
+      "held_out": true,
+      "id": "api-hamiltonianmechanics-437f187ae1",
+      "library": "physlib",
+      "rank": null
+    },
+    {
+      "first": "ClassicalMechanics.observable_eq_of_poissonBracket_eq_zero",
+      "found": "ClassicalMechanics.deriv_comp_eq_poissonBracket",
+      "held_out": false,
+      "id": "api-hamiltonianmechanics-e4aefb4887",
+      "library": "physlib",
+      "rank": 2
+    },
+    {
+      "first": "ClassicalMechanics.observable_eq_of_poissonBracket_eq_zero",
+      "found": "ClassicalMechanics.deriv_comp_eq_poissonBracket",
+      "held_out": false,
+      "id": "api-hamiltonianmechanics-43e08d3938",
+      "library": "physlib",
+      "rank": 2
+    },
+    {
+      "first": "ClassicalMechanics.FreeParticle.kineticEnergy_conserved",
+      "found": null,
+      "held_out": false,
+      "id": "api-hamiltonianmechanics-30c1a2c227",
+      "library": "physlib",
+      "rank": null
+    },
+    {
+      "first": "ClassicalMechanics.AffineSymplecticAction",
+      "found": "ClassicalMechanics.AffineSymplecticAction",
+      "held_out": false,
+      "id": "api-hamiltonianmechanics-f2b950d316",
+      "library": "physlib-alpha",
+      "rank": 1
+    },
+    {
+      "first": "ClassicalMechanics.EvolutionSpace.moment_motion",
+      "found": "ClassicalMechanics.AffineSymplecticAction.noether",
+      "held_out": true,
+      "id": "api-hamiltonianmechanics-1638601345",
+      "library": "physlib-alpha",
+      "rank": 10
+    },
+    {
+      "first": "ClassicalMechanics.LiouvilleIntegrableOn",
+      "found": "ClassicalMechanics.LiouvilleIntegrableOn",
+      "held_out": false,
+      "id": "api-hamiltonianmechanics-c92d8ab97a",
+      "library": "physlib-alpha",
+      "rank": 1
+    },
+    {
+      "first": "ClassicalMechanics.LiouvilleIntegrableOn.deriv_comp_eq_zero",
+      "found": "ClassicalMechanics.LiouvilleIntegrableOn.deriv_comp_eq_zero",
+      "held_out": true,
+      "id": "api-hamiltonianmechanics-b964f59140",
+      "library": "physlib-alpha",
+      "rank": 1
+    },
+    {
+      "first": "ClassicalMechanics.LiouvilleIntegrableOn.oneDegreeOfFreedom",
+      "found": "ClassicalMechanics.LiouvilleIntegrableOn.oneDegreeOfFreedom",
+      "held_out": false,
+      "id": "api-hamiltonianmechanics-d093cc1b32",
+      "library": "physlib-alpha",
+      "rank": 1
+    },
+    {
+      "first": "ClassicalMechanics.SimplePendulum.hamiltonEqOp",
+      "found": "ClassicalMechanics.SimplePendulum.equationOfMotion_tfae",
+      "held_out": true,
+      "id": "api-hamiltonianmechanics-f1dda5cbef",
+      "library": "physlib",
+      "rank": 2
+    },
+    {
+      "first": "ClassicalMechanics.CentralForce.contDiffOn_hamiltonian",
+      "found": "ClassicalMechanics.CentralForce.contDiffOn_hamiltonian",
+      "held_out": false,
+      "id": "api-hamiltonianmechanics-0e7924df23",
+      "library": "physlib-alpha",
+      "rank": 1
+    },
+    {
+      "first": "ClassicalMechanics.CentralForce.toHamiltonianSystem",
+      "found": "ClassicalMechanics.CentralForce.toHamiltonianSystem",
+      "held_out": false,
+      "id": "api-hamiltonianmechanics-9510e6f6e0",
+      "library": "physlib-alpha",
+      "rank": 1
+    },
+    {
+      "first": "PhyslibAlpha.Sl2.AngularMomentumRepresentation",
+      "found": "ClassicalMechanics.CentralForce.poissonBracket_angularMomentumSq_hamiltonian",
+      "held_out": false,
+      "id": "api-hamiltonianmechanics-3bd066824f",
+      "library": "physlib-alpha",
+      "rank": 2
+    },
+    {
+      "first": "ClassicalMechanics.HarmonicOscillator.ConfigurationSpace",
+      "found": "ClassicalMechanics.HarmonicOscillator.ConfigurationSpace",
+      "held_out": true,
+      "id": "api-geometric-b0cba05c10",
+      "library": "physlib",
+      "rank": 1
+    },
+    {
+      "first": "ClassicalMechanics.SimplePendulum.ConfigurationSpace.instSecondCountableTopology",
+      "found": "ClassicalMechanics.HarmonicOscillator.ConfigurationSpace.valHomeomorphism",
+      "held_out": true,
+      "id": "api-geometric-e793087179",
+      "library": "physlib",
+      "rank": 2
+    },
+    {
+      "first": "ClassicalMechanics.SimplePendulum.ConfigurationSpace.instIsManifold",
+      "found": "ClassicalMechanics.HarmonicOscillator.ConfigurationSpace.valDiffeomorph",
+      "held_out": false,
+      "id": "api-geometric-af1ee78d88",
+      "library": "physlib",
+      "rank": 2
+    },
+    {
+      "first": "Space.chartEuclidean",
+      "found": "ClassicalMechanics.HarmonicOscillator.instNormedSpaceTangent",
+      "held_out": true,
+      "id": "api-geometric-05ba64e149",
+      "library": "physlib",
+      "rank": 2
+    },
+    {
+      "first": "ClassicalMechanics.ConfigurationSpace.pointParticle",
+      "found": "ClassicalMechanics.HarmonicOscillator.ConfigurationSpace.toSpace_apply",
+      "held_out": false,
+      "id": "api-geometric-4b242d411a",
+      "library": "physlib",
+      "rank": 2
+    },
+    {
+      "first": "ClassicalMechanics.HarmonicOscillator.Trajectory.toSpace",
+      "found": "ClassicalMechanics.HarmonicOscillator.Trajectory.toSpace",
+      "held_out": true,
+      "id": "api-geometric-c9b59f75a9",
+      "library": "physlib",
+      "rank": 1
+    },
+    {
+      "first": "ClassicalMechanics.HarmonicOscillator.Trajectory.velocity",
+      "found": "ClassicalMechanics.HarmonicOscillator.Trajectory.velocity",
+      "held_out": false,
+      "id": "api-geometric-b8cb5578cc",
+      "library": "physlib",
+      "rank": 1
+    },
+    {
+      "first": "ClassicalMechanics.HarmonicOscillator.massRiemannianMetric",
+      "found": "ClassicalMechanics.HarmonicOscillator.massRiemannianMetric",
+      "held_out": false,
+      "id": "api-geometric-e08e14029b",
+      "library": "physlib",
+      "rank": 1
+    },
+    {
+      "first": "ClassicalMechanics.HarmonicOscillator.geometricKineticEnergy_eq",
+      "found": "ClassicalMechanics.HarmonicOscillator.geometricKineticEnergy_eq",
+      "held_out": false,
+      "id": "api-geometric-fa72fff322",
+      "library": "physlib",
+      "rank": 1
+    },
+    {
+      "first": "ClassicalMechanics.HarmonicOscillator.geometricKineticEnergy_eq_kineticEnergy",
+      "found": "ClassicalMechanics.HarmonicOscillator.geometricKineticEnergy_eq_kineticEnergy",
+      "held_out": true,
+      "id": "api-geometric-52f87c27ad",
+      "library": "physlib",
+      "rank": 1
+    },
+    {
+      "first": "ClassicalMechanics.HarmonicOscillator.geometricPotentialEnergy",
+      "found": "ClassicalMechanics.HarmonicOscillator.geometricPotentialEnergy",
+      "held_out": true,
+      "id": "api-geometric-7ded9c3fab",
+      "library": "physlib",
+      "rank": 1
+    },
+    {
+      "first": "Time.tangentMap_eq_deriv_vadd",
+      "found": "ClassicalMechanics.HarmonicOscillator.contMDiff_tangentCoord",
+      "held_out": false,
+      "id": "api-geometric-d4901760ad",
+      "library": "physlib",
+      "rank": 2
+    },
+    {
+      "first": "ClassicalMechanics.HarmonicOscillator.geometricLagrangian",
+      "found": "ClassicalMechanics.HarmonicOscillator.geometricLagrangian",
+      "held_out": true,
+      "id": "api-geometric-11cfe2594c",
+      "library": "physlib",
+      "rank": 1
+    },
+    {
+      "first": "ClassicalMechanics.LagrangianSystem",
+      "found": "ClassicalMechanics.LagrangianSystem",
+      "held_out": false,
+      "id": "api-lagrangian-cfc7058970",
+      "library": "physlib",
+      "rank": 1
+    },
+    {
+      "first": "ClassicalMechanics.Variation",
+      "found": "ClassicalMechanics.Variation",
+      "held_out": true,
+      "id": "api-lagrangian-97133d7b41",
+      "library": "physlib",
+      "rank": 1
+    },
+    {
+      "first": "ClassicalMechanics.LagrangianSystem.IsCriticalPoint",
+      "found": "ClassicalMechanics.LagrangianSystem.action",
+      "held_out": true,
+      "id": "api-lagrangian-b9d7ca767e",
+      "library": "physlib",
+      "rank": 5
+    },
+    {
+      "first": "ClassicalMechanics.LagrangianSystem.action_variation_eq_integral",
+      "found": "ClassicalMechanics.LagrangianSystem.action_eq_integral_coord",
+      "held_out": false,
+      "id": "api-lagrangian-162c448797",
+      "library": "physlib",
+      "rank": 6
+    },
+    {
+      "first": "ClassicalMechanics.LagrangianSystem.contDiffAt_chartLagrangian",
+      "found": "ClassicalMechanics.LagrangianSystem.contDiffAt_chartLagrangian",
+      "held_out": false,
+      "id": "api-lagrangian-7b42b5e12e",
+      "library": "physlib",
+      "rank": 1
+    },
+    {
+      "first": "ClassicalMechanics.contDiff_eulerLagrange",
+      "found": "ClassicalMechanics.LagrangianSystem.isCriticalPoint_iff_eulerLagrange",
+      "held_out": true,
+      "id": "api-lagrangian-624b22450e",
+      "library": "physlib",
+      "rank": 2
+    },
+    {
+      "first": "ClassicalMechanics.VisViva.ConfigurationSpace",
+      "found": "ClassicalMechanics.VisViva.ConfigurationSpace",
+      "held_out": false,
+      "id": "api-orbitalmechanics-7384c6d0ca",
+      "library": "physlib",
+      "rank": 1
+    },
+    {
+      "first": "ClassicalMechanics.VisViva.specificOrbitalEnergy_speedCircular",
+      "found": "ClassicalMechanics.VisViva",
+      "held_out": false,
+      "id": "api-orbitalmechanics-6f42a5c859",
+      "library": "physlib",
+      "rank": 9
+    },
+    {
+      "first": "ClassicalMechanics.VisViva.speedEscape_eq_sqrt_two_mul_speedCircular",
+      "found": "ClassicalMechanics.VisViva.speedCircular_sq",
+      "held_out": false,
+      "id": "api-orbitalmechanics-6847787428",
+      "library": "physlib",
+      "rank": 2
+    },
+    {
+      "first": "ClassicalMechanics.VisViva.speedCircular_eq_radius_mul_angularRate",
+      "found": "ClassicalMechanics.VisViva.speedCircular_eq_radius_mul_angularRate",
+      "held_out": true,
+      "id": "api-orbitalmechanics-605635869d",
+      "library": "physlib",
+      "rank": 1
+    },
+    {
+      "first": "ClassicalMechanics.VisViva.periodTwoBody_sq",
+      "found": "ClassicalMechanics.VisViva.periodTwoBody_sq",
+      "held_out": true,
+      "id": "api-orbitalmechanics-610fa65954",
+      "library": "physlib",
+      "rank": 1
+    },
+    {
+      "first": "ClassicalMechanics.VisViva.reflexSpeed",
+      "found": "ClassicalMechanics.VisViva.reflexSpeed",
+      "held_out": false,
+      "id": "api-orbitalmechanics-83256415e2",
+      "library": "physlib",
+      "rank": 1
+    },
+    {
+      "first": "ClassicalMechanics.VisViva.specificOrbitalEnergy_speedCircular",
+      "found": "ClassicalMechanics.VisViva.specificOrbitalEnergy_speedCircular",
+      "held_out": true,
+      "id": "api-orbitalmechanics-d18fdf578e",
+      "library": "physlib",
+      "rank": 1
+    },
+    {
+      "first": "ClassicalMechanics.VisViva.speedEscape_sq",
+      "found": "ClassicalMechanics.VisViva.speedEscape_sq",
+      "held_out": true,
+      "id": "api-orbitalmechanics-0df2b25578",
+      "library": "physlib",
+      "rank": 1
+    },
+    {
+      "first": "ClassicalMechanics.VisViva.speedEscape_eq_sqrt_two_mul_speedCircular",
+      "found": "ClassicalMechanics.VisViva.speedEscape_eq_sqrt_two_mul_speedCircular",
+      "held_out": false,
+      "id": "api-orbitalmechanics-4c07e73599",
+      "library": "physlib",
+      "rank": 1
+    },
+    {
+      "first": "ClassicalMechanics.PointParticle.NewtonianSystem.binarySpecificAngularMomentum",
+      "found": "ClassicalMechanics.PointParticle.NewtonianSystem.binarySignedSweptArea_eq_of_gravity",
+      "held_out": true,
+      "id": "api-orbitalmechanics-b0862fc009",
+      "library": "physlib-alpha",
+      "rank": 2
+    },
+    {
+      "first": "ClassicalMechanics.SlidingPendulum.ConfigurationSpace",
+      "found": "ClassicalMechanics.SlidingPendulum.ConfigurationSpace",
+      "held_out": true,
+      "id": "api-pendulum-58266020a2",
+      "library": "physlib",
+      "rank": 1
+    },
+    {
+      "first": "ClassicalMechanics.SimplePendulum.ConfigurationSpace.instIsManifold",
+      "found": "ClassicalMechanics.SimplePendulum.ConfigurationSpace.instIsManifold",
+      "held_out": false,
+      "id": "api-pendulum-ed32aa14a5",
+      "library": "physlib",
+      "rank": 1
+    },
+    {
+      "first": "ClassicalMechanics.SimplePendulum.ConfigurationSpace.continuous_toSpace",
+      "found": "ClassicalMechanics.SimplePendulum.ConfigurationSpace.toSpace",
+      "held_out": true,
+      "id": "api-pendulum-ca791e26ed",
+      "library": "physlib",
+      "rank": 8
+    },
+    {
+      "first": "ClassicalMechanics.SimplePendulum.Trajectory",
+      "found": "ClassicalMechanics.SimplePendulum.Trajectory",
+      "held_out": false,
+      "id": "api-pendulum-d053a457ba",
+      "library": "physlib",
+      "rank": 1
+    },
+    {
+      "first": "ClassicalMechanics.SimplePendulum.lagrangian_eq_space",
+      "found": "ClassicalMechanics.SimplePendulum.lagrangian_eq_space",
+      "held_out": false,
+      "id": "api-pendulum-4978e621d5",
+      "library": "physlib",
+      "rank": 1
+    },
+    {
+      "first": "ClassicalMechanics.SimplePendulum.ConfigurationSpace",
+      "found": "ClassicalMechanics.SimplePendulum.ConfigurationSpace",
+      "held_out": false,
+      "id": "api-simplependulum-fb129dadcc",
+      "library": "physlib",
+      "rank": 1
+    },
+    {
+      "first": "ClassicalMechanics.SimplePendulum.ConfigurationSpace.instIsManifold",
+      "found": "ClassicalMechanics.SimplePendulum.ConfigurationSpace.instIsManifold",
+      "held_out": false,
+      "id": "api-simplependulum-07d70269ed",
+      "library": "physlib",
+      "rank": 1
+    },
+    {
+      "first": "ClassicalMechanics.SimplePendulum.ConfigurationSpace.ofAngle_periodic",
+      "found": "ClassicalMechanics.SimplePendulum.ConfigurationSpace.ofAngle_periodic",
+      "held_out": true,
+      "id": "api-simplependulum-8dd5ac4af0",
+      "library": "physlib",
+      "rank": 1
+    },
+    {
+      "first": "ClassicalMechanics.SimplePendulum.ConfigurationSpace.toSpace_ofAngle",
+      "found": "ClassicalMechanics.SimplePendulum.ConfigurationSpace.toSpace_ofAngle",
+      "held_out": true,
+      "id": "api-simplependulum-80fa4c09ad",
+      "library": "physlib",
+      "rank": 1
+    },
+    {
+      "first": "ClassicalMechanics.SimplePendulum.Trajectory.contMDiff_ofLift",
+      "found": "ClassicalMechanics.SimplePendulum.Trajectory.ofLift",
+      "held_out": false,
+      "id": "api-simplependulum-8496e8e844",
+      "library": "physlib",
+      "rank": 3
+    },
+    {
+      "first": "ClassicalMechanics.SimplePendulum.Trajectory.continuous_ofLift",
+      "found": "ClassicalMechanics.SimplePendulum.Trajectory.continuous_ofLift",
+      "held_out": true,
+      "id": "api-simplependulum-5c20701f12",
+      "library": "physlib",
+      "rank": 1
+    },
+    {
+      "first": "ClassicalMechanics.SimplePendulum.spaceTrajectory_apply_one",
+      "found": "ClassicalMechanics.SimplePendulum.Trajectory.norm_toSpace",
+      "held_out": true,
+      "id": "api-simplependulum-21769e7c8e",
+      "library": "physlib",
+      "rank": 2
+    },
+    {
+      "first": "ClassicalMechanics.SimplePendulum.lagrangian",
+      "found": "ClassicalMechanics.SimplePendulum.lagrangian",
+      "held_out": false,
+      "id": "api-simplependulum-c24e064c2f",
+      "library": "physlib",
+      "rank": 1
+    },
+    {
+      "first": "ClassicalMechanics.SimplePendulum.energy_conservation_of_equationOfMotion",
+      "found": "ClassicalMechanics.SimplePendulum.energy_conservation_of_equationOfMotion",
+      "held_out": false,
+      "id": "api-simplependulum-7b10142942",
+      "library": "physlib",
+      "rank": 1
+    },
+    {
+      "first": "ClassicalMechanics.HamiltonianSystem",
+      "found": "ClassicalMechanics.SimplePendulum.equationOfMotion_tfae",
+      "held_out": false,
+      "id": "api-simplependulum-85753c87c5",
+      "library": "physlib",
+      "rank": 2
+    },
+    {
+      "first": "ClassicalMechanics.SimplePendulum.separatrixEnergy",
+      "found": "ClassicalMechanics.SimplePendulum.separatrixEnergy",
+      "held_out": false,
+      "id": "api-simplependulum-56b67cf4ff",
+      "library": "physlib",
+      "rank": 1
+    },
+    {
+      "first": "ClassicalMechanics.SimplePendulum.Trajectory.ofLift_add_int_mul_two_pi",
+      "found": "ClassicalMechanics.SimplePendulum.equationOfMotion_add_int_mul_two_pi",
+      "held_out": true,
+      "id": "api-simplependulum-667662cbc6",
+      "library": "physlib",
+      "rank": 2
+    },
+    {
+      "first": "ClassicalMechanics.SimplePendulum.releasedFromRest_even",
+      "found": "ClassicalMechanics.SimplePendulum.releasedFromRest_even",
+      "held_out": false,
+      "id": "api-simplependulum-3387ec336a",
+      "library": "physlib",
+      "rank": 1
+    },
+    {
+      "first": "ClassicalMechanics.SimplePendulum.smallAngleTrajectory_velocity_at_zero",
+      "found": null,
+      "held_out": true,
+      "id": "api-simplependulum-bd305ef1e6",
+      "library": "physlib",
+      "rank": null
+    },
+    {
+      "first": "ClassicalMechanics.SimplePendulum.smallAnglePeriod",
+      "found": "ClassicalMechanics.SimplePendulum.smallAnglePeriod_eq",
+      "held_out": false,
+      "id": "api-simplependulum-8d1b57c811",
+      "library": "physlib",
+      "rank": 3
+    },
+    {
+      "first": "ClassicalMechanics.SimplePendulum.abs_torque_add_linear_le",
+      "found": "ClassicalMechanics.SimplePendulum.abs_torque_add_linear_le",
+      "held_out": true,
+      "id": "api-simplependulum-c86881e4e9",
+      "library": "physlib",
+      "rank": 1
+    },
+    {
+      "first": "ClassicalMechanics.SimplePendulum.periodFormula_zero",
+      "found": "ClassicalMechanics.SimplePendulum.periodFormula_zero",
+      "held_out": true,
+      "id": "api-simplependulum-d27a8fe405",
+      "library": "physlib",
+      "rank": 1
+    },
+    {
+      "first": "ClassicalMechanics.FreeParticle.velocity_const_of_zero_acc",
+      "found": "ClassicalMechanics.ReferenceFrame.Particle.acceleration",
+      "held_out": true,
+      "id": "api-newtoniansystem-f121a79592",
+      "library": "physlib",
+      "rank": 3
+    },
+    {
+      "first": "ClassicalMechanics.PointParticle.NewtonianSystem.InternalForce.Central",
+      "found": null,
+      "held_out": false,
+      "id": "api-newtoniansystem-059d6f8505",
+      "library": "physlib",
+      "rank": null
+    },
+    {
+      "first": "ClassicalMechanics.PointParticle.NewtonianSystem.internalForce_sum_zero",
+      "found": "ClassicalMechanics.PointParticle.NewtonianSystem.internalForce_sum_zero",
+      "held_out": false,
+      "id": "api-newtoniansystem-ef001a9cf6",
+      "library": "physlib",
+      "rank": 1
+    },
+    {
+      "first": "ClassicalMechanics.PointParticle.NewtonianSystem.sum_mass_acceleration_eq_netExternalForce",
+      "found": "ClassicalMechanics.PointParticle.NewtonianSystem.netExternalForce",
+      "held_out": true,
+      "id": "api-newtoniansystem-7fa4f0f011",
+      "library": "physlib",
+      "rank": 4
+    },
+    {
+      "first": "ClassicalMechanics.PointParticle.NewtonianSystem.kineticEnergy_eq_centerOfMass_add_relative",
+      "found": "ClassicalMechanics.PointParticle.NewtonianSystem.kineticEnergy_eq_centerOfMass_add_relative",
+      "held_out": true,
+      "id": "api-newtoniansystem-aefbfb9ad4",
+      "library": "physlib",
+      "rank": 1
+    },
+    {
+      "first": "ClassicalMechanics.PointParticle.NewtonianSystem.hasDerivAt_centerOfMass",
+      "found": "ClassicalMechanics.PointParticle.NewtonianSystem.hasDerivAt_centerOfMass",
+      "held_out": true,
+      "id": "api-newtoniansystem-048ccda9c4",
+      "library": "physlib",
+      "rank": 1
+    },
+    {
+      "first": "ClassicalMechanics.PointParticle.NewtonianSystem.hasDerivAt_centerOfMass_of_netExternalForce_eq_zero",
+      "found": "ClassicalMechanics.PointParticle.NewtonianSystem.centerOfMass_eq_of_noExternalForces",
+      "held_out": true,
+      "id": "api-newtoniansystem-9bd538e230",
+      "library": "physlib",
+      "rank": 3
+    },
+    {
+      "first": "ClassicalMechanics.PointParticle.NewtonianSystem.Particle.hasDerivAt_virial",
+      "found": "ClassicalMechanics.PointParticle.NewtonianSystem.Particle.hasDerivAt_virial",
+      "held_out": false,
+      "id": "api-newtoniansystem-a2e9b9bd30",
+      "library": "physlib",
+      "rank": 1
+    },
+    {
+      "first": "ClassicalMechanics.PointParticle.NewtonianSystem.hasDerivAt_momentOfInertia",
+      "found": "ClassicalMechanics.PointParticle.NewtonianSystem.hasDerivAt_momentOfInertia",
+      "held_out": false,
+      "id": "api-newtoniansystem-168034b1c5",
+      "library": "physlib",
+      "rank": 1
+    },
+    {
+      "first": "ClassicalMechanics.PointParticle.NewtonianSystem.hasDerivAt_deriv_relativePosition_of_gravity",
+      "found": "ClassicalMechanics.ReferenceFrame.pairGravity",
+      "held_out": true,
+      "id": "api-newtoniansystem-3e4cef35a4",
+      "library": "physlib-alpha",
+      "rank": 2
+    },
+    {
+      "first": "ClassicalMechanics.PointParticle.NewtonianSystem.hasDerivAt_centerOfMass_of_noExternalForces",
+      "found": "ClassicalMechanics.PointParticle.NewtonianSystem.centerOfMass_eq_of_noExternalForces",
+      "held_out": false,
+      "id": "api-newtoniansystem-6afc2c86c4",
+      "library": "physlib",
+      "rank": 3
+    },
+    {
+      "first": "ClassicalMechanics.HohmannTransfer.gravity",
+      "found": "ClassicalMechanics.PointParticle.NewtonianSystem.hasDerivAt_deriv_relativePosition_of_gravity",
+      "held_out": true,
+      "id": "api-newtoniansystem-f25fc0cc8a",
+      "library": "physlib-alpha",
+      "rank": 4
+    },
+    {
+      "first": "RigidBodyMotion.massDistribution",
+      "found": "RigidBody",
+      "held_out": false,
+      "id": "api-rigidbody-7d3f83f545",
+      "library": "physlib",
+      "rank": 2
+    },
+    {
+      "first": "RigidBody.rho_one",
+      "found": "RigidBody.mass",
+      "held_out": false,
+      "id": "api-rigidbody-62bfaaf419",
+      "library": "physlib",
+      "rank": 3
+    },
+    {
+      "first": "RigidBody.centerOfMass",
+      "found": "RigidBody.centerOfMass",
+      "held_out": true,
+      "id": "api-rigidbody-b9a3de1319",
+      "library": "physlib",
+      "rank": 1
+    },
+    {
+      "first": "RigidBody.inertiaTensorAbout",
+      "found": "RigidBody.inertiaTensor",
+      "held_out": true,
+      "id": "api-rigidbody-5fa993530b",
+      "library": "physlib",
+      "rank": 6
+    },
+    {
+      "first": "LinearPMap.IsSymmetric",
+      "found": null,
+      "held_out": false,
+      "id": "api-rigidbody-68066f46a8",
+      "library": "physlib",
+      "rank": null
+    },
+    {
+      "first": "RigidBody.inertiaTensorAbout_eq_centerOfMass_add_pointMass",
+      "found": "RigidBody.inertiaTensorAbout_eq_centerOfMass_add_pointMass",
+      "held_out": true,
+      "id": "api-rigidbody-198191fc4d",
+      "library": "physlib",
+      "rank": 1
+    },
+    {
+      "first": "RigidBody.solidSphere_centerOfMass",
+      "found": "RigidBody.solidSphere_centerOfMass",
+      "held_out": false,
+      "id": "api-rigidbody-e88b2247d7",
+      "library": "physlib",
+      "rank": 1
+    },
+    {
+      "first": "RigidBodyMotion.crossProductMatrix_angularVelocity",
+      "found": "RigidBodyMotion.angularVelocity",
+      "held_out": true,
+      "id": "api-rigidbody-78af883554",
+      "library": "physlib",
+      "rank": 5
+    },
+    {
+      "first": "RigidBodyMotion.centerOfMassVelocity",
+      "found": "RigidBodyMotion.centerOfMassVelocity",
+      "held_out": false,
+      "id": "api-rigidbody-b89ee900f7",
+      "library": "physlib",
+      "rank": 1
+    },
+    {
+      "first": "RigidBody.rotationalKineticEnergy_eq_angularMomentum",
+      "found": "RigidBody.rotationalKineticEnergy",
+      "held_out": false,
+      "id": "api-rigidbody-5ee9492b3a",
+      "library": "physlib",
+      "rank": 2
+    },
+    {
+      "first": "Space.constantSliceDist",
+      "found": "Cosmology.SpatialGeometry",
+      "held_out": false,
+      "id": "api-flrw-93647c4838",
+      "library": "physlib",
+      "rank": 6
+    },
+    {
+      "first": "Cosmology.SpatialGeometry.limit_S_saddle",
+      "found": "Cosmology.SpatialGeometry.limit_S_saddle",
+      "held_out": false,
+      "id": "api-flrw-c7f8462287",
+      "library": "physlib",
+      "rank": 1
+    },
+    {
+      "first": "Cosmology.FLRW",
+      "found": "Cosmology.FLRW",
+      "held_out": true,
+      "id": "api-flrw-9f107bdd38",
+      "library": "physlib",
+      "rank": 1
+    },
+    {
+      "first": "Cosmology.SpatialGeometry.curvature_saddle_neg",
+      "found": "Cosmology.SpatialGeometry.curvature_saddle_neg",
+      "held_out": true,
+      "id": "api-flrw-1f83591d67",
+      "library": "physlib",
+      "rank": 1
+    },
+    {
+      "first": "Cosmology.FLRW.FriedmannEquation.FirstOrderFriedmann",
+      "found": "Cosmology.FLRW.FriedmannEquation.FirstOrderFriedmann",
+      "held_out": true,
+      "id": "api-flrw-231a39bca2",
+      "library": "physlib",
+      "rank": 1
+    },
+    {
+      "first": "Cosmology.CosmicFluid.empty",
+      "found": "Cosmology.CosmicFluid.empty",
+      "held_out": true,
+      "id": "api-flrw-a66eaf1dcb",
+      "library": "physlib",
+      "rank": 1
+    },
+    {
+      "first": "Cosmology.FLRW.FriedmannSolution",
+      "found": "Cosmology.FLRW.FriedmannSolution",
+      "held_out": true,
+      "id": "api-flrw-dbb50afef6",
+      "library": "physlib",
+      "rank": 1
+    },
+    {
+      "first": "FluidDynamics.FluidFlow.classicalContinuityEquation_of_smoothContinuityEquation",
+      "found": "Cosmology.FLRW.FriedmannSolution.continuityEquation",
+      "held_out": false,
+      "id": "api-flrw-6798e69d49",
+      "library": "physlib",
+      "rank": 2
+    },
+    {
+      "first": "Cosmology.FLRW.FriedmannSolution.densityParameter_add_lambda_add_curvature",
+      "found": "Cosmology.FLRW.FriedmannSolution.densityParameter_add_lambda_add_curvature",
+      "held_out": true,
+      "id": "api-flrw-32d9bf5425",
+      "library": "physlib",
+      "rank": 1
+    },
+    {
+      "first": "Cosmology.FLRW.friedmannSolution_milne",
+      "found": "Cosmology.FLRW.friedmannSolution_milne",
+      "held_out": true,
+      "id": "api-flrw-ff2ebc3e11",
+      "library": "physlib",
+      "rank": 1
+    },
+    {
+      "first": "Cosmology.FLRW.friedmannSolution_powerLaw",
+      "found": "Cosmology.FLRW.friedmannSolution_powerLaw",
+      "held_out": true,
+      "id": "api-flrw-67ff96c3ba",
+      "library": "physlib",
+      "rank": 1
+    },
+    {
+      "first": "Cosmology.FLRW.FriedmannEquation.einsteinDeSitterScaleFactor",
+      "found": "Cosmology.FLRW.einsteinDeSitter",
+      "held_out": true,
+      "id": "api-flrw-dc289a3ea2",
+      "library": "physlib",
+      "rank": 2
+    },
+    {
+      "first": "Cosmology.FLRW.deriv_scaleFactor_eq_mul_hubbleConstant",
+      "found": "Cosmology.FLRW.FriedmannEquation.hubbleConstant",
+      "held_out": true,
+      "id": "api-flrw-cf8261244a",
+      "library": "physlib",
+      "rank": 2
+    },
+    {
+      "first": "Time.derivVec_eq_deriv_vsub_zero",
+      "found": "Cosmology.FLRW.FriedmannEquation.decelerationParameter_eq_one_plus_hubbleConstant",
+      "held_out": false,
+      "id": "api-flrw-2a7f516d03",
+      "library": "physlib",
+      "rank": 3
+    },
+    {
+      "first": "Cosmology.FLRW.FriedmannEquation.ContinuityEquation",
+      "found": "Cosmology.FLRW.FriedmannEquation.ContinuityEquation",
+      "held_out": false,
+      "id": "api-flrw-a4320f7924",
+      "library": "physlib",
+      "rank": 1
+    },
+    {
+      "first": "Cosmology.FLRW.FriedmannEquation.density_scaling",
+      "found": "Cosmology.FLRW.FriedmannEquation.density_scaling",
+      "held_out": false,
+      "id": "api-flrw-929cc9d972",
+      "library": "physlib",
+      "rank": 1
+    },
+    {
+      "first": "Cosmology.FLRW.densityParameter_addCosmologicalConstant",
+      "found": "Cosmology.CosmicFluid.addCosmologicalConstant",
+      "held_out": true,
+      "id": "api-flrw-ff57a829bc",
+      "library": "physlib",
+      "rank": 2
+    },
+    {
+      "first": "Cosmology.FLRW.FriedmannEquation.cosmologicalConstantPressure",
+      "found": "Cosmology.FLRW.FriedmannEquation.equationOfState_cosmologicalConstant",
+      "held_out": false,
+      "id": "api-flrw-55215df971",
+      "library": "physlib",
+      "rank": 3
+    },
+    {
+      "first": "Cosmology.FLRW.FriedmannEquation.firstOrderFriedmann_iff_lambdaFluid",
+      "found": "Cosmology.FLRW.friedmannSolution_iff_addCosmologicalConstant",
+      "held_out": true,
+      "id": "api-flrw-e2bd3115c4",
+      "library": "physlib",
+      "rank": 4
+    },
+    {
+      "first": "Cosmology.FLRW.densityParameter_addCosmologicalConstant",
+      "found": "Cosmology.FLRW.densityParameter_addCosmologicalConstant",
+      "held_out": false,
+      "id": "api-flrw-5eccc890ee",
+      "library": "physlib",
+      "rank": 1
+    },
+    {
+      "first": "Cosmology.FLRW.FriedmannSolution.densityParameter_add_lambda_add_curvature",
+      "found": "Cosmology.FLRW.FriedmannSolution.densityParameter_add_lambda_add_curvature",
+      "held_out": false,
+      "id": "api-flrw-07bd6bef1e",
+      "library": "physlib",
+      "rank": 1
+    },
+    {
+      "first": "Cosmology.FLRW.FriedmannEquation.reducedHubble",
+      "found": "Cosmology.FLRW.FriedmannEquation.reducedHubble",
+      "held_out": false,
+      "id": "api-flrw-8db9928547",
+      "library": "physlib",
+      "rank": 1
+    },
+    {
+      "first": "Cosmology.FLRW.FriedmannEquation.age",
+      "found": "Cosmology.FLRW.FriedmannEquation.age",
+      "held_out": false,
+      "id": "api-flrw-470d3e5432",
+      "library": "physlib",
+      "rank": 1
+    },
+    {
+      "first": "Cosmology.CosmicFluid.DominantEnergyCondition",
+      "found": "Cosmology.CosmicFluid.DominantEnergyCondition",
+      "held_out": false,
+      "id": "api-flrw-23489b32d9",
+      "library": "physlib",
+      "rank": 1
+    },
+    {
+      "first": "Cosmology.FLRW.FriedmannSolution.decelerationParameter_lambdaCDM",
+      "found": "Cosmology.FLRW.FriedmannSolution.decelerationParameter_lambdaCDM",
+      "held_out": false,
+      "id": "api-flrw-b0cce4bb6a",
+      "library": "physlib",
+      "rank": 1
+    },
+    {
+      "first": "Cosmology.FLRW.lt_of_mem_I_of_decelerating",
+      "found": "Cosmology.FLRW.lt_of_mem_I_of_decelerating",
+      "held_out": true,
+      "id": "api-flrw-f1c2787cc7",
+      "library": "physlib",
+      "rank": 1
+    },
+    {
+      "first": "Cosmology.FLRW.FriedmannSolution.deriv_scaleFactor_pos",
+      "found": "Cosmology.FLRW.FriedmannSolution.deriv_scaleFactor_pos",
+      "held_out": false,
+      "id": "api-flrw-ec004d5e79",
+      "library": "physlib",
+      "rank": 1
+    },
+    {
+      "first": "Cosmology.FLRW.deSitter",
+      "found": "Cosmology.FLRW.not_bddBelow_deSitter_I",
+      "held_out": false,
+      "id": "api-flrw-ef8268131f",
+      "library": "physlib",
+      "rank": 2
+    },
+    {
+      "first": "Cosmology.FLRW.deriv_comovingDistance",
+      "found": "Cosmology.FLRW.deriv_comovingDistance",
+      "held_out": true,
+      "id": "api-flrw-3c2192c137",
+      "library": "physlib",
+      "rank": 1
+    },
+    {
+      "first": "Cosmology.FLRW.transverseComovingDistance_of_curvature_neg",
+      "found": "Cosmology.FLRW.transverseComovingDistance_of_curvature_neg",
+      "held_out": true,
+      "id": "api-flrw-7df1f57603",
+      "library": "physlib",
+      "rank": 1
+    },
+    {
+      "first": "Electromagnetism.ElectromagneticPotential",
+      "found": "Electromagnetism.ElectromagneticPotential",
+      "held_out": true,
+      "id": "api-kinematics-cd7b1f82df",
+      "library": "physlib",
+      "rank": 1
+    },
+    {
+      "first": "Electromagnetism.TempDistElectromagneticPotential",
+      "found": "Electromagnetism.TempDistElectromagneticPotential",
+      "held_out": true,
+      "id": "api-kinematics-14cec71698",
+      "library": "physlib",
+      "rank": 1
+    },
+    {
+      "first": "Electromagnetism.ElectromagneticPotential.ofStaticScalarPotential",
+      "found": "Electromagnetism.ElectromagneticPotential.ofStaticScalarPotential",
+      "held_out": true,
+      "id": "api-kinematics-409e6a0b92",
+      "library": "physlib",
+      "rank": 1
+    },
+    {
+      "first": "Electromagnetism.ElectromagneticPotential.ofElectromagneticField",
+      "found": null,
+      "held_out": false,
+      "id": "api-kinematics-1ac16c9a84",
+      "library": "physlib",
+      "rank": null
+    },
+    {
+      "first": "Physlib.Distribution",
+      "found": null,
+      "held_out": true,
+      "id": "api-kinematics-d884171580",
+      "library": "physlib",
+      "rank": null
+    },
+    {
+      "first": "Electromagnetism.ElectromagneticPotential.magneticFieldMatrix",
+      "found": "Electromagnetism.ElectromagneticPotential.magneticFieldMatrix",
+      "held_out": true,
+      "id": "api-kinematics-1cbf03d047",
+      "library": "physlib",
+      "rank": 1
+    },
+    {
+      "first": "Physlib.Distribution",
+      "found": null,
+      "held_out": true,
+      "id": "api-kinematics-ec71832f08",
+      "library": "physlib",
+      "rank": null
+    },
+    {
+      "first": "Electromagnetism.ElectromagneticPotential.gradLagrangian",
+      "found": null,
+      "held_out": true,
+      "id": "api-kinematics-8a43cf3832",
+      "library": "physlib",
+      "rank": null
+    },
+    {
+      "first": "Space.distGrad",
+      "found": null,
+      "held_out": false,
+      "id": "api-kinematics-5bb40f240d",
+      "library": "physlib",
+      "rank": null
+    },
+    {
+      "first": "Electromagnetism.ElectromagneticPotential.gradLagrangian",
+      "found": "Electromagnetism.ElectromagneticPotential.gradLagrangian",
+      "held_out": false,
+      "id": "api-kinematics-8fc3a6a911",
+      "library": "physlib",
+      "rank": 1
+    },
+    {
+      "first": "FluidDynamics.FluidFlow",
+      "found": "FluidDynamics.FluidFlow",
+      "held_out": true,
+      "id": "api-fluiddynamics-fa7561a0f8",
+      "library": "physlib",
+      "rank": 1
+    },
+    {
+      "first": "FluidDynamics.FluidFlow",
+      "found": "FluidDynamics.FluidFlow.momentumFlux",
+      "held_out": true,
+      "id": "api-fluiddynamics-7e8412bc95",
+      "library": "physlib",
+      "rank": 3
+    },
+    {
+      "first": "FluidDynamics.FluidFlow.ClassicalContinuityEquation",
+      "found": "FluidDynamics.FluidFlow.ClassicalContinuityEquation",
+      "held_out": false,
+      "id": "api-fluiddynamics-d4c098c3f8",
+      "library": "physlib",
+      "rank": 1
+    },
+    {
+      "first": "FluidDynamics.CauchyFlow.matrixDiv_inviscid_pressure_stress",
+      "found": "FluidDynamics.CauchyFlow.matrixDiv_stress_eq_neg_grad_pressure_of_is_inviscid",
+      "held_out": false,
+      "id": "api-fluiddynamics-bbb35bab72",
+      "library": "physlib",
+      "rank": 2
+    },
+    {
+      "first": "FluidDynamics.Euler",
+      "found": "FluidDynamics.Euler",
+      "held_out": true,
+      "id": "api-fluiddynamics-601c43f399",
+      "library": "physlib",
+      "rank": 1
+    },
+    {
+      "first": "FluidDynamics.BernoulliLaw",
+      "found": "FluidDynamics.BernoulliLaw",
+      "held_out": false,
+      "id": "api-fluiddynamics-2865e34b52",
+      "library": "physlib",
+      "rank": 1
+    },
+    {
+      "first": "TwoHiggsDoublet",
+      "found": "TwoHiggsDoublet",
+      "held_out": true,
+      "id": "api-twohdm-98ce70b5da",
+      "library": "physlib",
+      "rank": 1
+    },
+    {
+      "first": "TwoHiggsDoublet",
+      "found": "TwoHiggsDoublet.gramMatrix_selfAdjoint",
+      "held_out": true,
+      "id": "api-twohdm-8c29d72444",
+      "library": "physlib",
+      "rank": 4
+    },
+    {
+      "first": "TwoHiggsDoublet.mem_orbit_gaugeGroupI_iff_gramMatrix",
+      "found": "TwoHiggsDoublet.mem_orbit_gaugeGroupI_iff_gramMatrix",
+      "held_out": false,
+      "id": "api-twohdm-c8f44ba310",
+      "library": "physlib",
+      "rank": 1
+    },
+    {
+      "first": "PauliMatrix.trace_pauliSelfAdjoint'_mul_apply",
+      "found": null,
+      "held_out": false,
+      "id": "api-twohdm-6846cad75b",
+      "library": "physlib",
+      "rank": null
+    },
+    {
+      "first": "TwoHiggsDoublet.gramVector",
+      "found": "TwoHiggsDoublet.gramVector",
+      "held_out": true,
+      "id": "api-twohdm-485c31bfbe",
+      "library": "physlib",
+      "rank": 1
+    },
+    {
+      "first": "TwoHiggsDoublet.PotentialParameters.ξ",
+      "found": "TwoHiggsDoublet.PotentialParameters.ξ",
+      "held_out": false,
+      "id": "api-twohdm-24fc0eb417",
+      "library": "physlib",
+      "rank": 1
+    },
+    {
+      "first": "TwoHiggsDoublet.quarticTerm",
+      "found": "TwoHiggsDoublet.quarticTerm",
+      "held_out": false,
+      "id": "api-twohdm-db2c506b32",
+      "library": "physlib",
+      "rank": 1
+    },
+    {
+      "first": "StandardModel.HiggsField.EffectivePotential.IsInvariant",
+      "found": null,
+      "held_out": false,
+      "id": "api-twohdm-657002a640",
+      "library": "physlib",
+      "rank": null
+    },
+    {
+      "first": "TwoHiggsDoublet.gramVector",
+      "found": null,
+      "held_out": false,
+      "id": "api-twohdm-246cbce691",
+      "library": "physlib",
+      "rank": null
+    },
+    {
+      "first": "TwoHiggsDoublet.quarticTermReduced_nonneg_of_potentialIsStable",
+      "found": "TwoHiggsDoublet.potentialIsStable_iff_massTermReduced_sq_le_quarticTermReduced",
+      "held_out": true,
+      "id": "api-twohdm-2f7abfa35b",
+      "library": "physlib",
+      "rank": 5
+    },
+    {
+      "first": "TwoHiggsDoublet.potentialIsStable_of_strong",
+      "found": "TwoHiggsDoublet.potentialIsStable_of_strong",
+      "held_out": true,
+      "id": "api-twohdm-41bf37b96b",
+      "library": "physlib",
+      "rank": 1
+    },
+    {
+      "first": "TwoHiggsDoublet.quarticTermReduced_nonneg_of_potentialIsStable",
+      "found": "TwoHiggsDoublet.PotentialParameters.stabilityCounterExample",
+      "held_out": true,
+      "id": "api-twohdm-7eeab1e534",
+      "library": "physlib",
+      "rank": 2
+    },
+    {
+      "first": "StandardModel.GaugeGroupI.toSU3",
+      "found": "StandardModel.GaugeGroupI.toSU3",
+      "held_out": true,
+      "id": "api-gaugegroup-111f66db0f",
+      "library": "physlib",
+      "rank": 1
+    },
+    {
+      "first": "Submodule.starProjectionOrderIso",
+      "found": null,
+      "held_out": false,
+      "id": "api-gaugegroup-f5b7dca33a",
+      "library": "physlib",
+      "rank": null
+    },
+    {
+      "first": "StandardModel.GaugeGroupI.eq_diagSU2_of_apply_zero_one_eq_zero",
+      "found": "StandardModel.GaugeGroupI.eq_diagSU2_of_apply_zero_one_eq_zero",
+      "held_out": true,
+      "id": "api-gaugegroup-7c22b18197",
+      "library": "physlib",
+      "rank": 1
+    },
+    {
+      "first": "StandardModel.UnbrokenGaugeGroupI",
+      "found": "StandardModel.UnbrokenGaugeGroupI",
+      "held_out": true,
+      "id": "api-gaugegroup-1477c9d2a9",
+      "library": "physlib",
+      "rank": 1
+    },
+    {
+      "first": "StandardModel.gaugeGroupℤ₆OfRoot",
+      "found": "StandardModel.gaugeGroupℤ₆OfRoot",
+      "held_out": false,
+      "id": "api-gaugegroup-0c4c34b6f8",
+      "library": "physlib",
+      "rank": 1
+    },
+    {
+      "first": "GlobalGaugeGroup",
+      "found": null,
+      "held_out": false,
+      "id": "api-gaugegroup-5c4aee3548",
+      "library": "physlib",
+      "rank": null
+    },
+    {
+      "first": "StandardModel.gaugeGroupℤ₂RootToℤ₆Root",
+      "found": "StandardModel.gaugeGroupℤ₂RootToℤ₆Root",
+      "held_out": false,
+      "id": "api-gaugegroup-4b6630e6e0",
+      "library": "physlib",
+      "rank": 1
+    },
+    {
+      "first": "StandardModel.gaugeGroupℤ₃RootToℤ₆Root",
+      "found": "StandardModel.gaugeGroupℤ₃RootToℤ₆Root",
+      "held_out": true,
+      "id": "api-gaugegroup-fad215223e",
+      "library": "physlib",
+      "rank": 1
+    },
+    {
+      "first": "StandardModel.GaugeGroupQuot.subgroup_le_center",
+      "found": "StandardModel.GaugeGroupQuot.subgroup_le_center",
+      "held_out": false,
+      "id": "api-gaugegroup-203654d9bd",
+      "library": "physlib",
+      "rank": 1
+    },
+    {
+      "first": "StandardModel.GaugeGroupQuot.mem_subgroup_iff_quotientMap_eq_one",
+      "found": "StandardModel.GaugeGroupQuot.mem_subgroup_iff_quotientMap_eq_one",
+      "held_out": false,
+      "id": "api-gaugegroup-befc4dd8ec",
+      "library": "physlib",
+      "rank": 1
+    },
+    {
+      "first": "TwoHiggsDoublet",
+      "found": "StandardModel.fundamentalSU2",
+      "held_out": false,
+      "id": "api-gaugegroup-0cf8a5572b",
+      "library": "physlib",
+      "rank": 2
+    },
+    {
+      "first": "TwoHiggsDoublet",
+      "found": "StandardModel.HiggsVec",
+      "held_out": true,
+      "id": "api-higgsboson-13ff6177a2",
+      "library": "physlib",
+      "rank": 2
+    },
+    {
+      "first": "StandardModel.HiggsVec.orthonormBasis",
+      "found": "StandardModel.HiggsVec.orthonormBasis",
+      "held_out": false,
+      "id": "api-higgsboson-e2b170c5e6",
+      "library": "physlib",
+      "rank": 1
+    },
+    {
+      "first": "realLorentzTensor",
+      "found": null,
+      "held_out": false,
+      "id": "api-higgsboson-691d806e6e",
+      "library": "physlib",
+      "rank": null
+    },
+    {
+      "first": "StandardModel.GaugeGroupI.toU1",
+      "found": null,
+      "held_out": false,
+      "id": "api-higgsboson-2d6f135933",
+      "library": "physlib",
+      "rank": null
+    },
+    {
+      "first": "InnerProductSpace'",
+      "found": null,
+      "held_out": false,
+      "id": "api-higgsboson-d29aa889b0",
+      "library": "physlib",
+      "rank": null
+    },
+    {
+      "first": "StandardModel.HiggsVec.exists_electromagnetismU1_fst_eq_norm",
+      "found": "StandardModel.HiggsVec.exists_electromagnetismU1_fst_eq_norm",
+      "held_out": true,
+      "id": "api-higgsboson-e3c0b31088",
+      "library": "physlib",
+      "rank": 1
+    },
+    {
+      "first": "StandardModel.HiggsVec.exists_stabilizer_eq_conj_unbrokenGaugeGroupI",
+      "found": "StandardModel.HiggsVec.exists_stabilizer_eq_conj_unbrokenGaugeGroupI",
+      "held_out": false,
+      "id": "api-higgsboson-71f4bba353",
+      "library": "physlib",
+      "rank": 1
+    },
+    {
+      "first": "TwoHiggsDoublet",
+      "found": "StandardModel.HiggsBundle",
+      "held_out": true,
+      "id": "api-higgsboson-f008386e07",
+      "library": "physlib",
+      "rank": 2
+    },
+    {
+      "first": "StandardModel.HiggsField.const_apply",
+      "found": "StandardModel.HiggsField.const_apply",
+      "held_out": false,
+      "id": "api-higgsboson-84365580f9",
+      "library": "physlib",
+      "rank": 1
+    },
+    {
+      "first": "realLorentzTensor",
+      "found": null,
+      "held_out": false,
+      "id": "api-higgsboson-a944581811",
+      "library": "physlib",
+      "rank": null
+    },
+    {
+      "first": "StandardModel.HiggsField.inner_expand_conj",
+      "found": "StandardModel.HiggsField.inner_expand_conj",
+      "held_out": true,
+      "id": "api-higgsboson-2c72cc0744",
+      "library": "physlib",
+      "rank": 1
+    },
+    {
+      "first": "StandardModel.HiggsField.normSq_smooth",
+      "found": "StandardModel.HiggsField.normSq_smooth",
+      "held_out": true,
+      "id": "api-higgsboson-7998932538",
+      "library": "physlib",
+      "rank": 1
+    },
+    {
+      "first": "StandardModel.HiggsVec.toRealGroupElem_toSU2_apply_self",
+      "found": "StandardModel.HiggsVec.repGaugeGroupI",
+      "held_out": true,
+      "id": "api-higgsboson-66d6da5807",
+      "library": "physlib",
+      "rank": 3
+    },
+    {
+      "first": "StandardModel.HiggsVec.contDiffOn_toRealGroupElem_toSU2",
+      "found": "StandardModel.HiggsVec.contDiffOn_toRealGroupElem_toSU2",
+      "held_out": false,
+      "id": "api-higgsboson-784bd72c61",
+      "library": "physlib",
+      "rank": 1
+    },
+    {
+      "first": "StandardModel.HiggsVec.contDiffOn_toRealGroupElem_toSU2",
+      "found": "StandardModel.HiggsField.exists_analytic_su2_rep_eq_iff_normSq_eq",
+      "held_out": false,
+      "id": "api-higgsboson-3f8770bd4b",
+      "library": "physlib",
+      "rank": 2
+    },
+    {
+      "first": "StandardModel.HiggsField.EffectivePotential.IsInvariant",
+      "found": "StandardModel.HiggsField.Potential",
+      "held_out": false,
+      "id": "api-higgsboson-4352a80cb5",
+      "library": "physlib",
+      "rank": 3
+    },
+    {
+      "first": "StandardModel.HiggsField.Potential.quadDiscrim_nonneg",
+      "found": "StandardModel.HiggsField.Potential.quadDiscrim_nonneg",
+      "held_out": true,
+      "id": "api-higgsboson-f6fb208f83",
+      "library": "physlib",
+      "rank": 1
+    },
+    {
+      "first": "StandardModel.HiggsField.Potential.isBounded_𝓵_nonneg",
+      "found": "StandardModel.HiggsField.Potential.isBounded_𝓵_nonneg",
+      "held_out": true,
+      "id": "api-higgsboson-1c69cd6483",
+      "library": "physlib",
+      "rank": 1
+    },
+    {
+      "first": "StandardModel.HiggsField.Potential.isMinOn_iff_field_of_𝓵_zero",
+      "found": "StandardModel.HiggsField.Potential.neg_𝓵_quadDiscrim_zero_bound",
+      "held_out": true,
+      "id": "api-higgsboson-04ea70cc1a",
+      "library": "physlib",
+      "rank": 5
+    },
+    {
+      "first": "StandardModel.HiggsField.EffectivePotential.IsInvariant",
+      "found": "StandardModel.HiggsField.EffectivePotential.IsInvariant",
+      "held_out": true,
+      "id": "api-higgsboson-4304f6f881",
+      "library": "physlib",
+      "rank": 1
+    },
+    {
+      "first": "StandardModel.HiggsField.EffectivePotential.polynomial",
+      "found": "StandardModel.HiggsField.EffectivePotential.polynomial",
+      "held_out": false,
+      "id": "api-higgsboson-d794bfc1a5",
+      "library": "physlib",
+      "rank": 1
+    },
+    {
+      "first": "FieldSpecification",
+      "found": null,
+      "held_out": true,
+      "id": "api-feynmandiagrams-b1cdbff9b8",
+      "library": "physlib",
+      "rank": null
+    },
+    {
+      "first": "BlackBody.spectralRadiance_pos",
+      "found": "BlackBody.spectralRadiance_pos",
+      "held_out": false,
+      "id": "api-blackbody-ce6d433f03",
+      "library": "physlib",
+      "rank": 1
+    },
+    {
+      "first": "Cosmology.FLRW.lambdaDensityParameter",
+      "found": "BlackBody.spectralRadianceWave_eq_spectralRadiance",
+      "held_out": false,
+      "id": "api-blackbody-9fa7c73e9a",
+      "library": "physlib",
+      "rank": 6
+    },
+    {
+      "first": "BlackBody.classicalOscillator_meanEnergy",
+      "found": "BlackBody.classicalOscillator_meanEnergy",
+      "held_out": true,
+      "id": "api-blackbody-a40bc6341a",
+      "library": "physlib-alpha",
+      "rank": 1
+    },
+    {
+      "first": "BlackBody.spectralRadiance_lt_rayleighJeans",
+      "found": "BlackBody.spectralRadiance_lt_rayleighJeans",
+      "held_out": true,
+      "id": "api-blackbody-cc6768e3ee",
+      "library": "physlib-alpha",
+      "rank": 1
+    },
+    {
+      "first": "QuantumMechanics.SpaceDHilbertSpace",
+      "found": "QuantumMechanics.SpaceDHilbertSpace",
+      "held_out": false,
+      "id": "api-spaced-4c043a4ec6",
+      "library": "physlib",
+      "rank": 1
+    },
+    {
+      "first": "QuantumMechanics.OneDimension.HilbertSpace.memHS_iff",
+      "found": "QuantumMechanics.SpaceDHilbertSpace.MemHS",
+      "held_out": true,
+      "id": "api-spaced-0935259f10",
+      "library": "physlib",
+      "rank": 2
+    },
+    {
+      "first": "WaveVectorSpace.fourierSchwartz",
+      "found": "QuantumMechanics.SpaceDHilbertSpace.SchwartzSubmodule",
+      "held_out": true,
+      "id": "api-spaced-6dfc0b9ad1",
+      "library": "physlib",
+      "rank": 9
+    },
+    {
+      "first": "QuantumMechanics.SpaceDHilbertSpace.SobolevSubmodule.schwartzIncl_mem",
+      "found": "QuantumMechanics.SpaceDHilbertSpace.fourierUnitary",
+      "held_out": false,
+      "id": "api-spaced-2e88982af8",
+      "library": "physlib",
+      "rank": 6
+    },
+    {
+      "first": "QuantumMechanics.FiniteHilbertSpace",
+      "found": "QuantumMechanics.SpaceDHilbertSpaceOn",
+      "held_out": false,
+      "id": "api-spaced-5cb0820b34",
+      "library": "physlib",
+      "rank": 5
+    },
+    {
+      "first": "QuantumMechanics.SpaceDHilbertSpaceOn",
+      "found": "QuantumMechanics.SpaceDHilbertSpaceOn.DirichletSubmoduleOn",
+      "held_out": false,
+      "id": "api-spaced-ea285636c5",
+      "library": "physlib",
+      "rank": 2
+    },
+    {
+      "first": "QuantumMechanics.SpaceDHilbertSpace.mem_mulOperator_domain_iff",
+      "found": null,
+      "held_out": false,
+      "id": "api-spaced-d53dcee6b7",
+      "library": "physlib",
+      "rank": null
+    },
+    {
+      "first": "QuantumMechanics.SpaceDHilbertSpace.mulOperator_adjoint_eq_conj",
+      "found": "QuantumMechanics.positionOperator",
+      "held_out": true,
+      "id": "api-spaced-c528f3a269",
+      "library": "physlib",
+      "rank": 2
+    },
+    {
+      "first": "CompleteTensorProduct",
+      "found": "CompleteTensorProduct",
+      "held_out": true,
+      "id": "api-tensorproducts-6840fcf346",
+      "library": "physlib",
+      "rank": 1
+    },
+    {
+      "first": "EuclideanGroup.linearIsometryEquivToOrthogonal",
+      "found": "CompleteTensorProduct.comm",
+      "held_out": false,
+      "id": "api-tensorproducts-c4c0cfb143",
+      "library": "physlib",
+      "rank": 5
+    },
+    {
+      "first": "EuclideanGroup.linearIsometryEquivToOrthogonal",
+      "found": "CompleteTensorProduct.assoc",
+      "held_out": true,
+      "id": "api-tensorproducts-8616520f0e",
+      "library": "physlib",
+      "rank": 2
+    },
+    {
+      "first": "CompleteTensorProduct",
+      "found": "CompleteTensorProduct.tIncl₃'ₗᵢ",
+      "held_out": true,
+      "id": "api-tensorproducts-f08346a410",
+      "library": "physlib",
+      "rank": 4
+    },
+    {
+      "first": "LinearPMap.HasDenseDomain",
+      "found": "LinearPMap.HasDenseDomain",
+      "held_out": true,
+      "id": "api-operators-d53f50ad42",
+      "library": "physlib",
+      "rank": 1
+    },
+    {
+      "first": "HasVarAdjoint",
+      "found": "LinearPMap.adjoint_antitone",
+      "held_out": false,
+      "id": "api-operators-e3afd917f8",
+      "library": "physlib",
+      "rank": 3
+    },
+    {
+      "first": "QuantumMechanics.positionOperator_isUnbounded",
+      "found": "LinearPMap.IsUnbounded",
+      "held_out": false,
+      "id": "api-operators-ab377ff94a",
+      "library": "physlib",
+      "rank": 5
+    },
+    {
+      "first": "LinearPMap.IsSymmetric",
+      "found": "LinearPMap.IsSymmetric",
+      "held_out": true,
+      "id": "api-operators-86b726d280",
+      "library": "physlib",
+      "rank": 1
+    },
+    {
+      "first": "Physlib.CondensedMatter.Crystal.Symmetry",
+      "found": "LinearPMap.IsSymmetric.closure",
+      "held_out": false,
+      "id": "api-operators-73b38380df",
+      "library": "physlib",
+      "rank": 3
+    },
+    {
+      "first": "LinearPMap.unitaryConj_isSelfAdjoint",
+      "found": "LinearPMap.IsSelfAdjoint.isSymmetric",
+      "held_out": true,
+      "id": "api-operators-26b2ed97ed",
+      "library": "physlib",
+      "rank": 6
+    },
+    {
+      "first": "LinearPMap.IsSymmetric.isSelfAdjoint_of_range_eq_top",
+      "found": "LinearPMap.IsSymmetric.isSelfAdjoint_of_range_eq_top",
+      "held_out": false,
+      "id": "api-operators-a862f1eb7b",
+      "library": "physlib",
+      "rank": 1
+    },
+    {
+      "first": "LinearPMap.IsEssentiallySelfAdjoint.isUnbounded",
+      "found": "LinearPMap.IsEssentiallySelfAdjoint.isUnbounded",
+      "held_out": false,
+      "id": "api-operators-f472598a0c",
+      "library": "physlib",
+      "rank": 1
+    },
+    {
+      "first": "LinearPMap.unitaryConj_isSelfAdjoint",
+      "found": "LinearPMap.IsFormalAdjoint.unitaryConj",
+      "held_out": false,
+      "id": "api-operators-1014904ea4",
+      "library": "physlib",
+      "rank": 2
+    },
+    {
+      "first": "QuantumMechanics.SpaceDHilbertSpace.mulOperator_isSelfAdjoint_ofReal",
+      "found": null,
+      "held_out": false,
+      "id": "api-operators-80fa69de5f",
+      "library": "physlib",
+      "rank": null
+    },
+    {
+      "first": "QuantumMechanics.SpaceDHilbertSpace.mulOperator_domain_ge_of_hasTemperateGrowth",
+      "found": "QuantumMechanics.SpaceDHilbertSpace.mulOperator_domain_ge_of_hasTemperateGrowth",
+      "held_out": false,
+      "id": "api-operators-9f32aeba4c",
+      "library": "physlib",
+      "rank": 1
+    },
+    {
+      "first": "QuantumMechanics.SpaceDHilbertSpace.mulOperator_isSelfAdjoint_ofReal",
+      "found": "QuantumMechanics.SpaceDHilbertSpace.mulOperator_isSelfAdjoint_ofReal",
+      "held_out": true,
+      "id": "api-operators-4f0b845cc9",
+      "library": "physlib",
+      "rank": 1
+    },
+    {
+      "first": "ProbabilisticTheory.Classical.hasSum_indicator",
+      "found": null,
+      "held_out": true,
+      "id": "api-operators-114f730bb4",
+      "library": "physlib",
+      "rank": null
+    },
+    {
+      "first": "QuantumMechanics.OneDimension.positionOperatorSchwartz",
+      "found": "QuantumMechanics.positionOperator_isSelfAdjoint",
+      "held_out": true,
+      "id": "api-operators-75e00cb33d",
+      "library": "physlib",
+      "rank": 5
+    },
+    {
+      "first": "QuantumMechanics.radiusRegPowCLM",
+      "found": "QuantumMechanics.radiusRegPowCLM",
+      "held_out": false,
+      "id": "api-operators-2db3efb189",
+      "library": "physlib",
+      "rank": 1
+    },
+    {
+      "first": "QuantumMechanics.momentumOperator",
+      "found": "QuantumMechanics.momentumOperator",
+      "held_out": false,
+      "id": "api-operators-e7a12cc4a4",
+      "library": "physlib",
+      "rank": 1
+    },
+    {
+      "first": "QuantumMechanics.momentumCLM_inner",
+      "found": "QuantumMechanics.position_commutation_momentum",
+      "held_out": false,
+      "id": "api-operators-cdd5a5a664",
+      "library": "physlib",
+      "rank": 10
+    },
+    {
+      "first": "QuantumMechanics.position_commutation_momentum",
+      "found": "QuantumMechanics.position_commutation_momentumSqr",
+      "held_out": true,
+      "id": "api-operators-d42fbb9d21",
+      "library": "physlib",
+      "rank": 3
+    },
+    {
+      "first": "QuantumMechanics.radiusRegPowCLM",
+      "found": "QuantumMechanics.radiusRegPow_commutation_momentum",
+      "held_out": true,
+      "id": "api-operators-9dc3830b5b",
+      "library": "physlib",
+      "rank": 3
+    },
+    {
+      "first": "QuantumMechanics.angularMomentumCLM_antisymm",
+      "found": "QuantumMechanics.angularMomentumCLM_antisymm",
+      "held_out": false,
+      "id": "api-operators-b20037d4da",
+      "library": "physlib",
+      "rank": 1
+    },
+    {
+      "first": "lorentzAlgebra.lie_rotation_boost_succ",
+      "found": null,
+      "held_out": false,
+      "id": "api-operators-4f31494fbf",
+      "library": "physlib",
+      "rank": null
+    },
+    {
+      "first": "QuantumMechanics.angularMomentumSqr_commutation_dimThree",
+      "found": "QuantumMechanics.angularMomentumSqr_commutation_radiusRegPow",
+      "held_out": true,
+      "id": "api-operators-167b1ddb28",
+      "library": "physlib",
+      "rank": 4
+    },
+    {
+      "first": "QuantumMechanics.angularMomentumOperator",
+      "found": "QuantumMechanics.angularMomentumOperator",
+      "held_out": false,
+      "id": "api-operators-989576b1fc",
+      "library": "physlib",
+      "rank": 1
+    },
+    {
+      "first": "QuantumMechanics.angularMomentumSqOperator",
+      "found": "QuantumMechanics.angularMomentumSqOperator",
+      "held_out": false,
+      "id": "api-operators-b1569cccb3",
+      "library": "physlib",
+      "rank": 1
+    },
+    {
+      "first": "QuantumMechanics.angularMomentumDimThree_commutation",
+      "found": "QuantumMechanics.angularMomentumDimThree_commutation",
+      "held_out": false,
+      "id": "api-operators-ca4cc7e07b",
+      "library": "physlib",
+      "rank": 1
+    },
+    {
+      "first": "QuantumMechanics.OneDimension.HilbertSpace.parityOperatorSchwartz",
+      "found": null,
+      "held_out": false,
+      "id": "api-operators-347bf71081",
+      "library": "physlib",
+      "rank": null
+    },
+    {
+      "first": "QuantumMechanics.angularMomentumOperator_isSymmetric",
+      "found": null,
+      "held_out": false,
+      "id": "api-operators-d3ae4a34e5",
+      "library": "physlib",
+      "rank": null
+    },
+    {
+      "first": "LinearPMap.variance_eq_centered_norm_sq",
+      "found": "LinearPMap.variance_eq_centered_norm_sq",
+      "held_out": true,
+      "id": "api-operators-23385c967d",
+      "library": "physlib",
+      "rank": 1
+    },
+    {
+      "first": "Lorentz.Vector",
+      "found": "LinearPMap.IsEigenvector",
+      "held_out": false,
+      "id": "api-operators-0601445983",
+      "library": "physlib",
+      "rank": 2
+    },
+    {
+      "first": "ProbabilisticTheory.State.covariance_comm",
+      "found": "LinearPMap.covariance_comm",
+      "held_out": true,
+      "id": "api-operators-c173c010a3",
+      "library": "physlib",
+      "rank": 4
+    },
+    {
+      "first": "LinearPMap.state_uncertainty_squared_with_covariance_of_centered_commutator",
+      "found": "LinearPMap.state_uncertainty_squared_with_covariance_of_centered_commutator",
+      "held_out": false,
+      "id": "api-operators-a42b451c1e",
+      "library": "physlib",
+      "rank": 1
+    },
+    {
+      "first": "LinearPMap.resolventSet",
+      "found": "LinearPMap.resolventSet",
+      "held_out": false,
+      "id": "api-spectraltheory-127e165c33",
+      "library": "physlib",
+      "rank": 1
+    },
+    {
+      "first": "LinearPMap.spectrum_isClosed",
+      "found": "LinearPMap.spectrum_isClosed",
+      "held_out": false,
+      "id": "api-spectraltheory-45703373a9",
+      "library": "physlib",
+      "rank": 1
+    },
+    {
+      "first": "LinearPMap.resolventSet",
+      "found": "LinearPMap.resolvent_sub'",
+      "held_out": false,
+      "id": "api-spectraltheory-7045ba3d6b",
+      "library": "physlib",
+      "rank": 2
+    },
+    {
+      "first": "LinearPMap.defectNumber_closure",
+      "found": "LinearPMap.deficiencySubspace",
+      "held_out": false,
+      "id": "api-spectraltheory-b104b24189",
+      "library": "physlib",
+      "rank": 2
+    },
+    {
+      "first": "LinearPMap.numericalRange_convex",
+      "found": "LinearPMap.numericalRange_convex",
+      "held_out": false,
+      "id": "api-spectraltheory-07c80737d2",
+      "library": "physlib",
+      "rank": 1
+    },
+    {
+      "first": "LinearPMap.IsSymmetric.numericalRange_eq",
+      "found": "LinearPMap.IsSymmetric.numericalRange_eq",
+      "held_out": false,
+      "id": "api-spectraltheory-3c6aaefc4a",
+      "library": "physlib",
+      "rank": 1
+    },
+    {
+      "first": "LinearPMap.regularityDomain",
+      "found": "LinearPMap.IsSymmetric.regularityDomain_isConnected_iff",
+      "held_out": true,
+      "id": "api-spectraltheory-136d85e9b2",
+      "library": "physlib",
+      "rank": 2
+    },
+    {
+      "first": "LinearPMap.IsSymmetric",
+      "found": "LinearPMap.IsSymmetric.pointSpectrum_real",
+      "held_out": true,
+      "id": "api-spectraltheory-9940777d9a",
+      "library": "physlib",
+      "rank": 4
+    },
+    {
+      "first": "LinearPMap.IsSymmetric.isEssentiallySelfAdjoint_of_dense_span_eigenvectors",
+      "found": "LinearPMap.IsSymmetric.isEssentiallySelfAdjoint_of_dense_span_eigenvectors",
+      "held_out": true,
+      "id": "api-spectraltheory-d37b760788",
+      "library": "physlib",
+      "rank": 1
+    },
+    {
+      "first": "LinearPMap.IsSelfAdjoint.mem_resolventSet_of_im_ne_zero",
+      "found": "LinearPMap.IsSelfAdjoint.mem_resolventSet_of_im_ne_zero",
+      "held_out": true,
+      "id": "api-spectraltheory-cafb784b6d",
+      "library": "physlib",
+      "rank": 1
+    },
+    {
+      "first": "LinearPMap.IsSelfAdjoint.residualSpectrum_eq_empty",
+      "found": "LinearPMap.IsSelfAdjoint.residualSpectrum_eq_empty",
+      "held_out": true,
+      "id": "api-spectraltheory-e3933026d0",
+      "library": "physlib",
+      "rank": 1
+    },
+    {
+      "first": "LinearPMap.unitaryConj_isSelfAdjoint",
+      "found": "LinearPMap.unitaryConj_isSelfAdjoint",
+      "held_out": true,
+      "id": "api-spectraltheory-0ec56df128",
+      "library": "physlib",
+      "rank": 1
+    },
+    {
+      "first": "SpectralMeasure",
+      "found": "SpectralMeasure",
+      "held_out": false,
+      "id": "api-spectraltheory-e79c10bd02",
+      "library": "physlib",
+      "rank": 1
+    },
+    {
+      "first": "SpectralMeasure.commute",
+      "found": "SpectralMeasure.commute",
+      "held_out": true,
+      "id": "api-spectraltheory-1baf68cee6",
+      "library": "physlib",
+      "rank": 1
+    },
+    {
+      "first": "LinearPMap.IsSelfAdjoint.spectrum_real",
+      "found": null,
+      "held_out": false,
+      "id": "api-spectraltheory-dd68ea4d48",
+      "library": "physlib",
+      "rank": null
+    },
+    {
+      "first": "QuantumMechanics.QuantumSystem",
+      "found": "QuantumMechanics.QuantumSystem",
+      "held_out": false,
+      "id": "api-quantumsystem-24463927cf",
+      "library": "physlib",
+      "rank": 1
+    },
+    {
+      "first": "QuantumMechanics.QuantumSystem.unitaryRelation_equiv",
+      "found": "QuantumMechanics.QuantumSystem.unitaryRelation_equiv",
+      "held_out": true,
+      "id": "api-quantumsystem-94fdabfe2a",
+      "library": "physlib",
+      "rank": 1
+    },
+    {
+      "first": "Qubit",
+      "found": "Qubit",
+      "held_out": true,
+      "id": "api-qubit-3f2a0eae71",
+      "library": "physlib-alpha",
+      "rank": 1
+    },
+    {
+      "first": "Ket",
+      "found": "Ket",
+      "held_out": true,
+      "id": "api-qubit-6520d5c2dc",
+      "library": "physlib-alpha",
+      "rank": 1
+    },
+    {
+      "first": "Ket.MES",
+      "found": "Ket.MES",
+      "held_out": true,
+      "id": "api-qubit-582fe3839f",
+      "library": "physlib-alpha",
+      "rank": 1
+    },
+    {
+      "first": "Ket.PhaseEquiv",
+      "found": "Ket.PhaseEquiv",
+      "held_out": true,
+      "id": "api-qubit-da1cc932ca",
+      "library": "physlib-alpha",
+      "rank": 1
+    },
+    {
+      "first": "Qubit.Z",
+      "found": "Qubit.Z",
+      "held_out": false,
+      "id": "api-qubit-4248655a71",
+      "library": "physlib-alpha",
+      "rank": 1
+    },
+    {
+      "first": "PauliMatrix.IsAnticommuting",
+      "found": null,
+      "held_out": false,
+      "id": "api-qubit-28433189aa",
+      "library": "physlib-alpha",
+      "rank": null
+    },
+    {
+      "first": "Qubit.controllize",
+      "found": "Qubit.controllize",
+      "held_out": true,
+      "id": "api-qubit-2c728a9d9f",
+      "library": "physlib-alpha",
+      "rank": 1
+    },
+    {
+      "first": "BlochSphere",
+      "found": "BlochSphere",
+      "held_out": false,
+      "id": "api-qubit-b4883fb0c8",
+      "library": "physlib-alpha",
+      "rank": 1
+    },
+    {
+      "first": "BlochSphere.solidAngle",
+      "found": "BlochSphere.solidAngle",
+      "held_out": true,
+      "id": "api-qubit-f8366edcef",
+      "library": "physlib-alpha",
+      "rank": 1
+    },
+    {
+      "first": "QuantumMechanics.RectangularBarrier",
+      "found": "QuantumMechanics.RectangularBarrier",
+      "held_out": false,
+      "id": "api-rectangularbarrier-67e018ae30",
+      "library": "physlib",
+      "rank": 1
+    },
+    {
+      "first": "QuantumMechanics.RectangularBarrier.probabilityCurrent",
+      "found": "QuantumMechanics.RectangularBarrier.probabilityCurrent",
+      "held_out": false,
+      "id": "api-rectangularbarrier-7ba33dab6d",
+      "library": "physlib-alpha",
+      "rank": 1
+    },
+    {
+      "first": "QuantumMechanics.RectangularBarrier.IsStationaryWave",
+      "found": "QuantumMechanics.RectangularBarrier.IsStationaryWave",
+      "held_out": false,
+      "id": "api-rectangularbarrier-20e53b2a61",
+      "library": "physlib-alpha",
+      "rank": 1
+    },
+    {
+      "first": "QuantumMechanics.RectangularBarrier.probabilityCurrent_eq",
+      "found": "QuantumMechanics.RectangularBarrier.probabilityCurrent_eq",
+      "held_out": false,
+      "id": "api-rectangularbarrier-2f98b98e5b",
+      "library": "physlib-alpha",
+      "rank": 1
+    },
+    {
+      "first": "QuantumMechanics.RectangularBarrier.incident_norm_sq_eq",
+      "found": "QuantumMechanics.RectangularBarrier.probabilityCurrent_two_plane_waves",
+      "held_out": false,
+      "id": "api-rectangularbarrier-f3cf6ebae1",
+      "library": "physlib-alpha",
+      "rank": 5
+    },
+    {
+      "first": "QuantumMechanics.RectangularBarrier.incident_norm_sq_eq",
+      "found": "QuantumMechanics.RectangularBarrier.incident_norm_sq_eq",
+      "held_out": false,
+      "id": "api-rectangularbarrier-27c885b8a5",
+      "library": "physlib-alpha",
+      "rank": 1
+    },
+    {
+      "first": "Fermion.Dirac",
+      "found": "Fermion.Dirac",
+      "held_out": false,
+      "id": "api-dirac-ca5b32fff5",
+      "library": "physlib",
+      "rank": 1
+    },
+    {
+      "first": "Fermion.Dirac.gammaMatrix",
+      "found": null,
+      "held_out": false,
+      "id": "api-dirac-3dd0aa9077",
+      "library": "physlib",
+      "rank": null
+    },
+    {
+      "first": "Fermion.Dirac.decomposeLinEquiv",
+      "found": "Fermion.Dirac.decomposeLinEquiv",
+      "held_out": true,
+      "id": "api-dirac-d0ae1a7f42",
+      "library": "physlib",
+      "rank": 1
+    },
+    {
+      "first": "Fermion.Dirac.chiralBasis",
+      "found": "Fermion.Dirac.chiralBasis",
+      "held_out": true,
+      "id": "api-dirac-ccb71baf7c",
+      "library": "physlib",
+      "rank": 1
+    },
+    {
+      "first": "Fermion.Dirac.rep",
+      "found": "Fermion.Dirac.rep",
+      "held_out": true,
+      "id": "api-dirac-ee8e90d0d4",
+      "library": "physlib",
+      "rank": 1
+    },
+    {
+      "first": "Representation.IntertwiningMap.flip",
+      "found": null,
+      "held_out": false,
+      "id": "api-dirac-abf5a495ea",
+      "library": "physlib",
+      "rank": null
+    },
+    {
+      "first": "Fermion.Dirac.gammaMatrix",
+      "found": "Fermion.Dirac.gammaMatrix",
+      "held_out": false,
+      "id": "api-dirac-3579b3f403",
+      "library": "physlib",
+      "rank": 1
+    },
+    {
+      "first": "Fermion.Dirac.gammaMatrix_anticomm",
+      "found": "Fermion.Dirac.gammaMatrix_anticomm",
+      "held_out": false,
+      "id": "api-dirac-d1abf4b6af",
+      "library": "physlib",
+      "rank": 1
+    },
+    {
+      "first": "Fermion.Dirac.gamma5_mul_self",
+      "found": "Fermion.Dirac.gamma5_mul_self",
+      "held_out": true,
+      "id": "api-dirac-0f842532f3",
+      "library": "physlib",
+      "rank": 1
+    },
+    {
+      "first": "Fermion.Dirac.leftChiralProjector_mul_rightChiralProjector",
+      "found": "Fermion.Dirac.leftChiralProjector_mul_rightChiralProjector",
+      "held_out": true,
+      "id": "api-dirac-778d24fe25",
+      "library": "physlib",
+      "rank": 1
+    },
+    {
+      "first": "Fermion.Dirac.endEquivMatrix",
+      "found": "Fermion.Dirac.endEquivMatrix",
+      "held_out": true,
+      "id": "api-dirac-6326293668",
+      "library": "physlib",
+      "rank": 1
+    },
+    {
+      "first": "Fermion.Dirac.gamma5",
+      "found": "spaceTime.γ5_eq_endEquivMatrix",
+      "held_out": true,
+      "id": "api-dirac-dae8821edc",
+      "library": "physlib",
+      "rank": 3
+    },
+    {
+      "first": "Fermion.Dirac.gammaMatrix_anticomm",
+      "found": "spaceTime.γ_anticomm",
+      "held_out": false,
+      "id": "api-dirac-9808db403b",
+      "library": "physlib",
+      "rank": 2
+    },
+    {
+      "first": "Fermion.Dirac.Slash.slash",
+      "found": "Fermion.Dirac.Slash.slash",
+      "held_out": true,
+      "id": "api-dirac-72ed967feb",
+      "library": "physlib",
+      "rank": 1
+    },
+    {
+      "first": "Fermion.Dirac.Slash.slashLinear_apply",
+      "found": null,
+      "held_out": true,
+      "id": "api-dirac-844ae1f516",
+      "library": "physlib",
+      "rank": null
+    },
+    {
+      "first": "spaceTime.γ.diracAlgebra",
+      "found": "spaceTime.γ.diracAlgebra",
+      "held_out": true,
+      "id": "api-dirac-163b252171",
+      "library": "physlib",
+      "rank": 1
+    },
+    {
+      "first": "spaceTime.γ.ofCliffordAlgebraEquiv",
+      "found": "spaceTime.γ.diracForm",
+      "held_out": true,
+      "id": "api-dirac-93faff4d90",
+      "library": "physlib",
+      "rank": 2
+    },
+    {
+      "first": "spaceTime.γ.linearIndependent_γProd_diracAlgebra",
+      "found": "spaceTime.γ.linearIndependent_γProd_diracAlgebra",
+      "held_out": false,
+      "id": "api-dirac-276342ca5f",
+      "library": "physlib",
+      "rank": 1
+    },
+    {
+      "first": "spaceTime.γ.finrank_cliffordAlgebra_diracForm",
+      "found": "spaceTime.γ.finrank_cliffordAlgebra_diracForm",
+      "held_out": true,
+      "id": "api-dirac-83c94bc1b6",
+      "library": "physlib",
+      "rank": 1
+    },
+    {
+      "first": "spaceTime.γ.finrank_diracAlgebra",
+      "found": "spaceTime.γ.finrank_diracAlgebra",
+      "held_out": true,
+      "id": "api-dirac-dcd22a0cc0",
+      "library": "physlib",
+      "rank": 1
+    },
+    {
+      "first": "spaceTime.γ.ofCliffordAlgebra_injective",
+      "found": "spaceTime.γ.ofCliffordAlgebra_injective",
+      "held_out": true,
+      "id": "api-dirac-56f3bf6905",
+      "library": "physlib",
+      "rank": 1
+    },
+    {
+      "first": "Fermion.LeftHandedWeyl.finrank_eq_two",
+      "found": "Fermion.LeftHandedWeyl",
+      "held_out": true,
+      "id": "api-weyl-4f331aee38",
+      "library": "physlib",
+      "rank": 7
+    },
+    {
+      "first": "Fermion.RightHandedWeyl.finrank_eq_two",
+      "found": null,
+      "held_out": true,
+      "id": "api-weyl-90127dfe26",
+      "library": "physlib",
+      "rank": null
+    },
+    {
+      "first": "WaveVectorSpace",
+      "found": null,
+      "held_out": true,
+      "id": "api-weyl-cd36269a40",
+      "library": "physlib",
+      "rank": null
+    },
+    {
+      "first": "TensorSpecies.Tensorial.prod_eq_sum_eval",
+      "found": null,
+      "held_out": false,
+      "id": "api-weyl-7557f93fe2",
+      "library": "physlib",
+      "rank": null
+    },
+    {
+      "first": "Lorentz.SL2C.toRestrictedLorentzGroup_surjective",
+      "found": null,
+      "held_out": false,
+      "id": "api-weyl-0d5b116929",
+      "library": "physlib",
+      "rank": null
+    },
+    {
+      "first": "SULieAlgebra.end_eq_smul_id_of_commute_adjointℂ",
+      "found": null,
+      "held_out": false,
+      "id": "api-weyl-3848b642c7",
+      "library": "physlib",
+      "rank": null
+    },
+    {
+      "first": "Fermion.Dirac",
+      "found": "Fermion.DualLeftHandedWeyl.contr",
+      "held_out": true,
+      "id": "api-weyl-10776ba29c",
+      "library": "physlib",
+      "rank": 7
+    },
+    {
+      "first": "sum_generalizedKroneckerDelta_cons₂",
+      "found": null,
+      "held_out": true,
+      "id": "api-weyl-513d23da64",
+      "library": "physlib",
+      "rank": null
+    },
+    {
+      "first": "Representation.IntertwiningMap.toDualEquiv",
+      "found": null,
+      "held_out": false,
+      "id": "api-weyl-66353612b3",
+      "library": "physlib",
+      "rank": null
+    },
+    {
+      "first": "Representation.IntertwiningMap.toDualEquiv",
+      "found": "Fermion.comm_metricRaw",
+      "held_out": true,
+      "id": "api-weyl-ca121878f7",
+      "library": "physlib",
+      "rank": 9
+    },
+    {
+      "first": "complexLorentzTensor.leftMetric_contr_dualLeftMetric",
+      "found": null,
+      "held_out": true,
+      "id": "api-weyl-724ee54979",
+      "library": "physlib",
+      "rank": null
+    },
+    {
+      "first": "SUSY.N1.deltaContr₂",
+      "found": "Fermion.DualRightHandedWeyl.unit",
+      "held_out": false,
+      "id": "api-weyl-9ed695891a",
+      "library": "physlib",
+      "rank": 2
+    },
+    {
+      "first": "FieldStatistic.exchangeSign_symm",
+      "found": null,
+      "held_out": false,
+      "id": "api-weyl-20011af38d",
+      "library": "physlib",
+      "rank": null
+    },
+    {
+      "first": "Fermion.LeftHandedWeyl.dual",
+      "found": "Fermion.LeftHandedWeyl.dual",
+      "held_out": false,
+      "id": "api-weyl-76eecbd025",
+      "library": "physlib",
+      "rank": 1
+    },
+    {
+      "first": "complexLorentzTensor.actionT_dualRightMetric",
+      "found": "Fermion.dualRightDualRightToMatrix_ρ",
+      "held_out": true,
+      "id": "api-weyl-4b6f03fcd4",
+      "library": "physlib",
+      "rank": 4
+    },
+    {
+      "first": "LorentzGroup",
+      "found": "LorentzGroup",
+      "held_out": true,
+      "id": "api-lorentzgroup-309ce15b42",
+      "library": "physlib",
+      "rank": 1
+    },
+    {
+      "first": "LorentzGroup",
+      "found": null,
+      "held_out": false,
+      "id": "api-lorentzgroup-e764537b23",
+      "library": "physlib",
+      "rank": null
+    },
+    {
+      "first": "LorentzGroup.transpose_val",
+      "found": "LorentzGroup.mem_iff_dual_mul_self",
+      "held_out": true,
+      "id": "api-lorentzgroup-963dc04b55",
+      "library": "physlib",
+      "rank": 6
+    },
+    {
+      "first": "LorentzGroup.toClosedSubgroup",
+      "found": "LorentzGroup.toClosedSubgroup",
+      "held_out": false,
+      "id": "api-lorentzgroup-fc28834886",
+      "library": "physlib",
+      "rank": 1
+    },
+    {
+      "first": "LorentzGroup.toClosedSubgroup",
+      "found": null,
+      "held_out": false,
+      "id": "api-lorentzgroup-d8345f733e",
+      "library": "physlib",
+      "rank": null
+    },
+    {
+      "first": "Lorentz.Vector.ofSpatialComponent",
+      "found": "LorentzGroup.Rotations",
+      "held_out": false,
+      "id": "api-lorentzgroup-132ec01094",
+      "library": "physlib",
+      "rank": 3
+    },
+    {
+      "first": "LorentzGroup.exists_boost_mul_rotation",
+      "found": "LorentzGroup.exists_boost_mul_rotation",
+      "held_out": false,
+      "id": "api-lorentzgroup-547bb221f8",
+      "library": "physlib",
+      "rank": 1
+    },
+    {
+      "first": "LorentzGroup.det_eq_one_or_neg_one",
+      "found": "LorentzGroup.IsProper",
+      "held_out": true,
+      "id": "api-lorentzgroup-1585f0b16a",
+      "library": "physlib",
+      "rank": 3
+    },
+    {
+      "first": "LorentzGroup.isOrthochronous_iff_toVector_timeComponet_nonneg",
+      "found": "LorentzGroup.IsOrthochronous",
+      "held_out": true,
+      "id": "api-lorentzgroup-8bf978c9c8",
+      "library": "physlib",
+      "rank": 3
+    },
+    {
+      "first": "LorentzGroup.restricted",
+      "found": "LorentzGroup.restricted",
+      "held_out": false,
+      "id": "api-lorentzgroup-8394da9066",
+      "library": "physlib",
+      "rank": 1
+    },
+    {
+      "first": "PoincareGroup.lorentzCLE",
+      "found": "PoincareGroup",
+      "held_out": true,
+      "id": "api-poincare-b4f59492a9",
+      "library": "physlib-alpha",
+      "rank": 5
+    },
+    {
+      "first": "FieldDerivSpace.repLorentzGroup",
+      "found": "PoincareGroup.act_inv_act",
+      "held_out": true,
+      "id": "api-poincare-25923c7090",
+      "library": "physlib-alpha",
+      "rank": 3
+    },
+    {
+      "first": "Minkowski.smoothDerivative_support",
+      "found": "PoincareGroup.tsupport_actSmooth",
+      "held_out": false,
+      "id": "api-poincare-60fedebdfb",
+      "library": "physlib-alpha",
+      "rank": 7
+    },
+    {
+      "first": "PoincareGroup.IsOrthochronous",
+      "found": "PoincareGroup.IsOrthochronous",
+      "held_out": false,
+      "id": "api-poincare-a02d6cc249",
+      "library": "physlib-alpha",
+      "rank": 1
+    },
+    {
+      "first": "PoincareGroup.pointReflection",
+      "found": "PoincareGroup.pointReflection",
+      "held_out": false,
+      "id": "api-poincare-18e94c74e4",
+      "library": "physlib-alpha",
+      "rank": 1
+    },
+    {
+      "first": "PoincareGroup.causallyFollows_smul_iff",
+      "found": "PoincareGroup.causallyFollows_smul_iff",
+      "held_out": false,
+      "id": "api-poincare-f508721861",
+      "library": "physlib-alpha",
+      "rank": 1
+    },
+    {
+      "first": "CausalRelation.causalHull",
+      "found": "CausalRelation.causalHull",
+      "held_out": true,
+      "id": "api-poincare-b0b7751645",
+      "library": "physlib-alpha",
+      "rank": 1
+    },
+    {
+      "first": "PoincareGroup.causalHull_smul",
+      "found": "PoincareGroup.causalHull_smul",
+      "held_out": true,
+      "id": "api-poincare-bb65468466",
+      "library": "physlib-alpha",
+      "rank": 1
+    },
+    {
+      "first": "TestFunction.precompLinearEquivSupportedCLM",
+      "found": "PoincareGroup.tsupport_actTestFunction",
+      "held_out": false,
+      "id": "api-poincare-863505635e",
+      "library": "physlib-alpha",
+      "rank": 5
+    },
+    {
+      "first": "KleinGordon.Solution.actCompact_val",
+      "found": "PoincareGroup.actDist_apply",
+      "held_out": false,
+      "id": "api-poincare-23c9b5fea1",
+      "library": "physlib-alpha",
+      "rank": 3
+    },
+    {
+      "first": "Distribution.compactDistributionBound_vanishes",
+      "found": null,
+      "held_out": true,
+      "id": "api-poincare-37047effad",
+      "library": "physlib-alpha",
+      "rank": null
+    },
+    {
+      "first": "KleinGordon.Solution.deltaCompact",
+      "found": "PoincareGroup.actDist_delta",
+      "held_out": true,
+      "id": "api-poincare-c4387ffb15",
+      "library": "physlib-alpha",
+      "rank": 3
+    },
+    {
+      "first": "Tensor.Species",
+      "found": null,
+      "held_out": true,
+      "id": "api-tensors-0f2574ae09",
+      "library": "physlib",
+      "rank": null
+    },
+    {
+      "first": "TensorSpecies.WithMetric",
+      "found": "TensorSpecies.WithMetric",
+      "held_out": true,
+      "id": "api-tensors-559db4cba7",
+      "library": "physlib",
+      "rank": 1
+    },
+    {
+      "first": "TensorSpecies.Tensor",
+      "found": "TensorSpecies.Tensor",
+      "held_out": false,
+      "id": "api-tensors-f341cff448",
+      "library": "physlib",
+      "rank": 1
+    },
+    {
+      "first": "TensorSpecies.Tensor.ComponentIdx",
+      "found": "TensorSpecies.Tensor.ComponentIdx",
+      "held_out": false,
+      "id": "api-tensors-188828682a",
+      "library": "physlib",
+      "rank": 1
+    },
+    {
+      "first": "TensorSpecies.Tensor.ComponentIdx",
+      "found": "TensorSpecies.Tensor.ComponentIdx.single",
+      "held_out": false,
+      "id": "api-tensors-9236d7f834",
+      "library": "physlib",
+      "rank": 2
+    },
+    {
+      "first": "TensorSpecies.Tensor.Pure.basisVector",
+      "found": "TensorSpecies.Tensor.Pure.basisVector",
+      "held_out": false,
+      "id": "api-tensors-03f3d06eb1",
+      "library": "physlib",
+      "rank": 1
+    },
+    {
+      "first": "Tensor.smul_pure",
+      "found": null,
+      "held_out": false,
+      "id": "api-tensors-8c261bd25e",
+      "library": "physlib",
+      "rank": null
+    },
+    {
+      "first": "realLorentzTensor.permT_toComplex",
+      "found": null,
+      "held_out": true,
+      "id": "api-tensors-263107daa6",
+      "library": "physlib",
+      "rank": null
+    },
+    {
+      "first": "TensorSpecies.Tensor.IsReindexing",
+      "found": "TensorSpecies.Tensor.IsReindexing",
+      "held_out": false,
+      "id": "api-tensors-137b693069",
+      "library": "physlib",
+      "rank": 1
+    },
+    {
+      "first": "TensorSpecies.Tensor.Pure",
+      "found": "TensorSpecies.Tensor.Pure.prodP",
+      "held_out": false,
+      "id": "api-tensors-a11f6a19e1",
+      "library": "physlib",
+      "rank": 4
+    },
+    {
+      "first": "ConjTensorSpecies.conjT_eq_permT_iff",
+      "found": null,
+      "held_out": false,
+      "id": "api-tensors-8e5b38244d",
+      "library": "physlib",
+      "rank": null
+    },
+    {
+      "first": "TensorSpecies.Tensor.contractInnerT",
+      "found": "TensorSpecies.Tensor.Pure.contrP",
+      "held_out": false,
+      "id": "api-tensors-67fb998a23",
+      "library": "physlib",
+      "rank": 9
+    },
+    {
+      "first": "WickContraction.Perm",
+      "found": null,
+      "held_out": false,
+      "id": "api-tensors-31787db6d7",
+      "library": "physlib",
+      "rank": null
+    },
+    {
+      "first": "TensorSpecies.Tensor.contrT_basis_repr_apply_eq_sum_dual",
+      "found": null,
+      "held_out": true,
+      "id": "api-tensors-6f04fcaefc",
+      "library": "physlib",
+      "rank": null
+    },
+    {
+      "first": "CompleteTensorProduct",
+      "found": null,
+      "held_out": false,
+      "id": "api-tensors-c4448c8d66",
+      "library": "physlib",
+      "rank": null
+    },
+    {
+      "first": "TensorSpecies.Tensor.crossToEnd",
+      "found": "TensorSpecies.Tensor.crossToEnd",
+      "held_out": false,
+      "id": "api-tensors-5e78fe0da3",
+      "library": "physlib",
+      "rank": 1
+    },
+    {
+      "first": "TensorSpecies.Tensor.crossToSlot",
+      "found": "TensorSpecies.Tensor.crossToSlot",
+      "held_out": false,
+      "id": "api-tensors-9e97c8d88d",
+      "library": "physlib",
+      "rank": 1
+    },
+    {
+      "first": "realLorentzTensor",
+      "found": null,
+      "held_out": false,
+      "id": "api-tensors-60018efb3d",
+      "library": "physlib",
+      "rank": null
+    },
+    {
+      "first": "TensorSpecies.unitTensor_eq_permT_dual",
+      "found": "TensorSpecies.unitTensor_eq_permT_dual",
+      "held_out": false,
+      "id": "api-tensors-03e32edc0a",
+      "library": "physlib",
+      "rank": 1
+    },
+    {
+      "first": "TensorSpecies.WithMetric",
+      "found": "TensorSpecies.contrT_metricTensor_metricTensor",
+      "held_out": false,
+      "id": "api-tensors-21e00fa668",
+      "library": "physlib",
+      "rank": 4
+    },
+    {
+      "first": "TensorSpecies.Tensor.crossToSlot_raise_lower_round_trip",
+      "found": "TensorSpecies.Tensor.crossToSlot_raise_lower_round_trip",
+      "held_out": false,
+      "id": "api-tensors-d577571514",
+      "library": "physlib",
+      "rank": 1
+    },
+    {
+      "first": "PauliMatrix.indexEquiv",
+      "found": null,
+      "held_out": true,
+      "id": "api-tensors-a330749773",
+      "library": "physlib",
+      "rank": null
+    },
+    {
+      "first": "TensorSpecies.Tensor.evalT_basis_single",
+      "found": "TensorSpecies.Tensor.Pure.evalP",
+      "held_out": false,
+      "id": "api-tensors-5b02070e93",
+      "library": "physlib",
+      "rank": 2
+    },
+    {
+      "first": "TensorSpecies.Tensor.evalT_evalT_basis",
+      "found": "TensorSpecies.Tensor.evalT_prodT_right",
+      "held_out": false,
+      "id": "api-tensors-cf4e0a1d2f",
+      "library": "physlib",
+      "rank": 2
+    },
+    {
+      "first": "TensorSpecies.Tensor.eq_sum_evalT",
+      "found": "TensorSpecies.Tensor.eq_sum_evalT",
+      "held_out": true,
+      "id": "api-tensors-e2993d4180",
+      "library": "physlib",
+      "rank": 1
+    },
+    {
+      "first": "TensorSpecies.Tensor.evalT_prodT_right",
+      "found": "TensorSpecies.Tensor.fromSingleTContrFromPairT",
+      "held_out": false,
+      "id": "api-tensors-40b364d431",
+      "library": "physlib",
+      "rank": 5
+    },
+    {
+      "first": "TensorSpecies.Tensor.ofComponents",
+      "found": null,
+      "held_out": false,
+      "id": "api-tensors-4b609f0769",
+      "library": "physlib",
+      "rank": null
+    },
+    {
+      "first": "complexLorentzTensor.ofGaussianInt",
+      "found": "complexLorentzTensor.ofGaussianInt",
+      "held_out": false,
+      "id": "api-tensors-132420f674",
+      "library": "physlib",
+      "rank": 1
+    },
+    {
+      "first": "TensorSpecies.Tensor.TensorExpressionOperator",
+      "found": "TensorSpecies.Tensor.TensorExpressionOperator",
+      "held_out": false,
+      "id": "api-tensors-703f59abde",
+      "library": "physlib",
+      "rank": 1
+    },
+    {
+      "first": "TensorSpecies.Tensorial",
+      "found": "TensorSpecies.Tensorial",
+      "held_out": true,
+      "id": "api-tensors-c703ea9e94",
+      "library": "physlib",
+      "rank": 1
+    },
+    {
+      "first": "ConjTensorSpecies",
+      "found": "ConjTensorSpecies",
+      "held_out": false,
+      "id": "api-tensors-e66194443a",
+      "library": "physlib",
+      "rank": 1
+    },
+    {
+      "first": "ConjTensorSpecies.conjT_eq_permT_iff",
+      "found": "ConjTensorSpecies.conjT_eq_permT_iff",
+      "held_out": true,
+      "id": "api-tensors-a7a1179a5b",
+      "library": "physlib",
+      "rank": 1
+    },
+    {
+      "first": "realLorentzConjTensor",
+      "found": "realLorentzTensor",
+      "held_out": true,
+      "id": "api-tensors-018c261b24",
+      "library": "physlib",
+      "rank": 4
+    },
+    {
+      "first": "Lorentz.CoMod",
+      "found": "Lorentz.CoMod",
+      "held_out": false,
+      "id": "api-tensors-0ca95f2093",
+      "library": "physlib",
+      "rank": 1
+    },
+    {
+      "first": "WickContraction",
+      "found": null,
+      "held_out": true,
+      "id": "api-tensors-5f50273ee3",
+      "library": "physlib",
+      "rank": null
+    },
+    {
+      "first": "TensorSpecies.metric",
+      "found": null,
+      "held_out": true,
+      "id": "api-tensors-f8169d335d",
+      "library": "physlib",
+      "rank": null
+    },
+    {
+      "first": "LengthUnit",
+      "found": null,
+      "held_out": false,
+      "id": "api-tensors-7d080bdda7",
+      "library": "physlib",
+      "rank": null
+    },
+    {
+      "first": "realLorentzTensor.toDualMapAtIndex_basis_repr_apply_eq_mul",
+      "found": "realLorentzTensor.toDualMapAtIndex_basis_repr_apply_eq_mul",
+      "held_out": false,
+      "id": "api-tensors-b2f65a6bb1",
+      "library": "physlib",
+      "rank": 1
+    },
+    {
+      "first": "TensorSpecies.Tensor.Pure.component",
+      "found": null,
+      "held_out": true,
+      "id": "api-tensors-ab10a3ba13",
+      "library": "physlib",
+      "rank": null
+    },
+    {
+      "first": "ConjTensorSpecies.toSquareMatrix",
+      "found": null,
+      "held_out": true,
+      "id": "api-tensors-6ec25f3de1",
+      "library": "physlib",
+      "rank": null
+    },
+    {
+      "first": "Lorentz.CoVector.contract",
+      "found": "Lorentz.Vector",
+      "held_out": true,
+      "id": "api-tensors-2b39d14ceb",
+      "library": "physlib",
+      "rank": 5
+    },
+    {
+      "first": "Lorentz.Vector",
+      "found": "Lorentz.Vector",
+      "held_out": true,
+      "id": "api-tensors-9f2b7a71e3",
+      "library": "physlib",
+      "rank": 1
+    },
+    {
+      "first": "LorentzGroup",
+      "found": "Lorentz.Vector.rep",
+      "held_out": false,
+      "id": "api-tensors-253b2d40b7",
+      "library": "physlib",
+      "rank": 7
+    },
+    {
+      "first": "TensorSpecies.Tensorial.actionCLM",
+      "found": null,
+      "held_out": true,
+      "id": "api-tensors-69a9068c3b",
+      "library": "physlib",
+      "rank": null
+    },
+    {
+      "first": "Lorentz.CoVector",
+      "found": "Lorentz.CoVector",
+      "held_out": false,
+      "id": "api-tensors-4cf3905e0a",
+      "library": "physlib",
+      "rank": 1
+    },
+    {
+      "first": "Representation.Equiv.cast",
+      "found": null,
+      "held_out": false,
+      "id": "api-tensors-9c6c937816",
+      "library": "physlib",
+      "rank": null
+    },
+    {
+      "first": "Lorentz.Vector.tensorial",
+      "found": "Lorentz.CoVector.tensorial",
+      "held_out": false,
+      "id": "api-tensors-8803a87ed7",
+      "library": "physlib",
+      "rank": 2
+    },
+    {
+      "first": "Lorentz.CoVector.contract",
+      "found": "Lorentz.CoVector.contract",
+      "held_out": false,
+      "id": "api-tensors-8e72f7befe",
+      "library": "physlib",
+      "rank": 1
+    },
+    {
+      "first": "Lorentz.Vector.minkowskiProduct",
+      "found": "Lorentz.Vector.minkowskiProduct",
+      "held_out": true,
+      "id": "api-tensors-fdfc96f6d3",
+      "library": "physlib",
+      "rank": 1
+    },
+    {
+      "first": "LinearPMap.IsEssentiallySelfAdjoint",
+      "found": "Lorentz.Vector.adjoint",
+      "held_out": false,
+      "id": "api-tensors-7f999adca7",
+      "library": "physlib",
+      "rank": 2
+    },
+    {
+      "first": "Lorentz.Vector.causalCharacter",
+      "found": "Lorentz.Vector.causalCharacter",
+      "held_out": false,
+      "id": "api-tensors-9813f6820e",
+      "library": "physlib",
+      "rank": 1
+    },
+    {
+      "first": "Lorentz.Vector.timeLike_iff_norm_sq_pos",
+      "found": "Lorentz.Vector.spaceLike_iff_norm_sq_neg",
+      "held_out": false,
+      "id": "api-tensors-ba07cfd0d9",
+      "library": "physlib",
+      "rank": 3
+    },
+    {
+      "first": "Lorentz.Vector.timelike_time_dominates_space",
+      "found": "Lorentz.Vector.timelike_time_dominates_space",
+      "held_out": false,
+      "id": "api-tensors-5649d4a2dc",
+      "library": "physlib",
+      "rank": 1
+    },
+    {
+      "first": "Lorentz.Vector.lightLike_iff_norm_sq_zero",
+      "found": "Lorentz.Vector.lightLike_iff_norm_sq_zero",
+      "held_out": false,
+      "id": "api-tensors-fdd834c91a",
+      "library": "physlib",
+      "rank": 1
+    },
+    {
+      "first": "Lorentz.Velocity",
+      "found": "Lorentz.Velocity",
+      "held_out": false,
+      "id": "api-tensors-4bf298fcb1",
+      "library": "physlib",
+      "rank": 1
+    },
+    {
+      "first": "realLorentzTensor.leviCivita_basis_repr_eq_leviCivitaSymbol",
+      "found": "realLorentzTensor.leviCivita_basis_repr_eq_leviCivitaSymbol",
+      "held_out": false,
+      "id": "api-tensors-dfa2082a95",
+      "library": "physlib",
+      "rank": 1
+    },
+    {
+      "first": "euclidLeviCivita_symbol_contract_one_last",
+      "found": "euclidLeviCivita_symbol_contract_one_last",
+      "held_out": true,
+      "id": "api-tensors-e593eab601",
+      "library": "physlib",
+      "rank": 1
+    },
+    {
+      "first": "realLorentzTensor.leviCivita_contract_three",
+      "found": "realLorentzTensor.leviCivita_contract_three",
+      "held_out": true,
+      "id": "api-tensors-890a44ac6e",
+      "library": "physlib",
+      "rank": 1
+    },
+    {
+      "first": "complexLorentzTensor.leviCivita",
+      "found": "complexLorentzTensor",
+      "held_out": false,
+      "id": "api-tensors-2ee1bb6cdf",
+      "library": "physlib",
+      "rank": 4
+    },
+    {
+      "first": "Lorentz.ComplexVector",
+      "found": "Lorentz.ComplexVector",
+      "held_out": false,
+      "id": "api-tensors-9c8853b961",
+      "library": "physlib",
+      "rank": 1
+    },
+    {
+      "first": "TensorSpecies.metricTensor",
+      "found": null,
+      "held_out": false,
+      "id": "api-tensors-de30e4228f",
+      "library": "physlib",
+      "rank": null
+    },
+    {
+      "first": "TensorSpecies.unitTensor",
+      "found": null,
+      "held_out": false,
+      "id": "api-tensors-dd8a01f615",
+      "library": "physlib",
+      "rank": null
+    },
+    {
+      "first": "Physlib.CondensedMatter.Crystal.Symmetry.ofParts",
+      "found": null,
+      "held_out": true,
+      "id": "api-tensors-1b850617a9",
+      "library": "physlib",
+      "rank": null
+    },
+    {
+      "first": "Lorentz.ComplexVector",
+      "found": null,
+      "held_out": true,
+      "id": "api-tensors-531554bde6",
+      "library": "physlib",
+      "rank": null
+    },
+    {
+      "first": "SULieAlgebra.adjointContr_lie",
+      "found": null,
+      "held_out": false,
+      "id": "api-tensors-20ac7d64d8",
+      "library": "physlib",
+      "rank": null
+    },
+    {
+      "first": "complexLorentzTensor.leviCivita_eq_ofGaussianInt_prod",
+      "found": "complexLorentzTensor.leviCivita_eq_ofGaussianInt",
+      "held_out": true,
+      "id": "api-tensors-895f1afc3c",
+      "library": "physlib",
+      "rank": 2
+    },
+    {
+      "first": "realLorentzTensor.toComplex",
+      "found": "realLorentzTensor.toComplex",
+      "held_out": true,
+      "id": "api-tensors-9d9524384f",
+      "library": "physlib",
+      "rank": 1
+    },
+    {
+      "first": "Electromagnetism.ElectromagneticPotential.gaugeTransform_equivariant",
+      "found": null,
+      "held_out": true,
+      "id": "api-tensors-c8bac36ef5",
+      "library": "physlib",
+      "rank": null
+    },
+    {
+      "first": "GalileanGroup",
+      "found": "GalileanGroup",
+      "held_out": false,
+      "id": "api-galileangroup-b944dada00",
+      "library": "physlib",
+      "rank": 1
+    },
+    {
+      "first": "Space",
+      "found": null,
+      "held_out": true,
+      "id": "api-galileangroup-f0505a5714",
+      "library": "physlib",
+      "rank": null
+    },
+    {
+      "first": "GalileanGroup",
+      "found": null,
+      "held_out": true,
+      "id": "api-galileangroup-befa153d1d",
+      "library": "physlib",
+      "rank": null
+    },
+    {
+      "first": "GalileanGroup.actSpace",
+      "found": "GalileanGroup.actSpace",
+      "held_out": false,
+      "id": "api-galileangroup-331e59aaa9",
+      "library": "physlib",
+      "rank": 1
+    },
+    {
+      "first": "GalileanGroup.rotation.incl",
+      "found": "GalileanGroup.orthogonal.incl",
+      "held_out": false,
+      "id": "api-galileangroup-e87f4bcd9a",
+      "library": "physlib",
+      "rank": 3
+    },
+    {
+      "first": "GalileanGroup.ofSpaceTranslation",
+      "found": "GalileanGroup.ofSpaceTranslation",
+      "held_out": false,
+      "id": "api-galileangroup-69fb01e1fa",
+      "library": "physlib",
+      "rank": 1
+    },
+    {
+      "first": "GalileanGroup.ofTimeTranslation",
+      "found": "GalileanGroup.ofTimeTranslation",
+      "held_out": true,
+      "id": "api-galileangroup-781cffc877",
+      "library": "physlib",
+      "rank": 1
+    },
+    {
+      "first": "GalileanGroup.ofSpaceTranslation",
+      "found": "GalileanGroup.ofEuclidean",
+      "held_out": false,
+      "id": "api-galileangroup-245c8321ea",
+      "library": "physlib",
+      "rank": 3
+    },
+    {
+      "first": "ClassicalMechanics.ReferenceFrame",
+      "found": "ClassicalMechanics.ReferenceFrame",
+      "held_out": true,
+      "id": "api-referenceframe-d94b430f66",
+      "library": "physlib",
+      "rank": 1
+    },
+    {
+      "first": "Time",
+      "found": "ClassicalMechanics.ReferenceFrame.timeEquiv",
+      "held_out": true,
+      "id": "api-referenceframe-f889fd521a",
+      "library": "physlib",
+      "rank": 2
+    },
+    {
+      "first": "ClassicalMechanics.ReferenceFrame.Orthonormal",
+      "found": "ClassicalMechanics.ReferenceFrame.Orthonormal",
+      "held_out": false,
+      "id": "api-referenceframe-863e2392bc",
+      "library": "physlib",
+      "rank": 1
+    },
+    {
+      "first": "ClassicalMechanics.ReferenceFrame.IsInertial",
+      "found": "ClassicalMechanics.ReferenceFrame.IsInertial",
+      "held_out": true,
+      "id": "api-referenceframe-ee76fd21f2",
+      "library": "physlib",
+      "rank": 1
+    },
+    {
+      "first": "ClassicalMechanics.ReferenceFrame.IsInertial.origin_vsub_eq",
+      "found": "ClassicalMechanics.ReferenceFrame.IsInertial.velocity",
+      "held_out": true,
+      "id": "api-referenceframe-39862ebb91",
+      "library": "physlib",
+      "rank": 2
+    },
+    {
+      "first": "ClassicalMechanics.ReferenceFrame.IsInertial.origin_vsub_eq",
+      "found": "ClassicalMechanics.ReferenceFrame.IsInertial.origin_vsub_eq",
+      "held_out": false,
+      "id": "api-referenceframe-10f801862e",
+      "library": "physlib",
+      "rank": 1
+    },
+    {
+      "first": "ClassicalMechanics.ReferenceFrame.IsInertial.of_relative_motion",
+      "found": "ClassicalMechanics.ReferenceFrame.IsInertial.of_relative_motion",
+      "held_out": false,
+      "id": "api-referenceframe-e413682434",
+      "library": "physlib",
+      "rank": 1
+    },
+    {
+      "first": "ClassicalMechanics.ReferenceFrame.Vector",
+      "found": "ClassicalMechanics.ReferenceFrame.Vector",
+      "held_out": false,
+      "id": "api-referenceframe-0aa52b80e7",
+      "library": "physlib",
+      "rank": 1
+    },
+    {
+      "first": "ClassicalMechanics.ReferenceFrame.Vector.dispIsometry",
+      "found": "ClassicalMechanics.ReferenceFrame.Vector.dispIsometry",
+      "held_out": false,
+      "id": "api-referenceframe-1f8360ccde",
+      "library": "physlib",
+      "rank": 1
+    },
+    {
+      "first": "ClassicalMechanics.ReferenceFrame.Vector.inner_euclidean_if_orthonormal",
+      "found": "ClassicalMechanics.ReferenceFrame.Vector.inner_euclidean_if_orthonormal",
+      "held_out": true,
+      "id": "api-referenceframe-858d6a89ad",
+      "library": "physlib",
+      "rank": 1
+    },
+    {
+      "first": "Space",
+      "found": "Space",
+      "held_out": true,
+      "id": "api-space-309b147227",
+      "library": "physlib",
+      "rank": 1
+    },
+    {
+      "first": "Space.chartEuclidean",
+      "found": "Space.chartEuclidean",
+      "held_out": true,
+      "id": "api-space-bcb4054205",
+      "library": "physlib",
+      "rank": 1
+    },
+    {
+      "first": "Space",
+      "found": "Space.homEuclideanSpaceSpace",
+      "held_out": true,
+      "id": "api-space-881f1ae29d",
+      "library": "physlib",
+      "rank": 2
+    },
+    {
+      "first": "LengthUnit",
+      "found": "LengthUnit",
+      "held_out": false,
+      "id": "api-space-57fe8f2477",
+      "library": "physlib",
+      "rank": 1
+    },
+    {
+      "first": "Space.fderiv_cross_commute",
+      "found": "Space.time_deriv_cross_commute",
+      "held_out": true,
+      "id": "api-space-90c83c7a00",
+      "library": "physlib",
+      "rank": 2
+    },
+    {
+      "first": "Space.distTranslate",
+      "found": "Space.distTranslate",
+      "held_out": true,
+      "id": "api-space-3668461df9",
+      "library": "physlib",
+      "rank": 1
+    },
+    {
+      "first": "EuclideanGroup.RotationsAbout",
+      "found": null,
+      "held_out": false,
+      "id": "api-space-c3ae569a1c",
+      "library": "physlib",
+      "rank": null
+    },
+    {
+      "first": "Space.distDeriv",
+      "found": null,
+      "held_out": false,
+      "id": "api-space-199cfcb41c",
+      "library": "physlib",
+      "rank": null
+    },
+    {
+      "first": "Space.IsDistBounded",
+      "found": "Space.IsDistBounded",
+      "held_out": false,
+      "id": "api-space-74db9674e0",
+      "library": "physlib",
+      "rank": 1
+    },
+    {
+      "first": "Space.distDiv",
+      "found": "Space.distDiv",
+      "held_out": false,
+      "id": "api-space-6cd1c02c86",
+      "library": "physlib",
+      "rank": 1
+    },
+    {
+      "first": "SpaceTime",
+      "found": null,
+      "held_out": false,
+      "id": "api-spacetime-8ddf326fe8",
+      "library": "physlib",
+      "rank": null
+    },
+    {
+      "first": "TimeAndSpace",
+      "found": "SpaceTime.toTimeAndSpace",
+      "held_out": false,
+      "id": "api-spacetime-3c0f4d3311",
+      "library": "physlib",
+      "rank": 2
+    },
+    {
+      "first": "SpaceTime.schwartzAction",
+      "found": "SpaceTime.schwartzAction",
+      "held_out": false,
+      "id": "api-spacetime-367fc0f8c5",
+      "library": "physlib",
+      "rank": 1
+    },
+    {
+      "first": "SpaceTime.space_equivariant",
+      "found": "SpaceTime.space_equivariant",
+      "held_out": true,
+      "id": "api-spacetime-6b9847a9d3",
+      "library": "physlib",
+      "rank": 1
+    },
+    {
+      "first": "Space.timeIntegralSchwartz",
+      "found": null,
+      "held_out": false,
+      "id": "api-spacetime-815f036093",
+      "library": "physlib",
+      "rank": null
+    },
+    {
+      "first": "SpaceTime.timeSliceOfDist",
+      "found": "SpaceTime.timeSliceOfDist",
+      "held_out": false,
+      "id": "api-spacetime-fe0876ac00",
+      "library": "physlib",
+      "rank": 1
+    },
+    {
+      "first": "SpaceTime.derivOfDistTensor",
+      "found": "SpaceTime.deriv",
+      "held_out": true,
+      "id": "api-spacetime-30bdcb6800",
+      "library": "physlib",
+      "rank": 10
+    },
+    {
+      "first": "Time.manifoldDeriv",
+      "found": "SpaceTime.derivOfManifold",
+      "held_out": true,
+      "id": "api-spacetime-4fc02fb6f6",
+      "library": "physlib",
+      "rank": 2
+    },
+    {
+      "first": "Space.IsDistBounded",
+      "found": null,
+      "held_out": true,
+      "id": "api-spacetime-ce2b64ed14",
+      "library": "physlib",
+      "rank": null
+    },
+    {
+      "first": "Time",
+      "found": "Time",
+      "held_out": false,
+      "id": "api-time-419c01a53a",
+      "library": "physlib",
+      "rank": 1
+    },
+    {
+      "first": "TimeAndSpace",
+      "found": null,
+      "held_out": false,
+      "id": "api-time-07e2f105ba",
+      "library": "physlib",
+      "rank": null
+    },
+    {
+      "first": "Time",
+      "found": null,
+      "held_out": true,
+      "id": "api-time-4b0b6ebd52",
+      "library": "physlib",
+      "rank": null
+    },
+    {
+      "first": "Space.IsDistBounded.aestronglyMeasurable",
+      "found": null,
+      "held_out": true,
+      "id": "api-time-bc797b0fd1",
+      "library": "physlib",
+      "rank": null
+    },
+    {
+      "first": "TimeMan",
+      "found": "TimeMan",
+      "held_out": true,
+      "id": "api-time-baae74c861",
+      "library": "physlib",
+      "rank": 1
+    },
+    {
+      "first": "Time.deriv_eq_mfderiv",
+      "found": null,
+      "held_out": true,
+      "id": "api-time-b5e1977e63",
+      "library": "physlib",
+      "rank": null
+    },
+    {
+      "first": "Time.deriv_matrix_mul",
+      "found": "Time.deriv_matrix_mul",
+      "held_out": true,
+      "id": "api-time-3667fa03a0",
+      "library": "physlib",
+      "rank": 1
+    },
+    {
+      "first": "Time.manifoldDeriv",
+      "found": "Time.manifoldDeriv",
+      "held_out": false,
+      "id": "api-time-60deb1c117",
+      "library": "physlib",
+      "rank": 1
+    },
+    {
+      "first": "TimeUnit",
+      "found": "TimeUnit",
+      "held_out": true,
+      "id": "api-time-576da5b8d5",
+      "library": "physlib",
+      "rank": 1
+    },
+    {
+      "first": "SpaceTime.toTimeAndSpace",
+      "found": "TimeAndSpace.space",
+      "held_out": false,
+      "id": "api-timeandspace-0e34c9550d",
+      "library": "physlib",
+      "rank": 2
+    },
+    {
+      "first": "GalileanGroup.ofSpaceTranslation",
+      "found": "TimeAndSpace.isometry_smul",
+      "held_out": false,
+      "id": "api-timeandspace-a7db4fcbd9",
+      "library": "physlib",
+      "rank": 2
+    },
+    {
+      "first": "TimeAndSpace.schwartzEuclideanAction_surjective",
+      "found": "TimeAndSpace.schwartzEuclideanAction_surjective",
+      "held_out": true,
+      "id": "api-timeandspace-e37708b7af",
+      "library": "physlib",
+      "rank": 1
+    },
+    {
+      "first": "Space.time_deriv_curl_commute",
+      "found": "Space.time_deriv_curl_commute",
+      "held_out": true,
+      "id": "api-timeandspace-f47036cb17",
+      "library": "physlib",
+      "rank": 1
+    },
+    {
+      "first": "Space.distTimeDeriv",
+      "found": null,
+      "held_out": false,
+      "id": "api-timeandspace-aa47e6342d",
+      "library": "physlib",
+      "rank": null
+    },
+    {
+      "first": "WaveVectorSpace",
+      "found": "WaveVectorSpace",
+      "held_out": true,
+      "id": "api-wavevectorspace-808f30ad73",
+      "library": "physlib",
+      "rank": 1
+    },
+    {
+      "first": "WaveVectorSpace",
+      "found": "WaveVectorSpace.instZero",
+      "held_out": false,
+      "id": "api-wavevectorspace-4b81311d4f",
+      "library": "physlib",
+      "rank": 3
+    },
+    {
+      "first": "InnerProductSpace'",
+      "found": null,
+      "held_out": true,
+      "id": "api-wavevectorspace-5508a1a24a",
+      "library": "physlib",
+      "rank": null
+    },
+    {
+      "first": "WaveVectorSpace.basis",
+      "found": "WaveVectorSpace.basis",
+      "held_out": true,
+      "id": "api-wavevectorspace-ebe473cdee",
+      "library": "physlib",
+      "rank": 1
+    },
+    {
+      "first": "WaveVectorSpace",
+      "found": "WaveVectorSpace.deriv_smul",
+      "held_out": true,
+      "id": "api-wavevectorspace-b2edcb6439",
+      "library": "physlib",
+      "rank": 10
+    },
+    {
+      "first": "WaveVectorSpace.deriv",
+      "found": "WaveVectorSpace.pairingCLM",
+      "held_out": false,
+      "id": "api-wavevectorspace-1f5c55e8f7",
+      "library": "physlib",
+      "rank": 2
+    },
+    {
+      "first": "WaveVectorSpace.dual",
+      "found": "WaveVectorSpace.dual",
+      "held_out": false,
+      "id": "api-wavevectorspace-27a211f704",
+      "library": "physlib",
+      "rank": 1
+    },
+    {
+      "first": "WaveVectorSpace.fourierSchwartzInv",
+      "found": "WaveVectorSpace.fourierIntegralInv",
+      "held_out": true,
+      "id": "api-wavevectorspace-ff9d2cfe2d",
+      "library": "physlib",
+      "rank": 4
+    },
+    {
+      "first": "WaveVectorSpace.differentiable_fourierIntegral",
+      "found": "WaveVectorSpace.fourierIntegral_deriv",
+      "held_out": false,
+      "id": "api-wavevectorspace-982d05bfe4",
+      "library": "physlib",
+      "rank": 2
+    },
+    {
+      "first": "SMRHN.PlusU1.quadSolToSolInv_rightInverse",
+      "found": null,
+      "held_out": false,
+      "id": "api-wavevectorspace-299fbb8340",
+      "library": "physlib",
+      "rank": null
+    },
+    {
+      "first": "Physlib.Wirtinger.differentiableAt_complex_iff_dWirtingerAntiCoord_eq_zero",
+      "found": null,
+      "held_out": false,
+      "id": "api-wavevectorspace-a981b8a1d4",
+      "library": "physlib",
+      "rank": null
+    },
+    {
+      "first": "WaveVectorSpace.fourierSchwartzEquiv",
+      "found": "WaveVectorSpace.fourierSchwartzEquiv",
+      "held_out": true,
+      "id": "api-wavevectorspace-af5f498fe2",
+      "library": "physlib",
+      "rank": 1
+    },
+    {
+      "first": "CanonicalEnsemble",
+      "found": "CanonicalEnsemble",
+      "held_out": false,
+      "id": "api-canonicalensemble-edcdbf9c60",
+      "library": "physlib",
+      "rank": 1
+    },
+    {
+      "first": "CanonicalEnsemble.μProd",
+      "found": "CanonicalEnsemble.μProd",
+      "held_out": false,
+      "id": "api-canonicalensemble-c8fdb8f671",
+      "library": "physlib",
+      "rank": 1
+    },
+    {
+      "first": "CanonicalEnsemble.mathematicalPartitionFunction",
+      "found": "CanonicalEnsemble.mathematicalPartitionFunction",
+      "held_out": false,
+      "id": "api-canonicalensemble-a01e25a081",
+      "library": "physlib",
+      "rank": 1
+    },
+    {
+      "first": "CanonicalEnsemble.meanSquareEnergy",
+      "found": "CanonicalEnsemble.meanSquareEnergy",
+      "held_out": true,
+      "id": "api-canonicalensemble-c0efc3e779",
+      "library": "physlib",
+      "rank": 1
+    },
+    {
+      "first": "ProbabilisticTheory.State.variance_eq_sub",
+      "found": null,
+      "held_out": true,
+      "id": "api-canonicalensemble-c2726a4fcc",
+      "library": "physlib",
+      "rank": null
+    },
+    {
+      "first": "CanonicalEnsemble.helmholtzFreeEnergy_def",
+      "found": "CanonicalEnsemble.helmholtzFreeEnergy",
+      "held_out": true,
+      "id": "api-canonicalensemble-237556f345",
+      "library": "physlib",
+      "rank": 2
+    },
+    {
+      "first": "CanonicalEnsemble.differentialEntropy",
+      "found": "CanonicalEnsemble.differentialEntropy",
+      "held_out": false,
+      "id": "api-canonicalensemble-027d0330ea",
+      "library": "physlib",
+      "rank": 1
+    },
+    {
+      "first": "CanonicalEnsemble.thermodynamicEntropy_eq_shannonEntropy",
+      "found": "CanonicalEnsemble.thermodynamicEntropy_eq_shannonEntropy",
+      "held_out": false,
+      "id": "api-canonicalensemble-8dc399ef3e",
+      "library": "physlib",
+      "rank": 1
+    },
+    {
+      "first": "CanonicalEnsemble.helmholtzFreeEnergy_eq_meanEnergy_sub_temp_mul_thermodynamicEntropy",
+      "found": "CanonicalEnsemble.helmholtzFreeEnergy_eq_meanEnergy_sub_temp_mul_thermodynamicEntropy",
+      "held_out": true,
+      "id": "api-canonicalensemble-56678c1488",
+      "library": "physlib",
+      "rank": 1
+    },
+    {
+      "first": "CanonicalEnsemble.meanEnergy_eq_neg_deriv_log_Z_of_beta",
+      "found": "CanonicalEnsemble.meanEnergy_eq_neg_deriv_log_Z_of_beta",
+      "held_out": true,
+      "id": "api-canonicalensemble-b8c808f066",
+      "library": "physlib",
+      "rank": 1
+    },
+    {
+      "first": "Temperature.β",
+      "found": "CanonicalEnsemble.heatCapacity",
+      "held_out": true,
+      "id": "api-canonicalensemble-fcaa019353",
+      "library": "physlib",
+      "rank": 2
+    },
+    {
+      "first": "CanonicalEnsemble.fluctuation_dissipation_theorem_finite",
+      "found": "CanonicalEnsemble.fluctuation_dissipation_theorem_finite",
+      "held_out": true,
+      "id": "api-canonicalensemble-fb24727e4c",
+      "library": "physlib",
+      "rank": 1
+    },
+    {
+      "first": "MicroHamiltonian",
+      "found": null,
+      "held_out": true,
+      "id": "api-canonicalensemble-afa4d86644",
+      "library": "physlib",
+      "rank": null
+    },
+    {
+      "first": "CanonicalEnsemble.twoState_probability_fst",
+      "found": "CanonicalEnsemble.twoState_probability_fst",
+      "held_out": false,
+      "id": "api-canonicalensemble-71d0b1f23b",
+      "library": "physlib",
+      "rank": 1
+    },
+    {
+      "first": "Temperature",
+      "found": "Temperature",
+      "held_out": false,
+      "id": "api-temperature-95915561ef",
+      "library": "physlib",
+      "rank": 1
+    },
+    {
+      "first": "Temperature.ofRealNonneg",
+      "found": "Temperature.ofRealNonneg",
+      "held_out": false,
+      "id": "api-temperature-c16484c888",
+      "library": "physlib",
+      "rank": 1
+    },
+    {
+      "first": "Temperature.β",
+      "found": "BoltzmannConstant",
+      "held_out": false,
+      "id": "api-temperature-23d9e79cd2",
+      "library": "physlib",
+      "rank": 2
+    },
+    {
+      "first": "Temperature.β",
+      "found": "Temperature.β",
+      "held_out": true,
+      "id": "api-temperature-b86ff53a07",
+      "library": "physlib",
+      "rank": 1
+    },
+    {
+      "first": "TensorSpecies.Tensor.crossToSlot_permT_right_id",
+      "found": null,
+      "held_out": false,
+      "id": "api-temperature-e72d90ce44",
+      "library": "physlib",
+      "rank": null
+    },
+    {
+      "first": "Temperature.β",
+      "found": null,
+      "held_out": false,
+      "id": "api-temperature-a0b988db29",
+      "library": "physlib",
+      "rank": null
+    },
+    {
+      "first": "Temperature.ofRealNonneg",
+      "found": null,
+      "held_out": true,
+      "id": "api-temperature-b977e3adb8",
+      "library": "physlib",
+      "rank": null
+    },
+    {
+      "first": "Temperature.β",
+      "found": "Temperature.eventually_pos_ofβ",
+      "held_out": false,
+      "id": "api-temperature-311cfb736a",
+      "library": "physlib",
+      "rank": 2
+    },
+    {
+      "first": "Temperature.chain_rule_T_beta",
+      "found": "Temperature.chain_rule_T_beta",
+      "held_out": false,
+      "id": "api-temperature-5c05c18af3",
+      "library": "physlib",
+      "rank": 1
+    },
+    {
+      "first": "TemperatureUnit",
+      "found": "TemperatureUnit",
+      "held_out": true,
+      "id": "api-temperature-dd9c3fc6ed",
+      "library": "physlib",
+      "rank": 1
+    },
+    {
+      "first": "PositiveRealUnitCore.ratio",
+      "found": "PositiveRealUnitCore.div_eq_val",
+      "held_out": true,
+      "id": "api-temperature-24a4970abe",
+      "library": "physlib",
+      "rank": 4
+    },
+    {
+      "first": "PositiveRealUnitCore.unitsSMul",
+      "found": "PositiveRealUnitCore.scale",
+      "held_out": false,
+      "id": "api-temperature-890897a0a7",
+      "library": "physlib",
+      "rank": 2
+    },
+    {
+      "first": "TemperatureUnit.millikelvin",
+      "found": "TemperatureUnit.millikelvin",
+      "held_out": true,
+      "id": "api-temperature-31dec6463b",
+      "library": "physlib",
+      "rank": 1
+    },
+    {
+      "first": "Dimension.Exponent",
+      "found": null,
+      "held_out": false,
+      "id": "api-units-5c0e1896fb",
+      "library": "physlib",
+      "rank": null
+    },
+    {
+      "first": "Dimension.Exponent",
+      "found": null,
+      "held_out": true,
+      "id": "api-units-188b55f77f",
+      "library": "physlib",
+      "rank": null
+    },
+    {
+      "first": "Dimension.Exponent.sub",
+      "found": null,
+      "held_out": false,
+      "id": "api-units-c150144234",
+      "library": "physlib",
+      "rank": null
+    },
+    {
+      "first": "Dimension.single",
+      "found": "Dimension.single",
+      "held_out": true,
+      "id": "api-units-3f7288d033",
+      "library": "physlib",
+      "rank": 1
+    },
+    {
+      "first": "Dimension.Embedding",
+      "found": "Dimension.Embedding",
+      "held_out": true,
+      "id": "api-units-4390538ee4",
+      "library": "physlib",
+      "rank": 1
+    },
+    {
+      "first": "Dimension.ofLTMCTDimensionBase",
+      "found": "LTMCTDimensionBase",
+      "held_out": true,
+      "id": "api-units-26fd1e9dbb",
+      "library": "physlib",
+      "rank": 2
+    },
+    {
+      "first": "Dimension.ofFunction",
+      "found": "Dimension.ofLTMCTDimensionBase",
+      "held_out": false,
+      "id": "api-units-8243207667",
+      "library": "physlib",
+      "rank": 7
+    },
+    {
+      "first": "FTheory.SU5.FiveQuanta",
+      "found": null,
+      "held_out": false,
+      "id": "api-units-8dac6187d6",
+      "library": "physlib",
+      "rank": null
+    },
+    {
+      "first": "Dimension.single",
+      "found": null,
+      "held_out": false,
+      "id": "api-units-b495ce23f7",
+      "library": "physlib",
+      "rank": null
+    },
+    {
+      "first": "ISQDimensionBase.card_eq_seven",
+      "found": "ISQDimensionBase.card_eq_seven",
+      "held_out": true,
+      "id": "api-units-6534b9c0e7",
+      "library": "physlib",
+      "rank": 1
+    },
+    {
+      "first": "ISQDimensionBase.charge_exponent_time",
+      "found": "ISQDimensionBase.charge_exponent_time",
+      "held_out": false,
+      "id": "api-units-a87021d164",
+      "library": "physlib",
+      "rank": 1
+    },
+    {
+      "first": "ISQDimensionBase.single_luminousIntensity_ne_one",
+      "found": "ISQDimensionBase.single_luminousIntensity_ne_one",
+      "held_out": false,
+      "id": "api-units-df5900f021",
+      "library": "physlib",
+      "rank": 1
+    },
+    {
+      "first": "Dimension.toISQHom_C𝓭",
+      "found": "Dimension.toISQHom_C𝓭",
+      "held_out": false,
+      "id": "api-units-97ff7ba52d",
+      "library": "physlib",
+      "rank": 1
+    },
+    {
+      "first": "Electromagnetism.TempDistLorentzCurrentDensity.chargeDensity",
+      "found": "Dimension.fromISQFun",
+      "held_out": false,
+      "id": "api-units-2a6c761473",
+      "library": "physlib",
+      "rank": 3
+    },
+    {
+      "first": "TensorSpecies.Tensor.IsReindexing",
+      "found": null,
+      "held_out": true,
+      "id": "api-units-783456ec20",
+      "library": "physlib",
+      "rank": null
+    },
+    {
+      "first": "LTMCTUnitChoices.SI",
+      "found": "LTMCTUnitChoices.SI",
+      "held_out": true,
+      "id": "api-units-c63bcb101d",
+      "library": "physlib",
+      "rank": 1
+    },
+    {
+      "first": "LTMCTDimensionBase",
+      "found": "LTMCTUnitChoices.SIPrimed",
+      "held_out": false,
+      "id": "api-units-272c15cfaa",
+      "library": "physlib",
+      "rank": 5
+    },
+    {
+      "first": "Dimension.Projection",
+      "found": null,
+      "held_out": true,
+      "id": "api-units-2959a6a6a5",
+      "library": "physlib",
+      "rank": null
+    },
+    {
+      "first": "WithDim",
+      "found": null,
+      "held_out": false,
+      "id": "api-units-c35c5f7ca0",
+      "library": "physlib",
+      "rank": null
+    },
+    {
+      "first": "Channel.completelyPositiveReversibleEquiv",
+      "found": null,
+      "held_out": true,
+      "id": "api-units-4b34a72020",
+      "library": "physlib",
+      "rank": null
+    },
+    {
+      "first": "UnitDependent.scaleUnit_injective",
+      "found": "LTMCTUnitChoices.smul_dimScale_injective",
+      "held_out": false,
+      "id": "api-units-f2804cda66",
+      "library": "physlib",
+      "rank": 4
+    },
+    {
+      "first": "LTMCTUnitChoices.dimScaleUnits",
+      "found": "LTMCTUnitChoices.dimScaleUnits",
+      "held_out": false,
+      "id": "api-units-b4eee15a32",
+      "library": "physlib",
+      "rank": 1
+    },
+    {
+      "first": "WithDim.scaleUnit_val_pos",
+      "found": "UnitScale",
+      "held_out": true,
+      "id": "api-units-2be97f0e4a",
+      "library": "physlib",
+      "rank": 5
+    },
+    {
+      "first": "UnitScale.dimScale_transitive",
+      "found": "UnitScale.dimScale_transitive",
+      "held_out": false,
+      "id": "api-units-d9f5bc3c31",
+      "library": "physlib",
+      "rank": 1
+    },
+    {
+      "first": "UnitMagnitudeCatalog",
+      "found": "UnitMagnitudeCatalog",
+      "held_out": true,
+      "id": "api-units-a6fbf5d00f",
+      "library": "physlib",
+      "rank": 1
+    },
+    {
+      "first": "UnitSystem.toScale",
+      "found": "UnitSystem.toScale",
+      "held_out": true,
+      "id": "api-units-31e1337a15",
+      "library": "physlib",
+      "rank": 1
+    },
+    {
+      "first": "LTMCTUnitChoices",
+      "found": "LTMCTUnitChoices.dimScale_eq_toScale_dimScale",
+      "held_out": false,
+      "id": "api-units-3616439f45",
+      "library": "physlib",
+      "rank": 2
+    },
+    {
+      "first": "LuminousIntensityUnit",
+      "found": "LuminousIntensityUnit",
+      "held_out": false,
+      "id": "api-units-f04e050702",
+      "library": "physlib",
+      "rank": 1
+    },
+    {
+      "first": "LuminousIntensityUnit.candelas",
+      "found": "LuminousIntensityUnit.candelas",
+      "held_out": false,
+      "id": "api-units-9938a8f8fb",
+      "library": "physlib",
+      "rank": 1
+    },
+    {
+      "first": "CurrentUnit.milliamperes",
+      "found": "CurrentUnit.milliamperes",
+      "held_out": false,
+      "id": "api-units-4669099b79",
+      "library": "physlib",
+      "rank": 1
+    },
+    {
+      "first": "SIUnitChoices.SI",
+      "found": "SIUnitChoices.SI",
+      "held_out": false,
+      "id": "api-units-82ee765f11",
+      "library": "physlib",
+      "rank": 1
+    },
+    {
+      "first": "ISQDimensionBase",
+      "found": "prod_univ_ISQDimensionBase",
+      "held_out": false,
+      "id": "api-units-027a8902fc",
+      "library": "physlib",
+      "rank": 3
+    },
+    {
+      "first": "WithDim",
+      "found": null,
+      "held_out": true,
+      "id": "api-units-781860ffce",
+      "library": "physlib",
+      "rank": null
+    },
+    {
+      "first": "Dimensionful",
+      "found": "HasDimension",
+      "held_out": false,
+      "id": "api-units-5ec462fa3e",
+      "library": "physlib",
+      "rank": 2
+    },
+    {
+      "first": "SpaceTimeDerivAlgebraℂ.seriesAction",
+      "found": null,
+      "held_out": false,
+      "id": "api-units-798d1fe06d",
+      "library": "physlib",
+      "rank": null
+    },
+    {
+      "first": "CarriesDimension.toDimensionful",
+      "found": "CarriesDimension.toDimensionful",
+      "held_out": false,
+      "id": "api-units-629ea3c244",
+      "library": "physlib",
+      "rank": 1
+    },
+    {
+      "first": "UnitDependent",
+      "found": "UnitDependent",
+      "held_out": false,
+      "id": "api-units-06dc3c1a3c",
+      "library": "physlib",
+      "rank": 1
+    },
+    {
+      "first": "ContinuousLinearMap.complexOfCommutesI",
+      "found": null,
+      "held_out": false,
+      "id": "api-units-9063def13a",
+      "library": "physlib",
+      "rank": null
+    },
+    {
+      "first": "ContinuousLinearMap.complexOfCommutesI",
+      "found": null,
+      "held_out": true,
+      "id": "api-units-d59af44b7d",
+      "library": "physlib",
+      "rank": null
+    },
+    {
+      "first": "UnitDependent",
+      "found": null,
+      "held_out": false,
+      "id": "api-units-d17be6f6a1",
+      "library": "physlib",
+      "rank": null
+    },
+    {
+      "first": "CarriesDimension.toDimensionful",
+      "found": null,
+      "held_out": true,
+      "id": "api-units-7cccd2c2fa",
+      "library": "physlib",
+      "rank": null
+    },
+    {
+      "first": "UnitDependent",
+      "found": "UnitDependent.scaleUnit_apply_fun",
+      "held_out": true,
+      "id": "api-units-ef5867f9f3",
+      "library": "physlib",
+      "rank": 2
+    },
+    {
+      "first": "IsDimensionallyCorrect",
+      "found": "IsDimensionallyCorrect",
+      "held_out": false,
+      "id": "api-units-dc3ab1593f",
+      "library": "physlib",
+      "rank": 1
+    },
+    {
+      "first": "Dimension.Embedding",
+      "found": null,
+      "held_out": false,
+      "id": "api-units-ed6cfcb45d",
+      "library": "physlib",
+      "rank": null
+    },
+    {
+      "first": "UnitDependent",
+      "found": "DimSet",
+      "held_out": true,
+      "id": "api-units-553a392a5c",
+      "library": "physlib",
+      "rank": 10
+    },
+    {
+      "first": "WithDim",
+      "found": "WithDim",
+      "held_out": true,
+      "id": "api-units-4d841bf180",
+      "library": "physlib",
+      "rank": 1
+    },
+    {
+      "first": "SM.familyEmbedding",
+      "found": null,
+      "held_out": true,
+      "id": "api-units-c9615fde7a",
+      "library": "physlib",
+      "rank": null
+    },
+    {
+      "first": "PositiveRealUnitCore",
+      "found": null,
+      "held_out": false,
+      "id": "api-units-579519f268",
+      "library": "physlib",
+      "rank": null
+    },
+    {
+      "first": "WithDim.ofPositiveRealUnit",
+      "found": null,
+      "held_out": false,
+      "id": "api-units-06e2d3a03b",
+      "library": "physlib",
+      "rank": null
+    },
+    {
+      "first": "Dimension",
+      "found": null,
+      "held_out": false,
+      "id": "api-units-af3eec3cd3",
+      "library": "physlib",
+      "rank": null
+    },
+    {
+      "first": "HasDimension",
+      "found": null,
+      "held_out": false,
+      "id": "api-units-2b8d5ac3f6",
+      "library": "physlib",
+      "rank": null
+    },
+    {
+      "first": "WithDim.cast",
+      "found": "WithDim.cast",
+      "held_out": false,
+      "id": "api-units-1be03a4cac",
+      "library": "physlib",
+      "rank": 1
+    },
+    {
+      "first": "WithDim.ofPositiveRealUnit",
+      "found": "WithDim.ofPositiveRealUnit",
+      "held_out": true,
+      "id": "api-units-2d855961b3",
+      "library": "physlib",
+      "rank": 1
+    },
+    {
+      "first": "WithDim.instModuleReal",
+      "found": "WithDim.instModuleReal",
+      "held_out": false,
+      "id": "api-units-697813926b",
+      "library": "physlib",
+      "rank": 1
+    },
+    {
+      "first": "QuantumMechanics.SpaceDHilbertSpace",
+      "found": "WithDim.hasFDerivAt_transport",
+      "held_out": true,
+      "id": "api-units-87f5d841dd",
+      "library": "physlib",
+      "rank": 2
+    },
+    {
+      "first": "LTMCTDimensionBase",
+      "found": "DimArea.acre",
+      "held_out": false,
+      "id": "api-units-874de0bb7b",
+      "library": "physlib",
+      "rank": 7
+    },
+    {
+      "first": "DimSpeed.oneKnot",
+      "found": "DimSpeed.oneKnot",
+      "held_out": false,
+      "id": "api-units-d8de4a587a",
+      "library": "physlib",
+      "rank": 1
+    },
+    {
+      "first": "ClassicalMechanics.HarmonicOscillatorWithDim",
+      "found": "DimEnergy.electronVolt",
+      "held_out": false,
+      "id": "api-units-d50437b03d",
+      "library": "physlib",
+      "rank": 2
+    },
+    {
+      "first": "DimPressure.torr",
+      "found": "DimPressure.torr",
+      "held_out": true,
+      "id": "api-units-231ed38839",
+      "library": "physlib",
+      "rank": 1
+    },
+    {
+      "first": "Momentum",
+      "found": "Momentum",
+      "held_out": false,
+      "id": "api-units-a071d53cc1",
+      "library": "physlib",
+      "rank": 1
+    },
+    {
+      "first": "Mass",
+      "found": "Mass",
+      "held_out": true,
+      "id": "api-units-9b73964485",
+      "library": "physlib",
+      "rank": 1
+    },
+    {
+      "first": "exists_units_constants_eq_one",
+      "found": "SpeedOfLight",
+      "held_out": false,
+      "id": "api-units-a8227f31cc",
+      "library": "physlib",
+      "rank": 2
+    },
+    {
+      "first": "boltzmannConstant",
+      "found": "boltzmannConstant",
+      "held_out": true,
+      "id": "api-units-ffe0c9b214",
+      "library": "physlib",
+      "rank": 1
+    },
+    {
+      "first": "exists_units_constants_eq_one",
+      "found": "exists_units_constants_eq_one",
+      "held_out": false,
+      "id": "api-units-b31a19a7a9",
+      "library": "physlib",
+      "rank": 1
+    },
+    {
+      "first": "Constants.ℏ",
+      "found": null,
+      "held_out": false,
+      "id": "api-units-170369aeb8",
+      "library": "physlib",
+      "rank": null
+    },
+    {
+      "first": "fderiv_dimension_const_direction",
+      "found": "fderiv_dimension_const_direction",
+      "held_out": true,
+      "id": "api-units-59b7165ed1",
+      "library": "physlib",
+      "rank": 1
+    },
+    {
+      "first": "HasDimension",
+      "found": "integral_isDimensionallyCorrect",
+      "held_out": false,
+      "id": "api-units-7ec3bb62a5",
+      "library": "physlib",
+      "rank": 5
+    },
+    {
+      "first": "LengthUnit.miles",
+      "found": "UnitExamples.meters400",
+      "held_out": false,
+      "id": "api-units-1083ab255e",
+      "library": "physlib",
+      "rank": 9
+    },
+    {
+      "first": "fderiv_dimension_const_direction",
+      "found": null,
+      "held_out": false,
+      "id": "api-units-7c85d7090d",
+      "library": "physlib",
+      "rank": null
+    },
+    {
+      "first": "Dimension.time",
+      "found": "UnitExamples.SpeedEq",
+      "held_out": false,
+      "id": "api-units-e3539ca3db",
+      "library": "physlib",
+      "rank": 4
+    },
+    {
+      "first": "IsDimensionallyCorrect",
+      "found": "UnitExamples.energyMassWithDimNot_not_isDimensionallyCorrect",
+      "held_out": true,
+      "id": "api-units-152cb3dd8f",
+      "library": "physlib",
+      "rank": 2
+    },
+    {
+      "first": "UnitExamples.EnergyMass",
+      "found": "UnitExamples.EnergyMass",
+      "held_out": true,
+      "id": "api-units-c1df8ab97a",
+      "library": "physlib",
+      "rank": 1
+    },
+    {
+      "first": "Time",
+      "found": null,
+      "held_out": true,
+      "id": "api-units-959e190a54",
+      "library": "physlib",
+      "rank": null
+    },
+    {
+      "first": "ClassicalMechanics.HarmonicOscillatorWithDim",
+      "found": "ClassicalMechanics.HarmonicOscillatorWithDim",
+      "held_out": false,
+      "id": "api-units-c3619d629e",
+      "library": "physlib",
+      "rank": 1
+    }
+  ],
+  "reranker": null,
+  "schema_version": 1,
+  "tuning": {
+    "found_in_1": 163,
+    "found_in_10": 256,
+    "found_in_5": 239,
+    "mean_reciprocal_rank": 0.5988,
+    "queries": 327
+  }
+}

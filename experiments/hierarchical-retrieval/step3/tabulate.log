@@ -1,0 +1,36 @@
+== tuning
+  all queries      base      932  hit@1  38.3%  @5  63.3%  @10  69.7%  MRR 0.489
+                   overlay   932  hit@1  39.4%  @5  63.5%  @10  70.3%  MRR 0.499   43 wins, 9 losses
+  Mathlib queries  base      584  hit@1  30.8%  @5  56.5%  @10  63.9%  MRR 0.416
+                   overlay   584  hit@1  32.5%  @5  56.8%  @10  64.7%  MRR 0.431   43 wins, 9 losses
+    used           base      222  hit@1  32.4%  @5  55.4%  @10  60.4%  MRR 0.421
+                   overlay   222  hit@1  37.4%  @5  58.1%  @10  63.5%  MRR 0.466   43 wins, 0 losses
+    not used       base      362  hit@1  29.8%  @5  57.2%  @10  66.0%  MRR 0.413
+                   overlay   362  hit@1  29.6%  @5  56.1%  @10  65.5%  MRR 0.410   0 wins, 9 losses
+  other libraries  base      348  hit@1  50.9%  @5  74.7%  @10  79.6%  MRR 0.613
+                   overlay   348  hit@1  50.9%  @5  74.7%  @10  79.6%  MRR 0.613   0 wins, 0 losses
+  by file (MRR base -> overlay):
+    known-answers        42  0.578 -> 0.591   2 wins, 0 losses
+    mathlib-100          37  0.341 -> 0.349   2 wins, 0 losses
+    mathlib-1000        101  0.432 -> 0.435   3 wins, 1 losses
+    mathlib-overview    235  0.496 -> 0.509   17 wins, 5 losses
+    mathlib-undergrad   190  0.333 -> 0.357   19 wins, 3 losses
+    physlib-api-maps    327  0.599 -> 0.599   0 wins, 0 losses
+== held out
+  all queries      base      894  hit@1  41.1%  @5  62.3%  @10  68.3%  MRR 0.498
+                   overlay   894  hit@1  41.8%  @5  63.5%  @10  69.2%  MRR 0.505   41 wins, 7 losses
+  Mathlib queries  base      604  hit@1  36.1%  @5  55.8%  @10  62.6%  MRR 0.443
+                   overlay   604  hit@1  37.3%  @5  57.6%  @10  63.9%  MRR 0.454   41 wins, 7 losses
+    used           base      208  hit@1  33.7%  @5  51.0%  @10  58.2%  MRR 0.410
+                   overlay   208  hit@1  37.0%  @5  56.7%  @10  62.5%  MRR 0.445   41 wins, 3 losses
+    not used       base      396  hit@1  37.4%  @5  58.3%  @10  64.9%  MRR 0.460
+                   overlay   396  hit@1  37.4%  @5  58.1%  @10  64.6%  MRR 0.458   0 wins, 4 losses
+  other libraries  base      290  hit@1  51.4%  @5  75.9%  @10  80.3%  MRR 0.613
+                   overlay   290  hit@1  51.4%  @5  75.9%  @10  80.3%  MRR 0.613   0 wins, 0 losses
+  by file (MRR base -> overlay):
+    known-answers        28  0.542 -> 0.571   4 wins, 1 losses
+    mathlib-100          29  0.380 -> 0.381   2 wins, 1 losses
+    mathlib-1000        103  0.475 -> 0.478   2 wins, 0 losses
+    mathlib-overview    253  0.512 -> 0.524   16 wins, 1 losses
+    mathlib-undergrad   202  0.358 -> 0.371   17 wins, 4 losses
+    physlib-api-maps    279  0.603 -> 0.603   0 wins, 0 losses
