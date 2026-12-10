@@ -1,0 +1,3183 @@
+{
+  "all": {
+    "found_in_1": 121,
+    "found_in_10": 215,
+    "found_in_5": 191,
+    "mean_reciprocal_rank": 0.3834,
+    "queries": 392
+  },
+  "depth": 10,
+  "graph": {
+    "extra": 200,
+    "graph": "sha256:6135e584a43d510cf73f2f25396e493db943d4e7ffc03fad771be6651203ea7b",
+    "joinedRows": 273151,
+    "libraries": [
+      "mathlib"
+    ],
+    "relation": "type out",
+    "seeds": 10,
+    "weight": 0.03
+  },
+  "held_out": {
+    "found_in_1": 67,
+    "found_in_10": 109,
+    "found_in_5": 99,
+    "mean_reciprocal_rank": 0.3976,
+    "queries": 202
+  },
+  "index": {
+    "count": 278391,
+    "digest": "sha256:779ff9e4ce93e7b69ac60d815927a16c05bc1404916b8398179eefb6df6195c8",
+    "model": "bge-small-en-v1.5",
+    "sample": null
+  },
+  "kind": "lookup-quality",
+  "overlay": null,
+  "queries": [
+    {
+      "first": "finDimVectorspaceEquiv",
+      "found": null,
+      "held_out": true,
+      "id": "under-vector-space-fa555b89bc",
+      "library": "mathlib",
+      "rank": null
+    },
+    {
+      "first": "InnerProductSpace",
+      "found": null,
+      "held_out": true,
+      "id": "under-product-of-vector-spaces-c54b2b9969",
+      "library": "mathlib",
+      "rank": null
+    },
+    {
+      "first": "Subspace",
+      "found": "Subspace",
+      "held_out": true,
+      "id": "under-vector-subspace-b6af2f3b93",
+      "library": "mathlib",
+      "rank": 1
+    },
+    {
+      "first": "Quotient.instSequentialSpace",
+      "found": null,
+      "held_out": true,
+      "id": "under-quotient-space-2f28b6862f",
+      "library": "mathlib",
+      "rank": null
+    },
+    {
+      "first": "Combinatorics.Subspace",
+      "found": null,
+      "held_out": true,
+      "id": "under-sum-of-subspaces-8b1a8dcde0",
+      "library": "mathlib",
+      "rank": null
+    },
+    {
+      "first": "DirectSum",
+      "found": "DirectSum.IsInternal",
+      "held_out": true,
+      "id": "under-direct-sum-6b87406826",
+      "library": "mathlib",
+      "rank": 2
+    },
+    {
+      "first": "AffineSubspace.WSameSide",
+      "found": null,
+      "held_out": true,
+      "id": "under-complementary-subspaces-00b0689cb6",
+      "library": "mathlib",
+      "rank": null
+    },
+    {
+      "first": "LinearIndependent",
+      "found": "LinearIndependent",
+      "held_out": true,
+      "id": "under-linear-independence-294233f449",
+      "library": "mathlib",
+      "rank": 1
+    },
+    {
+      "first": "MeasureTheory.generateFrom_generateSetAlgebra_eq",
+      "found": null,
+      "held_out": true,
+      "id": "under-generating-sets-02a4e12957",
+      "library": "mathlib",
+      "rank": null
+    },
+    {
+      "first": "LieAlgebra.Basis",
+      "found": "Module.Basis",
+      "held_out": true,
+      "id": "under-bases-d0f6b0b5cb",
+      "library": "mathlib",
+      "rank": 2
+    },
+    {
+      "first": "Matroid.IsBasis.exists_isBase",
+      "found": null,
+      "held_out": false,
+      "id": "under-existence-of-bases-9374fe5631",
+      "library": "mathlib",
+      "rank": null
+    },
+    {
+      "first": "LinearMap",
+      "found": "LinearMap",
+      "held_out": true,
+      "id": "under-linear-map-63a716a2bc",
+      "library": "mathlib",
+      "rank": 1
+    },
+    {
+      "first": "LinearMap.range",
+      "found": "LinearMap.range",
+      "held_out": false,
+      "id": "under-range-of-a-linear-map-5198f8d34a",
+      "library": "mathlib",
+      "rank": 1
+    },
+    {
+      "first": "LinearMap.ker",
+      "found": "LinearMap.ker",
+      "held_out": true,
+      "id": "under-kernel-of-a-linear-map-edfc61339b",
+      "library": "mathlib",
+      "rank": 1
+    },
+    {
+      "first": "IsSimpleModule.algebraMap_end_bijective_of_isAlgClosed",
+      "found": null,
+      "held_out": false,
+      "id": "under-algebra-of-endomorphisms-of-a-vector-space-77f838c088",
+      "library": "mathlib",
+      "rank": null
+    },
+    {
+      "first": "Matrix.GeneralLinearGroup",
+      "found": "LinearMap.GeneralLinearGroup",
+      "held_out": false,
+      "id": "under-general-linear-group-ee70a484c3",
+      "library": "mathlib",
+      "rank": 7
+    },
+    {
+      "first": "Module.Basis.toDualEquiv",
+      "found": "Module.Dual",
+      "held_out": false,
+      "id": "under-dual-vector-space-7f87f9a552",
+      "library": "mathlib",
+      "rank": 3
+    },
+    {
+      "first": "Module.Basis.dualBasis",
+      "found": "Module.Basis.dualBasis",
+      "held_out": false,
+      "id": "under-dual-basis-a462c59102",
+      "library": "mathlib",
+      "rank": 1
+    },
+    {
+      "first": "LinearMap.trace_transpose'",
+      "found": "Module.Dual.transpose",
+      "held_out": false,
+      "id": "under-transpose-of-a-linear-map-9317c7e206",
+      "library": "mathlib",
+      "rank": 2
+    },
+    {
+      "first": "Submodule.orthogonal",
+      "found": null,
+      "held_out": true,
+      "id": "under-orthogonality-c7bd049aa6",
+      "library": "mathlib",
+      "rank": null
+    },
+    {
+      "first": "FiniteDimensional",
+      "found": "FiniteDimensional",
+      "held_out": false,
+      "id": "under-finite-dimensionality-433808c7ef",
+      "library": "mathlib",
+      "rank": 1
+    },
+    {
+      "first": "CategoryTheory.Endofunctor.Algebra.isoMk",
+      "found": null,
+      "held_out": false,
+      "id": "under-isomorphism-with-k-n-561843793b",
+      "library": "mathlib",
+      "rank": null
+    },
+    {
+      "first": "LinearMap.rank",
+      "found": "LinearMap.rank",
+      "held_out": true,
+      "id": "under-rank-of-a-linear-map-7f6d93f115",
+      "library": "mathlib",
+      "rank": 1
+    },
+    {
+      "first": "Set.finrank",
+      "found": "Set.finrank",
+      "held_out": false,
+      "id": "under-rank-of-a-set-of-vectors-1ec59e1915",
+      "library": "mathlib",
+      "rank": 1
+    },
+    {
+      "first": "CategoryTheory.Iso",
+      "found": null,
+      "held_out": true,
+      "id": "under-isomorphism-with-bidual-2d5ef68504",
+      "library": "mathlib",
+      "rank": null
+    },
+    {
+      "first": "MultilinearMap",
+      "found": "MultilinearMap",
+      "held_out": false,
+      "id": "under-multilinear-map-58e59f0fef",
+      "library": "mathlib",
+      "rank": 1
+    },
+    {
+      "first": "Module.Basis.det",
+      "found": "Module.Basis.det",
+      "held_out": false,
+      "id": "under-determinant-of-vectors-37716a3fa7",
+      "library": "mathlib",
+      "rank": 1
+    },
+    {
+      "first": "LinearMap.det",
+      "found": "LinearMap.det",
+      "held_out": true,
+      "id": "under-determinant-of-endomorphisms-b73437eba7",
+      "library": "mathlib",
+      "rank": 1
+    },
+    {
+      "first": "SpecialLinearGroup",
+      "found": "Matrix.SpecialLinearGroup",
+      "held_out": false,
+      "id": "under-special-linear-group-778858c8b3",
+      "library": "mathlib",
+      "rank": 3
+    },
+    {
+      "first": "Orientation",
+      "found": "Orientation",
+      "held_out": false,
+      "id": "under-orientation-of-a-r-vector-space-930e21e594",
+      "library": "mathlib",
+      "rank": 1
+    },
+    {
+      "first": "CommRingCat",
+      "found": null,
+      "held_out": true,
+      "id": "under-commutative-ring-valued-matrices-e1ccfc5142",
+      "library": "mathlib",
+      "rank": null
+    },
+    {
+      "first": "Valued.toNormedField",
+      "found": null,
+      "held_out": true,
+      "id": "under-field-valued-matrices-05c1a399f5",
+      "library": "mathlib",
+      "rank": null
+    },
+    {
+      "first": "LinearMap.toMatrixOrthonormal",
+      "found": "LinearMap.toMatrix",
+      "held_out": false,
+      "id": "under-matrix-representation-of-a-linear-map-6ac6e806a3",
+      "library": "mathlib",
+      "rank": 9
+    },
+    {
+      "first": "Module.Basis.baseChange",
+      "found": null,
+      "held_out": true,
+      "id": "under-change-of-basis-c1438e1897",
+      "library": "mathlib",
+      "rank": null
+    },
+    {
+      "first": "Matrix.rank",
+      "found": "Matrix.rank",
+      "held_out": false,
+      "id": "under-rank-of-a-matrix-2cf4a0a9bc",
+      "library": "mathlib",
+      "rank": 1
+    },
+    {
+      "first": "Subgroup.detOnePart",
+      "found": "Matrix.det",
+      "held_out": false,
+      "id": "under-determinant-d4cc83da07",
+      "library": "mathlib",
+      "rank": 2
+    },
+    {
+      "first": "Invertible",
+      "found": null,
+      "held_out": false,
+      "id": "under-invertibility-621218de77",
+      "library": "mathlib",
+      "rank": null
+    },
+    {
+      "first": "Mathlib.Tactic.Echelon.bareissDecomp",
+      "found": null,
+      "held_out": false,
+      "id": "under-gaussian-elimination-70576ce94b",
+      "library": "mathlib",
+      "rank": null
+    },
+    {
+      "first": "Polynomial.annIdeal",
+      "found": "Polynomial.annIdeal",
+      "held_out": true,
+      "id": "under-annihilating-polynomials-c732090137",
+      "library": "mathlib",
+      "rank": 1
+    },
+    {
+      "first": "minpoly",
+      "found": "minpoly",
+      "held_out": true,
+      "id": "under-minimal-polynomial-7e047d4413",
+      "library": "mathlib",
+      "rank": 1
+    },
+    {
+      "first": "Matrix.charpoly",
+      "found": "Matrix.charpoly",
+      "held_out": false,
+      "id": "under-characteristic-polynomial-7375803ec8",
+      "library": "mathlib",
+      "rank": 1
+    },
+    {
+      "first": "Matrix.aeval_self_charpoly",
+      "found": "Matrix.aeval_self_charpoly",
+      "held_out": true,
+      "id": "under-cayley-hamilton-theorem-0be808f831",
+      "library": "mathlib",
+      "rank": 1
+    },
+    {
+      "first": "Module.End.HasEigenvalue",
+      "found": "Module.End.HasEigenvalue",
+      "held_out": true,
+      "id": "under-eigenvalue-3e8a7fcd1c",
+      "library": "mathlib",
+      "rank": 1
+    },
+    {
+      "first": "Module.End.HasEigenvector",
+      "found": "Module.End.HasEigenvector",
+      "held_out": false,
+      "id": "under-eigenvector-90b5ac26c6",
+      "library": "mathlib",
+      "rank": 1
+    },
+    {
+      "first": "Subspace.orderIsoFiniteDimensional",
+      "found": null,
+      "held_out": false,
+      "id": "under-invariant-subspaces-of-an-endomorphism-efe98070ab",
+      "library": "mathlib",
+      "rank": null
+    },
+    {
+      "first": "Module.End.genEigenspace",
+      "found": "Module.End.genEigenspace",
+      "held_out": true,
+      "id": "under-generalized-eigenspaces-cfe541b185",
+      "library": "mathlib",
+      "rank": 1
+    },
+    {
+      "first": "MeasureTheory.JordanDecomposition",
+      "found": "Module.End.exists_isNilpotent_isSemisimple",
+      "held_out": true,
+      "id": "under-jordan-chevalley-dunford-decomposition-d3897a0d92",
+      "library": "mathlib",
+      "rank": 7
+    },
+    {
+      "first": "Representation.IsIrreducible",
+      "found": "Representation.IsIrreducible",
+      "held_out": true,
+      "id": "under-irreducible-representation-56fb53c124",
+      "library": "mathlib",
+      "rank": 1
+    },
+    {
+      "first": "ENat.sSup_mul",
+      "found": "FDRep.finrank_hom_simple_simple",
+      "held_out": true,
+      "id": "under-schur-s-lemma-ae2c119920",
+      "library": "mathlib",
+      "rank": 4
+    },
+    {
+      "first": "NormedSpace.exp",
+      "found": "NormedSpace.exp",
+      "held_out": true,
+      "id": "under-matrix-exponential-a02ef50880",
+      "library": "mathlib",
+      "rank": 1
+    },
+    {
+      "first": "Group",
+      "found": "Group",
+      "held_out": true,
+      "id": "under-group-3c4f56426e",
+      "library": "mathlib",
+      "rank": 1
+    },
+    {
+      "first": "NormedAddGroupHom",
+      "found": null,
+      "held_out": false,
+      "id": "under-group-morphism-0fe980854a",
+      "library": "mathlib",
+      "rank": null
+    },
+    {
+      "first": "Sylow.directProductOfNormal",
+      "found": null,
+      "held_out": false,
+      "id": "under-direct-product-of-groups-7e4f96fae4",
+      "library": "mathlib",
+      "rank": null
+    },
+    {
+      "first": "Subgroup",
+      "found": "Subgroup",
+      "held_out": false,
+      "id": "under-subgroup-6d307b4c6e",
+      "library": "mathlib",
+      "rank": 1
+    },
+    {
+      "first": "Subgroup",
+      "found": "Subgroup.closure",
+      "held_out": false,
+      "id": "under-subgroup-generated-by-a-subset-c3dd015f4a",
+      "library": "mathlib",
+      "rank": 2
+    },
+    {
+      "first": "orderOf",
+      "found": "orderOf",
+      "held_out": true,
+      "id": "under-order-of-an-element-5a294db302",
+      "library": "mathlib",
+      "rank": 1
+    },
+    {
+      "first": "Subgroup.Normal",
+      "found": "Subgroup.Normal",
+      "held_out": false,
+      "id": "under-normal-subgroup-08ee0566d7",
+      "library": "mathlib",
+      "rank": 1
+    },
+    {
+      "first": "QuotientGroup.Quotient.group",
+      "found": "QuotientGroup.Quotient.group",
+      "held_out": true,
+      "id": "under-quotient-group-69f085426f",
+      "library": "mathlib",
+      "rank": 1
+    },
+    {
+      "first": "Action",
+      "found": "MulAction",
+      "held_out": false,
+      "id": "under-group-action-66796f7735",
+      "library": "mathlib",
+      "rank": 6
+    },
+    {
+      "first": "Ideal.stabilizerEquiv",
+      "found": null,
+      "held_out": true,
+      "id": "under-stabilizer-of-a-point-4aa06074d2",
+      "library": "mathlib",
+      "rank": null
+    },
+    {
+      "first": "MulAction.orbit",
+      "found": "MulAction.orbit",
+      "held_out": true,
+      "id": "under-orbit-8a9150c2eb",
+      "library": "mathlib",
+      "rank": 1
+    },
+    {
+      "first": "Quotient.instSequentialSpace",
+      "found": null,
+      "held_out": false,
+      "id": "under-quotient-space-25fd4316d0",
+      "library": "mathlib",
+      "rank": null
+    },
+    {
+      "first": "ClassGroup",
+      "found": null,
+      "held_out": true,
+      "id": "under-class-formula-817db4e077",
+      "library": "mathlib",
+      "rank": null
+    },
+    {
+      "first": "ConjClasses",
+      "found": "ConjClasses",
+      "held_out": true,
+      "id": "under-conjugacy-classes-be4c822ddf",
+      "library": "mathlib",
+      "rank": 1
+    },
+    {
+      "first": "IsCyclic",
+      "found": "IsCyclic",
+      "held_out": false,
+      "id": "under-cyclic-group-09de4d5dc8",
+      "library": "mathlib",
+      "rank": 1
+    },
+    {
+      "first": "CommGroup.equiv_prod_multiplicative_zmod_of_finite",
+      "found": "AddCommGroup.equiv_free_prod_directSum_zmod",
+      "held_out": false,
+      "id": "under-finite-type-abelian-groups-a08b64c866",
+      "library": "mathlib",
+      "rank": 6
+    },
+    {
+      "first": "Complex.mem_rootsOfUnity",
+      "found": "Complex.mem_rootsOfUnity",
+      "held_out": false,
+      "id": "under-complex-roots-of-unity-1aec2ec470",
+      "library": "mathlib",
+      "rank": 1
+    },
+    {
+      "first": "primitiveRoots",
+      "found": null,
+      "held_out": false,
+      "id": "under-primitive-complex-roots-of-unity-0ce7c2f145",
+      "library": "mathlib",
+      "rank": null
+    },
+    {
+      "first": "Equiv.Perm.subtypePerm",
+      "found": null,
+      "held_out": true,
+      "id": "under-permutation-group-of-a-type-09842ddb18",
+      "library": "mathlib",
+      "rank": null
+    },
+    {
+      "first": "Matrix.TransvectionStruct.reindexEquiv",
+      "found": "Equiv.Perm.truncSwapFactors",
+      "held_out": false,
+      "id": "under-decomposition-into-transpositions-2943d8321a",
+      "library": "mathlib",
+      "rank": 7
+    },
+    {
+      "first": "Equiv.Perm.Disjoint",
+      "found": null,
+      "held_out": true,
+      "id": "under-decomposition-into-cycles-with-disjoint-suppor-f8c6ad443c",
+      "library": "mathlib",
+      "rank": null
+    },
+    {
+      "first": "Equiv.Perm.sign",
+      "found": "Equiv.Perm.sign",
+      "held_out": true,
+      "id": "under-signature-5d03eec834",
+      "library": "mathlib",
+      "rank": 1
+    },
+    {
+      "first": "alternatingGroup",
+      "found": "alternatingGroup",
+      "held_out": true,
+      "id": "under-alternating-group-2eb5ae5bf8",
+      "library": "mathlib",
+      "rank": 1
+    },
+    {
+      "first": "Matrix.GeneralLinearGroup",
+      "found": "Matrix.GeneralLinearGroup",
+      "held_out": true,
+      "id": "under-general-linear-group-df254374ed",
+      "library": "mathlib",
+      "rank": 1
+    },
+    {
+      "first": "SpecialLinearGroup",
+      "found": "Matrix.SpecialLinearGroup",
+      "held_out": true,
+      "id": "under-special-linear-group-0fb74cb49e",
+      "library": "mathlib",
+      "rank": 3
+    },
+    {
+      "first": "OrthogonalFamily",
+      "found": "Matrix.orthogonalGroup",
+      "held_out": false,
+      "id": "under-orthogonal-group-050870e3e8",
+      "library": "mathlib",
+      "rank": 2
+    },
+    {
+      "first": "Matrix.specialOrthogonalGroup",
+      "found": "Matrix.specialOrthogonalGroup",
+      "held_out": true,
+      "id": "under-special-orthogonal-group-9ba2dc801c",
+      "library": "mathlib",
+      "rank": 1
+    },
+    {
+      "first": "unitarySubgroup",
+      "found": "Matrix.unitaryGroup",
+      "held_out": true,
+      "id": "under-unitary-group-0c2d099c55",
+      "library": "mathlib",
+      "rank": 4
+    },
+    {
+      "first": "Matrix.specialUnitaryGroup",
+      "found": "Matrix.specialUnitaryGroup",
+      "held_out": false,
+      "id": "under-special-unitary-group-56e99c28b4",
+      "library": "mathlib",
+      "rank": 1
+    },
+    {
+      "first": "LinearMap.conjugate_i",
+      "found": "MonoidAlgebra.Submodule.exists_isCompl",
+      "held_out": false,
+      "id": "under-maschke-theorem-068fed9ce5",
+      "library": "mathlib",
+      "rank": 5
+    },
+    {
+      "first": "Representation.char_orthonormal",
+      "found": "FDRep.char_orthonormal",
+      "held_out": false,
+      "id": "under-orthogonality-of-irreducible-characters-ef53ca54b5",
+      "library": "mathlib",
+      "rank": 2
+    },
+    {
+      "first": "Representation.card_inv_mul_sum_char_mul_char_eq_finrank",
+      "found": "FDRep.character",
+      "held_out": false,
+      "id": "under-characters-of-a-finite-dimensional-representat-b0619794ae",
+      "library": "mathlib",
+      "rank": 6
+    },
+    {
+      "first": "Ring",
+      "found": "Ring",
+      "held_out": true,
+      "id": "under-ring-2a2640019c",
+      "library": "mathlib",
+      "rank": 1
+    },
+    {
+      "first": "Subring",
+      "found": "Subring",
+      "held_out": true,
+      "id": "under-subrings-a2bb738431",
+      "library": "mathlib",
+      "rank": 1
+    },
+    {
+      "first": "DividedPowers.DPMorphism",
+      "found": null,
+      "held_out": false,
+      "id": "under-ring-morphisms-e08ef0ce5c",
+      "library": "mathlib",
+      "rank": null
+    },
+    {
+      "first": "RingHom",
+      "found": null,
+      "held_out": true,
+      "id": "under-ring-structure-z-362d4e4342",
+      "library": "mathlib",
+      "rank": null
+    },
+    {
+      "first": "RingHom.HasFiniteProducts",
+      "found": null,
+      "held_out": false,
+      "id": "under-product-of-rings-fb90cd2664",
+      "library": "mathlib",
+      "rank": null
+    },
+    {
+      "first": "Ideal",
+      "found": "Ideal",
+      "held_out": true,
+      "id": "under-ideal-of-a-commutative-ring-4d164fc3aa",
+      "library": "mathlib",
+      "rank": 1
+    },
+    {
+      "first": "Ideal.Quotient.ring",
+      "found": "Ideal.Quotient.ring",
+      "held_out": false,
+      "id": "under-quotient-rings-841d514f47",
+      "library": "mathlib",
+      "rank": 1
+    },
+    {
+      "first": "Ideal.primesOver",
+      "found": "Ideal.IsPrime",
+      "held_out": false,
+      "id": "under-prime-ideals-d93a51ca31",
+      "library": "mathlib",
+      "rank": 2
+    },
+    {
+      "first": "Ideal.IsMaximal",
+      "found": "Ideal.IsMaximal",
+      "held_out": false,
+      "id": "under-maximal-ideals-57acb5aac1",
+      "library": "mathlib",
+      "rank": 1
+    },
+    {
+      "first": "ZMod.chineseRemainder",
+      "found": null,
+      "held_out": true,
+      "id": "under-chinese-remainder-theorem-2a8762a68b",
+      "library": "mathlib",
+      "rank": null
+    },
+    {
+      "first": "Algebra",
+      "found": "Algebra",
+      "held_out": false,
+      "id": "under-associative-algebra-over-a-commutative-ring-db167bbbf0",
+      "library": "mathlib",
+      "rank": 1
+    },
+    {
+      "first": "Irreducible",
+      "found": "Irreducible",
+      "held_out": true,
+      "id": "under-irreducible-elements-1f0c48dc28",
+      "library": "mathlib",
+      "rank": 1
+    },
+    {
+      "first": "unitOfInvertible",
+      "found": "Invertible",
+      "held_out": true,
+      "id": "under-invertible-elements-72f1e8ef72",
+      "library": "mathlib",
+      "rank": 3
+    },
+    {
+      "first": "PNat.Coprime",
+      "found": "IsCoprime",
+      "held_out": false,
+      "id": "under-coprime-elements-30c2f1ec30",
+      "library": "mathlib",
+      "rank": 2
+    },
+    {
+      "first": "IsDiscreteValuationRing.of_ufd_of_unique_irreducible",
+      "found": "UniqueFactorizationMonoid",
+      "held_out": false,
+      "id": "under-unique-factorisation-domain-ufd-fd24b2b130",
+      "library": "mathlib",
+      "rank": 2
+    },
+    {
+      "first": "Ideal.isoBaseOfIsPrincipal",
+      "found": null,
+      "held_out": true,
+      "id": "under-principal-ideal-domain-cf76e1c865",
+      "library": "mathlib",
+      "rank": null
+    },
+    {
+      "first": "EuclideanDomain",
+      "found": "EuclideanDomain",
+      "held_out": true,
+      "id": "under-euclidean-rings-3f85386d8b",
+      "library": "mathlib",
+      "rank": 1
+    },
+    {
+      "first": "Pentagonal.tprod_one_sub_pow_eq_powMulProdOneSubPow_zero",
+      "found": null,
+      "held_out": true,
+      "id": "under-euclid-s-algorithm-8f27b2827b",
+      "library": "mathlib",
+      "rank": null
+    },
+    {
+      "first": "EuclideanDomain",
+      "found": null,
+      "held_out": true,
+      "id": "under-z-is-a-euclidean-ring-6fcb2f7962",
+      "library": "mathlib",
+      "rank": null
+    },
+    {
+      "first": "Con",
+      "found": null,
+      "held_out": true,
+      "id": "under-congruence-in-z-4a7e1dcc13",
+      "library": "mathlib",
+      "rank": null
+    },
+    {
+      "first": "Nat.Primes",
+      "found": "Prime",
+      "held_out": true,
+      "id": "under-prime-numbers-21c74196c8",
+      "library": "mathlib",
+      "rank": 5
+    },
+    {
+      "first": "IsBezout",
+      "found": null,
+      "held_out": false,
+      "id": "under-b-zout-s-identity-b5dfba696c",
+      "library": "mathlib",
+      "rank": null
+    },
+    {
+      "first": "invertibleOfPowEqOne",
+      "found": null,
+      "held_out": true,
+      "id": "under-z-n-z-and-its-invertible-elements-18f45186b9",
+      "library": "mathlib",
+      "rank": null
+    },
+    {
+      "first": "ArithmeticFunction.totient",
+      "found": "Nat.totient",
+      "held_out": true,
+      "id": "under-euler-s-totient-function-varphi-574794e13c",
+      "library": "mathlib",
+      "rank": 2
+    },
+    {
+      "first": "Field",
+      "found": null,
+      "held_out": false,
+      "id": "under-k-x-is-a-euclidean-ring-when-k-is-a-field-24945b47d2",
+      "library": "mathlib",
+      "rank": null
+    },
+    {
+      "first": "Polynomial.irreducible_X",
+      "found": "Irreducible",
+      "held_out": false,
+      "id": "under-irreducible-polynomial-ab13872d03",
+      "library": "mathlib",
+      "rank": 4
+    },
+    {
+      "first": "Polynomial.cyclotomic",
+      "found": "Polynomial.cyclotomic",
+      "held_out": true,
+      "id": "under-cyclotomic-polynomials-in-q-x-d985745c12",
+      "library": "mathlib",
+      "rank": 1
+    },
+    {
+      "first": "Polynomial.irreducible_of_eisenstein_criterion",
+      "found": "Polynomial.irreducible_of_eisenstein_criterion",
+      "held_out": true,
+      "id": "under-eisenstein-s-criterion-2e8897303e",
+      "library": "mathlib",
+      "rank": 1
+    },
+    {
+      "first": "Polynomial.quotientSpanCXSubCXSubCAlgEquiv",
+      "found": null,
+      "held_out": false,
+      "id": "under-polynomial-algebra-in-one-or-several-indetermi-64160793b1",
+      "library": "mathlib",
+      "rank": null
+    },
+    {
+      "first": "Polynomial",
+      "found": "Polynomial.roots",
+      "held_out": true,
+      "id": "under-roots-of-a-polynomial-0a962d97c2",
+      "library": "mathlib",
+      "rank": 2
+    },
+    {
+      "first": "multiplicity",
+      "found": null,
+      "held_out": true,
+      "id": "under-multiplicity-f0ce4661f0",
+      "library": "mathlib",
+      "rank": null
+    },
+    {
+      "first": "Polynomial.Splits",
+      "found": null,
+      "held_out": false,
+      "id": "under-relationship-between-the-coefficients-and-the-31f0094de9",
+      "library": "mathlib",
+      "rank": null
+    },
+    {
+      "first": "MvPolynomial.NewtonIdentities.pairs",
+      "found": null,
+      "held_out": false,
+      "id": "under-newton-s-identities-316600211d",
+      "library": "mathlib",
+      "rank": null
+    },
+    {
+      "first": "Polynomial.derivative",
+      "found": "Polynomial.derivative",
+      "held_out": false,
+      "id": "under-polynomial-derivative-92f5467f53",
+      "library": "mathlib",
+      "rank": 1
+    },
+    {
+      "first": "MvPolynomial.decomposition",
+      "found": "MvPolynomial.sum_homogeneousComponent",
+      "held_out": false,
+      "id": "under-decomposition-into-sums-of-homogeneous-polynom-4775083ee3",
+      "library": "mathlib",
+      "rank": 4
+    },
+    {
+      "first": "MvPolynomial.IsSymmetric",
+      "found": "MvPolynomial.IsSymmetric",
+      "held_out": false,
+      "id": "under-symmetric-polynomials-a5cf650712",
+      "library": "mathlib",
+      "rank": 1
+    },
+    {
+      "first": "Field",
+      "found": "Field",
+      "held_out": false,
+      "id": "under-fields-6add9cf9c3",
+      "library": "mathlib",
+      "rank": 1
+    },
+    {
+      "first": "Nat.lcm.charP",
+      "found": null,
+      "held_out": true,
+      "id": "under-characteristic-of-a-ring-f52d4de316",
+      "library": "mathlib",
+      "rank": null
+    },
+    {
+      "first": "ValueDistribution.characteristic_zero",
+      "found": null,
+      "held_out": false,
+      "id": "under-characteristic-zero-c3c17b3190",
+      "library": "mathlib",
+      "rank": null
+    },
+    {
+      "first": "Fin.charP",
+      "found": null,
+      "held_out": false,
+      "id": "under-characteristic-p-6cf562706c",
+      "library": "mathlib",
+      "rank": null
+    },
+    {
+      "first": "Subfield",
+      "found": "Subfield",
+      "held_out": false,
+      "id": "under-subfields-5fc8e98cf2",
+      "library": "mathlib",
+      "rank": 1
+    },
+    {
+      "first": "CategoryTheory.frobeniusMorphism",
+      "found": "frobenius",
+      "held_out": true,
+      "id": "under-frobenius-morphisms-123f15fb39",
+      "library": "mathlib",
+      "rank": 10
+    },
+    {
+      "first": "Field",
+      "found": null,
+      "held_out": false,
+      "id": "under-field-q-of-rational-numbers-c0d83c37f4",
+      "library": "mathlib",
+      "rank": null
+    },
+    {
+      "first": "Real",
+      "found": null,
+      "held_out": false,
+      "id": "under-field-r-of-real-numbers-870ee3a60d",
+      "library": "mathlib",
+      "rank": null
+    },
+    {
+      "first": "NumberField.IsCMField.complexConj",
+      "found": null,
+      "held_out": false,
+      "id": "under-field-c-of-complex-numbers-4997d93543",
+      "library": "mathlib",
+      "rank": null
+    },
+    {
+      "first": "AlgebraicClosure",
+      "found": null,
+      "held_out": true,
+      "id": "under-c-is-algebraically-closed-02bfca8020",
+      "library": "mathlib",
+      "rank": null
+    },
+    {
+      "first": "IsFractionRing.isDomain_iff_isField",
+      "found": null,
+      "held_out": true,
+      "id": "under-field-of-fractions-of-an-integral-domain-f48d34c0bf",
+      "library": "mathlib",
+      "rank": null
+    },
+    {
+      "first": "Algebra.elemental",
+      "found": "IsAlgebraic",
+      "held_out": true,
+      "id": "under-algebraic-elements-c1724cf76c",
+      "library": "mathlib",
+      "rank": 4
+    },
+    {
+      "first": "Transcendental",
+      "found": "Transcendental",
+      "held_out": false,
+      "id": "under-transcendental-elements-47b476f55a",
+      "library": "mathlib",
+      "rank": 1
+    },
+    {
+      "first": "algebraicClosure",
+      "found": null,
+      "held_out": false,
+      "id": "under-algebraic-extensions-ddad60ebb1",
+      "library": "mathlib",
+      "rank": null
+    },
+    {
+      "first": "algebraicClosure",
+      "found": "IsAlgClosed",
+      "held_out": true,
+      "id": "under-algebraically-closed-fields-0c2dc29627",
+      "library": "mathlib",
+      "rank": 3
+    },
+    {
+      "first": "Field",
+      "found": null,
+      "held_out": true,
+      "id": "under-rupture-fields-a21b685c17",
+      "library": "mathlib",
+      "rank": null
+    },
+    {
+      "first": "Polynomial.SplittingField",
+      "found": "Polynomial.SplittingField",
+      "held_out": true,
+      "id": "under-splitting-fields-621235b307",
+      "library": "mathlib",
+      "rank": 1
+    },
+    {
+      "first": "FractionalIdeal.eq_zero_or_one_of_isField",
+      "found": null,
+      "held_out": true,
+      "id": "under-rational-fraction-fields-with-one-indeterminat-0196706295",
+      "library": "mathlib",
+      "rank": null
+    },
+    {
+      "first": "LinearMap.BilinForm",
+      "found": "LinearMap.BilinForm",
+      "held_out": false,
+      "id": "under-bilinear-forms-0c88e06eb1",
+      "library": "mathlib",
+      "rank": 1
+    },
+    {
+      "first": "LinearMap.BilinForm.IsAlt",
+      "found": "LinearMap.BilinForm.IsAlt",
+      "held_out": true,
+      "id": "under-alternating-bilinear-forms-b2e9854725",
+      "library": "mathlib",
+      "rank": 1
+    },
+    {
+      "first": "LinearMap.BilinForm.IsSymm",
+      "found": "LinearMap.BilinForm.IsSymm",
+      "held_out": true,
+      "id": "under-symmetric-bilinear-forms-cbe948143b",
+      "library": "mathlib",
+      "rank": 1
+    },
+    {
+      "first": "LinearMap.BilinForm.Nondegenerate",
+      "found": "LinearMap.BilinForm.Nondegenerate",
+      "held_out": false,
+      "id": "under-nondegenerate-forms-1a2ef04fe2",
+      "library": "mathlib",
+      "rank": 1
+    },
+    {
+      "first": "Matrix.Represents",
+      "found": null,
+      "held_out": true,
+      "id": "under-matrix-representation-8946805b9c",
+      "library": "mathlib",
+      "rank": null
+    },
+    {
+      "first": "VectorPrebundle.contMDiffCoordChange",
+      "found": null,
+      "held_out": false,
+      "id": "under-change-of-coordinates-04f0afbbce",
+      "library": "mathlib",
+      "rank": null
+    },
+    {
+      "first": "QuadraticForm",
+      "found": "QuadraticForm",
+      "held_out": false,
+      "id": "under-quadratic-form-2f58238ae0",
+      "library": "mathlib",
+      "rank": 1
+    },
+    {
+      "first": "QuadraticMap.polar",
+      "found": "QuadraticMap.polar",
+      "held_out": true,
+      "id": "under-polar-form-of-a-quadratic-9939d42441",
+      "library": "mathlib",
+      "rank": 1
+    },
+    {
+      "first": "OrthogonalIdempotents",
+      "found": null,
+      "held_out": false,
+      "id": "under-orthogonal-elements-58386265f6",
+      "library": "mathlib",
+      "rank": null
+    },
+    {
+      "first": "LinearMap.IsSelfAdjoint",
+      "found": null,
+      "held_out": true,
+      "id": "under-adjoint-endomorphism-0088fcd0a4",
+      "library": "mathlib",
+      "rank": null
+    },
+    {
+      "first": "QuadraticForm.sigPos_add_finrank_le_of_nonpos",
+      "found": "QuadraticForm.equivalent_one_zero_neg_one_weighted_sum_squared",
+      "held_out": true,
+      "id": "under-sylvester-s-law-of-inertia-existence-0365edf6ef",
+      "library": "mathlib",
+      "rank": 4
+    },
+    {
+      "first": "QuadraticForm.sigNeg_of_equiv_weightedSumSquares",
+      "found": "QuadraticForm.sigPos_of_equiv_weightedSumSquares",
+      "held_out": true,
+      "id": "under-sylvester-s-law-of-inertia-uniqueness-9fefec325b",
+      "library": "mathlib",
+      "rank": 2
+    },
+    {
+      "first": "Real",
+      "found": null,
+      "held_out": false,
+      "id": "under-real-classification-9276a7d886",
+      "library": "mathlib",
+      "rank": null
+    },
+    {
+      "first": "ComplexShape.Embedding",
+      "found": null,
+      "held_out": false,
+      "id": "under-complex-classification-1e615a8179",
+      "library": "mathlib",
+      "rank": null
+    },
+    {
+      "first": "InnerProductSpace.gramSchmidt",
+      "found": "InnerProductSpace.gramSchmidt_orthogonal",
+      "held_out": false,
+      "id": "under-gram-schmidt-orthogonalisation-6357d3c620",
+      "library": "mathlib",
+      "rank": 2
+    },
+    {
+      "first": "EuclideanSpace",
+      "found": null,
+      "held_out": false,
+      "id": "under-euclidean-vector-spaces-aec36c9358",
+      "library": "mathlib",
+      "rank": null
+    },
+    {
+      "first": "Matrix.IsHermitian",
+      "found": null,
+      "held_out": true,
+      "id": "under-hermitian-vector-spaces-ca9552c860",
+      "library": "mathlib",
+      "rank": null
+    },
+    {
+      "first": "SupBotHom.dual",
+      "found": null,
+      "held_out": true,
+      "id": "under-dual-isomorphism-in-the-euclidean-case-cd66f87a08",
+      "library": "mathlib",
+      "rank": null
+    },
+    {
+      "first": "Submodule.orthogonalBilin",
+      "found": null,
+      "held_out": true,
+      "id": "under-orthogonal-complement-44950601c0",
+      "library": "mathlib",
+      "rank": null
+    },
+    {
+      "first": "InnerProductSpace.Core.cauchy_schwarz_aux'",
+      "found": null,
+      "held_out": false,
+      "id": "under-cauchy-schwarz-inequality-28145b6e52",
+      "library": "mathlib",
+      "rank": null
+    },
+    {
+      "first": "norm_inv",
+      "found": null,
+      "held_out": true,
+      "id": "under-norm-c41f26cb5d",
+      "library": "mathlib",
+      "rank": null
+    },
+    {
+      "first": "OrthonormalBasis",
+      "found": null,
+      "held_out": false,
+      "id": "under-orthonormal-bases-a05aa6bd3f",
+      "library": "mathlib",
+      "rank": null
+    },
+    {
+      "first": "OrthogonalFamily",
+      "found": "Matrix.orthogonalGroup",
+      "held_out": false,
+      "id": "under-orthogonal-group-6d38ab8115",
+      "library": "mathlib",
+      "rank": 2
+    },
+    {
+      "first": "unitarySubgroup",
+      "found": "Matrix.unitaryGroup",
+      "held_out": true,
+      "id": "under-unitary-group-5a349d9ffe",
+      "library": "mathlib",
+      "rank": 4
+    },
+    {
+      "first": "Matrix.specialOrthogonalGroup",
+      "found": "Matrix.specialOrthogonalGroup",
+      "held_out": false,
+      "id": "under-special-orthogonal-group-73c35dbb4d",
+      "library": "mathlib",
+      "rank": 1
+    },
+    {
+      "first": "Matrix.specialUnitaryGroup",
+      "found": "Matrix.specialUnitaryGroup",
+      "held_out": true,
+      "id": "under-special-unitary-group-de9ec22874",
+      "library": "mathlib",
+      "rank": 1
+    },
+    {
+      "first": "LinearMap.IsSelfAdjoint",
+      "found": "IsSelfAdjoint",
+      "held_out": false,
+      "id": "under-self-adjoint-endomorphism-71763847d6",
+      "library": "mathlib",
+      "rank": 7
+    },
+    {
+      "first": "CategoryTheory.NormalEpi",
+      "found": null,
+      "held_out": false,
+      "id": "under-normal-endomorphism-3d9a5bea66",
+      "library": "mathlib",
+      "rank": null
+    },
+    {
+      "first": "LinearMap.IsSymmetric.diagonalization_apply_self_apply",
+      "found": "LinearMap.IsSymmetric.eigenvectorBasis_apply_self_apply",
+      "held_out": true,
+      "id": "under-diagonalization-of-a-self-adjoint-endomorphism-8bec4d9df7",
+      "library": "mathlib",
+      "rank": 3
+    },
+    {
+      "first": "LinearIsometryEquiv.reflections_generate_dim_aux",
+      "found": "LinearIsometryEquiv.reflections_generate",
+      "held_out": true,
+      "id": "under-decomposition-of-an-orthogonal-transformation-807f1c15ab",
+      "library": "mathlib",
+      "rank": 5
+    },
+    {
+      "first": "crossProduct",
+      "found": "crossProduct",
+      "held_out": false,
+      "id": "under-cross-product-a74fba9732",
+      "library": "mathlib",
+      "rank": 1
+    },
+    {
+      "first": "triple_product_eq_det",
+      "found": "triple_product_eq_det",
+      "held_out": false,
+      "id": "under-triple-product-d2869ddd0b",
+      "library": "mathlib",
+      "rank": 1
+    },
+    {
+      "first": "AffineSubspace",
+      "found": null,
+      "held_out": true,
+      "id": "under-affine-space-540654a981",
+      "library": "mathlib",
+      "rank": null
+    },
+    {
+      "first": "AffineMap.const",
+      "found": "AffineMap",
+      "held_out": false,
+      "id": "under-affine-function-c02b59d52d",
+      "library": "mathlib",
+      "rank": 2
+    },
+    {
+      "first": "AffineSubspace",
+      "found": "AffineSubspace",
+      "held_out": false,
+      "id": "under-affine-subspace-2e53e323c2",
+      "library": "mathlib",
+      "rank": 1
+    },
+    {
+      "first": "stdSimplex.barycenter",
+      "found": null,
+      "held_out": false,
+      "id": "under-barycenter-64129504b5",
+      "library": "mathlib",
+      "rank": null
+    },
+    {
+      "first": "affineSpan",
+      "found": "affineSpan",
+      "held_out": true,
+      "id": "under-affine-span-9b2c479606",
+      "library": "mathlib",
+      "rank": 1
+    },
+    {
+      "first": "AffineEquiv.group",
+      "found": "AffineEquiv.group",
+      "held_out": false,
+      "id": "under-affine-groups-c4f1813aa8",
+      "library": "mathlib",
+      "rank": 1
+    },
+    {
+      "first": "Convex",
+      "found": "Convex",
+      "held_out": false,
+      "id": "under-convex-subsets-74d9b44e2e",
+      "library": "mathlib",
+      "rank": 1
+    },
+    {
+      "first": "AffineBasis.interior_convexHull",
+      "found": null,
+      "held_out": true,
+      "id": "under-convex-hull-of-a-subset-of-an-affine-real-spac-238036e5ce",
+      "library": "mathlib",
+      "rank": null
+    },
+    {
+      "first": "Set.extremePoints",
+      "found": "Set.extremePoints",
+      "held_out": true,
+      "id": "under-extreme-point-2417984baa",
+      "library": "mathlib",
+      "rank": 1
+    },
+    {
+      "first": "AffineIsometry",
+      "found": "AffineIsometryEquiv",
+      "held_out": false,
+      "id": "under-isometries-of-a-euclidean-affine-space-e4830e49e6",
+      "library": "mathlib",
+      "rank": 3
+    },
+    {
+      "first": "AlgebraicGeometry.AffineSpace",
+      "found": "AffineIsometryEquiv.instGroup",
+      "held_out": false,
+      "id": "under-group-of-isometries-of-a-euclidean-affine-spac-666bd9f56e",
+      "library": "mathlib",
+      "rank": 5
+    },
+    {
+      "first": "Orientation.oangle_sub_left",
+      "found": "InnerProductGeometry.angle",
+      "held_out": false,
+      "id": "under-angles-between-vectors-8233cbee09",
+      "library": "mathlib",
+      "rank": 5
+    },
+    {
+      "first": "EuclideanGeometry.Sphere.angle_eq_pi_div_two_iff_mem_sphere_of_isDiameter",
+      "found": null,
+      "held_out": true,
+      "id": "under-inscribed-angle-theorem-351d0b62bb",
+      "library": "mathlib",
+      "rank": null
+    },
+    {
+      "first": "CategoryTheory.MorphismProperty.multiplicativeClosure_monotone",
+      "found": "EuclideanGeometry.Concyclic",
+      "held_out": true,
+      "id": "under-cocyclicity-ae86fca908",
+      "library": "mathlib",
+      "rank": 9
+    },
+    {
+      "first": "Polynomial",
+      "found": null,
+      "held_out": false,
+      "id": "under-definition-of-r-f121262028",
+      "library": "mathlib",
+      "rank": null
+    },
+    {
+      "first": "IntermediateField",
+      "found": null,
+      "held_out": true,
+      "id": "under-field-structure-c94282ea1f",
+      "library": "mathlib",
+      "rank": null
+    },
+    {
+      "first": "OrderTop",
+      "found": null,
+      "held_out": true,
+      "id": "under-order-0a324f57be",
+      "library": "mathlib",
+      "rank": null
+    },
+    {
+      "first": "CompactConvergenceCLM",
+      "found": null,
+      "held_out": true,
+      "id": "under-convergence-d22059a5eb",
+      "library": "mathlib",
+      "rank": null
+    },
+    {
+      "first": "CategoryTheory.Limits.IsLimit",
+      "found": null,
+      "held_out": false,
+      "id": "under-limit-point-ae29eea1ba",
+      "library": "mathlib",
+      "rank": null
+    },
+    {
+      "first": "CauchySeq",
+      "found": "CauchySeq",
+      "held_out": true,
+      "id": "under-cauchy-sequences-8a15e9968c",
+      "library": "mathlib",
+      "rank": 1
+    },
+    {
+      "first": "MetricSpace",
+      "found": null,
+      "held_out": true,
+      "id": "under-metric-structure-65c0e888c1",
+      "library": "mathlib",
+      "rank": null
+    },
+    {
+      "first": "CompleteDistribLattice.MinimalAxioms.of",
+      "found": null,
+      "held_out": true,
+      "id": "under-completeness-of-r-e474693970",
+      "library": "mathlib",
+      "rank": null
+    },
+    {
+      "first": "polynomialFunctions_closure_eq_top",
+      "found": null,
+      "held_out": false,
+      "id": "under-bolzano-weierstrass-theorem-dc6094058c",
+      "library": "mathlib",
+      "rank": null
+    },
+    {
+      "first": "IsCompact",
+      "found": null,
+      "held_out": true,
+      "id": "under-compact-subsets-of-r-baeae636ba",
+      "library": "mathlib",
+      "rank": null
+    },
+    {
+      "first": "connectedComponentIn_subset",
+      "found": null,
+      "held_out": false,
+      "id": "under-connected-subsets-of-r-64ed2ee227",
+      "library": "mathlib",
+      "rank": null
+    },
+    {
+      "first": "AddSubgroup",
+      "found": null,
+      "held_out": true,
+      "id": "under-additive-subgroups-of-r-83b6f7fb4a",
+      "library": "mathlib",
+      "rank": null
+    },
+    {
+      "first": "formalMultilinearSeries_geometric",
+      "found": null,
+      "held_out": true,
+      "id": "under-geometric-series-cc923c2cb7",
+      "library": "mathlib",
+      "rank": null
+    },
+    {
+      "first": "Real.summable_one_div_nat_rpow",
+      "found": "Real.summable_one_div_nat_rpow",
+      "held_out": true,
+      "id": "under-convergence-of-p-series-for-p-1-a11a5f9055",
+      "library": "mathlib",
+      "rank": 1
+    },
+    {
+      "first": "IsIntegral",
+      "found": null,
+      "held_out": true,
+      "id": "under-comparison-of-a-series-and-an-integral-27de5e317f",
+      "library": "mathlib",
+      "rank": null
+    },
+    {
+      "first": "AlternatingMap",
+      "found": null,
+      "held_out": false,
+      "id": "under-alternating-series-805cf76987",
+      "library": "mathlib",
+      "rank": null
+    },
+    {
+      "first": "Continuous",
+      "found": "Continuous",
+      "held_out": true,
+      "id": "under-continuity-a23c2884fa",
+      "library": "mathlib",
+      "rank": 1
+    },
+    {
+      "first": "SheafOfModules.hasLimitsOfSize",
+      "found": null,
+      "held_out": false,
+      "id": "under-limits-c3a2a4ebf0",
+      "library": "mathlib",
+      "rank": null
+    },
+    {
+      "first": "intermediate_value_univ₂",
+      "found": "intermediate_value_Icc",
+      "held_out": false,
+      "id": "under-intermediate-value-theorem-6089a31dfe",
+      "library": "mathlib",
+      "rank": 3
+    },
+    {
+      "first": "image_segment",
+      "found": null,
+      "held_out": false,
+      "id": "under-image-of-a-segment-d1c8b7561d",
+      "library": "mathlib",
+      "rank": null
+    },
+    {
+      "first": "Continuous.specialization_monotone",
+      "found": null,
+      "held_out": true,
+      "id": "under-continuity-of-monotone-functions-8e97fc35f7",
+      "library": "mathlib",
+      "rank": null
+    },
+    {
+      "first": "ContinuousOn",
+      "found": null,
+      "held_out": false,
+      "id": "under-continuity-of-inverse-functions-c9afe8c27f",
+      "library": "mathlib",
+      "rank": null
+    },
+    {
+      "first": "DifferentiableAt",
+      "found": "HasDerivAt",
+      "held_out": false,
+      "id": "under-derivative-at-a-point-fe7f0c543c",
+      "library": "mathlib",
+      "rank": 4
+    },
+    {
+      "first": "Differentiable",
+      "found": null,
+      "held_out": true,
+      "id": "under-differentiable-functions-1e9461320c",
+      "library": "mathlib",
+      "rank": null
+    },
+    {
+      "first": "HasFDerivWithinAt.comp_hasDerivWithinAt_of_eq",
+      "found": null,
+      "held_out": false,
+      "id": "under-derivative-of-a-composition-of-functions-9b268e83b7",
+      "library": "mathlib",
+      "rank": null
+    },
+    {
+      "first": "HasDerivAt.of_local_left_inverse",
+      "found": "HasStrictDerivAt.of_local_left_inverse",
+      "held_out": false,
+      "id": "under-derivative-of-the-inverse-of-a-function-d6f3544607",
+      "library": "mathlib",
+      "rank": 5
+    },
+    {
+      "first": "exists_hasDerivAt_eq_zero'",
+      "found": null,
+      "held_out": true,
+      "id": "under-rolle-s-theorem-b12f261882",
+      "library": "mathlib",
+      "rank": null
+    },
+    {
+      "first": "exists_eq_interval_average",
+      "found": null,
+      "held_out": false,
+      "id": "under-mean-value-theorem-b356d1f5d5",
+      "library": "mathlib",
+      "rank": null
+    },
+    {
+      "first": "ContDiffWithinAt",
+      "found": null,
+      "held_out": false,
+      "id": "under-higher-order-derivatives-of-functions-20c3b1861e",
+      "library": "mathlib",
+      "rank": null
+    },
+    {
+      "first": "ContDiff.prodMk",
+      "found": null,
+      "held_out": false,
+      "id": "under-c-k-functions-a2cef385ce",
+      "library": "mathlib",
+      "rank": null
+    },
+    {
+      "first": "leibniz_lie",
+      "found": null,
+      "held_out": true,
+      "id": "under-leibniz-formula-444829b461",
+      "library": "mathlib",
+      "rank": null
+    },
+    {
+      "first": "taylor_integral_remainder_aux",
+      "found": "taylor_integral_remainder_of_absolutelyContinuous",
+      "held_out": true,
+      "id": "under-taylor-s-theorem-with-integral-form-for-remain-7f272c83ba",
+      "library": "mathlib",
+      "rank": 3
+    },
+    {
+      "first": "taylor_mean_remainder_lagrange",
+      "found": "taylor_mean_remainder_lagrange",
+      "held_out": true,
+      "id": "under-taylor-s-theorem-with-lagrange-form-for-remain-57c98765b8",
+      "library": "mathlib",
+      "rank": 1
+    },
+    {
+      "first": "polynomialFunctions",
+      "found": null,
+      "held_out": true,
+      "id": "under-polynomial-functions-a40959eb8c",
+      "library": "mathlib",
+      "rank": null
+    },
+    {
+      "first": "Function.factorizedRational",
+      "found": "RatFunc.eval",
+      "held_out": false,
+      "id": "under-rational-functions-a7b9fbadd7",
+      "library": "mathlib",
+      "rank": 10
+    },
+    {
+      "first": "Ordinal.log",
+      "found": "Real.log",
+      "held_out": false,
+      "id": "under-logarithms-535966f832",
+      "library": "mathlib",
+      "rank": 2
+    },
+    {
+      "first": "Real.exp",
+      "found": "Real.exp",
+      "held_out": false,
+      "id": "under-exponential-6c0a42b727",
+      "library": "mathlib",
+      "rank": 1
+    },
+    {
+      "first": "ArithmeticFunction.ofPowerSeries",
+      "found": null,
+      "held_out": true,
+      "id": "under-power-functions-1685bd7e02",
+      "library": "mathlib",
+      "rank": null
+    },
+    {
+      "first": "Complex.sin",
+      "found": "Real.sin",
+      "held_out": false,
+      "id": "under-trigonometric-functions-c2b8d3bfc5",
+      "library": "mathlib",
+      "rank": 2
+    },
+    {
+      "first": "Real.sinh",
+      "found": "Real.sinh",
+      "held_out": true,
+      "id": "under-hyperbolic-trigonometric-functions-2818ae6faf",
+      "library": "mathlib",
+      "rank": 1
+    },
+    {
+      "first": "Real.arcsin",
+      "found": "Real.arcsin",
+      "held_out": false,
+      "id": "under-inverse-trigonometric-functions-78af06af70",
+      "library": "mathlib",
+      "rank": 1
+    },
+    {
+      "first": "Real.sinh",
+      "found": null,
+      "held_out": false,
+      "id": "under-inverse-hyperbolic-trigonometric-functions-6ee5aed73a",
+      "library": "mathlib",
+      "rank": null
+    },
+    {
+      "first": "riemannZetaSummandHom",
+      "found": null,
+      "held_out": true,
+      "id": "under-riemann-sums-93b4b37281",
+      "library": "mathlib",
+      "rank": null
+    },
+    {
+      "first": "HasFDerivAt",
+      "found": null,
+      "held_out": false,
+      "id": "under-antiderivative-of-a-continuous-function-e2df2cef24",
+      "library": "mathlib",
+      "rank": null
+    },
+    {
+      "first": "WeierstrassCurve.VariableChange",
+      "found": null,
+      "held_out": false,
+      "id": "under-change-of-variable-2ee476df5c",
+      "library": "mathlib",
+      "rank": null
+    },
+    {
+      "first": "BoxIntegral.IntegrationParams",
+      "found": "intervalIntegral.integral_mul_deriv_eq_deriv_mul",
+      "held_out": false,
+      "id": "under-integration-by-parts-4ce713d8f4",
+      "library": "mathlib",
+      "rank": 4
+    },
+    {
+      "first": "PointwiseConvergenceCLM.piEquivL",
+      "found": null,
+      "held_out": false,
+      "id": "under-pointwise-convergence-7a4d76dfa9",
+      "library": "mathlib",
+      "rank": null
+    },
+    {
+      "first": "UniformConvergenceCLM",
+      "found": "TendstoUniformly",
+      "held_out": false,
+      "id": "under-uniform-convergence-2923fd4586",
+      "library": "mathlib",
+      "rank": 2
+    },
+    {
+      "first": "SeqContinuous",
+      "found": null,
+      "held_out": false,
+      "id": "under-continuity-of-the-limit-of-a-sequence-of-funct-51f9b712e4",
+      "library": "mathlib",
+      "rank": null
+    },
+    {
+      "first": "ContinuousOn",
+      "found": "continuous_tsum",
+      "held_out": true,
+      "id": "under-continuity-of-the-sum-of-a-series-of-functions-6f0004b649",
+      "library": "mathlib",
+      "rank": 2
+    },
+    {
+      "first": "ContDiffOn",
+      "found": null,
+      "held_out": true,
+      "id": "under-differentiability-of-the-limit-of-a-sequence-o-b0b64b76d8",
+      "library": "mathlib",
+      "rank": null
+    },
+    {
+      "first": "differentiable_tsum'",
+      "found": "differentiable_tsum",
+      "held_out": true,
+      "id": "under-differentiability-of-the-sum-of-a-series-of-fu-6c865d8c61",
+      "library": "mathlib",
+      "rank": 2
+    },
+    {
+      "first": "polynomialFunctions_closure_eq_top",
+      "found": "polynomialFunctions_closure_eq_top",
+      "held_out": true,
+      "id": "under-weierstrass-polynomial-approximation-theorem-fde215cfbe",
+      "library": "mathlib",
+      "rank": 1
+    },
+    {
+      "first": "WeierstrassCurve.Affine.approx_parallelogram_law",
+      "found": null,
+      "held_out": true,
+      "id": "under-weierstrass-trigonometric-approximation-theore-f57a1bdc41",
+      "library": "mathlib",
+      "rank": null
+    },
+    {
+      "first": "ConvexOn",
+      "found": "ConvexOn",
+      "held_out": false,
+      "id": "under-convex-functions-of-a-real-variable-c12fcf3e49",
+      "library": "mathlib",
+      "rank": 1
+    },
+    {
+      "first": "Continuous",
+      "found": null,
+      "held_out": false,
+      "id": "under-continuity-1298608aac",
+      "library": "mathlib",
+      "rank": null
+    },
+    {
+      "first": "Convex",
+      "found": null,
+      "held_out": false,
+      "id": "under-characterizations-of-convexity-ee6dea6857",
+      "library": "mathlib",
+      "rank": null
+    },
+    {
+      "first": "FormalMultilinearSeries.radius",
+      "found": "FormalMultilinearSeries.radius",
+      "held_out": false,
+      "id": "under-radius-of-convergence-0aa9c83d43",
+      "library": "mathlib",
+      "rank": 1
+    },
+    {
+      "first": "Continuous",
+      "found": null,
+      "held_out": true,
+      "id": "under-continuity-ea80df7327",
+      "library": "mathlib",
+      "rank": null
+    },
+    {
+      "first": "Complex.differentiableAt_Gamma_one",
+      "found": null,
+      "held_out": true,
+      "id": "under-differentiability-with-respect-to-the-complex-77111003db",
+      "library": "mathlib",
+      "rank": null
+    },
+    {
+      "first": "Complex.exp",
+      "found": "Complex.exp",
+      "held_out": true,
+      "id": "under-complex-exponential-b0e1568302",
+      "library": "mathlib",
+      "rank": 1
+    },
+    {
+      "first": "Complex.cos",
+      "found": "Complex.cos",
+      "held_out": true,
+      "id": "under-cos-3cd35ba0a6",
+      "library": "mathlib",
+      "rank": 1
+    },
+    {
+      "first": "Real.sin_arctan_strictMono",
+      "found": null,
+      "held_out": false,
+      "id": "under-sin-11a033bb30",
+      "library": "mathlib",
+      "rank": null
+    },
+    {
+      "first": "Complex.cos",
+      "found": null,
+      "held_out": true,
+      "id": "under-cos-ea2e16d42d",
+      "library": "mathlib",
+      "rank": null
+    },
+    {
+      "first": "Real.sin_arctan_strictMono",
+      "found": null,
+      "held_out": true,
+      "id": "under-sin-fef9bde43d",
+      "library": "mathlib",
+      "rank": null
+    },
+    {
+      "first": "Continuous.log",
+      "found": null,
+      "held_out": true,
+      "id": "under-log-5f51c2cae2",
+      "library": "mathlib",
+      "rank": null
+    },
+    {
+      "first": "InnerProductSpace.HarmonicOnNhd.exists_analyticOnNhd_univ_re_eq",
+      "found": null,
+      "held_out": true,
+      "id": "under-holomorphic-functions-187321a1b4",
+      "library": "mathlib",
+      "rank": null
+    },
+    {
+      "first": "CauchySeq",
+      "found": null,
+      "held_out": false,
+      "id": "under-cauchy-formulas-d3484e6e43",
+      "library": "mathlib",
+      "rank": null
+    },
+    {
+      "first": "AnalyticOnNhd",
+      "found": null,
+      "held_out": true,
+      "id": "under-analyticity-of-a-holomorphic-function-113f598d5a",
+      "library": "mathlib",
+      "rank": null
+    },
+    {
+      "first": "AnalyticAt.eventually_eq_zero_or_eventually_ne_zero",
+      "found": "AnalyticAt.eventually_eq_zero_or_eventually_ne_zero",
+      "held_out": true,
+      "id": "under-principle-of-isolated-zeros-8fd4f54209",
+      "library": "mathlib",
+      "rank": 1
+    },
+    {
+      "first": "AnalyticOnNhd.eq_of_eventuallyEq",
+      "found": "AnalyticOnNhd.eqOn_of_preconnected_of_frequently_eq",
+      "held_out": false,
+      "id": "under-principle-of-analytic-continuation-05a088b4b5",
+      "library": "mathlib",
+      "rank": 6
+    },
+    {
+      "first": "maxDefault",
+      "found": "Complex.eventually_eq_of_isLocalMax_norm",
+      "held_out": false,
+      "id": "under-maximum-principle-e3d68f92a9",
+      "library": "mathlib",
+      "rank": 10
+    },
+    {
+      "first": "TendstoLocallyUniformlyOn.differentiableOn",
+      "found": "TendstoLocallyUniformlyOn.differentiableOn",
+      "held_out": true,
+      "id": "under-holomorphic-stability-under-uniform-convergenc-b510844bf1",
+      "library": "mathlib",
+      "rank": 1
+    },
+    {
+      "first": "MetricSpace",
+      "found": null,
+      "held_out": false,
+      "id": "under-topology-of-a-metric-space-7ffe9fe1bf",
+      "library": "mathlib",
+      "rank": null
+    },
+    {
+      "first": "TopologicalSpace.induced",
+      "found": "TopologicalSpace.induced",
+      "held_out": false,
+      "id": "under-induced-topology-4e8e665aac",
+      "library": "mathlib",
+      "rank": 1
+    },
+    {
+      "first": "metricSpacePi",
+      "found": "metricSpacePi",
+      "held_out": true,
+      "id": "under-finite-product-of-metric-spaces-d12392be0b",
+      "library": "mathlib",
+      "rank": 1
+    },
+    {
+      "first": "monotonicSequenceLimit",
+      "found": null,
+      "held_out": false,
+      "id": "under-limits-of-sequences-e1797a6973",
+      "library": "mathlib",
+      "rank": null
+    },
+    {
+      "first": "ClusterPt",
+      "found": "ClusterPt",
+      "held_out": false,
+      "id": "under-cluster-points-88fd903d90",
+      "library": "mathlib",
+      "rank": 1
+    },
+    {
+      "first": "ContinuousOn",
+      "found": "Continuous",
+      "held_out": true,
+      "id": "under-continuous-functions-274d60e04e",
+      "library": "mathlib",
+      "rank": 2
+    },
+    {
+      "first": "Homeomorph",
+      "found": "Homeomorph",
+      "held_out": false,
+      "id": "under-homeomorphisms-f362583221",
+      "library": "mathlib",
+      "rank": 1
+    },
+    {
+      "first": "CompactSpace.lebesgue_number_lemma",
+      "found": null,
+      "held_out": false,
+      "id": "under-compactness-in-terms-of-open-covers-borel-lebe-9b5d8ff85a",
+      "library": "mathlib",
+      "rank": null
+    },
+    {
+      "first": "isCompact_iff_isSeqCompact",
+      "found": "isCompact_iff_isSeqCompact",
+      "held_out": true,
+      "id": "under-sequential-compactness-is-equivalent-to-compac-894761cf01",
+      "library": "mathlib",
+      "rank": 1
+    },
+    {
+      "first": "IsConnected",
+      "found": null,
+      "held_out": false,
+      "id": "under-connectedness-ca4ef1e763",
+      "library": "mathlib",
+      "rank": null
+    },
+    {
+      "first": "ConnectedComponents",
+      "found": "connectedComponent",
+      "held_out": true,
+      "id": "under-connected-components-03b89d5743",
+      "library": "mathlib",
+      "rank": 5
+    },
+    {
+      "first": "IsPathConnected",
+      "found": "IsPathConnected",
+      "held_out": false,
+      "id": "under-path-connectedness-65791c46b3",
+      "library": "mathlib",
+      "rank": 1
+    },
+    {
+      "first": "LipschitzWith",
+      "found": "LipschitzWith",
+      "held_out": true,
+      "id": "under-lipschitz-functions-bb54586707",
+      "library": "mathlib",
+      "rank": 1
+    },
+    {
+      "first": "UniformContinuous",
+      "found": null,
+      "held_out": true,
+      "id": "under-uniformly-continuous-functions-5b9422ef23",
+      "library": "mathlib",
+      "rank": null
+    },
+    {
+      "first": "CompactSpace.uniformContinuous_of_continuous",
+      "found": "CompactSpace.uniformContinuous_of_continuous",
+      "held_out": true,
+      "id": "under-heine-cantor-theorem-a219756494",
+      "library": "mathlib",
+      "rank": 1
+    },
+    {
+      "first": "Metric.Sigma.completeSpace",
+      "found": "Metric.complete_of_cauchySeq_tendsto",
+      "held_out": false,
+      "id": "under-complete-metric-spaces-edfb2ff98d",
+      "library": "mathlib",
+      "rank": 6
+    },
+    {
+      "first": "ContractingWith",
+      "found": "ContractingWith.exists_fixedPoint",
+      "held_out": true,
+      "id": "under-contraction-mapping-theorem-5db130b426",
+      "library": "mathlib",
+      "rank": 2
+    },
+    {
+      "first": "NormedSpace",
+      "found": null,
+      "held_out": true,
+      "id": "under-topology-on-a-normed-vector-space-89361dda5b",
+      "library": "mathlib",
+      "rank": null
+    },
+    {
+      "first": "ContinuousLinearMap.exists_preimage_norm_le",
+      "found": "ContinuousLinearMap.isOpenMap",
+      "held_out": true,
+      "id": "under-banach-open-mapping-theorem-b77b5d3fa4",
+      "library": "mathlib",
+      "rank": 2
+    },
+    {
+      "first": "FiniteDimensional.nonempty_continuousLinearEquiv_of_finrank_eq",
+      "found": null,
+      "held_out": true,
+      "id": "under-equivalence-of-norms-in-finite-dimension-29fb709126",
+      "library": "mathlib",
+      "rank": null
+    },
+    {
+      "first": "Complex.norm_cderiv_sub_lt",
+      "found": null,
+      "held_out": true,
+      "id": "under-norms-lvert-cdot-rvert-p-on-r-n-and-c-n-b93edb7bcc",
+      "library": "mathlib",
+      "rank": null
+    },
+    {
+      "first": "LSeries.abscissaOfAbsConv",
+      "found": null,
+      "held_out": false,
+      "id": "under-absolutely-convergent-series-in-banach-spaces-dac4f01f4c",
+      "library": "mathlib",
+      "rank": null
+    },
+    {
+      "first": "ContinuousLinearMap",
+      "found": "ContinuousLinearMap",
+      "held_out": true,
+      "id": "under-continuous-linear-maps-b56cd1e924",
+      "library": "mathlib",
+      "rank": 1
+    },
+    {
+      "first": "LinearMap.mkContinuous",
+      "found": "LinearMap.mkContinuous",
+      "held_out": true,
+      "id": "under-norm-of-a-continuous-linear-map-a6ae9c24ec",
+      "library": "mathlib",
+      "rank": 1
+    },
+    {
+      "first": "UniformConvergenceCLM",
+      "found": null,
+      "held_out": true,
+      "id": "under-uniform-convergence-norm-sup-norm-3487729ed6",
+      "library": "mathlib",
+      "rank": null
+    },
+    {
+      "first": "BoundedContinuousFunction.instNormedSpace",
+      "found": "BoundedContinuousFunction.instNormedSpace",
+      "held_out": false,
+      "id": "under-normed-space-of-bounded-continuous-functions-60bfb15c6f",
+      "library": "mathlib",
+      "rank": 1
+    },
+    {
+      "first": "BoundedContinuousFunction.instCompleteSpace",
+      "found": "BoundedContinuousFunction.instCompleteSpace",
+      "held_out": false,
+      "id": "under-completeness-of-the-space-of-bounded-continuou-9f6da71c93",
+      "library": "mathlib",
+      "rank": 1
+    },
+    {
+      "first": "Metric.isCompact_iff_isClosed_bounded",
+      "found": null,
+      "held_out": true,
+      "id": "under-heine-borel-theorem-closed-bounded-subsets-are-7167d5989f",
+      "library": "mathlib",
+      "rank": null
+    },
+    {
+      "first": "FiniteDimensional.of_isCompact_closedBall",
+      "found": "FiniteDimensional.of_isCompact_closedBall",
+      "held_out": true,
+      "id": "under-riesz-lemma-unit-ball-characterization-of-fini-e0ef85d86e",
+      "library": "mathlib",
+      "rank": 1
+    },
+    {
+      "first": "ArzelaAscoli.isCompact_of_equicontinuous",
+      "found": "BoundedContinuousFunction.arzela_ascoli",
+      "held_out": false,
+      "id": "under-arzela-ascoli-theorem-5d8bd39766",
+      "library": "mathlib",
+      "rank": 5
+    },
+    {
+      "first": "HilbertBasis.hasSum_orthogonalProjectionOnto",
+      "found": "exists_norm_eq_iInf_of_complete_convex",
+      "held_out": true,
+      "id": "under-hilbert-projection-theorem-e35cf9b313",
+      "library": "mathlib",
+      "rank": 6
+    },
+    {
+      "first": "Submodule.orthogonalProjectionOnto",
+      "found": "Submodule.orthogonalProjectionOnto",
+      "held_out": false,
+      "id": "under-orthogonal-projection-onto-closed-vector-subsp-13d1a08c6e",
+      "library": "mathlib",
+      "rank": 1
+    },
+    {
+      "first": "NormedSpace.inclusionInDoubleDualLi",
+      "found": null,
+      "held_out": true,
+      "id": "under-dual-space-ec3c4fd5e1",
+      "library": "mathlib",
+      "rank": null
+    },
+    {
+      "first": "NNRealRMK.integral_rieszMeasure",
+      "found": null,
+      "held_out": false,
+      "id": "under-riesz-representation-theorem-098aa23c6c",
+      "library": "mathlib",
+      "rank": null
+    },
+    {
+      "first": "InnerProductSpace",
+      "found": "lp.instInnerProductSpace",
+      "held_out": false,
+      "id": "under-inner-product-space-l-2-5504de140b",
+      "library": "mathlib",
+      "rank": 5
+    },
+    {
+      "first": "HurwitzZeta.completedCosZeta",
+      "found": null,
+      "held_out": true,
+      "id": "under-completeness-of-l-2-efbcd60016",
+      "library": "mathlib",
+      "rank": null
+    },
+    {
+      "first": "InnerProductSpace",
+      "found": "MeasureTheory.L2.innerProductSpace",
+      "held_out": false,
+      "id": "under-inner-product-space-l-2-510017bc13",
+      "library": "mathlib",
+      "rank": 2
+    },
+    {
+      "first": "HurwitzZeta.completedCosZeta",
+      "found": null,
+      "held_out": true,
+      "id": "under-completeness-of-l-2-06fd1900e6",
+      "library": "mathlib",
+      "rank": null
+    },
+    {
+      "first": "HilbertBasis",
+      "found": "HilbertBasis",
+      "held_out": false,
+      "id": "under-hilbert-bases-eec2c770c2",
+      "library": "mathlib",
+      "rank": 1
+    },
+    {
+      "first": "HilbertBasis",
+      "found": null,
+      "held_out": false,
+      "id": "under-example-the-hilbert-basis-of-trigonometric-pol-28de949c0a",
+      "library": "mathlib",
+      "rank": null
+    },
+    {
+      "first": "IsCoercive.continuousLinearEquivOfBilin",
+      "found": "IsCoercive.continuousLinearEquivOfBilin",
+      "held_out": true,
+      "id": "under-lax-milgram-theorem-d943e35cda",
+      "library": "mathlib",
+      "rank": 1
+    },
+    {
+      "first": "ContDiffOn.differentiableOn_iteratedDerivWithin",
+      "found": "DifferentiableOn",
+      "held_out": false,
+      "id": "under-differentiable-functions-on-an-open-subset-of-188e5af775",
+      "library": "mathlib",
+      "rank": 4
+    },
+    {
+      "first": "tangentMapWithin",
+      "found": null,
+      "held_out": false,
+      "id": "under-differentials-linear-tangent-functions-405b4125a1",
+      "library": "mathlib",
+      "rank": null
+    },
+    {
+      "first": "TemperedDistribution.MemSobolev.lineDerivOp",
+      "found": "lineDeriv",
+      "held_out": true,
+      "id": "under-directional-derivative-b1b6204398",
+      "library": "mathlib",
+      "rank": 4
+    },
+    {
+      "first": "gradient",
+      "found": "gradient",
+      "held_out": true,
+      "id": "under-gradient-vector-7ce4e9bea2",
+      "library": "mathlib",
+      "rank": 1
+    },
+    {
+      "first": "IsChain",
+      "found": null,
+      "held_out": false,
+      "id": "under-chain-rule-09b5f88c6a",
+      "library": "mathlib",
+      "rank": null
+    },
+    {
+      "first": "exists_eq_interval_average",
+      "found": null,
+      "held_out": true,
+      "id": "under-mean-value-theorem-4ee422b35f",
+      "library": "mathlib",
+      "rank": null
+    },
+    {
+      "first": "Differentiable",
+      "found": "Differentiable",
+      "held_out": true,
+      "id": "under-differentiable-functions-42ee699c74",
+      "library": "mathlib",
+      "rank": 1
+    },
+    {
+      "first": "contDiffOn_of_differentiableOn_deriv",
+      "found": "ContDiff",
+      "held_out": false,
+      "id": "under-k-times-continuously-differentiable-functions-f742b9bcbe",
+      "library": "mathlib",
+      "rank": 5
+    },
+    {
+      "first": "LineDerivSMul",
+      "found": null,
+      "held_out": true,
+      "id": "under-partial-derivatives-commute-141474afc8",
+      "library": "mathlib",
+      "rank": null
+    },
+    {
+      "first": "taylor_integral_remainder_aux",
+      "found": "map_add_eq_sum_add_integral_iteratedFDeriv",
+      "held_out": false,
+      "id": "under-taylor-s-theorem-with-integral-form-for-remain-349bdc4fc1",
+      "library": "mathlib",
+      "rank": 9
+    },
+    {
+      "first": "IsLocalExtrOn",
+      "found": null,
+      "held_out": false,
+      "id": "under-local-extrema-79a337ffa5",
+      "library": "mathlib",
+      "rank": null
+    },
+    {
+      "first": "ConvexOn",
+      "found": "ConvexOn",
+      "held_out": false,
+      "id": "under-convexity-of-functions-on-an-open-convex-subse-3c63286559",
+      "library": "mathlib",
+      "rank": 1
+    },
+    {
+      "first": "Diffeomorph",
+      "found": null,
+      "held_out": false,
+      "id": "under-diffeomorphisms-4cd2ac4967",
+      "library": "mathlib",
+      "rank": null
+    },
+    {
+      "first": "Function.Involutive.rightInverse",
+      "found": null,
+      "held_out": false,
+      "id": "under-inverse-function-theorem-b2b09e1289",
+      "library": "mathlib",
+      "rank": null
+    },
+    {
+      "first": "ImplicitFunctionData",
+      "found": "ImplicitFunctionData.implicitFunction",
+      "held_out": true,
+      "id": "under-implicit-function-theorem-a68da38006",
+      "library": "mathlib",
+      "rank": 3
+    },
+    {
+      "first": "LipschitzWith",
+      "found": null,
+      "held_out": true,
+      "id": "under-cauchy-lipschitz-theorem-f586624cd0",
+      "library": "mathlib",
+      "rank": null
+    },
+    {
+      "first": "gronwallBound_mono",
+      "found": "norm_le_gronwallBound_of_norm_deriv_right_le",
+      "held_out": false,
+      "id": "under-gr-nwall-lemma-f637682d4e",
+      "library": "mathlib",
+      "rank": 8
+    },
+    {
+      "first": "MeasurableSpace",
+      "found": "MeasurableSpace",
+      "held_out": true,
+      "id": "under-measurable-spaces-ec87616b71",
+      "library": "mathlib",
+      "rank": 1
+    },
+    {
+      "first": "AlgebraicGeometry.Scheme.Cover.sigma",
+      "found": "MeasurableSpace",
+      "held_out": true,
+      "id": "under-sigma-algebras-eae2f035af",
+      "library": "mathlib",
+      "rank": 7
+    },
+    {
+      "first": "TensorProduct",
+      "found": null,
+      "held_out": false,
+      "id": "under-product-of-sigma-algebras-de03f792e2",
+      "library": "mathlib",
+      "rank": null
+    },
+    {
+      "first": "BorelSpace",
+      "found": "BorelSpace",
+      "held_out": false,
+      "id": "under-borel-sigma-algebras-b84a829375",
+      "library": "mathlib",
+      "rank": 1
+    },
+    {
+      "first": "MeasureTheory.Measure",
+      "found": "MeasureTheory.Measure",
+      "held_out": true,
+      "id": "under-positive-measure-782c663436",
+      "library": "mathlib",
+      "rank": 1
+    },
+    {
+      "first": "MeasureTheory.Measure",
+      "found": "MeasureTheory.Measure.count",
+      "held_out": true,
+      "id": "under-counting-measure-f5a503cc91",
+      "library": "mathlib",
+      "rank": 2
+    },
+    {
+      "first": "MeasureTheory.Measure",
+      "found": null,
+      "held_out": true,
+      "id": "under-lebesgue-measure-8b42fb38d9",
+      "library": "mathlib",
+      "rank": null
+    },
+    {
+      "first": "MeasureTheory.Measure",
+      "found": null,
+      "held_out": true,
+      "id": "under-product-measure-65f4deb930",
+      "library": "mathlib",
+      "rank": null
+    },
+    {
+      "first": "Measurable",
+      "found": "Measurable",
+      "held_out": true,
+      "id": "under-measurable-functions-24ec1f9a6f",
+      "library": "mathlib",
+      "rank": 1
+    },
+    {
+      "first": "Turing.TM2.step",
+      "found": null,
+      "held_out": true,
+      "id": "under-approximation-by-step-functions-cae8178d13",
+      "library": "mathlib",
+      "rank": null
+    },
+    {
+      "first": "MeasureTheory.measure_le_lintegral_pos",
+      "found": null,
+      "held_out": true,
+      "id": "under-integral-of-positive-measurable-functions-f68aca9776",
+      "library": "mathlib",
+      "rank": null
+    },
+    {
+      "first": "MeasureTheory.lintegral_iInf_ae",
+      "found": "MeasureTheory.lintegral_iInf_ae",
+      "held_out": false,
+      "id": "under-monotone-convergence-theorem-15989c0747",
+      "library": "mathlib",
+      "rank": 1
+    },
+    {
+      "first": "MeasureTheory.lintegral_liminf_nat_le'",
+      "found": "MeasureTheory.lintegral_liminf_le",
+      "held_out": true,
+      "id": "under-fatou-s-lemma-d387059444",
+      "library": "mathlib",
+      "rank": 2
+    },
+    {
+      "first": "MeasureTheory.IntegrableOn",
+      "found": "MeasureTheory.Integrable",
+      "held_out": true,
+      "id": "under-integrable-functions-ea77d9b606",
+      "library": "mathlib",
+      "rank": 3
+    },
+    {
+      "first": "MeasureTheory.tendsto_integral_of_dominated_convergence",
+      "found": "MeasureTheory.tendsto_integral_of_dominated_convergence",
+      "held_out": false,
+      "id": "under-dominated-convergence-theorem-6a53b58798",
+      "library": "mathlib",
+      "rank": 1
+    },
+    {
+      "first": "MeasureTheory.Integrable",
+      "found": "MeasureTheory.Integrable",
+      "held_out": true,
+      "id": "under-finite-dimensional-vector-valued-integrable-fu-04c6d1ac23",
+      "library": "mathlib",
+      "rank": 1
+    },
+    {
+      "first": "continuous_parametric_integral_of_continuous",
+      "found": "intervalIntegral.continuous_of_dominated_interval",
+      "held_out": true,
+      "id": "under-continuity-of-integrals-with-respect-to-parame-efc41fecd7",
+      "library": "mathlib",
+      "rank": 4
+    },
+    {
+      "first": "intervalIntegral",
+      "found": null,
+      "held_out": true,
+      "id": "under-differentiability-of-integrals-with-respect-to-d5a8d5db8d",
+      "library": "mathlib",
+      "rank": null
+    },
+    {
+      "first": "lp",
+      "found": "MeasureTheory.Lp",
+      "held_out": false,
+      "id": "under-mathrm-l-p-spaces-where-1-p-a6b675dc2a",
+      "library": "mathlib",
+      "rank": 2
+    },
+    {
+      "first": "MeasureTheory.Lp.completeSpace_lp_of_cauchy_complete_eLpNorm",
+      "found": null,
+      "held_out": false,
+      "id": "under-completeness-of-mathrm-l-p-spaces-99098be125",
+      "library": "mathlib",
+      "rank": null
+    },
+    {
+      "first": "MeasureTheory.eLpNorm_smul_le_mul_eLpNorm_of_pos",
+      "found": null,
+      "held_out": true,
+      "id": "under-h-lder-s-inequality-4390c3c00f",
+      "library": "mathlib",
+      "rank": null
+    },
+    {
+      "first": "MeasureTheory.integral_fin_nat_prod_eq_prod",
+      "found": null,
+      "held_out": false,
+      "id": "under-fubini-s-theorem-98dfbfccd7",
+      "library": "mathlib",
+      "rank": null
+    },
+    {
+      "first": "WeierstrassCurve.VariableChange",
+      "found": null,
+      "held_out": true,
+      "id": "under-change-of-variables-for-multiple-integrals-b056733207",
+      "library": "mathlib",
+      "rank": null
+    },
+    {
+      "first": "VectorBundleCore.coe_coordChange",
+      "found": null,
+      "held_out": false,
+      "id": "under-change-of-variables-to-polar-co-ordinates-d10e24470b",
+      "library": "mathlib",
+      "rank": null
+    },
+    {
+      "first": "MeasureTheory.convolution",
+      "found": "MeasureTheory.convolution",
+      "held_out": true,
+      "id": "under-convolution-8245ac67c5",
+      "library": "mathlib",
+      "rank": 1
+    },
+    {
+      "first": "MeasureTheory.convolution_tendsto_right",
+      "found": null,
+      "held_out": false,
+      "id": "under-approximation-by-convolution-1b1e369b0a",
+      "library": "mathlib",
+      "rank": null
+    },
+    {
+      "first": "MeasureTheory.convolution_tendsto_right",
+      "found": null,
+      "held_out": false,
+      "id": "under-regularization-by-convolution-5882b17664",
+      "library": "mathlib",
+      "rank": null
+    },
+    {
+      "first": "MeasureTheory.Integrable.fourier_fourierInv_eq",
+      "found": null,
+      "held_out": true,
+      "id": "under-fourier-series-of-locally-integrable-periodic-d3334a325b",
+      "library": "mathlib",
+      "rank": null
+    },
+    {
+      "first": "MeasureTheory.lintegral_le_meas",
+      "found": null,
+      "held_out": true,
+      "id": "under-riemann-lebesgue-lemma-915f5a03a4",
+      "library": "mathlib",
+      "rank": null
+    },
+    {
+      "first": "eq_wittStructureInt",
+      "found": null,
+      "held_out": false,
+      "id": "under-parseval-theorem-28047618e3",
+      "library": "mathlib",
+      "rank": null
+    },
+    {
+      "first": "Real.Lp.fourierTransformInv",
+      "found": null,
+      "held_out": false,
+      "id": "under-fourier-transform-on-mathrm-l-1-r-d-5977c2ff00",
+      "library": "mathlib",
+      "rank": null
+    },
+    {
+      "first": "FourierTransform.fourierEquiv",
+      "found": null,
+      "held_out": true,
+      "id": "under-fourier-transform-on-mathrm-l-2-r-d-e880cc9507",
+      "library": "mathlib",
+      "rank": null
+    },
+    {
+      "first": "MeasureTheory.Lp.norm_fourier_eq",
+      "found": "SchwartzMap.integral_inner_fourier_fourier",
+      "held_out": true,
+      "id": "under-plancherel-s-theorem-54d1dac4b2",
+      "library": "mathlib",
+      "rank": 8
+    },
+    {
+      "first": "MeasureTheory.Integrable.fourier_fourierInv_eq",
+      "found": "Continuous.fourierInv_fourier_eq",
+      "held_out": false,
+      "id": "under-fourier-inversion-formula-94ea9c0412",
+      "library": "mathlib",
+      "rank": 2
+    },
+    {
+      "first": "MeasureTheory.ProbabilityMeasure",
+      "found": "MeasureTheory.IsProbabilityMeasure",
+      "held_out": true,
+      "id": "under-probability-measure-ade50a4136",
+      "library": "mathlib",
+      "rank": 6
+    },
+    {
+      "first": "CategoryTheory.Functor.IsEventuallyConstantTo",
+      "found": null,
+      "held_out": false,
+      "id": "under-events-113dbc6de6",
+      "library": "mathlib",
+      "rank": null
+    },
+    {
+      "first": "ProbabilityTheory.IndepFun",
+      "found": null,
+      "held_out": false,
+      "id": "under-independent-events-f74a91542e",
+      "library": "mathlib",
+      "rank": null
+    },
+    {
+      "first": "FirstOrder.Language.BoundedFormula.sigmaAll",
+      "found": null,
+      "held_out": true,
+      "id": "under-sigma-algebra-04fc6de37d",
+      "library": "mathlib",
+      "rank": null
+    },
+    {
+      "first": "ProbabilityTheory.iIndep",
+      "found": "ProbabilityTheory.iIndep",
+      "held_out": true,
+      "id": "under-independent-sigma-algebra-8086e2060a",
+      "library": "mathlib",
+      "rank": 1
+    },
+    {
+      "first": "ProbabilityTheory.measure_zero_or_one_of_measurableSet_limsup_atBot",
+      "found": "ProbabilityTheory.measure_zero_or_one_of_measurableSet_limsup_atTop",
+      "held_out": true,
+      "id": "under-0-1-law-54605c5a8f",
+      "library": "mathlib",
+      "rank": 2
+    },
+    {
+      "first": "MeasureTheory.ae_finite_setOfPred_mem",
+      "found": "MeasureTheory.measure_limsup_atTop_eq_zero",
+      "held_out": true,
+      "id": "under-borel-cantelli-lemma-easy-direction-db20c7c054",
+      "library": "mathlib",
+      "rank": 2
+    },
+    {
+      "first": "MeasureTheory.ae_finite_setOfPred_mem",
+      "found": null,
+      "held_out": false,
+      "id": "under-borel-cantelli-lemma-difficult-direction-3df3513a66",
+      "library": "mathlib",
+      "rank": null
+    },
+    {
+      "first": "ProbabilityTheory.cond_apply",
+      "found": "ProbabilityTheory.cond",
+      "held_out": true,
+      "id": "under-conditional-probability-d3e467a72e",
+      "library": "mathlib",
+      "rank": 3
+    },
+    {
+      "first": "ProbabilityTheory.HasLaw",
+      "found": null,
+      "held_out": true,
+      "id": "under-discrete-law-b591babb13",
+      "library": "mathlib",
+      "rank": null
+    },
+    {
+      "first": "MeasureTheory.HasPDF",
+      "found": "MeasureTheory.HasPDF",
+      "held_out": false,
+      "id": "under-probability-density-function-4974c94093",
+      "library": "mathlib",
+      "rank": 1
+    },
+    {
+      "first": "ProbabilityTheory.condIndepFun_iff_map_prod_eq_prod_condDistrib_prod_condDistrib",
+      "found": null,
+      "held_out": false,
+      "id": "under-independence-of-random-variables-4995f386e6",
+      "library": "mathlib",
+      "rank": null
+    },
+    {
+      "first": "IsFoelner.mean",
+      "found": null,
+      "held_out": true,
+      "id": "under-mean-of-a-random-variable-a5145cb93f",
+      "library": "mathlib",
+      "rank": null
+    },
+    {
+      "first": "ProbabilityTheory.variance",
+      "found": "ProbabilityTheory.variance",
+      "held_out": true,
+      "id": "under-variance-of-a-real-valued-random-variable-9ed0c259cc",
+      "library": "mathlib",
+      "rank": 1
+    },
+    {
+      "first": "ProbabilityTheory.moment",
+      "found": "ProbabilityTheory.moment",
+      "held_out": false,
+      "id": "under-moments-65b68ece17",
+      "library": "mathlib",
+      "rank": 1
+    },
+    {
+      "first": "ProbabilityTheory.bernoulliMeasure",
+      "found": "ProbabilityTheory.bernoulliMeasure",
+      "held_out": false,
+      "id": "under-bernoulli-law-189f78ece6",
+      "library": "mathlib",
+      "rank": 1
+    },
+    {
+      "first": "ProbabilityTheory.binomial",
+      "found": "ProbabilityTheory.binomial",
+      "held_out": true,
+      "id": "under-binomial-law-2433c4d43e",
+      "library": "mathlib",
+      "rank": 1
+    },
+    {
+      "first": "ProbabilityTheory.geometricMeasure",
+      "found": "ProbabilityTheory.geometricMeasure",
+      "held_out": true,
+      "id": "under-geometric-law-a7001a4f3c",
+      "library": "mathlib",
+      "rank": 1
+    },
+    {
+      "first": "ProbabilityTheory.poissonMeasure",
+      "found": "ProbabilityTheory.poissonMeasure",
+      "held_out": false,
+      "id": "under-poisson-law-6eee47d794",
+      "library": "mathlib",
+      "rank": 1
+    },
+    {
+      "first": "Real.exp",
+      "found": null,
+      "held_out": true,
+      "id": "under-exponential-law-fb3e4c6f0e",
+      "library": "mathlib",
+      "rank": null
+    },
+    {
+      "first": "ProbabilityTheory.IsGaussian",
+      "found": null,
+      "held_out": false,
+      "id": "under-gaussian-law-d35a8598bd",
+      "library": "mathlib",
+      "rank": null
+    },
+    {
+      "first": "ValueDistribution.characteristic",
+      "found": null,
+      "held_out": false,
+      "id": "under-characteristic-function-aa722063be",
+      "library": "mathlib",
+      "rank": null
+    },
+    {
+      "first": "MeasureTheory.TendstoInDistribution",
+      "found": "MeasureTheory.TendstoInMeasure",
+      "held_out": true,
+      "id": "under-convergence-in-probability-1917105313",
+      "library": "mathlib",
+      "rank": 9
+    },
+    {
+      "first": "LSeriesSummable",
+      "found": null,
+      "held_out": false,
+      "id": "under-mathrm-l-p-convergence-5f626eea8a",
+      "library": "mathlib",
+      "rank": null
+    },
+    {
+      "first": "TendstoUniformly",
+      "found": null,
+      "held_out": true,
+      "id": "under-almost-surely-convergence-06eaed0f1e",
+      "library": "mathlib",
+      "rank": null
+    },
+    {
+      "first": "MeasureTheory.meas_ge_le_lintegral_div",
+      "found": "MeasureTheory.mul_meas_ge_le_lintegral",
+      "held_out": false,
+      "id": "under-markov-inequality-aa287908f5",
+      "library": "mathlib",
+      "rank": 3
+    },
+    {
+      "first": "ProbabilityTheory.meas_ge_le_evariance_div_sq",
+      "found": "ProbabilityTheory.meas_ge_le_variance_div_sq",
+      "held_out": false,
+      "id": "under-chebyshev-inequality-fee61c5b19",
+      "library": "mathlib",
+      "rank": 5
+    },
+    {
+      "first": "ProbabilityTheory.strong_law_aux7",
+      "found": "ProbabilityTheory.strong_law_ae",
+      "held_out": false,
+      "id": "under-strong-law-of-large-numbers-797b394cd4",
+      "library": "mathlib",
+      "rank": 3
+    },
+    {
+      "first": "ProbabilityTheory.tendstoInDistribution_inv_sqrt_mul_var_mul_sum_sub",
+      "found": "ProbabilityTheory.tendstoInDistribution_inv_sqrt_mul_sum_sub",
+      "held_out": false,
+      "id": "under-central-limit-theorem-f33772e1c9",
+      "library": "mathlib",
+      "rank": 2
+    },
+    {
+      "first": "HasCompactSupport.exist_eLpNorm_sub_le_of_continuous",
+      "found": null,
+      "held_out": false,
+      "id": "under-smooth-functions-with-compact-support-on-r-d-257f8ed363",
+      "library": "mathlib",
+      "rank": null
+    },
+    {
+      "first": "Distribution",
+      "found": "Distribution",
+      "held_out": false,
+      "id": "under-definition-of-distributions-68f450ea59",
+      "library": "mathlib",
+      "rank": 1
+    },
+    {
+      "first": "SchwartzMap",
+      "found": "SchwartzMap",
+      "held_out": true,
+      "id": "under-schwartz-space-of-rapidly-decreasing-functions-08b24d862f",
+      "library": "mathlib",
+      "rank": 1
+    },
+    {
+      "first": "Derivation",
+      "found": null,
+      "held_out": true,
+      "id": "under-stability-by-derivation-2613cfefb8",
+      "library": "mathlib",
+      "rank": null
+    },
+    {
+      "first": "Function.HasTemperateGrowth",
+      "found": null,
+      "held_out": true,
+      "id": "under-stability-by-multiplication-by-a-slowly-growin-79fce62243",
+      "library": "mathlib",
+      "rank": null
+    },
+    {
+      "first": "VectorFourier.contDiff_fourierIntegral",
+      "found": null,
+      "held_out": false,
+      "id": "under-fourier-transforms-on-mathcal-s-r-d-5b016997c7",
+      "library": "mathlib",
+      "rank": null
+    },
+    {
+      "first": "LSeries.convolution",
+      "found": "SchwartzMap.convolution",
+      "held_out": true,
+      "id": "under-convolution-of-two-functions-of-mathcal-s-r-d-1302c0af01",
+      "library": "mathlib",
+      "rank": 10
+    },
+    {
+      "first": "MeasureTheory.Measure",
+      "found": null,
+      "held_out": true,
+      "id": "under-definition-f57a08b614",
+      "library": "mathlib",
+      "rank": null
+    },
+    {
+      "first": "TemperedDistribution",
+      "found": "TemperedDistribution.instLineDeriv",
+      "held_out": true,
+      "id": "under-derivation-of-tempered-distributions-114a4d4fea",
+      "library": "mathlib",
+      "rank": 8
+    },
+    {
+      "first": "Function.HasTemperateGrowth",
+      "found": null,
+      "held_out": false,
+      "id": "under-multiplication-by-a-function-c-infty-of-slow-g-6f9e947d2a",
+      "library": "mathlib",
+      "rank": null
+    },
+    {
+      "first": "Memℓp",
+      "found": null,
+      "held_out": false,
+      "id": "under-l-p-functions-ab0fd62c20",
+      "library": "mathlib",
+      "rank": null
+    },
+    {
+      "first": "FourierTransform.fourierEquiv",
+      "found": "FourierTransform.fourierCLM",
+      "held_out": false,
+      "id": "under-fourier-transforms-600a3951a1",
+      "library": "mathlib",
+      "rank": 5
+    },
+    {
+      "first": "FourierTransform.fourierInvCLM",
+      "found": "FourierTransform.fourierInvCLM",
+      "held_out": true,
+      "id": "under-inverse-fourier-transform-29b1f74fe0",
+      "library": "mathlib",
+      "rank": 1
+    },
+    {
+      "first": "ProbabilityTheory.poissonMeasure_conv_poissonMeasure",
+      "found": null,
+      "held_out": true,
+      "id": "under-poisson-s-formula-6c8ef1fa32",
+      "library": "mathlib",
+      "rank": null
+    },
+    {
+      "first": "Lagrange.interpolate",
+      "found": "Lagrange.interpolate",
+      "held_out": false,
+      "id": "under-lagrange-interpolation-819dfe5665",
+      "library": "mathlib",
+      "rank": 1
+    },
+    {
+      "first": "Lagrange.basis",
+      "found": "Lagrange.interpolate",
+      "held_out": false,
+      "id": "under-lagrange-polynomial-of-a-function-at-n-1-point-71015b633c",
+      "library": "mathlib",
+      "rank": 7
+    }
+  ],
+  "reranker": null,
+  "schema_version": 1,
+  "tuning": {
+    "found_in_1": 54,
+    "found_in_10": 106,
+    "found_in_5": 92,
+    "mean_reciprocal_rank": 0.3684,
+    "queries": 190
+  }
+}

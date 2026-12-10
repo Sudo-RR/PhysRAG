@@ -1,0 +1,35 @@
+set-up: 932 queries, scores in 15s
+join: 273,151 of 278,391 rows have a node; heuristic Mathlib name map covers 17,611 nodes; total 16s
+signals for 932 queries in 3s
+baseline all {'n': 932, 'mrr': 0.48948583009741814, 'hit1': 357, 'hit5': 590, 'hit10': 650} | Mathlib {'n': 584, 'mrr': 0.4161821863448576, 'hit1': 180, 'hit5': 330, 'hit10': 373} | physics {'n': 348, 'mrr': 0.6125011403028644, 'hit1': 177, 'hit5': 260, 'hit10': 277}
+{"G": 0.01}                        all 0.4948 +47 -25 | Mathlib 0.4303 +37 -8 | physics 0.6032 +10 -17
+{"G": 0.02}                        all 0.5013 +69 -42 | Mathlib 0.4356 +48 -16 | physics 0.6115 +21 -26
+{"G": 0.03}                        all 0.5042 +77 -61 | Mathlib 0.4407 +53 -25 | physics 0.6109 +24 -36
+{"G": 0.04}                        all 0.5004 +85 -90 | Mathlib 0.4445 +59 -34 | physics 0.5941 +26 -56
+{"M": 0.005}                       all 0.4903 +32 -34 | Mathlib 0.4186 +27 -24 | physics 0.6105 +5 -10
+{"M": 0.01}                        all 0.4899 +43 -50 | Mathlib 0.4189 +36 -32 | physics 0.6091 +7 -18
+{"M": 0.02}                        all 0.4870 +53 -81 | Mathlib 0.4171 +43 -54 | physics 0.6044 +10 -27
+{"MG": 0.005}                      all 0.4870 +14 -24 | Mathlib 0.4128 +9 -18 | physics 0.6114 +5 -6
+{"MG": 0.01}                       all 0.4883 +30 -31 | Mathlib 0.4167 +24 -21 | physics 0.6085 +6 -10
+{"MG": 0.02}                       all 0.4864 +41 -44 | Mathlib 0.4168 +33 -26 | physics 0.6031 +8 -18
+{"P": 0.005}                       all 0.4919 +12 -0 | Mathlib 0.4200 +12 -0 | physics 0.6125 +0 -0
+{"P": 0.01}                        all 0.4940 +21 -1 | Mathlib 0.4234 +21 -1 | physics 0.6125 +0 -0
+{"P": 0.02}                        all 0.4988 +34 -6 | Mathlib 0.4311 +34 -6 | physics 0.6125 +0 -0
+{"P": 0.04}                        all 0.5023 +41 -15 | Mathlib 0.4366 +41 -15 | physics 0.6125 +0 -0
+{"O": 1.0}                         all 0.4989 +43 -9 | Mathlib 0.4313 +43 -9 | physics 0.6125 +0 -0
+{"G": 0.02, "MG": 0.005}           all 0.4991 +77 -59 | Mathlib 0.4331 +52 -27 | physics 0.6098 +25 -32
+{"G": 0.02, "MG": 0.01}            all 0.4969 +79 -64 | Mathlib 0.4312 +54 -31 | physics 0.6071 +25 -33
+{"G": 0.03, "MG": 0.005}           all 0.5002 +83 -76 | Mathlib 0.4373 +57 -36 | physics 0.6060 +26 -40
+{"G": 0.03, "MG": 0.01}            all 0.4990 +86 -81 | Mathlib 0.4373 +58 -39 | physics 0.6025 +28 -42
+{"G": 0.02, "P": 0.005}            all 0.5035 +75 -42 | Mathlib 0.4392 +54 -16 | physics 0.6115 +21 -26
+{"G": 0.02, "P": 0.01}             all 0.5031 +78 -43 | Mathlib 0.4385 +57 -17 | physics 0.6115 +21 -26
+{"G": 0.02, "P": 0.02}             all 0.5055 +83 -47 | Mathlib 0.4423 +62 -21 | physics 0.6115 +21 -26
+{"G": 0.03, "P": 0.005}            all 0.5067 +83 -61 | Mathlib 0.4446 +59 -25 | physics 0.6109 +24 -36
+{"G": 0.03, "P": 0.01}             all 0.5073 +84 -60 | Mathlib 0.4455 +60 -24 | physics 0.6109 +24 -36
+{"G": 0.03, "P": 0.02}             all 0.5082 +89 -67 | Mathlib 0.4471 +65 -31 | physics 0.6109 +24 -36
+{"G": 0.02, "O": 1.0}              all 0.5071 +94 -47 | Mathlib 0.4449 +73 -21 | physics 0.6115 +21 -26
+{"G": 0.03, "O": 1.0}              all 0.5083 +99 -67 | Mathlib 0.4471 +75 -31 | physics 0.6109 +24 -36
+{"G": 0.02, "mathOnly": 1}         all 0.5016 +48 -16 | Mathlib 0.4356 +48 -16 | physics 0.6125 +0 -0
+{"G": 0.03, "mathOnly": 1}         all 0.5048 +53 -25 | Mathlib 0.4407 +53 -25 | physics 0.6125 +0 -0
+{"G": 0.04, "mathOnly": 1}         all 0.5072 +59 -34 | Mathlib 0.4445 +59 -34 | physics 0.6125 +0 -0
+done in 19s

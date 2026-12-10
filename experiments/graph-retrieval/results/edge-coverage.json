@@ -1,0 +1,171 @@
+{
+ "graph": "sha256:6135e584a43d510cf73f2f25396e493db943d4e7ffc03fad771be6651203ea7b",
+ "index": "sha256:779ff9e4ce93e7b69ac60d815927a16c05bc1404916b8398179eefb6df6195c8",
+ "edges": 21612882,
+ "byKind": [
+  {
+   "kind": "type",
+   "from": "mathlib@e97ceade1435 (library)",
+   "to": "mathlib@e97ceade1435 (library)",
+   "edges": 7948300,
+   "fromIndexed": 3587558,
+   "bothIndexed": 1759718,
+   "fromIndexedToHidden": 9510,
+   "fromIndexedToUnindexed": 1827840
+  },
+  {
+   "kind": "type",
+   "from": "mathlib@e97ceade1435 (library)",
+   "to": "None@None (unknown)",
+   "edges": 2104936,
+   "fromIndexed": 821917,
+   "bothIndexed": 0,
+   "fromIndexedToHidden": 0,
+   "fromIndexedToUnindexed": 821917
+  },
+  {
+   "kind": "type",
+   "from": "physlib@22985cd1281c (library)",
+   "to": "physlib@22985cd1281c (library)",
+   "edges": 265478,
+   "fromIndexed": 157838,
+   "bothIndexed": 110624,
+   "fromIndexedToHidden": 4454,
+   "fromIndexedToUnindexed": 47214
+  },
+  {
+   "kind": "type",
+   "from": "physlib@22985cd1281c (library)",
+   "to": "mathlib@fc4f59e577fe (dependency)",
+   "edges": 1153694,
+   "fromIndexed": 679280,
+   "bothIndexed": 0,
+   "fromIndexedToHidden": 0,
+   "fromIndexedToUnindexed": 679280
+  },
+  {
+   "kind": "type",
+   "from": "physlib@22985cd1281c (library)",
+   "to": "None@None (unknown)",
+   "edges": 370882,
+   "fromIndexed": 171684,
+   "bothIndexed": 0,
+   "fromIndexedToHidden": 0,
+   "fromIndexedToUnindexed": 171684
+  },
+  {
+   "kind": "proof",
+   "from": "mathlib@e97ceade1435 (library)",
+   "to": "mathlib@e97ceade1435 (library)",
+   "edges": 10099647,
+   "fromIndexed": 5789439,
+   "bothIndexed": 2722613,
+   "fromIndexedToHidden": 145097,
+   "fromIndexedToUnindexed": 3066826
+  },
+  {
+   "kind": "proof",
+   "from": "mathlib@e97ceade1435 (library)",
+   "to": "None@None (unknown)",
+   "edges": 4099231,
+   "fromIndexed": 2139220,
+   "bothIndexed": 0,
+   "fromIndexedToHidden": 0,
+   "fromIndexedToUnindexed": 2139220
+  },
+  {
+   "kind": "proof",
+   "from": "physlib@22985cd1281c (library)",
+   "to": "physlib@22985cd1281c (library)",
+   "edges": 313646,
+   "fromIndexed": 227773,
+   "bothIndexed": 150231,
+   "fromIndexedToHidden": 23726,
+   "fromIndexedToUnindexed": 77542
+  },
+  {
+   "kind": "proof",
+   "from": "physlib@22985cd1281c (library)",
+   "to": "mathlib@fc4f59e577fe (dependency)",
+   "edges": 1905283,
+   "fromIndexed": 1363651,
+   "bothIndexed": 0,
+   "fromIndexedToHidden": 0,
+   "fromIndexedToUnindexed": 1363651
+  },
+  {
+   "kind": "proof",
+   "from": "physlib@22985cd1281c (library)",
+   "to": "None@None (unknown)",
+   "edges": 759680,
+   "fromIndexed": 430257,
+   "bothIndexed": 0,
+   "fromIndexedToHidden": 0,
+   "fromIndexedToUnindexed": 430257
+  },
+  {
+   "kind": "value",
+   "from": "mathlib@e97ceade1435 (library)",
+   "to": "mathlib@e97ceade1435 (library)",
+   "edges": 1383786,
+   "fromIndexed": 732263,
+   "bothIndexed": 337996,
+   "fromIndexedToHidden": 75118,
+   "fromIndexedToUnindexed": 394267
+  },
+  {
+   "kind": "value",
+   "from": "mathlib@e97ceade1435 (library)",
+   "to": "None@None (unknown)",
+   "edges": 869311,
+   "fromIndexed": 174653,
+   "bothIndexed": 0,
+   "fromIndexedToHidden": 0,
+   "fromIndexedToUnindexed": 174653
+  },
+  {
+   "kind": "value",
+   "from": "physlib@22985cd1281c (library)",
+   "to": "physlib@22985cd1281c (library)",
+   "edges": 67794,
+   "fromIndexed": 44415,
+   "bothIndexed": 22400,
+   "fromIndexedToHidden": 11401,
+   "fromIndexedToUnindexed": 22015
+  },
+  {
+   "kind": "value",
+   "from": "physlib@22985cd1281c (library)",
+   "to": "mathlib@fc4f59e577fe (dependency)",
+   "edges": 180767,
+   "fromIndexed": 122195,
+   "bothIndexed": 0,
+   "fromIndexedToHidden": 0,
+   "fromIndexedToUnindexed": 122195
+  },
+  {
+   "kind": "value",
+   "from": "physlib@22985cd1281c (library)",
+   "to": "None@None (unknown)",
+   "edges": 99300,
+   "fromIndexed": 37049,
+   "bothIndexed": 0,
+   "fromIndexedToHidden": 0,
+   "fromIndexedToUnindexed": 37049
+  }
+ ],
+ "typeOutDegree:mathlib": {
+  "nodes": 246002,
+  "noTypeEdgeToIndexed": 5465,
+  "median": 6.0,
+  "p95": 18.0,
+  "max": 66
+ },
+ "typeOutDegree:physlib": {
+  "nodes": 27148,
+  "noTypeEdgeToIndexed": 2829,
+  "median": 3.0,
+  "p95": 13.0,
+  "max": 46
+ }
+}

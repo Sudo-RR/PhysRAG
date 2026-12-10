@@ -1,0 +1,8 @@
+answerable queries: 849 (targets in the index's Mathlib by full name)
+all              plain n  849  Hit@1  25.6%  Hit@10  46.6%  MRR@10 0.323 | graph n  849  Hit@1  25.0%  Hit@10  48.3%  MRR@10 0.323 | +44 -54
+q1a_lean         plain n  178  Hit@1  25.3%  Hit@10  46.6%  MRR@10 0.330 | graph n  178  Hit@1  23.6%  Hit@10  49.4%  MRR@10 0.326 | +8 -12
+q1b_latex        plain n  179  Hit@1  17.9%  Hit@10  30.2%  MRR@10 0.218 | graph n  179  Hit@1  17.9%  Hit@10  31.3%  MRR@10 0.218 | +5 -5
+q1c_natural      plain n  178  Hit@1  24.7%  Hit@10  47.2%  MRR@10 0.311 | graph n  178  Hit@1  21.3%  Hit@10  49.4%  MRR@10 0.297 | +10 -22
+q2_slogan        plain n  176  Hit@1  20.5%  Hit@10  45.5%  MRR@10 0.280 | graph n  176  Hit@1  20.5%  Hit@10  46.6%  MRR@10 0.281 | +7 -14
+q3_nickname      plain n  118  Hit@1  49.2%  Hit@10  78.0%  MRR@10 0.588 | graph n  118  Hit@1  52.5%  Hit@10  78.8%  MRR@10 0.617 | +14 -1
+q4_special_case  plain n   20  Hit@1  10.0%  Hit@10  15.0%  MRR@10 0.110 | graph n   20  Hit@1  10.0%  Hit@10  15.0%  MRR@10 0.110 | +0 -0

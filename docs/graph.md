@@ -1,6 +1,6 @@
 # Declaration graph
 
-PhysRAG can import [Physlib City](https://github.com/Sudo-RR/Physlib-knowledge-graph)'s declaration graphs of Mathlib and Physlib into a compact, read-only form. This is experimental: only `physrag quality --graph` reads a graph, and the lookup's default answers don't change.
+PhysRAG can import [Physlib City](https://github.com/Sudo-RR/Physlib-knowledge-graph)'s declaration graphs of Mathlib and Physlib into a compact, read-only form. This is experimental: only `physrag quality --graph` reads a graph, and the lookup's default answers don't change. [The join report](graph-join-report.md) says how the frozen release fits the evaluation index, and [the research report](graph-retrieval-report.md) what the graph was tried for and what it changed.
 
 ## Making one
 

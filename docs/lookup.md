@@ -678,6 +678,8 @@ It is the maintainer's decision, as a change to City. Its output would need chec
 
 This work belongs in City, not PhysRAG. No retrieval waits on it.
 
+**Followed up on 10 December 2026.** City then published frozen graphs of Mathlib and Physlib with edges inside Mathlib, at the index's revisions. [The graph retrieval report](graph-retrieval-report.md) tries them: following the declarations named in the first Mathlib hits' statements raises held-out MRR@10 from 0.498 to 0.514, opt-in through `physrag quality --graph` ([docs/graph.md](graph.md)).
+
 ## Measurements
 
 Taken on 5 December 2026 on the laptop of [docs/dense-prototype.md](dense-prototype.md), with bge-small-en-v1.5: two runs of 20 queries of each kind, in one process per run. Ranges give both runs. The full-size index is the prototype's synthetic one: the real records of Physlib and Mathlib, with random vectors, so its timings are real but its hits are not.

@@ -1,0 +1,575 @@
+{
+  "all": {
+    "found_in_1": 14,
+    "found_in_10": 42,
+    "found_in_5": 34,
+    "mean_reciprocal_rank": 0.3483,
+    "queries": 66
+  },
+  "depth": 10,
+  "graph": {
+    "extra": 200,
+    "graph": "sha256:6135e584a43d510cf73f2f25396e493db943d4e7ffc03fad771be6651203ea7b",
+    "joinedRows": 273151,
+    "libraries": [
+      "mathlib"
+    ],
+    "relation": "type out",
+    "seeds": 10,
+    "weight": 0.03
+  },
+  "held_out": {
+    "found_in_1": 8,
+    "found_in_10": 17,
+    "found_in_5": 14,
+    "mean_reciprocal_rank": 0.358,
+    "queries": 29
+  },
+  "index": {
+    "count": 278391,
+    "digest": "sha256:779ff9e4ce93e7b69ac60d815927a16c05bc1404916b8398179eefb6df6195c8",
+    "model": "bge-small-en-v1.5",
+    "sample": null
+  },
+  "kind": "lookup-quality",
+  "overlay": null,
+  "queries": [
+    {
+      "first": "irrational_sqrt_two",
+      "found": "irrational_sqrt_two",
+      "held_out": false,
+      "id": "m100-the-irrationality-of-the-square-root-of-2-6b86b273ff",
+      "library": "mathlib",
+      "rank": 1
+    },
+    {
+      "first": "FundamentalGroupoid.comp_eq",
+      "found": null,
+      "held_out": true,
+      "id": "m100-fundamental-theorem-of-algebra-d4735e3a26",
+      "library": "mathlib",
+      "rank": null
+    },
+    {
+      "first": "Rat.instDenumerable",
+      "found": "Rat.instDenumerable",
+      "held_out": true,
+      "id": "m100-the-denumerability-of-the-rational-numbers-4e07408562",
+      "library": "mathlib",
+      "rank": 1
+    },
+    {
+      "first": "EuclideanGeometry.dist_sq_eq_dist_sq_add_dist_sq_iff_angle_eq_pi_div_two",
+      "found": "EuclideanGeometry.dist_sq_eq_dist_sq_add_dist_sq_iff_angle_eq_pi_div_two",
+      "held_out": true,
+      "id": "m100-pythagorean-theorem-4b227777d4",
+      "library": "mathlib",
+      "rank": 1
+    },
+    {
+      "first": "legendreSym.quadratic_reciprocity'",
+      "found": "jacobiSym.quadratic_reciprocity",
+      "held_out": false,
+      "id": "m100-law-of-quadratic-reciprocity-7902699be4",
+      "library": "mathlib",
+      "rank": 2
+    },
+    {
+      "first": "FermatLastTheoremForThreeGen",
+      "found": null,
+      "held_out": false,
+      "id": "m100-euler-s-generalization-of-fermat-s-little-theor-4a44dc1536",
+      "library": "mathlib",
+      "rank": null
+    },
+    {
+      "first": "Nat.Prime",
+      "found": "Nat.exists_infinite_primes",
+      "held_out": true,
+      "id": "m100-the-infinitude-of-primes-4fc82b26ae",
+      "library": "mathlib",
+      "rank": 2
+    },
+    {
+      "first": "euler_four_squares",
+      "found": null,
+      "held_out": false,
+      "id": "m100-euler-s-summation-of-1-1-2-2-1-3-2-8527a891e2",
+      "library": "mathlib",
+      "rank": null
+    },
+    {
+      "first": "intervalIntegral.deriv_integral_right",
+      "found": null,
+      "held_out": true,
+      "id": "m100-fundamental-theorem-of-integral-calculus-e629fa6598",
+      "library": "mathlib",
+      "rank": null
+    },
+    {
+      "first": "Complex.cos_add_sin_mul_I_pow",
+      "found": "Complex.cos_add_sin_mul_I_pow",
+      "held_out": true,
+      "id": "m100-de-moivre-s-formula-4523540f15",
+      "library": "mathlib",
+      "rank": 1
+    },
+    {
+      "first": "LiouvilleWith",
+      "found": "Liouville.transcendental",
+      "held_out": false,
+      "id": "m100-liouville-s-theorem-and-the-construction-of-tra-4ec9599fc2",
+      "library": "mathlib",
+      "rank": 7
+    },
+    {
+      "first": "Nat.sum_four_squares",
+      "found": "Nat.sum_four_squares",
+      "held_out": false,
+      "id": "m100-four-squares-theorem-9400f1b21c",
+      "library": "mathlib",
+      "rank": 1
+    },
+    {
+      "first": "Nat.Prime.sum_four_squares",
+      "found": "Nat.Prime.sq_add_sq",
+      "held_out": false,
+      "id": "m100-all-primes-1-mod-4-equal-the-sum-of-two-squares-f5ca38f748",
+      "library": "mathlib",
+      "rank": 2
+    },
+    {
+      "first": "Cardinal.continuum",
+      "found": null,
+      "held_out": true,
+      "id": "m100-the-non-denumerability-of-the-continuum-785f3ec7eb",
+      "library": "mathlib",
+      "rank": null
+    },
+    {
+      "first": "PythagoreanTriple",
+      "found": "PythagoreanTriple.classification",
+      "held_out": false,
+      "id": "m100-formula-for-pythagorean-triples-535fa30d7e",
+      "library": "mathlib",
+      "rank": 2
+    },
+    {
+      "first": "MeasurableEmbedding.schroederBernstein",
+      "found": "Function.Embedding.schroeder_bernstein",
+      "held_out": false,
+      "id": "m100-schroeder-bernstein-theorem-b7a56873cd",
+      "library": "mathlib",
+      "rank": 2
+    },
+    {
+      "first": "FormalMultilinearSeries.pi",
+      "found": "Real.tendsto_sum_pi_div_four",
+      "held_out": false,
+      "id": "m100-leibniz-s-series-for-pi-5f9c4ab08c",
+      "library": "mathlib",
+      "rank": 2
+    },
+    {
+      "first": "EuclideanGeometry.oangle_add_oangle_add_oangle_eq_pi",
+      "found": "EuclideanGeometry.angle_add_angle_add_angle_eq_pi",
+      "held_out": false,
+      "id": "m100-sum-of-the-angles-of-a-triangle-670671cd97",
+      "library": "mathlib",
+      "rank": 2
+    },
+    {
+      "first": "InnerProductSpace.HarmonicOnNhd",
+      "found": "Real.tendsto_sum_range_one_div_nat_succ_atTop",
+      "held_out": true,
+      "id": "m100-divergence-of-the-harmonic-series-86e5014965",
+      "library": "mathlib",
+      "rank": 4
+    },
+    {
+      "first": "Polynomial.taylor_taylor",
+      "found": null,
+      "held_out": false,
+      "id": "m100-taylor-s-theorem-9f14025af0",
+      "library": "mathlib",
+      "rank": null
+    },
+    {
+      "first": "Real.geom_mean_le_arith_mean",
+      "found": "Real.geom_mean_le_arith_mean_weighted",
+      "held_out": true,
+      "id": "m100-arithmetic-mean-geometric-mean-aea92132c4",
+      "library": "mathlib",
+      "rank": 9
+    },
+    {
+      "first": "Pell.Solution₁",
+      "found": "Pell.eq_pell",
+      "held_out": false,
+      "id": "m100-solutions-to-pell-s-equation-0b918943df",
+      "library": "mathlib",
+      "rank": 6
+    },
+    {
+      "first": "NumberField.mixedEmbedding.minkowskiBound",
+      "found": "MeasureTheory.exists_ne_zero_mem_lattice_of_measure_mul_two_pow_lt_measure",
+      "held_out": false,
+      "id": "m100-minkowski-s-fundamental-theorem-d59eced1de",
+      "library": "mathlib",
+      "rank": 9
+    },
+    {
+      "first": "Nat.binomial_eq",
+      "found": null,
+      "held_out": false,
+      "id": "m100-the-binomial-theorem-71ee45a3c0",
+      "library": "mathlib",
+      "rank": null
+    },
+    {
+      "first": "PartitionOfUnity",
+      "found": null,
+      "held_out": false,
+      "id": "m100-the-partition-theorem-811786ad1a",
+      "library": "mathlib",
+      "rank": null
+    },
+    {
+      "first": "ProbabilityTheory.tendstoInDistribution_inv_sqrt_mul_var_mul_sum_sub",
+      "found": "ProbabilityTheory.tendstoInDistribution_inv_sqrt_mul_sum_sub",
+      "held_out": false,
+      "id": "m100-the-central-limit-theorem-31489056e0",
+      "library": "mathlib",
+      "rank": 2
+    },
+    {
+      "first": "DirichletCharacter.LFunctionTrivChar₁",
+      "found": null,
+      "held_out": true,
+      "id": "m100-dirichlet-s-theorem-98010bd927",
+      "library": "mathlib",
+      "rank": null
+    },
+    {
+      "first": "Matrix.aeval_self_charpoly",
+      "found": "Matrix.aeval_self_charpoly",
+      "held_out": true,
+      "id": "m100-the-cayley-hamilton-theorem-0e17daca5f",
+      "library": "mathlib",
+      "rank": 1
+    },
+    {
+      "first": "ZMod.wilsons_lemma",
+      "found": "ZMod.wilsons_lemma",
+      "held_out": true,
+      "id": "m100-wilson-s-lemma-031b4af519",
+      "library": "mathlib",
+      "rank": 1
+    },
+    {
+      "first": "Set",
+      "found": null,
+      "held_out": false,
+      "id": "m100-the-number-of-subsets-of-a-set-41cfc0d1f2",
+      "library": "mathlib",
+      "rank": null
+    },
+    {
+      "first": "Transcendental",
+      "found": "Real.transcendental_pi",
+      "held_out": false,
+      "id": "m100-pi-is-transcendental-2858dcd105",
+      "library": "mathlib",
+      "rank": 3
+    },
+    {
+      "first": "TensorProduct",
+      "found": null,
+      "held_out": true,
+      "id": "m100-product-of-segments-of-chords-02d20bbd7e",
+      "library": "mathlib",
+      "rank": null
+    },
+    {
+      "first": "trdeg_lt_aleph0_of_finiteType",
+      "found": null,
+      "held_out": true,
+      "id": "m100-the-hermite-lindemann-transcendence-theorem-7688b6ef52",
+      "library": "mathlib",
+      "rank": null
+    },
+    {
+      "first": "EuclideanGeometry.mul_sin_eq_sqrt_mul_sub_mul_sub_mul_sub",
+      "found": "Affine.Triangle.volume_eq_sqrt_mul_sub_mul_sub_mul_sub",
+      "held_out": false,
+      "id": "m100-heron-s-formula-c837649cce",
+      "library": "mathlib",
+      "rank": 2
+    },
+    {
+      "first": "Finset.card_powersetCard",
+      "found": "Finset.card_powersetCard",
+      "held_out": true,
+      "id": "m100-formula-for-the-number-of-combinations-6208ef0f77",
+      "library": "mathlib",
+      "rank": 1
+    },
+    {
+      "first": "ProbabilityTheory.strong_law_aux7",
+      "found": "ProbabilityTheory.strong_law_ae",
+      "held_out": false,
+      "id": "m100-the-laws-of-large-numbers-3e1e967e9b",
+      "library": "mathlib",
+      "rank": 8
+    },
+    {
+      "first": "IsBezout",
+      "found": null,
+      "held_out": true,
+      "id": "m100-bezout-s-theorem-39fa9ec190",
+      "library": "mathlib",
+      "rank": null
+    },
+    {
+      "first": "AffineIndependent.exists_affineCombination_eq_smul_eq_of_fintype",
+      "found": "Affine.Triangle.prod_dist_div_dist_eq_one_of_mem_line_of_mem_line",
+      "held_out": true,
+      "id": "m100-theorem-of-ceva-d029fa3a95",
+      "library": "mathlib",
+      "rank": 5
+    },
+    {
+      "first": "MeasureTheory.submartingale_iff_expected_stoppedValue_mono",
+      "found": "MeasureTheory.submartingale_iff_expected_stoppedValue_mono",
+      "held_out": true,
+      "id": "m100-fair-games-theorem-81b8a03f97",
+      "library": "mathlib",
+      "rank": 1
+    },
+    {
+      "first": "cantorToHilbert_surjective",
+      "found": null,
+      "held_out": true,
+      "id": "m100-cantor-s-theorem-da4ea2a550",
+      "library": "mathlib",
+      "rank": null
+    },
+    {
+      "first": "deriv.lhopital_zero_nhdsNE",
+      "found": "deriv.lhopital_zero_nhds",
+      "held_out": false,
+      "id": "m100-l-hopital-s-rule-a68b412c42",
+      "library": "mathlib",
+      "rank": 2
+    },
+    {
+      "first": "EuclideanGeometry.oangle_eq_pi_sub_two_zsmul_oangle_of_dist_eq",
+      "found": "EuclideanGeometry.angle_eq_angle_of_dist_eq",
+      "held_out": false,
+      "id": "m100-isosceles-triangle-theorem-108c995b95",
+      "library": "mathlib",
+      "rank": 4
+    },
+    {
+      "first": "NNReal.hasSum_geometric",
+      "found": "NNReal.hasSum_geometric",
+      "held_out": false,
+      "id": "m100-sum-of-a-geometric-series-3ada92f28b",
+      "library": "mathlib",
+      "rank": 1
+    },
+    {
+      "first": "Transcendental",
+      "found": "Complex.transcendental_e",
+      "held_out": true,
+      "id": "m100-e-is-transcendental-49d180ecf5",
+      "library": "mathlib",
+      "rank": 2
+    },
+    {
+      "first": "LSeriesHasSum",
+      "found": null,
+      "held_out": false,
+      "id": "m100-sum-of-an-arithmetic-series-a21855da08",
+      "library": "mathlib",
+      "rank": null
+    },
+    {
+      "first": "Finset.gcd",
+      "found": null,
+      "held_out": true,
+      "id": "m100-greatest-common-divisor-algorithm-c75cb66ae2",
+      "library": "mathlib",
+      "rank": null
+    },
+    {
+      "first": "Subgroup",
+      "found": null,
+      "held_out": true,
+      "id": "m100-order-of-a-subgroup-7f2253d7e2",
+      "library": "mathlib",
+      "rank": null
+    },
+    {
+      "first": "Sylow",
+      "found": "card_sylow_modEq_one",
+      "held_out": true,
+      "id": "m100-sylow-s-theorem-8722616204",
+      "library": "mathlib",
+      "rank": 9
+    },
+    {
+      "first": "exists_eq_interval_average",
+      "found": null,
+      "held_out": false,
+      "id": "m100-the-mean-value-theorem-f369cb89fc",
+      "library": "mathlib",
+      "rank": null
+    },
+    {
+      "first": "VectorFourier.fourierPowSMulRight",
+      "found": null,
+      "held_out": false,
+      "id": "m100-fourier-series-f74efabef1",
+      "library": "mathlib",
+      "rank": null
+    },
+    {
+      "first": "PowerSeries.exp_pow_sum",
+      "found": "sum_Ico_pow",
+      "held_out": false,
+      "id": "m100-sum-of-kth-powers-a88a7902cb",
+      "library": "mathlib",
+      "rank": 5
+    },
+    {
+      "first": "InnerProductSpace.Core.cauchy_schwarz_aux'",
+      "found": "norm_inner_le_norm",
+      "held_out": true,
+      "id": "m100-the-cauchy-schwarz-inequality-349c41201b",
+      "library": "mathlib",
+      "rank": 8
+    },
+    {
+      "first": "intermediate_value_univ₂",
+      "found": "intermediate_value_Icc",
+      "held_out": false,
+      "id": "m100-the-intermediate-value-theorem-98a3ab7c34",
+      "library": "mathlib",
+      "rank": 3
+    },
+    {
+      "first": "ArithmeticFunction.vonMangoldt.tendsto_sum_residueClass_div_atTop",
+      "found": null,
+      "held_out": false,
+      "id": "m100-the-fundamental-theorem-of-arithmetic-48449a14a4",
+      "library": "mathlib",
+      "rank": null
+    },
+    {
+      "first": "FormalMultilinearSeries.coeff",
+      "found": null,
+      "held_out": false,
+      "id": "m100-divergence-of-the-prime-reciprocal-series-5316ca1c5d",
+      "library": "mathlib",
+      "rank": null
+    },
+    {
+      "first": "Nat.three_dvd_iff",
+      "found": "Nat.three_dvd_iff",
+      "held_out": false,
+      "id": "m100-divisibility-by-3-rule-b4944c6ff0",
+      "library": "mathlib",
+      "rank": 1
+    },
+    {
+      "first": "MeasureTheory.VectorMeasure.integral",
+      "found": "MeasureTheory.lintegral",
+      "held_out": true,
+      "id": "m100-lebesgue-measure-and-integration-434c9b5ae5",
+      "library": "mathlib",
+      "rank": 4
+    },
+    {
+      "first": "derangements",
+      "found": "numDerangements_sum",
+      "held_out": false,
+      "id": "m100-derangements-formula-8b940be7fb",
+      "library": "mathlib",
+      "rank": 9
+    },
+    {
+      "first": "Ideal.Factors.piQuotientEquiv",
+      "found": null,
+      "held_out": true,
+      "id": "m100-the-factor-and-remainder-theorems-cd70bea023",
+      "library": "mathlib",
+      "rank": null
+    },
+    {
+      "first": "Stirling.stirlingSeq",
+      "found": null,
+      "held_out": true,
+      "id": "m100-stirling-s-formula-69f59c273b",
+      "library": "mathlib",
+      "rank": null
+    },
+    {
+      "first": "Nat.dist.triangle_inequality",
+      "found": null,
+      "held_out": false,
+      "id": "m100-the-triangle-inequality-1da51b8d8f",
+      "library": "mathlib",
+      "rank": null
+    },
+    {
+      "first": "EuclideanGeometry.dist_sq_eq_dist_sq_add_dist_sq_sub_two_mul_dist_mul_dist_mul_cos_angle",
+      "found": "EuclideanGeometry.dist_sq_eq_dist_sq_add_dist_sq_sub_two_mul_dist_mul_dist_mul_cos_angle",
+      "held_out": false,
+      "id": "m100-the-law-of-cosines-e3d6c4d459",
+      "library": "mathlib",
+      "rank": 1
+    },
+    {
+      "first": "EuclideanGeometry.mul_dist_add_mul_dist_eq_mul_dist_of_cospherical",
+      "found": "EuclideanGeometry.mul_dist_add_mul_dist_eq_mul_dist_of_cospherical",
+      "held_out": true,
+      "id": "m100-ptolemy-s-theorem-ad48ff9941",
+      "library": "mathlib",
+      "rank": 1
+    },
+    {
+      "first": "MeasureTheory.measureReal_biUnion_eq_sum_powerset",
+      "found": "Finset.inclusion_exclusion_card_inf_compl",
+      "held_out": false,
+      "id": "m100-principle-of-inclusion-exclusion-7b1a278f5a",
+      "library": "mathlib",
+      "rank": 3
+    },
+    {
+      "first": "Matrix.cramer",
+      "found": "Matrix.mulVec_cramer",
+      "held_out": true,
+      "id": "m100-cramer-s-rule-d6d824abba",
+      "library": "mathlib",
+      "rank": 3
+    },
+    {
+      "first": "Polynomial.roots_countP_pos_le_signVariations",
+      "found": "Polynomial.roots_countP_pos_le_signVariations",
+      "held_out": false,
+      "id": "m100-descartes-rule-of-signs-ad57366865",
+      "library": "mathlib",
+      "rank": 1
+    }
+  ],
+  "reranker": null,
+  "schema_version": 1,
+  "tuning": {
+    "found_in_1": 6,
+    "found_in_10": 25,
+    "found_in_5": 20,
+    "mean_reciprocal_rank": 0.3407,
+    "queries": 37
+  }
+}

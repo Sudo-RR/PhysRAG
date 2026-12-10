@@ -1,0 +1,607 @@
+{
+  "all": {
+    "found_in_1": 29,
+    "found_in_10": 58,
+    "found_in_5": 52,
+    "mean_reciprocal_rank": 0.5602,
+    "queries": 70
+  },
+  "depth": 10,
+  "graph": {
+    "extra": 200,
+    "graph": "sha256:6135e584a43d510cf73f2f25396e493db943d4e7ffc03fad771be6651203ea7b",
+    "joinedRows": 273151,
+    "libraries": [
+      "mathlib"
+    ],
+    "relation": "type out",
+    "seeds": 10,
+    "weight": 0.03
+  },
+  "held_out": {
+    "found_in_1": 12,
+    "found_in_10": 23,
+    "found_in_5": 20,
+    "mean_reciprocal_rank": 0.5406,
+    "queries": 28
+  },
+  "index": {
+    "count": 278391,
+    "digest": "sha256:779ff9e4ce93e7b69ac60d815927a16c05bc1404916b8398179eefb6df6195c8",
+    "model": "bge-small-en-v1.5",
+    "sample": null
+  },
+  "kind": "lookup-quality",
+  "overlay": null,
+  "queries": [
+    {
+      "first": "real_inner_mul_inner_self_le",
+      "found": "real_inner_le_norm",
+      "held_out": true,
+      "id": "cauchy-schwarz-real",
+      "library": "mathlib",
+      "rank": 2
+    },
+    {
+      "first": "norm_sum_eq_iff_exists_smul",
+      "found": "norm_add_le",
+      "held_out": true,
+      "id": "triangle-inequality-norm",
+      "library": "mathlib",
+      "rank": 5
+    },
+    {
+      "first": "norm_sum_smul_le",
+      "found": null,
+      "held_out": true,
+      "id": "norm-of-difference",
+      "library": "mathlib",
+      "rank": null
+    },
+    {
+      "first": "Complex.hasStrictDerivAt_cos",
+      "found": "Complex.hasDerivAt_sin",
+      "held_out": false,
+      "id": "derivative-of-sine",
+      "library": "mathlib",
+      "rank": 5
+    },
+    {
+      "first": "Nat.infinite_setOfPred_prime_and_eq_mod",
+      "found": "Nat.exists_infinite_primes",
+      "held_out": false,
+      "id": "infinitely-many-primes",
+      "library": "mathlib",
+      "rank": 2
+    },
+    {
+      "first": "ConvexOn.secant_mono",
+      "found": "exists_deriv_eq_slope",
+      "held_out": false,
+      "id": "mean-value-theorem",
+      "library": "mathlib",
+      "rank": 2
+    },
+    {
+      "first": "Matrix.ext_iff_trace_mul_left",
+      "found": null,
+      "held_out": true,
+      "id": "trace-of-product",
+      "library": "mathlib",
+      "rank": null
+    },
+    {
+      "first": "triple_product_eq_det",
+      "found": null,
+      "held_out": false,
+      "id": "determinant-of-product",
+      "library": "mathlib",
+      "rank": null
+    },
+    {
+      "first": "EulerProduct.exp_tsum_primes_log_eq_tsum",
+      "found": "Complex.exp_sum",
+      "held_out": true,
+      "id": "exponential-of-sum",
+      "library": "mathlib",
+      "rank": 4
+    },
+    {
+      "first": "ContinuousOn.exists_isMaxOn'",
+      "found": "IsCompact.exists_isMaxOn",
+      "held_out": false,
+      "id": "compact-attains-maximum",
+      "library": "mathlib",
+      "rank": 2
+    },
+    {
+      "first": "Real.exp_sub",
+      "found": "integral_gaussian",
+      "held_out": true,
+      "id": "gaussian-integral",
+      "library": "mathlib",
+      "rank": 3
+    },
+    {
+      "first": "Submodule.norm_sq_eq_add_norm_sq_projection",
+      "found": "norm_add_sq_eq_norm_sq_add_norm_sq_real",
+      "held_out": true,
+      "id": "pythagoras-orthogonal",
+      "library": "mathlib",
+      "rank": 9
+    },
+    {
+      "first": "AddCommSemigroup",
+      "found": null,
+      "held_out": true,
+      "id": "addition-commutes",
+      "library": "mathlib",
+      "rank": null
+    },
+    {
+      "first": "WithZero",
+      "found": null,
+      "held_out": false,
+      "id": "zero-add",
+      "library": "mathlib",
+      "rank": null
+    },
+    {
+      "first": "zero_ne_one_or_forall_eq_0",
+      "found": null,
+      "held_out": false,
+      "id": "sub-self",
+      "library": "mathlib",
+      "rank": null
+    },
+    {
+      "first": "IsSelfInv",
+      "found": null,
+      "held_out": false,
+      "id": "double-negation",
+      "library": "mathlib",
+      "rank": null
+    },
+    {
+      "first": "CategoryTheory.Sum.swap",
+      "found": null,
+      "held_out": false,
+      "id": "swap-double-sum",
+      "library": "mathlib",
+      "rank": null
+    },
+    {
+      "first": "HasSum",
+      "found": null,
+      "held_out": false,
+      "id": "sum-monotone",
+      "library": "mathlib",
+      "rank": null
+    },
+    {
+      "first": "ENNReal.finite_const_le_of_tsum_ne_top",
+      "found": "Finset.sum_nonneg",
+      "held_out": false,
+      "id": "sum-nonnegative",
+      "library": "mathlib",
+      "rank": 8
+    },
+    {
+      "first": "intermediate_value_Icc",
+      "found": "intermediate_value_Icc",
+      "held_out": true,
+      "id": "intermediate-value",
+      "library": "mathlib",
+      "rank": 1
+    },
+    {
+      "first": "Continuous.deriv_integral",
+      "found": "intervalIntegral.integral_deriv_eq_sub",
+      "held_out": true,
+      "id": "fundamental-theorem-calculus",
+      "library": "mathlib",
+      "rank": 6
+    },
+    {
+      "first": "intervalIntegral",
+      "found": "intervalIntegral.integral_mul_deriv_eq_deriv_mul",
+      "held_out": false,
+      "id": "integration-by-parts",
+      "library": "mathlib",
+      "rank": 2
+    },
+    {
+      "first": "HasStrictFDerivAt.comp",
+      "found": "HasFDerivAt.comp",
+      "held_out": false,
+      "id": "chain-rule",
+      "library": "mathlib",
+      "rank": 3
+    },
+    {
+      "first": "ContDiff.mul",
+      "found": null,
+      "held_out": true,
+      "id": "product-rule",
+      "library": "mathlib",
+      "rank": null
+    },
+    {
+      "first": "I_one",
+      "found": null,
+      "held_out": true,
+      "id": "euler-identity",
+      "library": "mathlib",
+      "rank": null
+    },
+    {
+      "first": "Complex.cos_sq_add_sin_sq",
+      "found": "Complex.cos_sq_add_sin_sq",
+      "held_out": false,
+      "id": "sin-sq-add-cos-sq",
+      "library": "mathlib",
+      "rank": 1
+    },
+    {
+      "first": "taylor_mean_remainder_lagrange",
+      "found": "taylor_mean_remainder_lagrange",
+      "held_out": true,
+      "id": "taylor-lagrange",
+      "library": "mathlib",
+      "rank": 1
+    },
+    {
+      "first": "tendsto_subseq_of_frequently_bounded",
+      "found": "tendsto_subseq_of_bounded",
+      "held_out": false,
+      "id": "bolzano-weierstrass",
+      "library": "mathlib",
+      "rank": 2
+    },
+    {
+      "first": "ContractingWith.exists_fixedPoint",
+      "found": "ContractingWith.exists_fixedPoint",
+      "held_out": false,
+      "id": "banach-fixed-point",
+      "library": "mathlib",
+      "rank": 1
+    },
+    {
+      "first": "MeasureTheory.tendsto_integral_of_dominated_convergence",
+      "found": "MeasureTheory.tendsto_integral_of_dominated_convergence",
+      "held_out": false,
+      "id": "dominated-convergence",
+      "library": "mathlib",
+      "rank": 1
+    },
+    {
+      "first": "MeasureTheory.VectorMeasure.integral_prod_smul",
+      "found": "MeasureTheory.integral_prod",
+      "held_out": true,
+      "id": "fubini",
+      "library": "mathlib",
+      "rank": 4
+    },
+    {
+      "first": "NNReal.hasSum_geometric",
+      "found": "hasSum_geometric_of_lt_one",
+      "held_out": false,
+      "id": "geometric-series",
+      "library": "mathlib",
+      "rank": 3
+    },
+    {
+      "first": "sum_range_pow",
+      "found": "add_pow",
+      "held_out": true,
+      "id": "binomial-theorem",
+      "library": "mathlib",
+      "rank": 2
+    },
+    {
+      "first": "NNReal.sqrt",
+      "found": "Real.sqrt_sq",
+      "held_out": true,
+      "id": "sqrt-of-square",
+      "library": "mathlib",
+      "rank": 8
+    },
+    {
+      "first": "Subgroup",
+      "found": "Subgroup.card_subgroup_dvd_card",
+      "held_out": false,
+      "id": "lagrange-subgroup-order",
+      "library": "mathlib",
+      "rank": 9
+    },
+    {
+      "first": "NNReal.geom_mean_le_arith_mean2_weighted",
+      "found": "Real.geom_mean_le_arith_mean2_weighted",
+      "held_out": false,
+      "id": "weighted-am-gm",
+      "library": "mathlib",
+      "rank": 7
+    },
+    {
+      "first": "ContinuousLinearMap.finite_dimensional_eigenspace",
+      "found": null,
+      "held_out": false,
+      "id": "spectral-theorem",
+      "library": "mathlib",
+      "rank": null
+    },
+    {
+      "first": "Matrix.IsHermitian.eigenvalues",
+      "found": "Matrix.IsHermitian.eigenvalues",
+      "held_out": true,
+      "id": "hermitian-eigenvalues",
+      "library": "mathlib",
+      "rank": 1
+    },
+    {
+      "first": "ClassicalMechanics.HarmonicOscillator.energy_conservation_of_equationOfMotion",
+      "found": "ClassicalMechanics.HarmonicOscillator.energy_conservation_of_equationOfMotion",
+      "held_out": false,
+      "id": "oscillator-energy-conserved",
+      "library": "physlib",
+      "rank": 1
+    },
+    {
+      "first": "ClassicalMechanics.HarmonicOscillator.hamiltonEqOp",
+      "found": "ClassicalMechanics.HarmonicOscillator.hamiltonian",
+      "held_out": true,
+      "id": "oscillator-hamiltonian",
+      "library": "physlib",
+      "rank": 2
+    },
+    {
+      "first": "ClassicalMechanics.poissonBracket_antisymm",
+      "found": "ClassicalMechanics.poissonBracket_antisymm",
+      "held_out": false,
+      "id": "poisson-bracket-antisymmetric",
+      "library": "physlib",
+      "rank": 1
+    },
+    {
+      "first": "minkowskiMatrix",
+      "found": "minkowskiMatrix",
+      "held_out": true,
+      "id": "minkowski-metric",
+      "library": "physlib",
+      "rank": 1
+    },
+    {
+      "first": "LorentzGroup",
+      "found": "LorentzGroup",
+      "held_out": false,
+      "id": "lorentz-group",
+      "library": "physlib",
+      "rank": 1
+    },
+    {
+      "first": "LorentzGroup.boost",
+      "found": "LorentzGroup.boost",
+      "held_out": false,
+      "id": "lorentz-boost",
+      "library": "physlib",
+      "rank": 1
+    },
+    {
+      "first": "CanonicalEnsemble.partitionFunction",
+      "found": "CanonicalEnsemble.partitionFunction",
+      "held_out": true,
+      "id": "partition-function",
+      "library": "physlib",
+      "rank": 1
+    },
+    {
+      "first": "CanonicalEnsemble.helmholtzFreeEnergy_def",
+      "found": "CanonicalEnsemble.helmholtzFreeEnergy",
+      "held_out": false,
+      "id": "helmholtz-free-energy",
+      "library": "physlib",
+      "rank": 2
+    },
+    {
+      "first": "QuantumMechanics.OneDimension.HarmonicOscillator",
+      "found": "QuantumMechanics.OneDimension.HarmonicOscillator.eigenValue",
+      "held_out": true,
+      "id": "quantum-oscillator-levels",
+      "library": "physlib",
+      "rank": 5
+    },
+    {
+      "first": "QuantumMechanics.OneDimension.HarmonicOscillator.eigenfunction_completeness",
+      "found": "QuantumMechanics.OneDimension.HarmonicOscillator.eigenfunction_completeness",
+      "held_out": true,
+      "id": "quantum-oscillator-completeness",
+      "library": "physlib",
+      "rank": 1
+    },
+    {
+      "first": "QuantumMechanics.OneDimension.HarmonicOscillator.schrodingerOperator",
+      "found": "QuantumMechanics.OneDimension.HarmonicOscillator.schrodingerOperator",
+      "held_out": false,
+      "id": "quantum-oscillator-schrodinger",
+      "library": "physlib",
+      "rank": 1
+    },
+    {
+      "first": "Polynomial.physHermite",
+      "found": "Polynomial.physHermite",
+      "held_out": true,
+      "id": "hermite-polynomials",
+      "library": "physlib",
+      "rank": 1
+    },
+    {
+      "first": "CKMMatrix",
+      "found": "CKMMatrix",
+      "held_out": false,
+      "id": "ckm-matrix",
+      "library": "physlib",
+      "rank": 1
+    },
+    {
+      "first": "TwoHiggsDoublet.PotentialParameters.η",
+      "found": "StandardModel.HiggsField.Potential",
+      "held_out": false,
+      "id": "higgs-potential",
+      "library": "physlib",
+      "rank": 2
+    },
+    {
+      "first": "FieldSpecification.wicks_theorem",
+      "found": "FieldSpecification.WickAlgebra.wicks_theorem_normal_order",
+      "held_out": false,
+      "id": "wick-theorem",
+      "library": "physlib",
+      "rank": 3
+    },
+    {
+      "first": "Electromagnetism.ThreeDimension.gaussLawElectric",
+      "found": "Electromagnetism.ThreeDimension.gaussLawElectric",
+      "held_out": false,
+      "id": "gauss-law",
+      "library": "physlib",
+      "rank": 1
+    },
+    {
+      "first": "Electromagnetism.ThreeDimension.faradayLaw",
+      "found": "Electromagnetism.ThreeDimension.faradayLaw",
+      "held_out": true,
+      "id": "faraday-law",
+      "library": "physlib",
+      "rank": 1
+    },
+    {
+      "first": "Cosmology.FLRW.FriedmannEquation.FirstOrderFriedmann",
+      "found": "Cosmology.FLRW.FriedmannEquation.FirstOrderFriedmann",
+      "held_out": false,
+      "id": "friedmann-equation",
+      "library": "physlib",
+      "rank": 1
+    },
+    {
+      "first": "ClassicalMechanics.euler_lagrange_varGradient",
+      "found": "ClassicalMechanics.euler_lagrange_varGradient",
+      "held_out": false,
+      "id": "euler-lagrange",
+      "library": "physlib",
+      "rank": 1
+    },
+    {
+      "first": "QuantumMechanics.HydrogenAtom.energyLevel",
+      "found": "QuantumMechanics.HydrogenAtom.energyLevel",
+      "held_out": true,
+      "id": "hydrogen-energy-levels",
+      "library": "physlib",
+      "rank": 1
+    },
+    {
+      "first": "Fermion.Dirac.gammaMatrix_anticomm",
+      "found": "spaceTime.γ_anticomm",
+      "held_out": false,
+      "id": "gamma-anticommutator",
+      "library": "physlib",
+      "rank": 2
+    },
+    {
+      "first": "ProbabilisticTheory.State.robertson_det",
+      "found": "ProbabilisticTheory.State.robertson_schrodinger",
+      "held_out": false,
+      "id": "robertson-uncertainty",
+      "library": "physlib",
+      "rank": 2
+    },
+    {
+      "first": "RigidBody.inertiaTensorAbout",
+      "found": "RigidBody.inertiaTensor",
+      "held_out": false,
+      "id": "rigid-body-inertia",
+      "library": "physlib",
+      "rank": 2
+    },
+    {
+      "first": "ClassicalMechanics.DampedHarmonicOscillator.isCriticallyDamped_iff_qualityFactor_eq_half",
+      "found": "ClassicalMechanics.DampedHarmonicOscillator.IsCriticallyDamped",
+      "held_out": false,
+      "id": "critical-damping",
+      "library": "physlib",
+      "rank": 2
+    },
+    {
+      "first": "CondensedMatter.TightBindingChain.energyEigenvalue",
+      "found": "CondensedMatter.TightBindingChain.energyEigenvalue",
+      "held_out": true,
+      "id": "tight-binding-energies",
+      "library": "physlib",
+      "rank": 1
+    },
+    {
+      "first": "Electromagnetism.EMSystem.coulombConstant",
+      "found": "Electromagnetism.EMSystem.coulombConstant",
+      "held_out": false,
+      "id": "coulomb-constant",
+      "library": "physlib",
+      "rank": 1
+    },
+    {
+      "first": "CondensedMatter.IsingModel.energy",
+      "found": "CondensedMatter.IsingModel.energy",
+      "held_out": false,
+      "id": "ising-energy",
+      "library": "physlib-alpha",
+      "rank": 1
+    },
+    {
+      "first": "CPTPMap",
+      "found": "CPTPMap",
+      "held_out": true,
+      "id": "quantum-channel",
+      "library": "physlib-alpha",
+      "rank": 1
+    },
+    {
+      "first": "Sᵥₙ",
+      "found": "Sᵥₙ",
+      "held_out": false,
+      "id": "von-neumann-entropy",
+      "library": "physlib-alpha",
+      "rank": 1
+    },
+    {
+      "first": "Sᵥₙ_strong_subadditivity",
+      "found": "Sᵥₙ_strong_subadditivity",
+      "held_out": false,
+      "id": "strong-subadditivity",
+      "library": "physlib-alpha",
+      "rank": 1
+    },
+    {
+      "first": "KleinGordon.Spacetime.equation",
+      "found": "KleinGordon.Spacetime.equation",
+      "held_out": true,
+      "id": "klein-gordon",
+      "library": "physlib-alpha",
+      "rank": 1
+    },
+    {
+      "first": "ClassicalMechanics.NortonDome.IsSolution",
+      "found": "ClassicalMechanics.NortonDome.IsSolution",
+      "held_out": false,
+      "id": "norton-dome",
+      "library": "physlib-alpha",
+      "rank": 1
+    }
+  ],
+  "reranker": null,
+  "schema_version": 1,
+  "tuning": {
+    "found_in_1": 17,
+    "found_in_10": 35,
+    "found_in_5": 32,
+    "mean_reciprocal_rank": 0.5733,
+    "queries": 42
+  }
+}

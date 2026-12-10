@@ -1,0 +1,1643 @@
+{
+ "dryRun": true,
+ "summary": {
+  "A": {
+   "tasks": 30,
+   "successes": 0,
+   "toolCalls": 49,
+   "toolResponseBytes": 110687,
+   "usage": {},
+   "perSuccess": null,
+   "toolResponseBytesPerSuccess": null
+  },
+  "B": {
+   "tasks": 30,
+   "successes": 14,
+   "toolCalls": 60,
+   "toolResponseBytes": 101011,
+   "usage": {},
+   "perSuccess": {},
+   "toolResponseBytesPerSuccess": 7215.071428571428
+  },
+  "C": {
+   "tasks": 30,
+   "successes": 13,
+   "toolCalls": 60,
+   "toolResponseBytes": 100104,
+   "usage": {},
+   "perSuccess": {},
+   "toolResponseBytesPerSuccess": 7700.307692307692
+  }
+ },
+ "records": [
+  {
+   "task": "api-higgsboson-66d6da5807",
+   "arm": "A",
+   "success": false,
+   "answer": [
+    "bind\u2081_diagCartan_hyperchargeEigen",
+    "PhyslibAlpha.Particles.BeyondTheStandardModel.TwoHDM.Invariants"
+   ],
+   "turns": 3,
+   "tool_calls": 2,
+   "tool_response_bytes": 5715,
+   "usage": [
+    {},
+    {},
+    {}
+   ],
+   "error": null
+  },
+  {
+   "task": "api-higgsboson-66d6da5807",
+   "arm": "B",
+   "success": false,
+   "answer": [
+    "StandardModel.HiggsVec.toRealGroupElem_toSU2_apply_self",
+    "Physlib.Particles.StandardModel.HiggsBoson.Basic"
+   ],
+   "turns": 3,
+   "tool_calls": 2,
+   "tool_response_bytes": 4340,
+   "usage": [
+    {},
+    {},
+    {}
+   ],
+   "error": null
+  },
+  {
+   "task": "api-higgsboson-66d6da5807",
+   "arm": "C",
+   "success": false,
+   "answer": [
+    "StandardModel.HiggsVec.toRealGroupElem_toSU2_apply_self",
+    "Physlib.Particles.StandardModel.HiggsBoson.Basic"
+   ],
+   "turns": 3,
+   "tool_calls": 2,
+   "tool_response_bytes": 4324,
+   "usage": [
+    {},
+    {},
+    {}
+   ],
+   "error": null
+  },
+  {
+   "task": "over-contraction-mapping-theorem-85a6738435",
+   "arm": "A",
+   "success": false,
+   "answer": [
+    "contraction_of_isPowMul_of_boundedWrt",
+    "Mathlib.Analysis.Normed.Unbundled.IsPowMulFaithful"
+   ],
+   "turns": 3,
+   "tool_calls": 2,
+   "tool_response_bytes": 2956,
+   "usage": [
+    {},
+    {},
+    {}
+   ],
+   "error": null
+  },
+  {
+   "task": "over-contraction-mapping-theorem-85a6738435",
+   "arm": "B",
+   "success": true,
+   "answer": [
+    "ContractingWith.exists_fixedPoint",
+    "Mathlib.Topology.MetricSpace.Contracting"
+   ],
+   "turns": 3,
+   "tool_calls": 2,
+   "tool_response_bytes": 3891,
+   "usage": [
+    {},
+    {},
+    {}
+   ],
+   "error": null
+  },
+  {
+   "task": "over-contraction-mapping-theorem-85a6738435",
+   "arm": "C",
+   "success": false,
+   "answer": [
+    "ContractingWith",
+    "Mathlib.Topology.MetricSpace.Contracting"
+   ],
+   "turns": 3,
+   "tool_calls": 2,
+   "tool_response_bytes": 3503,
+   "usage": [
+    {},
+    {},
+    {}
+   ],
+   "error": null
+  },
+  {
+   "task": "api-geometric-52f87c27ad",
+   "arm": "A",
+   "success": false,
+   "answer": [
+    "trajectory_eq_of_underdamped",
+    "Physlib.ClassicalMechanics.DampedHarmonicOscillator.Solution"
+   ],
+   "turns": 3,
+   "tool_calls": 2,
+   "tool_response_bytes": 6348,
+   "usage": [
+    {},
+    {},
+    {}
+   ],
+   "error": null
+  },
+  {
+   "task": "api-geometric-52f87c27ad",
+   "arm": "B",
+   "success": true,
+   "answer": [
+    "ClassicalMechanics.HarmonicOscillator.geometricKineticEnergy_eq_kineticEnergy",
+    "Physlib.ClassicalMechanics.HarmonicOscillator.Geometric.KineticEnergy"
+   ],
+   "turns": 3,
+   "tool_calls": 2,
+   "tool_response_bytes": 2226,
+   "usage": [
+    {},
+    {},
+    {}
+   ],
+   "error": null
+  },
+  {
+   "task": "api-geometric-52f87c27ad",
+   "arm": "C",
+   "success": true,
+   "answer": [
+    "ClassicalMechanics.HarmonicOscillator.geometricKineticEnergy_eq_kineticEnergy",
+    "Physlib.ClassicalMechanics.HarmonicOscillator.Geometric.KineticEnergy"
+   ],
+   "turns": 3,
+   "tool_calls": 2,
+   "tool_response_bytes": 2226,
+   "usage": [
+    {},
+    {},
+    {}
+   ],
+   "error": null
+  },
+  {
+   "task": "api-dampedharmonicoscillator-12ba538d6e",
+   "arm": "A",
+   "success": false,
+   "answer": [
+    "fundamental_theorem_of_variational_calculus'",
+    "Physlib.Mathematics.VariationalCalculus.Basic"
+   ],
+   "turns": 3,
+   "tool_calls": 2,
+   "tool_response_bytes": 2483,
+   "usage": [
+    {},
+    {},
+    {}
+   ],
+   "error": null
+  },
+  {
+   "task": "api-dampedharmonicoscillator-12ba538d6e",
+   "arm": "B",
+   "success": false,
+   "answer": [
+    "ClassicalMechanics.euler_lagrange_varGradient",
+    "Physlib.ClassicalMechanics.EulerLagrange"
+   ],
+   "turns": 3,
+   "tool_calls": 2,
+   "tool_response_bytes": 3472,
+   "usage": [
+    {},
+    {},
+    {}
+   ],
+   "error": null
+  },
+  {
+   "task": "api-dampedharmonicoscillator-12ba538d6e",
+   "arm": "C",
+   "success": false,
+   "answer": [
+    "ClassicalMechanics.euler_lagrange_varGradient",
+    "Physlib.ClassicalMechanics.EulerLagrange"
+   ],
+   "turns": 3,
+   "tool_calls": 2,
+   "tool_response_bytes": 3472,
+   "usage": [
+    {},
+    {},
+    {}
+   ],
+   "error": null
+  },
+  {
+   "task": "over-field-9e7ac9060f",
+   "arm": "A",
+   "success": false,
+   "answer": [
+    "ker_algebraMap_end",
+    "Mathlib.Algebra.Algebra.Basic"
+   ],
+   "turns": 3,
+   "tool_calls": 2,
+   "tool_response_bytes": 14293,
+   "usage": [
+    {},
+    {},
+    {}
+   ],
+   "error": null
+  },
+  {
+   "task": "over-field-9e7ac9060f",
+   "arm": "B",
+   "success": true,
+   "answer": [
+    "Field",
+    "Mathlib.Algebra.Field.Defs"
+   ],
+   "turns": 3,
+   "tool_calls": 2,
+   "tool_response_bytes": 2954,
+   "usage": [
+    {},
+    {},
+    {}
+   ],
+   "error": null
+  },
+  {
+   "task": "over-field-9e7ac9060f",
+   "arm": "C",
+   "success": true,
+   "answer": [
+    "Field",
+    "Mathlib.Algebra.Field.Defs"
+   ],
+   "turns": 3,
+   "tool_calls": 2,
+   "tool_response_bytes": 2954,
+   "usage": [
+    {},
+    {},
+    {}
+   ],
+   "error": null
+  },
+  {
+   "task": "api-temperature-dd9c3fc6ed",
+   "arm": "A",
+   "success": false,
+   "answer": [
+    "SI_temperature",
+    "Physlib.Units.Basic"
+   ],
+   "turns": 3,
+   "tool_calls": 2,
+   "tool_response_bytes": 3159,
+   "usage": [
+    {},
+    {},
+    {}
+   ],
+   "error": null
+  },
+  {
+   "task": "api-temperature-dd9c3fc6ed",
+   "arm": "B",
+   "success": true,
+   "answer": [
+    "TemperatureUnit",
+    "Physlib.Thermodynamics.Temperature.TemperatureUnits"
+   ],
+   "turns": 3,
+   "tool_calls": 2,
+   "tool_response_bytes": 2756,
+   "usage": [
+    {},
+    {},
+    {}
+   ],
+   "error": null
+  },
+  {
+   "task": "api-temperature-dd9c3fc6ed",
+   "arm": "C",
+   "success": true,
+   "answer": [
+    "TemperatureUnit",
+    "Physlib.Thermodynamics.Temperature.TemperatureUnits"
+   ],
+   "turns": 3,
+   "tool_calls": 2,
+   "tool_response_bytes": 2732,
+   "usage": [
+    {},
+    {},
+    {}
+   ],
+   "error": null
+  },
+  {
+   "task": "under-completeness-of-l-2-06fd1900e6",
+   "arm": "A",
+   "success": false,
+   "answer": [
+    "none",
+    "none"
+   ],
+   "turns": 2,
+   "tool_calls": 1,
+   "tool_response_bytes": 1,
+   "usage": [
+    {},
+    {}
+   ],
+   "error": null
+  },
+  {
+   "task": "under-completeness-of-l-2-06fd1900e6",
+   "arm": "B",
+   "success": false,
+   "answer": [
+    "HurwitzZeta.completedCosZeta",
+    "Mathlib.NumberTheory.LSeries.HurwitzZetaEven"
+   ],
+   "turns": 3,
+   "tool_calls": 2,
+   "tool_response_bytes": 3416,
+   "usage": [
+    {},
+    {},
+    {}
+   ],
+   "error": null
+  },
+  {
+   "task": "under-completeness-of-l-2-06fd1900e6",
+   "arm": "C",
+   "success": false,
+   "answer": [
+    "HurwitzZeta.completedCosZeta",
+    "Mathlib.NumberTheory.LSeries.HurwitzZetaEven"
+   ],
+   "turns": 3,
+   "tool_calls": 2,
+   "tool_response_bytes": 3416,
+   "usage": [
+    {},
+    {},
+    {}
+   ],
+   "error": null
+  },
+  {
+   "task": "over-translation-number-20c0c53144",
+   "arm": "A",
+   "success": false,
+   "answer": [
+    "translationNumber",
+    "Mathlib.Dynamics.Circle.RotationNumber.TranslationNumber"
+   ],
+   "turns": 3,
+   "tool_calls": 2,
+   "tool_response_bytes": 9852,
+   "usage": [
+    {},
+    {},
+    {}
+   ],
+   "error": null
+  },
+  {
+   "task": "over-translation-number-20c0c53144",
+   "arm": "B",
+   "success": false,
+   "answer": [
+    "CircleDeg1Lift.tendsto_translation_number\u2080'",
+    "Mathlib.Dynamics.Circle.RotationNumber.TranslationNumber"
+   ],
+   "turns": 3,
+   "tool_calls": 2,
+   "tool_response_bytes": 3951,
+   "usage": [
+    {},
+    {},
+    {}
+   ],
+   "error": null
+  },
+  {
+   "task": "over-translation-number-20c0c53144",
+   "arm": "C",
+   "success": true,
+   "answer": [
+    "CircleDeg1Lift.translationNumber",
+    "Mathlib.Dynamics.Circle.RotationNumber.TranslationNumber"
+   ],
+   "turns": 3,
+   "tool_calls": 2,
+   "tool_response_bytes": 3516,
+   "usage": [
+    {},
+    {},
+    {}
+   ],
+   "error": null
+  },
+  {
+   "task": "over-banach-steinhaus-theorem-4aee8d862e",
+   "arm": "A",
+   "success": false,
+   "answer": [
+    "none",
+    "none"
+   ],
+   "turns": 2,
+   "tool_calls": 1,
+   "tool_response_bytes": 1,
+   "usage": [
+    {},
+    {}
+   ],
+   "error": null
+  },
+  {
+   "task": "over-banach-steinhaus-theorem-4aee8d862e",
+   "arm": "B",
+   "success": true,
+   "answer": [
+    "banach_steinhaus",
+    "Mathlib.Analysis.Normed.Operator.BanachSteinhaus"
+   ],
+   "turns": 3,
+   "tool_calls": 2,
+   "tool_response_bytes": 2865,
+   "usage": [
+    {},
+    {},
+    {}
+   ],
+   "error": null
+  },
+  {
+   "task": "over-banach-steinhaus-theorem-4aee8d862e",
+   "arm": "C",
+   "success": true,
+   "answer": [
+    "banach_steinhaus",
+    "Mathlib.Analysis.Normed.Operator.BanachSteinhaus"
+   ],
+   "turns": 3,
+   "tool_calls": 2,
+   "tool_response_bytes": 2865,
+   "usage": [
+    {},
+    {},
+    {}
+   ],
+   "error": null
+  },
+  {
+   "task": "over-stone-cech-compactification-6ad6bd0667",
+   "arm": "A",
+   "success": false,
+   "answer": [
+    "none",
+    "none"
+   ],
+   "turns": 2,
+   "tool_calls": 1,
+   "tool_response_bytes": 1,
+   "usage": [
+    {},
+    {}
+   ],
+   "error": null
+  },
+  {
+   "task": "over-stone-cech-compactification-6ad6bd0667",
+   "arm": "B",
+   "success": true,
+   "answer": [
+    "StoneCech",
+    "Mathlib.Topology.Compactification.StoneCech"
+   ],
+   "turns": 3,
+   "tool_calls": 2,
+   "tool_response_bytes": 3456,
+   "usage": [
+    {},
+    {},
+    {}
+   ],
+   "error": null
+  },
+  {
+   "task": "over-stone-cech-compactification-6ad6bd0667",
+   "arm": "C",
+   "success": true,
+   "answer": [
+    "StoneCech",
+    "Mathlib.Topology.Compactification.StoneCech"
+   ],
+   "turns": 3,
+   "tool_calls": 2,
+   "tool_response_bytes": 3456,
+   "usage": [
+    {},
+    {},
+    {}
+   ],
+   "error": null
+  },
+  {
+   "task": "under-power-functions-1685bd7e02",
+   "arm": "A",
+   "success": false,
+   "answer": [
+    "MonoidHom.functions_ext",
+    "Mathlib.Algebra.BigOperators.Pi"
+   ],
+   "turns": 3,
+   "tool_calls": 2,
+   "tool_response_bytes": 3052,
+   "usage": [
+    {},
+    {},
+    {}
+   ],
+   "error": null
+  },
+  {
+   "task": "under-power-functions-1685bd7e02",
+   "arm": "B",
+   "success": false,
+   "answer": [
+    "ArithmeticFunction.ofPowerSeries",
+    "Mathlib.NumberTheory.ArithmeticFunction.LFunction"
+   ],
+   "turns": 3,
+   "tool_calls": 2,
+   "tool_response_bytes": 3413,
+   "usage": [
+    {},
+    {},
+    {}
+   ],
+   "error": null
+  },
+  {
+   "task": "under-power-functions-1685bd7e02",
+   "arm": "C",
+   "success": false,
+   "answer": [
+    "ArithmeticFunction.ofPowerSeries",
+    "Mathlib.NumberTheory.ArithmeticFunction.LFunction"
+   ],
+   "turns": 3,
+   "tool_calls": 2,
+   "tool_response_bytes": 3413,
+   "usage": [
+    {},
+    {},
+    {}
+   ],
+   "error": null
+  },
+  {
+   "task": "over-gaussian-law-d35a8598bd",
+   "arm": "A",
+   "success": false,
+   "answer": [
+    "toComplex_injective",
+    "Mathlib.NumberTheory.Zsqrtd.GaussianInt"
+   ],
+   "turns": 3,
+   "tool_calls": 2,
+   "tool_response_bytes": 16197,
+   "usage": [
+    {},
+    {},
+    {}
+   ],
+   "error": null
+  },
+  {
+   "task": "over-gaussian-law-d35a8598bd",
+   "arm": "B",
+   "success": false,
+   "answer": [
+    "ProbabilityTheory.IsGaussian",
+    "Mathlib.Probability.Distributions.Gaussian.Basic"
+   ],
+   "turns": 3,
+   "tool_calls": 2,
+   "tool_response_bytes": 3998,
+   "usage": [
+    {},
+    {},
+    {}
+   ],
+   "error": null
+  },
+  {
+   "task": "over-gaussian-law-d35a8598bd",
+   "arm": "C",
+   "success": false,
+   "answer": [
+    "ProbabilityTheory.IsGaussian",
+    "Mathlib.Probability.Distributions.Gaussian.Basic"
+   ],
+   "turns": 3,
+   "tool_calls": 2,
+   "tool_response_bytes": 3998,
+   "usage": [
+    {},
+    {},
+    {}
+   ],
+   "error": null
+  },
+  {
+   "task": "api-twohdm-41bf37b96b",
+   "arm": "A",
+   "success": false,
+   "answer": [
+    "period_pos",
+    "Physlib.ClassicalMechanics.HarmonicOscillator.Solution.Periodicity"
+   ],
+   "turns": 3,
+   "tool_calls": 2,
+   "tool_response_bytes": 1450,
+   "usage": [
+    {},
+    {},
+    {}
+   ],
+   "error": null
+  },
+  {
+   "task": "api-twohdm-41bf37b96b",
+   "arm": "B",
+   "success": true,
+   "answer": [
+    "TwoHiggsDoublet.potentialIsStable_of_strong",
+    "Physlib.Particles.BeyondTheStandardModel.TwoHDM.Potential"
+   ],
+   "turns": 3,
+   "tool_calls": 2,
+   "tool_response_bytes": 3101,
+   "usage": [
+    {},
+    {},
+    {}
+   ],
+   "error": null
+  },
+  {
+   "task": "api-twohdm-41bf37b96b",
+   "arm": "C",
+   "success": true,
+   "answer": [
+    "TwoHiggsDoublet.potentialIsStable_of_strong",
+    "Physlib.Particles.BeyondTheStandardModel.TwoHDM.Potential"
+   ],
+   "turns": 3,
+   "tool_calls": 2,
+   "tool_response_bytes": 3098,
+   "usage": [
+    {},
+    {},
+    {}
+   ],
+   "error": null
+  },
+  {
+   "task": "under-connected-components-03b89d5743",
+   "arm": "A",
+   "success": false,
+   "answer": [
+    "cocone_naturality_components",
+    "Mathlib.Algebra.Category.MonCat.Colimits"
+   ],
+   "turns": 3,
+   "tool_calls": 2,
+   "tool_response_bytes": 3635,
+   "usage": [
+    {},
+    {},
+    {}
+   ],
+   "error": null
+  },
+  {
+   "task": "under-connected-components-03b89d5743",
+   "arm": "B",
+   "success": false,
+   "answer": [
+    "ConnectedComponents",
+    "Mathlib.Topology.Connected.Clopen"
+   ],
+   "turns": 3,
+   "tool_calls": 2,
+   "tool_response_bytes": 3006,
+   "usage": [
+    {},
+    {},
+    {}
+   ],
+   "error": null
+  },
+  {
+   "task": "under-connected-components-03b89d5743",
+   "arm": "C",
+   "success": false,
+   "answer": [
+    "ConnectedComponents",
+    "Mathlib.Topology.Connected.Clopen"
+   ],
+   "turns": 3,
+   "tool_calls": 2,
+   "tool_response_bytes": 3006,
+   "usage": [
+    {},
+    {},
+    {}
+   ],
+   "error": null
+  },
+  {
+   "task": "api-tensors-f8169d335d",
+   "arm": "A",
+   "success": false,
+   "answer": [
+    "speciesGroup",
+    "Physlib.CondensedMatter.Crystal.Symmetry.Species"
+   ],
+   "turns": 3,
+   "tool_calls": 2,
+   "tool_response_bytes": 6021,
+   "usage": [
+    {},
+    {},
+    {}
+   ],
+   "error": null
+  },
+  {
+   "task": "api-tensors-f8169d335d",
+   "arm": "B",
+   "success": false,
+   "answer": [
+    "TensorSpecies.metric",
+    "Physlib.Relativity.Tensors.TensorSpecies.Basic"
+   ],
+   "turns": 3,
+   "tool_calls": 2,
+   "tool_response_bytes": 2308,
+   "usage": [
+    {},
+    {},
+    {}
+   ],
+   "error": null
+  },
+  {
+   "task": "api-tensors-f8169d335d",
+   "arm": "C",
+   "success": false,
+   "answer": [
+    "TensorSpecies.metric",
+    "Physlib.Relativity.Tensors.TensorSpecies.Basic"
+   ],
+   "turns": 3,
+   "tool_calls": 2,
+   "tool_response_bytes": 2308,
+   "usage": [
+    {},
+    {},
+    {}
+   ],
+   "error": null
+  },
+  {
+   "task": "api-spacetime-ce2b64ed14",
+   "arm": "A",
+   "success": false,
+   "answer": [
+    "none",
+    "none"
+   ],
+   "turns": 2,
+   "tool_calls": 1,
+   "tool_response_bytes": 1,
+   "usage": [
+    {},
+    {}
+   ],
+   "error": null
+  },
+  {
+   "task": "api-spacetime-ce2b64ed14",
+   "arm": "B",
+   "success": false,
+   "answer": [
+    "Space.IsDistBounded",
+    "Physlib.SpaceAndTime.Space.IsDistBounded"
+   ],
+   "turns": 3,
+   "tool_calls": 2,
+   "tool_response_bytes": 2567,
+   "usage": [
+    {},
+    {},
+    {}
+   ],
+   "error": null
+  },
+  {
+   "task": "api-spacetime-ce2b64ed14",
+   "arm": "C",
+   "success": false,
+   "answer": [
+    "Space.IsDistBounded",
+    "Physlib.SpaceAndTime.Space.IsDistBounded"
+   ],
+   "turns": 3,
+   "tool_calls": 2,
+   "tool_response_bytes": 2567,
+   "usage": [
+    {},
+    {},
+    {}
+   ],
+   "error": null
+  },
+  {
+   "task": "api-units-4b34a72020",
+   "arm": "A",
+   "success": false,
+   "answer": [
+    "isUnit_of_strictly_positive",
+    "PhyslibAlpha.ProbabilisticTheory.JordanOrderUnit.JB.GeneratedByOne.PosInvertibility"
+   ],
+   "turns": 3,
+   "tool_calls": 2,
+   "tool_response_bytes": 2116,
+   "usage": [
+    {},
+    {},
+    {}
+   ],
+   "error": null
+  },
+  {
+   "task": "api-units-4b34a72020",
+   "arm": "B",
+   "success": false,
+   "answer": [
+    "Channel.completelyPositiveReversibleEquiv",
+    "Physlib.ProbabilisticTheory.CStarAlgebra.Reversible"
+   ],
+   "turns": 3,
+   "tool_calls": 2,
+   "tool_response_bytes": 3255,
+   "usage": [
+    {},
+    {},
+    {}
+   ],
+   "error": null
+  },
+  {
+   "task": "api-units-4b34a72020",
+   "arm": "C",
+   "success": false,
+   "answer": [
+    "Channel.completelyPositiveReversibleEquiv",
+    "Physlib.ProbabilisticTheory.CStarAlgebra.Reversible"
+   ],
+   "turns": 3,
+   "tool_calls": 2,
+   "tool_response_bytes": 3255,
+   "usage": [
+    {},
+    {},
+    {}
+   ],
+   "error": null
+  },
+  {
+   "task": "under-integrable-functions-ea77d9b606",
+   "arm": "A",
+   "success": false,
+   "answer": [
+    "integrable",
+    "Mathlib.Analysis.BoundedVariation"
+   ],
+   "turns": 3,
+   "tool_calls": 2,
+   "tool_response_bytes": 16270,
+   "usage": [
+    {},
+    {},
+    {}
+   ],
+   "error": null
+  },
+  {
+   "task": "under-integrable-functions-ea77d9b606",
+   "arm": "B",
+   "success": false,
+   "answer": [
+    "MeasureTheory.IntegrableOn",
+    "Mathlib.MeasureTheory.Integral.IntegrableOn"
+   ],
+   "turns": 3,
+   "tool_calls": 2,
+   "tool_response_bytes": 3355,
+   "usage": [
+    {},
+    {},
+    {}
+   ],
+   "error": null
+  },
+  {
+   "task": "under-integrable-functions-ea77d9b606",
+   "arm": "C",
+   "success": false,
+   "answer": [
+    "MeasureTheory.IntegrableOn",
+    "Mathlib.MeasureTheory.Integral.IntegrableOn"
+   ],
+   "turns": 3,
+   "tool_calls": 2,
+   "tool_response_bytes": 3355,
+   "usage": [
+    {},
+    {},
+    {}
+   ],
+   "error": null
+  },
+  {
+   "task": "api-gaugetheory-68b894f21e",
+   "arm": "A",
+   "success": false,
+   "answer": [
+    "none",
+    "none"
+   ],
+   "turns": 2,
+   "tool_calls": 1,
+   "tool_response_bytes": 1,
+   "usage": [
+    {},
+    {}
+   ],
+   "error": null
+  },
+  {
+   "task": "api-gaugetheory-68b894f21e",
+   "arm": "B",
+   "success": true,
+   "answer": [
+    "Electromagnetism.ElectromagneticPotential.toFieldStrength_gaugeTransform",
+    "Physlib.Electromagnetism.Kinematics.GaugeTransformation"
+   ],
+   "turns": 3,
+   "tool_calls": 2,
+   "tool_response_bytes": 4273,
+   "usage": [
+    {},
+    {},
+    {}
+   ],
+   "error": null
+  },
+  {
+   "task": "api-gaugetheory-68b894f21e",
+   "arm": "C",
+   "success": true,
+   "answer": [
+    "Electromagnetism.ElectromagneticPotential.toFieldStrength_gaugeTransform",
+    "Physlib.Electromagnetism.Kinematics.GaugeTransformation"
+   ],
+   "turns": 3,
+   "tool_calls": 2,
+   "tool_response_bytes": 4273,
+   "usage": [
+    {},
+    {},
+    {}
+   ],
+   "error": null
+  },
+  {
+   "task": "api-gaugegroup-7c22b18197",
+   "arm": "A",
+   "success": false,
+   "answer": [
+    "none",
+    "none"
+   ],
+   "turns": 2,
+   "tool_calls": 1,
+   "tool_response_bytes": 1,
+   "usage": [
+    {},
+    {}
+   ],
+   "error": null
+  },
+  {
+   "task": "api-gaugegroup-7c22b18197",
+   "arm": "B",
+   "success": true,
+   "answer": [
+    "StandardModel.GaugeGroupI.eq_diagSU2_of_apply_zero_one_eq_zero",
+    "Physlib.Particles.StandardModel.GaugeGroup.Basic"
+   ],
+   "turns": 3,
+   "tool_calls": 2,
+   "tool_response_bytes": 3418,
+   "usage": [
+    {},
+    {},
+    {}
+   ],
+   "error": null
+  },
+  {
+   "task": "api-gaugegroup-7c22b18197",
+   "arm": "C",
+   "success": true,
+   "answer": [
+    "StandardModel.GaugeGroupI.eq_diagSU2_of_apply_zero_one_eq_zero",
+    "Physlib.Particles.StandardModel.GaugeGroup.Basic"
+   ],
+   "turns": 3,
+   "tool_calls": 2,
+   "tool_response_bytes": 3418,
+   "usage": [
+    {},
+    {},
+    {}
+   ],
+   "error": null
+  },
+  {
+   "task": "api-operators-167b1ddb28",
+   "arm": "A",
+   "success": false,
+   "answer": [
+    "none",
+    "none"
+   ],
+   "turns": 2,
+   "tool_calls": 1,
+   "tool_response_bytes": 1,
+   "usage": [
+    {},
+    {}
+   ],
+   "error": null
+  },
+  {
+   "task": "api-operators-167b1ddb28",
+   "arm": "B",
+   "success": false,
+   "answer": [
+    "QuantumMechanics.angularMomentumSqr_commutation_dimThree",
+    "Physlib.QuantumMechanics.Operators.SpaceD.AngularMomentum.DimThree"
+   ],
+   "turns": 3,
+   "tool_calls": 2,
+   "tool_response_bytes": 4113,
+   "usage": [
+    {},
+    {},
+    {}
+   ],
+   "error": null
+  },
+  {
+   "task": "api-operators-167b1ddb28",
+   "arm": "C",
+   "success": false,
+   "answer": [
+    "QuantumMechanics.angularMomentumSqr_commutation_dimThree",
+    "Physlib.QuantumMechanics.Operators.SpaceD.AngularMomentum.DimThree"
+   ],
+   "turns": 3,
+   "tool_calls": 2,
+   "tool_response_bytes": 4030,
+   "usage": [
+    {},
+    {},
+    {}
+   ],
+   "error": null
+  },
+  {
+   "task": "under-eisenstein-s-criterion-2e8897303e",
+   "arm": "A",
+   "success": false,
+   "answer": [
+    "none",
+    "none"
+   ],
+   "turns": 2,
+   "tool_calls": 1,
+   "tool_response_bytes": 1,
+   "usage": [
+    {},
+    {}
+   ],
+   "error": null
+  },
+  {
+   "task": "under-eisenstein-s-criterion-2e8897303e",
+   "arm": "B",
+   "success": true,
+   "answer": [
+    "Polynomial.irreducible_of_eisenstein_criterion",
+    "Mathlib.RingTheory.Polynomial.Eisenstein.Criterion"
+   ],
+   "turns": 3,
+   "tool_calls": 2,
+   "tool_response_bytes": 3647,
+   "usage": [
+    {},
+    {},
+    {}
+   ],
+   "error": null
+  },
+  {
+   "task": "under-eisenstein-s-criterion-2e8897303e",
+   "arm": "C",
+   "success": true,
+   "answer": [
+    "Polynomial.irreducible_of_eisenstein_criterion",
+    "Mathlib.RingTheory.Polynomial.Eisenstein.Criterion"
+   ],
+   "turns": 3,
+   "tool_calls": 2,
+   "tool_response_bytes": 3654,
+   "usage": [
+    {},
+    {},
+    {}
+   ],
+   "error": null
+  },
+  {
+   "task": "api-simplependulum-d27a8fe405",
+   "arm": "A",
+   "success": false,
+   "answer": [
+    "none",
+    "none"
+   ],
+   "turns": 2,
+   "tool_calls": 1,
+   "tool_response_bytes": 1,
+   "usage": [
+    {},
+    {}
+   ],
+   "error": null
+  },
+  {
+   "task": "api-simplependulum-d27a8fe405",
+   "arm": "B",
+   "success": true,
+   "answer": [
+    "ClassicalMechanics.SimplePendulum.periodFormula_zero",
+    "Physlib.ClassicalMechanics.Pendulum.SimplePendulum.PeriodFormula"
+   ],
+   "turns": 3,
+   "tool_calls": 2,
+   "tool_response_bytes": 3920,
+   "usage": [
+    {},
+    {},
+    {}
+   ],
+   "error": null
+  },
+  {
+   "task": "api-simplependulum-d27a8fe405",
+   "arm": "C",
+   "success": true,
+   "answer": [
+    "ClassicalMechanics.SimplePendulum.periodFormula_zero",
+    "Physlib.ClassicalMechanics.Pendulum.SimplePendulum.PeriodFormula"
+   ],
+   "turns": 3,
+   "tool_calls": 2,
+   "tool_response_bytes": 3920,
+   "usage": [
+    {},
+    {},
+    {}
+   ],
+   "error": null
+  },
+  {
+   "task": "api-higgsboson-1c69cd6483",
+   "arm": "A",
+   "success": false,
+   "answer": [
+    "none",
+    "none"
+   ],
+   "turns": 2,
+   "tool_calls": 1,
+   "tool_response_bytes": 1,
+   "usage": [
+    {},
+    {}
+   ],
+   "error": null
+  },
+  {
+   "task": "api-higgsboson-1c69cd6483",
+   "arm": "B",
+   "success": true,
+   "answer": [
+    "StandardModel.HiggsField.Potential.isBounded_\ud835\udcf5_nonneg",
+    "Physlib.Particles.StandardModel.HiggsBoson.Potential"
+   ],
+   "turns": 3,
+   "tool_calls": 2,
+   "tool_response_bytes": 3714,
+   "usage": [
+    {},
+    {},
+    {}
+   ],
+   "error": null
+  },
+  {
+   "task": "api-higgsboson-1c69cd6483",
+   "arm": "C",
+   "success": true,
+   "answer": [
+    "StandardModel.HiggsField.Potential.isBounded_\ud835\udcf5_nonneg",
+    "Physlib.Particles.StandardModel.HiggsBoson.Potential"
+   ],
+   "turns": 3,
+   "tool_calls": 2,
+   "tool_response_bytes": 3689,
+   "usage": [
+    {},
+    {},
+    {}
+   ],
+   "error": null
+  },
+  {
+   "task": "api-space-309b147227",
+   "arm": "A",
+   "success": false,
+   "answer": [
+    "coordinates",
+    "PhyslibAlpha.ClassicalFieldTheory.KleinGordon.Coordinates"
+   ],
+   "turns": 3,
+   "tool_calls": 2,
+   "tool_response_bytes": 3540,
+   "usage": [
+    {},
+    {},
+    {}
+   ],
+   "error": null
+  },
+  {
+   "task": "api-space-309b147227",
+   "arm": "B",
+   "success": true,
+   "answer": [
+    "Space",
+    "Physlib.SpaceAndTime.Space.Basic"
+   ],
+   "turns": 3,
+   "tool_calls": 2,
+   "tool_response_bytes": 2038,
+   "usage": [
+    {},
+    {},
+    {}
+   ],
+   "error": null
+  },
+  {
+   "task": "api-space-309b147227",
+   "arm": "C",
+   "success": true,
+   "answer": [
+    "Space",
+    "Physlib.SpaceAndTime.Space.Basic"
+   ],
+   "turns": 3,
+   "tool_calls": 2,
+   "tool_response_bytes": 2015,
+   "usage": [
+    {},
+    {},
+    {}
+   ],
+   "error": null
+  },
+  {
+   "task": "under-c-is-algebraically-closed-02bfca8020",
+   "arm": "A",
+   "success": false,
+   "answer": [
+    "none",
+    "none"
+   ],
+   "turns": 2,
+   "tool_calls": 1,
+   "tool_response_bytes": 1,
+   "usage": [
+    {},
+    {}
+   ],
+   "error": null
+  },
+  {
+   "task": "under-c-is-algebraically-closed-02bfca8020",
+   "arm": "B",
+   "success": false,
+   "answer": [
+    "AlgebraicClosure",
+    "Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure"
+   ],
+   "turns": 3,
+   "tool_calls": 2,
+   "tool_response_bytes": 3809,
+   "usage": [
+    {},
+    {},
+    {}
+   ],
+   "error": null
+  },
+  {
+   "task": "under-c-is-algebraically-closed-02bfca8020",
+   "arm": "C",
+   "success": false,
+   "answer": [
+    "AlgebraicClosure",
+    "Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure"
+   ],
+   "turns": 3,
+   "tool_calls": 2,
+   "tool_response_bytes": 3809,
+   "usage": [
+    {},
+    {},
+    {}
+   ],
+   "error": null
+  },
+  {
+   "task": "over-free-algebra-of-a-commutative-ring-a3169b289d",
+   "arm": "A",
+   "success": false,
+   "answer": [
+    "of",
+    "Mathlib.CategoryTheory.Preadditive.CommGrp_"
+   ],
+   "turns": 3,
+   "tool_calls": 2,
+   "tool_response_bytes": 2865,
+   "usage": [
+    {},
+    {},
+    {}
+   ],
+   "error": null
+  },
+  {
+   "task": "over-free-algebra-of-a-commutative-ring-a3169b289d",
+   "arm": "B",
+   "success": true,
+   "answer": [
+    "FreeAlgebra",
+    "Mathlib.Algebra.FreeAlgebra"
+   ],
+   "turns": 3,
+   "tool_calls": 2,
+   "tool_response_bytes": 3113,
+   "usage": [
+    {},
+    {},
+    {}
+   ],
+   "error": null
+  },
+  {
+   "task": "over-free-algebra-of-a-commutative-ring-a3169b289d",
+   "arm": "C",
+   "success": false,
+   "answer": [
+    "FreeCommRing",
+    "Mathlib.RingTheory.FreeCommRing"
+   ],
+   "turns": 3,
+   "tool_calls": 2,
+   "tool_response_bytes": 3186,
+   "usage": [
+    {},
+    {},
+    {}
+   ],
+   "error": null
+  },
+  {
+   "task": "api-dampedharmonicoscillator-05815aea9d",
+   "arm": "A",
+   "success": false,
+   "answer": [
+    "IsUnderdamped",
+    "Physlib.ClassicalMechanics.DampedHarmonicOscillator.Basic"
+   ],
+   "turns": 3,
+   "tool_calls": 2,
+   "tool_response_bytes": 2014,
+   "usage": [
+    {},
+    {},
+    {}
+   ],
+   "error": null
+  },
+  {
+   "task": "api-dampedharmonicoscillator-05815aea9d",
+   "arm": "B",
+   "success": false,
+   "answer": [
+    "ClassicalMechanics.DampedHarmonicOscillator.discriminant_eq_four_mul_m_sq_mul_decayRate_sq_sub_\u03c9_sq",
+    "Physlib.ClassicalMechanics.DampedHarmonicOscillator.Basic"
+   ],
+   "turns": 3,
+   "tool_calls": 2,
+   "tool_response_bytes": 3715,
+   "usage": [
+    {},
+    {},
+    {}
+   ],
+   "error": null
+  },
+  {
+   "task": "api-dampedharmonicoscillator-05815aea9d",
+   "arm": "C",
+   "success": false,
+   "answer": [
+    "ClassicalMechanics.DampedHarmonicOscillator.discriminant_eq_four_mul_m_sq_mul_decayRate_sq_sub_\u03c9_sq",
+    "Physlib.ClassicalMechanics.DampedHarmonicOscillator.Basic"
+   ],
+   "turns": 3,
+   "tool_calls": 2,
+   "tool_response_bytes": 3725,
+   "usage": [
+    {},
+    {},
+    {}
+   ],
+   "error": null
+  },
+  {
+   "task": "under-taylor-s-theorem-with-integral-form-for-remain-7f272c83ba",
+   "arm": "A",
+   "success": false,
+   "answer": [
+    "taylor_mean_remainder",
+    "Mathlib.Analysis.Calculus.Taylor"
+   ],
+   "turns": 3,
+   "tool_calls": 2,
+   "tool_response_bytes": 6049,
+   "usage": [
+    {},
+    {},
+    {}
+   ],
+   "error": null
+  },
+  {
+   "task": "under-taylor-s-theorem-with-integral-form-for-remain-7f272c83ba",
+   "arm": "B",
+   "success": false,
+   "answer": [
+    "taylor_integral_remainder_aux",
+    "Mathlib.Analysis.Calculus.Taylor"
+   ],
+   "turns": 3,
+   "tool_calls": 2,
+   "tool_response_bytes": 3806,
+   "usage": [
+    {},
+    {},
+    {}
+   ],
+   "error": null
+  },
+  {
+   "task": "under-taylor-s-theorem-with-integral-form-for-remain-7f272c83ba",
+   "arm": "C",
+   "success": false,
+   "answer": [
+    "taylor_integral_remainder_aux",
+    "Mathlib.Analysis.Calculus.Taylor"
+   ],
+   "turns": 3,
+   "tool_calls": 2,
+   "tool_response_bytes": 3806,
+   "usage": [
+    {},
+    {},
+    {}
+   ],
+   "error": null
+  },
+  {
+   "task": "over-product-of-finitely-many-measures-e9edf5019b",
+   "arm": "A",
+   "success": false,
+   "answer": [
+    "finitelyAtomistic",
+    "Mathlib.Algebra.Lie.Semisimple.Basic"
+   ],
+   "turns": 3,
+   "tool_calls": 2,
+   "tool_response_bytes": 2661,
+   "usage": [
+    {},
+    {},
+    {}
+   ],
+   "error": null
+  },
+  {
+   "task": "over-product-of-finitely-many-measures-e9edf5019b",
+   "arm": "B",
+   "success": false,
+   "answer": [
+    "MeasureTheory.FiniteMeasure.pi",
+    "Mathlib.MeasureTheory.Measure.FiniteMeasurePi"
+   ],
+   "turns": 3,
+   "tool_calls": 2,
+   "tool_response_bytes": 3115,
+   "usage": [
+    {},
+    {},
+    {}
+   ],
+   "error": null
+  },
+  {
+   "task": "over-product-of-finitely-many-measures-e9edf5019b",
+   "arm": "C",
+   "success": false,
+   "answer": [
+    "MeasureTheory.FiniteMeasure.pi",
+    "Mathlib.MeasureTheory.Measure.FiniteMeasurePi"
+   ],
+   "turns": 3,
+   "tool_calls": 2,
+   "tool_response_bytes": 3115,
+   "usage": [
+    {},
+    {},
+    {}
+   ],
+   "error": null
+  }
+ ]
+}
