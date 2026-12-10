@@ -174,6 +174,7 @@ def build_parser() -> argparse.ArgumentParser:
     _add_quality_sets(commands)
     _add_quality_oracle(commands)
     _add_overlay(commands)
+    _add_graph(commands)
     return parser
 
 
@@ -298,6 +299,12 @@ def _add_quality(commands: argparse._SubParsersAction[argparse.ArgumentParser]) 
         help="an overlay from physrag overlay: lift the Mathlib that Physlib uses a little "
         "(experimental)",
     )
+    quality.add_argument(
+        "--graph",
+        type=Path,
+        help="a graph from physrag graph build: lift what each query's best Mathlib hits "
+        "are about (experimental)",
+    )
 
 
 def _add_rerank(parser: argparse.ArgumentParser) -> None:
@@ -404,6 +411,39 @@ def _add_overlay(commands: argparse._SubParsersAction[argparse.ArgumentParser]) 
         default="mathlib",
         help="the lookup library whose rows the overlay lifts (default: %(default)s)",
     )
+
+
+def _add_graph(commands: argparse._SubParsersAction[argparse.ArgumentParser]) -> None:
+    graph = commands.add_parser(
+        "graph",
+        help="import Physlib City's declaration graphs into a compact, checked form (experimental)",
+    )
+    graph_commands = graph.add_subparsers(dest="graph_command", required=True)
+    build = graph_commands.add_parser(
+        "build", help="build a graph from a downloaded and extracted City graph bundle"
+    )
+    build.add_argument(
+        "--bundle", type=Path, required=True, help="the bundle.json of an extracted City release"
+    )
+    build.add_argument(
+        "--out", type=Path, required=True, help="the graph directory to write; must not exist"
+    )
+    build.add_argument(
+        "--config",
+        type=Path,
+        default=DEFAULT_REGISTRY,
+        help="registry whose roots and exclusions apply (default: %(default)s)",
+    )
+    check = graph_commands.add_parser(
+        "check", help="check a graph and, given an index, join its rows to the graph"
+    )
+    check.add_argument("--graph", type=Path, required=True, help="a graph directory")
+    check.add_argument(
+        "--index",
+        type=Path,
+        help="a store from physrag dense update, or an index directory, to join",
+    )
+    check.add_argument("--json", action="store_true", help="print the report as JSON")
 
 
 def _add_service_options(parser: argparse.ArgumentParser) -> None:
@@ -1174,8 +1214,18 @@ def _start_service(args: argparse.Namespace, err: TextIO, command: str) -> Looku
     except OrderInvalid as invalid:
         return _report_problems(args.order.as_posix(), invalid.problems, err)
     try:
-        # Only physrag quality takes an overlay.
+        # Only physrag quality takes an overlay or a graph.
         overlay_path: Path | None = getattr(args, "overlay", None)
+        graph_path: Path | None = getattr(args, "graph", None)
+        graph = None
+        if graph_path is not None:
+            from physrag.graph.store import GraphError, load_graph
+
+            try:
+                graph = load_graph(graph_path)
+            except GraphError as error:
+                err.write(f"error: {error}\n")
+                return 1
         return LookupService(
             args.index,
             order,
@@ -1185,6 +1235,7 @@ def _start_service(args: argparse.Namespace, err: TextIO, command: str) -> Looku
             cache_dir=args.cache_dir,
             rerank=args.rerank,
             overlay=None if overlay_path is None else load_overlay(overlay_path),
+            graph=graph,
         )
     except UNAVAILABLE as error:
         err.write(f"error: {error}\n")
@@ -1259,7 +1310,13 @@ def quality_command(args: argparse.Namespace, out: TextIO, err: TextIO) -> int:
             lambda text, maths, depth: service.answer(text, mathematics=maths, per_library=depth),
         )
         reranker = None if service.reranker is None else service.reranker.model.id
-        report = quality.report_json(results, service.status(), reranker, service.overlay_status())
+        report = quality.report_json(
+            results,
+            service.status(),
+            reranker,
+            service.overlay_status(),
+            service.graph_status(),
+        )
     except UNAVAILABLE as error:
         err.write(f"error: {error}\n")
         return 1
@@ -1376,6 +1433,19 @@ def overlay_command(args: argparse.Namespace, out: TextIO, err: TextIO) -> int:
     return 0
 
 
+def graph_command(args: argparse.Namespace, out: TextIO) -> int:
+    """Run ``physrag graph build`` or ``physrag graph check``."""
+    from physrag.graph.commands import run_build, run_check
+
+    if args.graph_command == "build":
+        try:
+            registry = load_registry(args.config)
+        except RegistryInvalid as error:
+            return _report_problems(args.config.as_posix(), error.problems, out)
+        return run_build(args.bundle, args.out, registry.sources, out)
+    return run_check(args.graph, args.index, args.json, out)
+
+
 def main(argv: Sequence[str] | None = None) -> int:
     # Before anything is written. physrag mcp writes its replies to the bytes beneath standard
     # output, which this leaves alone.
@@ -1436,4 +1506,6 @@ def main(argv: Sequence[str] | None = None) -> int:
         return quality_oracle_command(args, sys.stdout, sys.stderr)
     if args.command == "overlay":
         return overlay_command(args, sys.stdout, sys.stderr)
+    if args.command == "graph":
+        return graph_command(args, sys.stdout)
     raise AssertionError(f"unhandled command: {args.command}")  # pragma: no cover

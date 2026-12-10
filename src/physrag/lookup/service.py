@@ -9,7 +9,7 @@ from __future__ import annotations
 
 from collections.abc import Sequence
 from pathlib import Path
-from typing import Any
+from typing import TYPE_CHECKING, Any
 
 from physrag.dense.commands import LazyReranker, index_model, query_embedder
 from physrag.dense.embed import Embedder, Vectors
@@ -20,6 +20,15 @@ from physrag.lookup.engine import Lookup, LookupFailed, answer_json, index_json
 from physrag.lookup.order import LookupOrder
 from physrag.lookup.overlay import Overlay, OverlayError, overlay_prior, overlay_summary
 from physrag.registry.models import Source
+
+if TYPE_CHECKING:
+    from physrag.graph.rank import GraphRanking
+    from physrag.graph.store import Graph
+
+
+class GraphUnavailable(LookupFailed):
+    """The graph does not fit the index."""
+
 
 UNAVAILABLE = (DenseIndexError, ModelError, LookupFailed, StoreError, OverlayError)
 """What :meth:`LookupService.answer` raises when it cannot answer."""
@@ -39,12 +48,14 @@ class LookupService:
         cache_dir: Path,
         rerank: bool = False,
         overlay: Overlay | None = None,
+        graph: Graph | None = None,
     ) -> None:
         """Open the index now, so a server with no usable index stops at once. With
         ``rerank``, the pinned reranker reorders each library's best hits, and the index
         must hold its texts. With ``overlay``, its prior lifts the Mathlib that Physlib uses,
-        and every index opened must hold Physlib at the overlay's revision. Raises one of
-        :data:`UNAVAILABLE`."""
+        and every index opened must hold Physlib at the overlay's revision. With ``graph``,
+        the graph lifts what each query's best Mathlib hits are about, and every index opened
+        must hold each source at the graph's revision. Raises one of :data:`UNAVAILABLE`."""
         self.index_dir = index_dir
         self.order = order
         self.sources = sources
@@ -53,7 +64,9 @@ class LookupService:
         self.cache_dir = cache_dir
         self.reranker = LazyReranker(threads=threads, cache_dir=cache_dir) if rerank else None
         self.overlay = overlay
+        self.graph = graph
         self._prior: dict[int, float] | None = None
+        self._expand: GraphRanking | None = None
         self._path: Path | None = None
         self._embedder: Embedder | None = None
         self._index, self._lookup = self._open()
@@ -70,11 +83,23 @@ class LookupService:
                 )
             lookup = Lookup(index, self.order, self.sources)
             prior = None if self.overlay is None else overlay_prior(self.overlay, lookup)
+            expand = None if self.graph is None else self._ranking(self.graph, index, lookup)
             # Replacing the old index lets its memory maps go, so a later update can
             # delete its files, even on Windows.
             self._index, self._lookup, self._prior = index, lookup, prior
+            self._expand = expand
             self._path = path
         return self._index, self._lookup
+
+    def _ranking(self, graph: Graph, index: DenseIndex, lookup: Lookup) -> GraphRanking:
+        from physrag.graph.rank import GraphRanking
+        from physrag.graph.store import GraphError
+
+        spans = {library.id: lookup.spans(library.id) for library in self.order.libraries}
+        try:
+            return GraphRanking(graph, index, spans)
+        except GraphError as error:
+            raise GraphUnavailable(str(error)) from None
 
     def _embed(self, index: DenseIndex, query: str) -> Vectors:
         """Embed the query for ``index``, loading the model only if no loaded one fits."""
@@ -97,6 +122,7 @@ class LookupService:
             embed=lambda query: self._embed(index, query),
             rerank=self.reranker,
             prior=self._prior,
+            expand=self._expand,
         )
         return answer_json(answer, index)
 
@@ -108,3 +134,8 @@ class LookupService:
     def overlay_status(self) -> dict[str, Any] | None:
         """The overlay the answers are ranked with, as a quality report records it."""
         return None if self.overlay is None else overlay_summary(self.overlay)
+
+    def graph_status(self) -> dict[str, Any] | None:
+        """The graph ranking the answers use, as a quality report records it."""
+        self._open()
+        return None if self._expand is None else self._expand.status()

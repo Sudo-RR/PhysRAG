@@ -63,6 +63,26 @@ class Rerank(Protocol):
     def scores(self, query: str, texts: Sequence[str]) -> Sequence[float]: ...
 
 
+class _Lift(Protocol):
+    @property
+    def extra(self) -> Sequence[Hit]: ...
+
+    @property
+    def lifts(self) -> Mapping[int, float]: ...
+
+
+class Expand(Protocol):
+    """Adds candidates to a library's ranking and lifts some of its rows, from what its first
+    rows are: ``physrag.graph.rank.GraphRanking``."""
+
+    @property
+    def seeds(self) -> int: ...
+
+    def lift(
+        self, library: str, first: Sequence[int], candidates: Sequence[Hit], vector: Vectors
+    ) -> _Lift: ...
+
+
 class LookupFailed(Exception):
     """The lookup cannot run as asked."""
 
@@ -164,11 +184,13 @@ class Lookup:
         per_library: int | None = None,
         rerank: Rerank | None = None,
         prior: Mapping[int, float] | None = None,
+        expand: Expand | None = None,
     ) -> Answer:
         """Answer the query. ``embed`` turns it into a query vector, and is called only for
         a search in words, as is ``rerank``. ``per_library`` defaults to the order's.
         ``prior`` adds to the ranking score of the rows it names, as :func:`namespace_first`
-        says; an exact name is answered without it."""
+        says; an exact name is answered without it. ``expand`` may add candidates and lifts
+        to each library's ranking, from the library's first rows in this order."""
         query = text.strip()
         if not query:
             raise QueryInvalid("the query is empty")
@@ -195,13 +217,27 @@ class Lookup:
         vector = embed(query)
         depth = k if rerank is None else max(k, RERANK_DEPTH)
 
+        def name(row: int) -> str:
+            return str(self.index.rows[row][4])
+
         def best(library: Library) -> list[Found]:
-            hits = namespace_first(
-                self.index.search_spans(vector, CANDIDATES, self._spans[library.id])[0],
-                lambda row: str(self.index.rows[row][4]),
-                depth,
-                prior,
-            )
+            candidates: Sequence[Hit] = self.index.search_spans(
+                vector, CANDIDATES, self._spans[library.id]
+            )[0]
+            lifts = prior
+            if expand is not None:
+                first = [
+                    found.row for found in namespace_first(candidates, name, expand.seeds, prior)
+                ]
+                lift = expand.lift(library.id, first, candidates, vector)
+                if lift.extra:
+                    candidates = [*candidates, *lift.extra]
+                if lift.lifts:
+                    merged = dict(prior or {})
+                    for row, value in lift.lifts.items():
+                        merged[row] = merged.get(row, 0.0) + value
+                    lifts = merged
+            hits = namespace_first(candidates, name, depth, lifts)
             if rerank is not None:
                 head = hits[:RERANK_DEPTH]
                 texts = [self.index.text(found.row) for found in head]
