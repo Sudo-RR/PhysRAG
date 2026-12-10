@@ -1,0 +1,1679 @@
+{
+  "all": {
+    "found_in_1": 69,
+    "found_in_10": 145,
+    "found_in_5": 126,
+    "mean_reciprocal_rank": 0.4513,
+    "queries": 204
+  },
+  "depth": 10,
+  "graph": {
+    "extra": 200,
+    "graph": "sha256:6135e584a43d510cf73f2f25396e493db943d4e7ffc03fad771be6651203ea7b",
+    "joinedRows": 273151,
+    "libraries": [
+      "mathlib"
+    ],
+    "relation": "type out",
+    "seeds": 10,
+    "weight": 0.03
+  },
+  "held_out": {
+    "found_in_1": 38,
+    "found_in_10": 72,
+    "found_in_5": 64,
+    "mean_reciprocal_rank": 0.4724,
+    "queries": 103
+  },
+  "index": {
+    "count": 278391,
+    "digest": "sha256:779ff9e4ce93e7b69ac60d815927a16c05bc1404916b8398179eefb6df6195c8",
+    "model": "bge-small-en-v1.5",
+    "sample": null
+  },
+  "kind": "lookup-quality",
+  "overlay": null,
+  "queries": [
+    {
+      "first": "EuclideanGeometry.dist_sq_eq_dist_sq_add_dist_sq_iff_angle_eq_pi_div_two",
+      "found": "EuclideanGeometry.dist_sq_eq_dist_sq_add_dist_sq_iff_angle_eq_pi_div_two",
+      "held_out": true,
+      "id": "m1000-pythagorean-theorem-f920bef48d",
+      "library": "mathlib",
+      "rank": 1
+    },
+    {
+      "first": "Nat.binomial_eq",
+      "found": null,
+      "held_out": true,
+      "id": "m1000-binomial-theorem-6c6f39f68e",
+      "library": "mathlib",
+      "rank": null
+    },
+    {
+      "first": "LipschitzOnWith.ae_differentiableWithinAt_of_mem",
+      "found": "LipschitzOnWith.ae_differentiableWithinAt",
+      "held_out": false,
+      "id": "m1000-rademacher-s-theorem-c4baab0e4c",
+      "library": "mathlib",
+      "rank": 4
+    },
+    {
+      "first": "HasBesicovitchCovering",
+      "found": "Besicovitch.exists_disjoint_closedBall_covering_ae",
+      "held_out": false,
+      "id": "m1000-besicovitch-covering-theorem-0da0070024",
+      "library": "mathlib",
+      "rank": 3
+    },
+    {
+      "first": "CommRingCat.coproductColimitCocone",
+      "found": null,
+      "held_out": false,
+      "id": "m1000-cpctc-eff24d700c",
+      "library": "mathlib",
+      "rank": null
+    },
+    {
+      "first": "Submodule.isLasker",
+      "found": null,
+      "held_out": true,
+      "id": "m1000-lasker-noether-theorem-f950db9b04",
+      "library": "mathlib",
+      "rank": null
+    },
+    {
+      "first": "Matrix.aeval_self_charpoly",
+      "found": "Equiv.Perm.subgroupOfMulAction",
+      "held_out": true,
+      "id": "m1000-cayley-s-theorem-4f3ce73573",
+      "library": "mathlib",
+      "rank": 7
+    },
+    {
+      "first": "FourierTransform.fourier_sub",
+      "found": null,
+      "held_out": false,
+      "id": "m1000-fourier-theorem-8fa5849326",
+      "library": "mathlib",
+      "rank": null
+    },
+    {
+      "first": "roots_mem_integralClosure",
+      "found": null,
+      "held_out": false,
+      "id": "m1000-integral-root-theorem-d222eaa017",
+      "library": "mathlib",
+      "rank": null
+    },
+    {
+      "first": "exists_integer_of_is_root_of_monic",
+      "found": "den_dvd_of_is_root",
+      "held_out": true,
+      "id": "m1000-rational-root-theorem-51cd162522",
+      "library": "mathlib",
+      "rank": 2
+    },
+    {
+      "first": "ProbabilityTheory.cond_eq_inv_mul_cond_mul",
+      "found": "ProbabilityTheory.cond_eq_inv_mul_cond_mul",
+      "held_out": true,
+      "id": "m1000-bayes-theorem-6cc6457af8",
+      "library": "mathlib",
+      "rank": 1
+    },
+    {
+      "first": "FermatLastTheoremFor",
+      "found": "ZMod.pow_card_sub_one_eq_one",
+      "held_out": true,
+      "id": "m1000-fermat-s-little-theorem-ac3fb8818c",
+      "library": "mathlib",
+      "rank": 10
+    },
+    {
+      "first": "exists_eq_interval_average",
+      "found": null,
+      "held_out": false,
+      "id": "m1000-mean-value-theorem-8e1b656c5c",
+      "library": "mathlib",
+      "rank": null
+    },
+    {
+      "first": "ProbabilityTheory.tendstoInDistribution_inv_sqrt_mul_var_mul_sum_sub",
+      "found": "ProbabilityTheory.tendstoInDistribution_inv_sqrt_mul_sum_sub",
+      "held_out": true,
+      "id": "m1000-central-limit-theorem-ac6bbf8235",
+      "library": "mathlib",
+      "rank": 2
+    },
+    {
+      "first": "MeasureTheory.SignedMeasure.haveLebesgueDecomposition_mk'",
+      "found": null,
+      "held_out": true,
+      "id": "m1000-de-moivre-s-theorem-705e5f53a8",
+      "library": "mathlib",
+      "rank": null
+    },
+    {
+      "first": "FundamentalGroupoid.comp_eq",
+      "found": null,
+      "held_out": true,
+      "id": "m1000-fundamental-theorem-of-algebra-4119b090b7",
+      "library": "mathlib",
+      "rank": null
+    },
+    {
+      "first": "exists_hasDerivAt_eq_zero'",
+      "found": null,
+      "held_out": true,
+      "id": "m1000-rolle-s-theorem-def36fae0f",
+      "library": "mathlib",
+      "rank": null
+    },
+    {
+      "first": "ZMod.chineseRemainder",
+      "found": "ZMod.chineseRemainder",
+      "held_out": true,
+      "id": "m1000-chinese-remainder-theorem-57033a4ab6",
+      "library": "mathlib",
+      "rank": 1
+    },
+    {
+      "first": "euler_four_squares",
+      "found": null,
+      "held_out": false,
+      "id": "m1000-euler-s-theorem-01d43a3dd6",
+      "library": "mathlib",
+      "rank": null
+    },
+    {
+      "first": "AffineIndependent.exists_affineCombination_eq_smul_eq_of_fintype",
+      "found": "Affine.Triangle.prod_dist_div_dist_eq_one_of_mem_line_of_mem_line",
+      "held_out": false,
+      "id": "m1000-ceva-s-theorem-fb819bfad9",
+      "library": "mathlib",
+      "rank": 5
+    },
+    {
+      "first": "ContinuousLinearMap.exists_preimage_norm_le",
+      "found": "ContractingWith.exists_fixedPoint",
+      "held_out": false,
+      "id": "m1000-banach-fixed-point-theorem-d17eb7b50f",
+      "library": "mathlib",
+      "rank": 2
+    },
+    {
+      "first": "MeasureTheory.Conservative.ae_forall_image_mem_imp_frequently_image_mem",
+      "found": "MeasureTheory.Conservative.ae_mem_imp_frequently_image_mem",
+      "held_out": true,
+      "id": "m1000-poincar-recurrence-theorem-1805ab3982",
+      "library": "mathlib",
+      "rank": 3
+    },
+    {
+      "first": "intermediate_value_univ₂",
+      "found": "intermediate_value_Icc",
+      "held_out": false,
+      "id": "m1000-intermediate-value-theorem-b1dc122e69",
+      "library": "mathlib",
+      "rank": 3
+    },
+    {
+      "first": "Bornology.IsBounded.isCompact_closure",
+      "found": "Metric.isCompact_iff_isClosed_bounded",
+      "held_out": true,
+      "id": "m1000-heine-borel-theorem-e35aa1ad04",
+      "library": "mathlib",
+      "rank": 4
+    },
+    {
+      "first": "MeasureTheory.OuterMeasure.caratheodory",
+      "found": "MeasureTheory.OuterMeasure.caratheodory",
+      "held_out": true,
+      "id": "m1000-carath-odory-s-theorem-measure-theory-fb6dc9fae4",
+      "library": "mathlib",
+      "rank": 1
+    },
+    {
+      "first": "Nat.prime_iff_fac_equiv_neg_one",
+      "found": "ZMod.wilsons_lemma",
+      "held_out": true,
+      "id": "m1000-wilson-s-theorem-a8afde216d",
+      "library": "mathlib",
+      "rank": 2
+    },
+    {
+      "first": "pentagonal",
+      "found": null,
+      "held_out": false,
+      "id": "m1000-pentagonal-number-theorem-5222fefd22",
+      "library": "mathlib",
+      "rank": null
+    },
+    {
+      "first": "MulAction.orbitEquivQuotientStabilizer",
+      "found": "MulAction.orbitEquivQuotientStabilizer",
+      "held_out": false,
+      "id": "m1000-orbit-stabilizer-theorem-9421a4d4da",
+      "library": "mathlib",
+      "rank": 1
+    },
+    {
+      "first": "LinearMap.rank_range_add_rank_ker",
+      "found": "LinearMap.rank_range_add_rank_ker",
+      "held_out": true,
+      "id": "m1000-rank-nullity-theorem-5f91a2e696",
+      "library": "mathlib",
+      "rank": 1
+    },
+    {
+      "first": "abelSummationProof.sumlocc",
+      "found": null,
+      "held_out": false,
+      "id": "m1000-abel-s-theorem-dafadff2dc",
+      "library": "mathlib",
+      "rank": null
+    },
+    {
+      "first": "MeasureTheory.integral2_divergence_prod_of_hasFDerivAt_off_countable",
+      "found": "MeasureTheory.integral_divergence_of_hasFDerivAt_off_countable",
+      "held_out": false,
+      "id": "m1000-divergence-theorem-20f8552ff3",
+      "library": "mathlib",
+      "rank": 6
+    },
+    {
+      "first": "lucas_primality_iff",
+      "found": null,
+      "held_out": false,
+      "id": "m1000-prime-number-theorem-0556451a12",
+      "library": "mathlib",
+      "rank": null
+    },
+    {
+      "first": "AkraBazziRecurrence",
+      "found": "AkraBazziRecurrence.isBigO_asympBound",
+      "held_out": false,
+      "id": "m1000-akra-bazzi-theorem-1d32371424",
+      "library": "mathlib",
+      "rank": 5
+    },
+    {
+      "first": "mem_aux",
+      "found": "Language.isRegular_iff_finite_range_leftQuotient",
+      "held_out": false,
+      "id": "m1000-myhill-nerode-theorem-7527fac403",
+      "library": "mathlib",
+      "rank": 6
+    },
+    {
+      "first": "EuclideanGeometry.mul_dist_add_mul_dist_eq_mul_dist_of_cospherical",
+      "found": "EuclideanGeometry.mul_dist_add_mul_dist_eq_mul_dist_of_cospherical",
+      "held_out": false,
+      "id": "m1000-ptolemy-s-theorem-3b9b34d1a5",
+      "library": "mathlib",
+      "rank": 1
+    },
+    {
+      "first": "polynomialFunctions_closure_eq_top",
+      "found": "tendsto_subseq_of_frequently_bounded",
+      "held_out": false,
+      "id": "m1000-bolzano-weierstrass-theorem-70bbeac151",
+      "library": "mathlib",
+      "rank": 4
+    },
+    {
+      "first": "Stirling.le_factorial_stirling",
+      "found": null,
+      "held_out": true,
+      "id": "m1000-stirling-s-theorem-f936fd690d",
+      "library": "mathlib",
+      "rank": null
+    },
+    {
+      "first": "jacobiSym.quadratic_reciprocity",
+      "found": "jacobiSym.quadratic_reciprocity",
+      "held_out": false,
+      "id": "m1000-quadratic-reciprocity-theorem-8bb12db9a5",
+      "library": "mathlib",
+      "rank": 1
+    },
+    {
+      "first": "cantorToHilbert_surjective",
+      "found": null,
+      "held_out": false,
+      "id": "m1000-cantor-s-theorem-84459170cb",
+      "library": "mathlib",
+      "rank": null
+    },
+    {
+      "first": "AddSubgroup.card_addSubgroup_dvd_card",
+      "found": "Subgroup.card_subgroup_dvd_card",
+      "held_out": false,
+      "id": "m1000-lagrange-s-theorem-group-theory-40b33223ec",
+      "library": "mathlib",
+      "rank": 2
+    },
+    {
+      "first": "SimpleGraph.tutte",
+      "found": "SimpleGraph.tutte",
+      "held_out": false,
+      "id": "m1000-tutte-theorem-5a126a798a",
+      "library": "mathlib",
+      "rank": 1
+    },
+    {
+      "first": "IsPicardLindelof",
+      "found": "IsPicardLindelof.exists_eq_forall_mem_Icc_hasDerivWithinAt",
+      "held_out": false,
+      "id": "m1000-picard-lindel-f-theorem-04c3fdbe2d",
+      "library": "mathlib",
+      "rank": 3
+    },
+    {
+      "first": "HallMarriageTheorem.hall_hard_inductive",
+      "found": "Finset.all_card_le_biUnion_card_iff_exists_injective",
+      "held_out": false,
+      "id": "m1000-hall-s-marriage-theorem-0806289700",
+      "library": "mathlib",
+      "rank": 8
+    },
+    {
+      "first": "WeakDual.isSeqCompact_polar",
+      "found": "WeakDual.isCompact_polar",
+      "held_out": false,
+      "id": "m1000-banach-alaoglu-theorem-b2e3be15fd",
+      "library": "mathlib",
+      "rank": 2
+    },
+    {
+      "first": "DirichletCharacter.LFunctionTrivChar₁",
+      "found": null,
+      "held_out": true,
+      "id": "m1000-dirichlet-s-theorem-on-arithmetic-progressions-4c7020c41d",
+      "library": "mathlib",
+      "rank": null
+    },
+    {
+      "first": "vieta_formula_quadratic",
+      "found": "Multiset.prod_X_add_C_eq_sum_esymm",
+      "held_out": true,
+      "id": "m1000-vieta-s-formulas-2de1a5d80b",
+      "library": "mathlib",
+      "rank": 5
+    },
+    {
+      "first": "LiouvilleWith",
+      "found": "Differentiable.apply_eq_apply_of_bounded",
+      "held_out": true,
+      "id": "m1000-liouville-s-theorem-complex-analysis-4d5ef801d1",
+      "library": "mathlib",
+      "rank": 8
+    },
+    {
+      "first": "Antitone.tendstoUniformly_of_forall_tendsto",
+      "found": "Monotone.tendstoLocallyUniformly_of_forall_tendsto",
+      "held_out": true,
+      "id": "m1000-dini-s-theorem-ef7781103e",
+      "library": "mathlib",
+      "rank": 6
+    },
+    {
+      "first": "fixedPoints.completeLattice",
+      "found": "fixedPoints.completeLattice",
+      "held_out": true,
+      "id": "m1000-knaster-tarski-theorem-cbe0224057",
+      "library": "mathlib",
+      "rank": 1
+    },
+    {
+      "first": "Nat.multinomial_congr",
+      "found": null,
+      "held_out": true,
+      "id": "m1000-multinomial-theorem-dcde8768f5",
+      "library": "mathlib",
+      "rank": null
+    },
+    {
+      "first": "closure_convexHull_extremePoints",
+      "found": "closure_convexHull_extremePoints",
+      "held_out": false,
+      "id": "m1000-krein-milman-theorem-242cac0209",
+      "library": "mathlib",
+      "rank": 1
+    },
+    {
+      "first": "MeasureTheory.TendstoInDistribution.prodMk_of_tendstoInMeasure_const",
+      "found": "MeasureTheory.TendstoInDistribution.continuous_comp_prodMk_of_tendstoInMeasure_const",
+      "held_out": false,
+      "id": "m1000-slutsky-s-theorem-3bc30b56a9",
+      "library": "mathlib",
+      "rank": 2
+    },
+    {
+      "first": "LinearMap.conjugate_i",
+      "found": "MonoidAlgebra.Submodule.exists_isCompl",
+      "held_out": true,
+      "id": "m1000-maschke-s-theorem-f106d41d1c",
+      "library": "mathlib",
+      "rank": 4
+    },
+    {
+      "first": "HilbertBasis",
+      "found": null,
+      "held_out": false,
+      "id": "m1000-hilbert-s-basis-theorem-5d1947c087",
+      "library": "mathlib",
+      "rank": null
+    },
+    {
+      "first": "Matrix.aeval_self_charpoly",
+      "found": "Matrix.aeval_self_charpoly",
+      "held_out": true,
+      "id": "m1000-cayley-hamilton-theorem-cf6b2b322f",
+      "library": "mathlib",
+      "rank": 1
+    },
+    {
+      "first": "exists_hasDerivWithinAt_eq_of_ge_of_le",
+      "found": "exists_hasDerivWithinAt_eq_of_ge_of_le",
+      "held_out": false,
+      "id": "m1000-darboux-s-theorem-analysis-016f0f465f",
+      "library": "mathlib",
+      "rank": 1
+    },
+    {
+      "first": "ArithmeticFunction.vonMangoldt.tendsto_sum_residueClass_div_atTop",
+      "found": null,
+      "held_out": true,
+      "id": "m1000-fundamental-theorem-of-arithmetic-13eeb11188",
+      "library": "mathlib",
+      "rank": null
+    },
+    {
+      "first": "ZMod.erdos_ginzburg_ziv",
+      "found": "ZMod.erdos_ginzburg_ziv",
+      "held_out": true,
+      "id": "m1000-erd-s-ginzburg-ziv-theorem-dde98af34f",
+      "library": "mathlib",
+      "rank": 1
+    },
+    {
+      "first": "Finset.erdos_ko_rado",
+      "found": "Finset.erdos_ko_rado",
+      "held_out": true,
+      "id": "m1000-erd-s-ko-rado-theorem-e97cecadd3",
+      "library": "mathlib",
+      "rank": 1
+    },
+    {
+      "first": "char_dvd_card_solutions",
+      "found": "char_dvd_card_solutions_of_sum_lt",
+      "held_out": true,
+      "id": "m1000-chevalley-warning-theorem-37dcb20d1a",
+      "library": "mathlib",
+      "rank": 4
+    },
+    {
+      "first": "FermatLastTheoremWith",
+      "found": "IsLocalExtr.fderiv_eq_zero",
+      "held_out": true,
+      "id": "m1000-fermat-s-theorem-stationary-points-0f6c01d271",
+      "library": "mathlib",
+      "rank": 10
+    },
+    {
+      "first": "EuclideanGeometry.dist_sq_mul_dist_add_dist_sq_mul_dist",
+      "found": "EuclideanGeometry.dist_sq_mul_dist_add_dist_sq_mul_dist",
+      "held_out": false,
+      "id": "m1000-stewart-s-theorem-68872c9097",
+      "library": "mathlib",
+      "rank": 1
+    },
+    {
+      "first": "Continuous.exists_forall_ge",
+      "found": null,
+      "held_out": false,
+      "id": "m1000-extreme-value-theorem-bcbcce4b7b",
+      "library": "mathlib",
+      "rank": null
+    },
+    {
+      "first": "Nat.Prime.sum_four_squares",
+      "found": null,
+      "held_out": false,
+      "id": "m1000-lagrange-s-four-square-theorem-89a4b44381",
+      "library": "mathlib",
+      "rank": null
+    },
+    {
+      "first": "Combinatorics.exists_mono_homothetic_copy",
+      "found": "Combinatorics.exists_mono_homothetic_copy",
+      "held_out": true,
+      "id": "m1000-van-der-waerden-s-theorem-2610872235",
+      "library": "mathlib",
+      "rank": 1
+    },
+    {
+      "first": "cantorToHilbert",
+      "found": "CompactSpace.uniformContinuous_of_continuous",
+      "held_out": true,
+      "id": "m1000-heine-cantor-theorem-cd4c1618dd",
+      "library": "mathlib",
+      "rank": 2
+    },
+    {
+      "first": "IsSemisimpleRing.exists_ringEquiv_pi_matrix_divisionRing",
+      "found": "IsSemisimpleRing.exists_algEquiv_pi_matrix_divisionRing",
+      "held_out": false,
+      "id": "m1000-wedderburn-artin-theorem-c66c117558",
+      "library": "mathlib",
+      "rank": 4
+    },
+    {
+      "first": "beattySeq_symmDiff_beattySeq'_pos",
+      "found": "compl_beattySeq",
+      "held_out": true,
+      "id": "m1000-beatty-s-theorem-6945b0686f",
+      "library": "mathlib",
+      "rank": 2
+    },
+    {
+      "first": "OrderedFinpartition",
+      "found": null,
+      "held_out": false,
+      "id": "m1000-basel-problem-9bdc539684",
+      "library": "mathlib",
+      "rank": null
+    },
+    {
+      "first": "MeasureTheory.pdf_of_not_haveLebesgueDecomposition",
+      "found": null,
+      "held_out": true,
+      "id": "m1000-lebesgue-s-density-theorem-409085b54f",
+      "library": "mathlib",
+      "rank": null
+    },
+    {
+      "first": "ImplicitFunctionData",
+      "found": "ImplicitFunctionData.implicitFunction",
+      "held_out": false,
+      "id": "m1000-implicit-function-theorem-bf351cf041",
+      "library": "mathlib",
+      "rank": 3
+    },
+    {
+      "first": "Pell.Solution₁",
+      "found": "Pell.eq_pell",
+      "held_out": true,
+      "id": "m1000-solutions-to-pell-s-equation-103ae79fac",
+      "library": "mathlib",
+      "rank": 6
+    },
+    {
+      "first": "FormalMultilinearSeries.radius_inv_eq_limsup",
+      "found": "FormalMultilinearSeries.radius_inv_eq_limsup",
+      "held_out": true,
+      "id": "m1000-cauchy-hadamard-theorem-c6225d8ae1",
+      "library": "mathlib",
+      "rank": 1
+    },
+    {
+      "first": "geometric_hahn_banach_open",
+      "found": "exists_extension_norm_eq",
+      "held_out": true,
+      "id": "m1000-hahn-banach-theorem-8ad1c4e818",
+      "library": "mathlib",
+      "rank": 4
+    },
+    {
+      "first": "extend_partialOrder",
+      "found": "extend_partialOrder",
+      "held_out": true,
+      "id": "m1000-szpilrajn-extension-theorem-8cf8f2a0a0",
+      "library": "mathlib",
+      "rank": 1
+    },
+    {
+      "first": "Ideal.IsPrime",
+      "found": "DistribLattice.prime_ideal_of_disjoint_filter_ideal",
+      "held_out": false,
+      "id": "m1000-boolean-prime-ideal-theorem-4b93e6aa65",
+      "library": "mathlib",
+      "rank": 10
+    },
+    {
+      "first": "EuclideanGeometry.dist_sq_add_dist_sq_eq_two_mul_dist_midpoint_sq_add_half_dist_sq",
+      "found": "EuclideanGeometry.dist_sq_add_dist_sq_eq_two_mul_dist_midpoint_sq_add_half_dist_sq",
+      "held_out": false,
+      "id": "m1000-apollonius-s-theorem-80c54afca8",
+      "library": "mathlib",
+      "rank": 1
+    },
+    {
+      "first": "Nat.Prime.sq_add_sq",
+      "found": "Nat.Prime.sq_add_sq",
+      "held_out": true,
+      "id": "m1000-fermat-s-theorem-on-sums-of-two-squares-aedfc8d425",
+      "library": "mathlib",
+      "rank": 1
+    },
+    {
+      "first": "Function.Involutive.rightInverse",
+      "found": null,
+      "held_out": true,
+      "id": "m1000-inverse-function-theorem-1ed444b75b",
+      "library": "mathlib",
+      "rank": null
+    },
+    {
+      "first": "ContinuousMap.exists_mem_subalgebra_near_continuousMap_of_separatesPoints",
+      "found": "ContinuousMap.subalgebra_topologicalClosure_eq_top_of_separatesPoints",
+      "held_out": false,
+      "id": "m1000-stone-weierstrass-theorem-e272a08b4f",
+      "library": "mathlib",
+      "rank": 5
+    },
+    {
+      "first": "AnalyticOnNhd.eq_re_add_const_mul_I_of_re_eq_const",
+      "found": "ContinuousLinearMap.isOpenMap",
+      "held_out": true,
+      "id": "m1000-open-mapping-theorem-functional-analysis-a4fb1facb6",
+      "library": "mathlib",
+      "rank": 6
+    },
+    {
+      "first": "AnalyticOnNhd.eq_const_add_im_mul_I_of_re_eq_const",
+      "found": "AnalyticOnNhd.is_constant_or_isOpen",
+      "held_out": false,
+      "id": "m1000-open-mapping-theorem-complex-analysis-b2ef82e8cc",
+      "library": "mathlib",
+      "rank": 7
+    },
+    {
+      "first": "eigenvalue_mem_ball",
+      "found": "eigenvalue_mem_ball",
+      "held_out": true,
+      "id": "m1000-gershgorin-circle-theorem-59b841c29a",
+      "library": "mathlib",
+      "rank": 1
+    },
+    {
+      "first": "Polynomial.eq_centerMass_of_eval_derivative_eq_zero",
+      "found": "Polynomial.eq_centerMass_of_eval_derivative_eq_zero",
+      "held_out": false,
+      "id": "m1000-gauss-lucas-theorem-4293da038d",
+      "library": "mathlib",
+      "rank": 1
+    },
+    {
+      "first": "Combinatorics.Subspace.exists_mono_in_high_dimension",
+      "found": "Combinatorics.Line.exists_mono_in_high_dimension",
+      "held_out": false,
+      "id": "m1000-hales-jewett-theorem-69b71f70ed",
+      "library": "mathlib",
+      "rank": 3
+    },
+    {
+      "first": "MeasurableEmbedding.schroederBernstein",
+      "found": "Function.Embedding.schroeder_bernstein",
+      "held_out": true,
+      "id": "m1000-cantor-bernstein-schroeder-theorem-1931af5ded",
+      "library": "mathlib",
+      "rank": 3
+    },
+    {
+      "first": "AffineMap.coe_id",
+      "found": null,
+      "held_out": false,
+      "id": "m1000-identity-theorem-42a4019a67",
+      "library": "mathlib",
+      "rank": null
+    },
+    {
+      "first": "SimpleGraph.isTuranMaximal_of_iso",
+      "found": "SimpleGraph.isTuranMaximal_iff_nonempty_iso_turanGraph",
+      "held_out": true,
+      "id": "m1000-tur-n-s-theorem-ba4abb15cc",
+      "library": "mathlib",
+      "rank": 2
+    },
+    {
+      "first": "IsCompact.nonempty_iInter_of_sequence_nonempty_isCompact_isClosed",
+      "found": "IsCompact.nonempty_sInter_of_directed_nonempty_isCompact_isClosed",
+      "held_out": false,
+      "id": "m1000-cantor-s-intersection-theorem-3547c1d70f",
+      "library": "mathlib",
+      "rank": 7
+    },
+    {
+      "first": "Sylow",
+      "found": "card_sylow_modEq_one",
+      "held_out": true,
+      "id": "m1000-sylow-theorems-29fddc1de5",
+      "library": "mathlib",
+      "rank": 7
+    },
+    {
+      "first": "squeeze_one_norm'",
+      "found": "tendsto_of_tendsto_of_tendsto_of_le_of_le'",
+      "held_out": false,
+      "id": "m1000-squeeze-theorem-11d64f0df7",
+      "library": "mathlib",
+      "rank": 4
+    },
+    {
+      "first": "CategoryTheory.Functor.ReflectsMonomorphisms.of_iso",
+      "found": null,
+      "held_out": false,
+      "id": "m1000-isomorphism-theorem-de0e2c7687",
+      "library": "mathlib",
+      "rank": null
+    },
+    {
+      "first": "MeasureTheory.tendsto_integral_of_dominated_convergence",
+      "found": "MeasureTheory.tendsto_integral_of_dominated_convergence",
+      "held_out": true,
+      "id": "m1000-dominated-convergence-theorem-ef9165db9e",
+      "library": "mathlib",
+      "rank": 1
+    },
+    {
+      "first": "BoundedVariationOn",
+      "found": null,
+      "held_out": false,
+      "id": "m1000-bounded-convergence-theorem-59e9163331",
+      "library": "mathlib",
+      "rank": null
+    },
+    {
+      "first": "LinearMap.continuous_of_isClosed_graph",
+      "found": "LinearMap.continuous_of_isClosed_graph",
+      "held_out": false,
+      "id": "m1000-closed-graph-theorem-1dc5e5f3c4",
+      "library": "mathlib",
+      "rank": 1
+    },
+    {
+      "first": "FirstOrder.Language.exists_elementaryEmbedding_card_eq_of_ge",
+      "found": "FirstOrder.Language.exists_elementaryEmbedding_card_eq",
+      "held_out": true,
+      "id": "m1000-l-wenheim-skolem-theorem-a7bafabe70",
+      "library": "mathlib",
+      "rank": 2
+    },
+    {
+      "first": "HilbertBasis",
+      "found": null,
+      "held_out": true,
+      "id": "m1000-hilbert-s-nullstellensatz-312f1aab6d",
+      "library": "mathlib",
+      "rank": null
+    },
+    {
+      "first": "Cardinal.sum_lt_prod",
+      "found": "Cardinal.sum_lt_prod",
+      "held_out": false,
+      "id": "m1000-k-nig-s-theorem-set-theory-7b9c8300eb",
+      "library": "mathlib",
+      "rank": 1
+    },
+    {
+      "first": "DirichletCharacter.LSeries_eulerProduct",
+      "found": null,
+      "held_out": true,
+      "id": "m1000-euler-s-partition-theorem-015ad7cafc",
+      "library": "mathlib",
+      "rank": null
+    },
+    {
+      "first": "MeasureTheory.exists_ne_zero_mem_lattice_of_measure_mul_two_pow_lt_measure",
+      "found": "MeasureTheory.exists_ne_zero_mem_lattice_of_measure_mul_two_pow_lt_measure",
+      "held_out": false,
+      "id": "m1000-minkowski-s-theorem-2f47867273",
+      "library": "mathlib",
+      "rank": 1
+    },
+    {
+      "first": "Filter.coprodᵢ_cocompact",
+      "found": "isCompact_pi_infinite",
+      "held_out": true,
+      "id": "m1000-tychonoff-s-theorem-28e14595b7",
+      "library": "mathlib",
+      "rank": 3
+    },
+    {
+      "first": "Polynomial.taylor_taylor",
+      "found": null,
+      "held_out": true,
+      "id": "m1000-taylor-s-theorem-bcaedb5073",
+      "library": "mathlib",
+      "rank": null
+    },
+    {
+      "first": "Cauchy",
+      "found": null,
+      "held_out": true,
+      "id": "m1000-cauchy-s-theorem-group-theory-e9ba7e42f1",
+      "library": "mathlib",
+      "rank": null
+    },
+    {
+      "first": "baire_of_finite",
+      "found": null,
+      "held_out": true,
+      "id": "m1000-morera-s-theorem-2cdecd1424",
+      "library": "mathlib",
+      "rank": null
+    },
+    {
+      "first": "Function.Embedding",
+      "found": "CategoryTheory.Abelian.freyd_mitchell",
+      "held_out": false,
+      "id": "m1000-mitchell-s-embedding-theorem-8c6f73d851",
+      "library": "mathlib",
+      "rank": 2
+    },
+    {
+      "first": "MeasureTheory.integral_fin_nat_prod_eq_prod",
+      "found": null,
+      "held_out": true,
+      "id": "m1000-fubini-s-theorem-bde3ec2400",
+      "library": "mathlib",
+      "rank": null
+    },
+    {
+      "first": "exists_mem_compactCovering",
+      "found": null,
+      "held_out": true,
+      "id": "m1000-compactness-theorem-67a698c7f3",
+      "library": "mathlib",
+      "rank": null
+    },
+    {
+      "first": "MeasureTheory.lintegral_iInf_ae",
+      "found": null,
+      "held_out": false,
+      "id": "m1000-monotone-convergence-theorem-00a19a57f5",
+      "library": "mathlib",
+      "rank": null
+    },
+    {
+      "first": "FundamentalGroup.mapOfEq",
+      "found": null,
+      "held_out": false,
+      "id": "m1000-fundamental-theorem-on-homomorphisms-d214788b68",
+      "library": "mathlib",
+      "rank": null
+    },
+    {
+      "first": "Nat.zeckendorfEquiv",
+      "found": "Nat.zeckendorfEquiv",
+      "held_out": false,
+      "id": "m1000-zeckendorf-s-theorem-fbb246ebcd",
+      "library": "mathlib",
+      "rank": 1
+    },
+    {
+      "first": "MeasureTheory.Measure.absolutelyContinuous_iff_withDensity_rnDeriv_eq",
+      "found": "MeasureTheory.Measure.absolutelyContinuous_iff_withDensity_rnDeriv_eq",
+      "held_out": false,
+      "id": "m1000-radon-nikodym-theorem-18529d313d",
+      "library": "mathlib",
+      "rank": 1
+    },
+    {
+      "first": "MeasureTheory.tendstoUniformlyOn_of_ae_tendsto",
+      "found": "MeasureTheory.tendstoUniformlyOn_of_ae_tendsto",
+      "held_out": false,
+      "id": "m1000-egorov-s-theorem-4848002fae",
+      "library": "mathlib",
+      "rank": 1
+    },
+    {
+      "first": "Continuous.deriv_integral",
+      "found": null,
+      "held_out": false,
+      "id": "m1000-fundamental-theorem-of-calculus-222c78e005",
+      "library": "mathlib",
+      "rank": null
+    },
+    {
+      "first": "Real.exists_nat_abs_mul_sub_round_le",
+      "found": "Real.exists_nat_abs_mul_sub_round_le",
+      "held_out": true,
+      "id": "m1000-dirichlet-s-approximation-theorem-37d437309b",
+      "library": "mathlib",
+      "rank": 1
+    },
+    {
+      "first": "ContinuousLinearMap.tendsto_birkhoffAverage_orthogonalProjection",
+      "found": null,
+      "held_out": true,
+      "id": "m1000-birkhoff-von-neumann-theorem-5743c3107e",
+      "library": "mathlib",
+      "rank": null
+    },
+    {
+      "first": "AddSubgroup.isFreeAddGroupOfIsFreeAddGroup",
+      "found": null,
+      "held_out": true,
+      "id": "m1000-nielsen-schreier-theorem-b35e39ad13",
+      "library": "mathlib",
+      "rank": null
+    },
+    {
+      "first": "BoundedContinuousFunction.tietze_extension_step",
+      "found": "BoundedContinuousFunction.exists_extension_norm_eq_of_isClosedEmbedding",
+      "held_out": false,
+      "id": "m1000-tietze-extension-theorem-593ececd03",
+      "library": "mathlib",
+      "rank": 6
+    },
+    {
+      "first": "NNRealRMK.integral_rieszMeasure",
+      "found": null,
+      "held_out": true,
+      "id": "m1000-riesz-representation-theorem-599ea519a5",
+      "library": "mathlib",
+      "rank": null
+    },
+    {
+      "first": "banach_steinhaus",
+      "found": "banach_steinhaus",
+      "held_out": false,
+      "id": "m1000-banach-steinhaus-theorem-e0704d4bb4",
+      "library": "mathlib",
+      "rank": 1
+    },
+    {
+      "first": "eq_wittStructureInt",
+      "found": null,
+      "held_out": false,
+      "id": "m1000-parseval-s-theorem-1fd0ff9bb4",
+      "library": "mathlib",
+      "rank": null
+    },
+    {
+      "first": "exists_wellFoundedLT",
+      "found": "exists_wellFoundedLT",
+      "held_out": true,
+      "id": "m1000-well-ordering-theorem-487d3deca9",
+      "library": "mathlib",
+      "rank": 1
+    },
+    {
+      "first": "MeasureTheory.rnDeriv_mconv",
+      "found": "Convex.radon_partition",
+      "held_out": false,
+      "id": "m1000-radon-s-theorem-ae40ecb4ce",
+      "library": "mathlib",
+      "rank": 3
+    },
+    {
+      "first": "LinearMap.IsSymmetric.toSelfAdjoint",
+      "found": "LinearMap.IsSymmetric.continuous",
+      "held_out": true,
+      "id": "m1000-hellinger-ndash-toeplitz-theorem-6980bf1cd1",
+      "library": "mathlib",
+      "rank": 2
+    },
+    {
+      "first": "ArzelaAscoli.isCompact_of_equicontinuous",
+      "found": "BoundedContinuousFunction.arzela_ascoli",
+      "held_out": false,
+      "id": "m1000-arzel-ascoli-theorem-b23e6785e1",
+      "library": "mathlib",
+      "rank": 5
+    },
+    {
+      "first": "EsakiaHom.coe_id",
+      "found": "Nat.exists_infinite_primes",
+      "held_out": false,
+      "id": "m1000-euclid-s-theorem-9725c3a18b",
+      "library": "mathlib",
+      "rank": 2
+    },
+    {
+      "first": "FirstOrder.Language.Ultraproduct.sentence_realize",
+      "found": "FirstOrder.Language.Ultraproduct.sentence_realize",
+      "held_out": false,
+      "id": "m1000-o-theorem-237b1a1ef3",
+      "library": "mathlib",
+      "rank": 1
+    },
+    {
+      "first": "Matrix.add_mul_mul_inv_eq_sub'",
+      "found": "Matrix.invOf_add_mul_mul'",
+      "held_out": false,
+      "id": "m1000-binomial-inverse-theorem-299f138d31",
+      "library": "mathlib",
+      "rank": 2
+    },
+    {
+      "first": "Hindman.exists_FP_of_finite_cover",
+      "found": "Hindman.FP_partition_regular",
+      "held_out": false,
+      "id": "m1000-hindman-s-theorem-f35863e923",
+      "library": "mathlib",
+      "rank": 3
+    },
+    {
+      "first": "MeasureTheory.hahn_decomposition",
+      "found": null,
+      "held_out": true,
+      "id": "m1000-hahn-decomposition-theorem-7e07a5f925",
+      "library": "mathlib",
+      "rank": null
+    },
+    {
+      "first": "LindemannWeierstrass.P",
+      "found": null,
+      "held_out": false,
+      "id": "m1000-lindemann-weierstrass-theorem-46c784dd07",
+      "library": "mathlib",
+      "rank": null
+    },
+    {
+      "first": "Convex.helly_theorem",
+      "found": "Convex.helly_theorem",
+      "held_out": true,
+      "id": "m1000-helly-s-theorem-9d05b3c8b5",
+      "library": "mathlib",
+      "rank": 1
+    },
+    {
+      "first": "EuclideanGeometry.mul_dist_eq_mul_dist_of_cospherical_of_angle_eq_zero",
+      "found": "EuclideanGeometry.mul_dist_eq_mul_dist_of_cospherical_of_angle_eq_zero",
+      "held_out": true,
+      "id": "m1000-intersecting-secants-theorem-f504cb72ee",
+      "library": "mathlib",
+      "rank": 1
+    },
+    {
+      "first": "QuadraticForm.sigPos_add_finrank_le_of_nonpos",
+      "found": "QuadraticForm.equivalent_one_zero_neg_one_weighted_sum_squared",
+      "held_out": false,
+      "id": "m1000-sylvester-s-law-of-inertia-de55cbacd5",
+      "library": "mathlib",
+      "rank": 4
+    },
+    {
+      "first": "Submodule.smul_mem_smul",
+      "found": "Nat.Partrec.Code.smn",
+      "held_out": false,
+      "id": "m1000-smn-theorem-53301dabf1",
+      "library": "mathlib",
+      "rank": 2
+    },
+    {
+      "first": "ENat.sSup_mul",
+      "found": "CategoryTheory.finrank_endomorphism_simple_eq_one",
+      "held_out": true,
+      "id": "m1000-schur-s-lemma-5b2f8596eb",
+      "library": "mathlib",
+      "rank": 5
+    },
+    {
+      "first": "ComputablePred.rice",
+      "found": "ComputablePred.rice",
+      "held_out": false,
+      "id": "m1000-rice-s-theorem-802554e86c",
+      "library": "mathlib",
+      "rank": 1
+    },
+    {
+      "first": "midpoint_midpoint_midpoint_rotate",
+      "found": "midpoint_midpoint_midpoint_rotate",
+      "held_out": true,
+      "id": "m1000-varignon-s-theorem-3deb889402",
+      "library": "mathlib",
+      "rank": 1
+    },
+    {
+      "first": "Nat.Partrec.Code.fixed_point₂",
+      "found": "Nat.Partrec.Code.fixed_point₂",
+      "held_out": true,
+      "id": "m1000-kleene-s-recursion-theorem-0aaa94664d",
+      "library": "mathlib",
+      "rank": 1
+    },
+    {
+      "first": "MeasureTheory.ProbabilityMeasure.tendsto_iff_tendsto_charFun",
+      "found": "MeasureTheory.ProbabilityMeasure.tendsto_iff_tendsto_charFun",
+      "held_out": false,
+      "id": "m1000-l-vy-continuity-theorem-1241dbb730",
+      "library": "mathlib",
+      "rank": 1
+    },
+    {
+      "first": "MeasureTheory.Submartingale.expected_stoppedValue_mono",
+      "found": "MeasureTheory.submartingale_iff_expected_stoppedValue_mono",
+      "held_out": true,
+      "id": "m1000-optional-stopping-theorem-a816535f59",
+      "library": "mathlib",
+      "rank": 4
+    },
+    {
+      "first": "Field.primitive_element_inf_aux",
+      "found": "Field.exists_primitive_element",
+      "held_out": true,
+      "id": "m1000-primitive-element-theorem-c343a9435f",
+      "library": "mathlib",
+      "rank": 2
+    },
+    {
+      "first": "MeasureTheory.Lp.norm_fourier_eq",
+      "found": "SchwartzMap.integral_inner_fourier_fourier",
+      "held_out": true,
+      "id": "m1000-plancherel-theorem-05d7db06f7",
+      "library": "mathlib",
+      "rank": 5
+    },
+    {
+      "first": "Affine.Simplex.point_vsub_centroid_eq_smul_vsub",
+      "found": "Affine.Simplex.point_vsub_centroid_eq_smul_vsub",
+      "held_out": false,
+      "id": "m1000-commandino-s-theorem-eef8aa47b6",
+      "library": "mathlib",
+      "rank": 1
+    },
+    {
+      "first": "NormedAlgebra.Real.nonempty_algEquiv_or",
+      "found": "NormedAlgebra.Real.nonempty_algEquiv_or",
+      "held_out": true,
+      "id": "m1000-gelfand-mazur-theorem-6a913773c5",
+      "library": "mathlib",
+      "rank": 1
+    },
+    {
+      "first": "IsAntichain.sperner",
+      "found": "IsAntichain.sperner",
+      "held_out": true,
+      "id": "m1000-sperner-s-theorem-64b809979e",
+      "library": "mathlib",
+      "rank": 1
+    },
+    {
+      "first": "Subgroup.SchurZassenhausInduction.step0",
+      "found": null,
+      "held_out": true,
+      "id": "m1000-schur-zassenhaus-theorem-c42e4402d8",
+      "library": "mathlib",
+      "rank": null
+    },
+    {
+      "first": "Real.geom_mean_le_arith_mean",
+      "found": null,
+      "held_out": true,
+      "id": "m1000-geometric-mean-theorem-af0400bad1",
+      "library": "mathlib",
+      "rank": null
+    },
+    {
+      "first": "EuclideanGeometry.mul_dist_eq_mul_dist_of_cospherical_of_angle_eq_pi",
+      "found": "EuclideanGeometry.mul_dist_eq_mul_dist_of_cospherical_of_angle_eq_pi",
+      "held_out": false,
+      "id": "m1000-intersecting-chords-theorem-902163da51",
+      "library": "mathlib",
+      "rank": 1
+    },
+    {
+      "first": "EuclideanGeometry.Sphere.dist_sq_eq_mul_dist_of_tangent_and_secant",
+      "found": "EuclideanGeometry.Sphere.dist_sq_eq_mul_dist_of_tangent_and_secant",
+      "held_out": true,
+      "id": "m1000-tangent-secant-theorem-476222ad61",
+      "library": "mathlib",
+      "rank": 1
+    },
+    {
+      "first": "LocallyIntegrable.ae_hasDerivAt_integral",
+      "found": null,
+      "held_out": true,
+      "id": "m1000-lebesgue-differentiation-theorem-fbf6a7782f",
+      "library": "mathlib",
+      "rank": null
+    },
+    {
+      "first": "ULift.down_sSup",
+      "found": "Ideal.exists_ideal_over_prime_of_isIntegral_of_isPrime",
+      "held_out": false,
+      "id": "m1000-going-up-and-going-down-theorems-423ef9c4e3",
+      "library": "mathlib",
+      "rank": 7
+    },
+    {
+      "first": "Caratheodory.minCardFinsetOfMemConvexHull_nonempty",
+      "found": "convexHull_eq_union",
+      "held_out": false,
+      "id": "m1000-carath-odory-s-theorem-convex-hull-a6d3549ab6",
+      "library": "mathlib",
+      "rank": 8
+    },
+    {
+      "first": "JordanHolderLattice",
+      "found": null,
+      "held_out": false,
+      "id": "m1000-jordan-h-lder-theorem-226067411a",
+      "library": "mathlib",
+      "rank": null
+    },
+    {
+      "first": "Caratheodory.affineIndependent_minCardFinsetOfMemConvexHull",
+      "found": null,
+      "held_out": true,
+      "id": "m1000-carath-odory-s-extension-theorem-2837937572",
+      "library": "mathlib",
+      "rank": null
+    },
+    {
+      "first": "NumberField.exists_finitePlace_equiv",
+      "found": null,
+      "held_out": false,
+      "id": "m1000-ostrowski-s-theorem-bc8e6e2617",
+      "library": "mathlib",
+      "rank": null
+    },
+    {
+      "first": "VitaliFamily",
+      "found": "Vitali.exists_disjoint_covering_ae",
+      "held_out": true,
+      "id": "m1000-vitali-covering-theorem-219f48348f",
+      "library": "mathlib",
+      "rank": 2
+    },
+    {
+      "first": "Finset.kruskal_katona",
+      "found": "Finset.kruskal_katona",
+      "held_out": false,
+      "id": "m1000-kruskal-katona-theorem-a63ba03d95",
+      "library": "mathlib",
+      "rank": 1
+    },
+    {
+      "first": "PadicInt.hasSum_mahler",
+      "found": "PadicInt.hasSum_mahler",
+      "held_out": false,
+      "id": "m1000-mahler-s-theorem-7fe8a7f047",
+      "library": "mathlib",
+      "rank": 1
+    },
+    {
+      "first": "MeasureTheory.Measure.div_mem_nhds_one_of_haar_pos",
+      "found": "MeasureTheory.Measure.div_mem_nhds_one_of_haar_pos",
+      "held_out": true,
+      "id": "m1000-steinhaus-theorem-aecdbe9f0e",
+      "library": "mathlib",
+      "rank": 1
+    },
+    {
+      "first": "inf_sup_right",
+      "found": null,
+      "held_out": true,
+      "id": "m1000-lattice-theorem-0a75d3c324",
+      "library": "mathlib",
+      "rank": null
+    },
+    {
+      "first": "AffineSubspace.dim_lt_aleph0",
+      "found": null,
+      "held_out": true,
+      "id": "m1000-dimension-theorem-for-vector-spaces-ddfd1d1dfb",
+      "library": "mathlib",
+      "rank": null
+    },
+    {
+      "first": "HilbertBasis.hasSum_orthogonalProjectionOnto",
+      "found": "exists_norm_eq_iInf_of_complete_convex",
+      "held_out": false,
+      "id": "m1000-hilbert-projection-theorem-4fe29e2808",
+      "library": "mathlib",
+      "rank": 6
+    },
+    {
+      "first": "riesz_extension",
+      "found": "riesz_extension",
+      "held_out": false,
+      "id": "m1000-m-riesz-extension-theorem-6c9f68cfba",
+      "library": "mathlib",
+      "rank": 1
+    },
+    {
+      "first": "PowerSeries.weierstrassUnit",
+      "found": "PowerSeries.exists_isWeierstrassFactorization",
+      "held_out": false,
+      "id": "m1000-weierstrass-preparation-theorem-8bd046872c",
+      "library": "mathlib",
+      "rank": 3
+    },
+    {
+      "first": "Bernoulli.vonStaudt_clausen",
+      "found": "Bernoulli.vonStaudt_clausen",
+      "held_out": false,
+      "id": "m1000-von-staudt-clausen-theorem-4709518a16",
+      "library": "mathlib",
+      "rank": 1
+    },
+    {
+      "first": "Ideal.height_le_one_of_isPrincipal_of_mem_minimalPrimes",
+      "found": "Ideal.height_le_one_of_isPrincipal_of_mem_minimalPrimes",
+      "held_out": true,
+      "id": "m1000-krull-s-principal-ideal-theorem-aefcf942c8",
+      "library": "mathlib",
+      "rank": 1
+    },
+    {
+      "first": "Complex.HadamardThreeLines.scale",
+      "found": "Complex.HadamardThreeLines.norm_le_interpStrip_of_mem_verticalClosedStrip",
+      "held_out": false,
+      "id": "m1000-hadamard-three-lines-theorem-104358b549",
+      "library": "mathlib",
+      "rank": 3
+    },
+    {
+      "first": "fixedPoints.lfp_eq_sSup_iterate",
+      "found": "fixedPoints.lfp_eq_sSup_iterate",
+      "held_out": false,
+      "id": "m1000-kleene-fixed-point-theorem-a33da716d8",
+      "library": "mathlib",
+      "rank": 1
+    },
+    {
+      "first": "MeasureTheory.Integrable.fourier_fourierInv_eq",
+      "found": "Continuous.fourierInv_fourier_eq",
+      "held_out": false,
+      "id": "m1000-fourier-inversion-theorem-bb794e81c4",
+      "library": "mathlib",
+      "rank": 5
+    },
+    {
+      "first": "niven",
+      "found": "niven",
+      "held_out": false,
+      "id": "m1000-niven-s-theorem-fb5e9c3b65",
+      "library": "mathlib",
+      "rank": 1
+    },
+    {
+      "first": "PhragmenLindelof.quadrant_II",
+      "found": null,
+      "held_out": false,
+      "id": "m1000-phragm-n-lindel-f-theorem-3fb588acde",
+      "library": "mathlib",
+      "rank": null
+    },
+    {
+      "first": "four_functions_theorem",
+      "found": "four_functions_theorem",
+      "held_out": true,
+      "id": "m1000-four-functions-theorem-784620a75a",
+      "library": "mathlib",
+      "rank": 1
+    },
+    {
+      "first": "ax_grothendieck_univ",
+      "found": "ax_grothendieck_zeroLocus",
+      "held_out": false,
+      "id": "m1000-ax-grothendieck-theorem-351459fe27",
+      "library": "mathlib",
+      "rank": 4
+    },
+    {
+      "first": "CategoryTheory.Monad.monadicOfHasPreservesGSplitCoequalizersOfReflectsIsomorphisms",
+      "found": "CategoryTheory.Monad.monadicOfCreatesGSplitCoequalizers",
+      "held_out": false,
+      "id": "m1000-beck-s-monadicity-theorem-82c9102e4f",
+      "library": "mathlib",
+      "rank": 2
+    },
+    {
+      "first": "ChainCompletePartialOrder.nonempty_fixedPoints_of_inflationary",
+      "found": "ChainCompletePartialOrder.nonempty_fixedPoints_of_inflationary",
+      "held_out": true,
+      "id": "m1000-bourbaki-witt-theorem-f6939fb539",
+      "library": "mathlib",
+      "rank": 1
+    },
+    {
+      "first": "EuclideanGeometry.dist_sq_add_dist_sq_eq_dist_sq_add_dist_sq_iff_angle_eq_pi_div_two",
+      "found": "EuclideanGeometry.dist_sq_add_dist_sq_eq_dist_sq_add_dist_sq_of_angle_eq_pi_div_two",
+      "held_out": true,
+      "id": "m1000-british-flag-theorem-a719aaff6d",
+      "library": "mathlib",
+      "rank": 3
+    },
+    {
+      "first": "IsBezout",
+      "found": null,
+      "held_out": false,
+      "id": "m1000-b-zout-s-identity-bcf0276354",
+      "library": "mathlib",
+      "rank": null
+    },
+    {
+      "first": "ContinuousLinearMap.contMDiffAt",
+      "found": null,
+      "held_out": true,
+      "id": "m1000-continuous-mapping-theorem-80ffaa19fb",
+      "library": "mathlib",
+      "rank": null
+    },
+    {
+      "first": "cornersTheoremBound",
+      "found": "corners_theorem_nat",
+      "held_out": false,
+      "id": "m1000-corners-theorem-b894c052eb",
+      "library": "mathlib",
+      "rank": 3
+    },
+    {
+      "first": "EuclideanGeometry.exterior_angle_eq_angle_add_angle",
+      "found": "EuclideanGeometry.exterior_angle_eq_angle_add_angle",
+      "held_out": false,
+      "id": "m1000-exterior-angle-theorem-ba5c984d12",
+      "library": "mathlib",
+      "rank": 1
+    },
+    {
+      "first": "MeasureTheory.lintegral_liminf_le",
+      "found": "MeasureTheory.lintegral_liminf_le",
+      "held_out": false,
+      "id": "m1000-fatou-lebesgue-theorem-c836e6fd9f",
+      "library": "mathlib",
+      "rank": 1
+    },
+    {
+      "first": "ProbabilityTheory.exists_integrable_exp_sq_of_map_rotation_eq_self",
+      "found": "ProbabilityTheory.IsGaussian.exists_integrable_exp_sq",
+      "held_out": false,
+      "id": "m1000-fernique-s-theorem-e1138471ec",
+      "library": "mathlib",
+      "rank": 2
+    },
+    {
+      "first": "Subgroup.focalSubgroupOf",
+      "found": "Subgroup.commutator_inf_eq_focalSubgroup",
+      "held_out": true,
+      "id": "m1000-focal-subgroup-theorem-fd7cb6e118",
+      "library": "mathlib",
+      "rank": 2
+    },
+    {
+      "first": "Submodule.orthogonal_gc",
+      "found": null,
+      "held_out": true,
+      "id": "m1000-glaisher-s-theorem-544cc7feea",
+      "library": "mathlib",
+      "rank": null
+    },
+    {
+      "first": "hahnEmbedding_isOrderedModule_rat",
+      "found": "hahnEmbedding_isOrderedAddMonoid",
+      "held_out": true,
+      "id": "m1000-hahn-embedding-theorem-02d366d426",
+      "library": "mathlib",
+      "rank": 3
+    },
+    {
+      "first": "IndexedPartition.proj_fiber",
+      "found": null,
+      "held_out": false,
+      "id": "m1000-mason-stothers-theorem-f753325316",
+      "library": "mathlib",
+      "rank": null
+    },
+    {
+      "first": "mellinInv_mellin_eq",
+      "found": "mellinInv_mellin_eq",
+      "held_out": false,
+      "id": "m1000-mellin-inversion-theorem-c74d8c290f",
+      "library": "mathlib",
+      "rank": 1
+    },
+    {
+      "first": "ProbabilityTheory.tendsto_choose_mul_pow_of_tendsto_mul_atTop",
+      "found": "ProbabilityTheory.tendsto_choose_mul_pow_of_tendsto_mul_atTop",
+      "held_out": true,
+      "id": "m1000-poisson-limit-theorem-a5f3f5bcd6",
+      "library": "mathlib",
+      "rank": 1
+    },
+    {
+      "first": "ProbabilityTheory.hasFiniteIntegral_prodMk_left",
+      "found": "isCompact_closure_of_isTightMeasureSet",
+      "held_out": true,
+      "id": "m1000-prokhorov-s-theorem-1c66496fd7",
+      "library": "mathlib",
+      "rank": 5
+    },
+    {
+      "first": "MeasurableEmbedding.schroederBernstein",
+      "found": "MeasurableEmbedding.schroederBernstein",
+      "held_out": true,
+      "id": "m1000-schroeder-bernstein-theorem-for-measurable-spa-3a926f459d",
+      "library": "mathlib",
+      "rank": 1
+    },
+    {
+      "first": "MvPolynomial.schwartz_zippel_sup_sum",
+      "found": "MvPolynomial.schwartz_zippel_sup_sum",
+      "held_out": false,
+      "id": "m1000-schwartz-zippel-theorem-c6d37c8dd5",
+      "library": "mathlib",
+      "rank": 1
+    },
+    {
+      "first": "Matrix.det_det",
+      "found": null,
+      "held_out": false,
+      "id": "m1000-sylvester-s-determinant-theorem-1635ebe8c3",
+      "library": "mathlib",
+      "rank": null
+    },
+    {
+      "first": "Module.equiv_free_prod_directSum",
+      "found": "Module.equiv_free_prod_directSum",
+      "held_out": true,
+      "id": "m1000-structure-theorem-for-finitely-generated-modul-9303d55901",
+      "library": "mathlib",
+      "rank": 1
+    },
+    {
+      "first": "IsCoercive.continuousLinearEquivOfBilin",
+      "found": "IsCoercive.continuousLinearEquivOfBilin",
+      "held_out": true,
+      "id": "m1000-lax-milgram-theorem-541c81b21f",
+      "library": "mathlib",
+      "rank": 1
+    },
+    {
+      "first": "MeasureTheory.tendstoInMeasure_iff_tendsto_Lp_finite",
+      "found": "MeasureTheory.tendstoInMeasure_iff_tendsto_Lp",
+      "held_out": false,
+      "id": "m1000-vitali-convergence-theorem-d7cbd1fa33",
+      "library": "mathlib",
+      "rank": 8
+    },
+    {
+      "first": "Pell.matiyasevic",
+      "found": "Pell.matiyasevic",
+      "held_out": true,
+      "id": "m1000-matiyasevich-s-theorem-f64d777dab",
+      "library": "mathlib",
+      "rank": 1
+    },
+    {
+      "first": "OrderEmbedding.birkhoffSet",
+      "found": "LatticeHom.birkhoffSet",
+      "held_out": true,
+      "id": "m1000-birkhoff-s-representation-theorem-de3d4bfa6d",
+      "library": "mathlib",
+      "rank": 3
+    },
+    {
+      "first": "jacobson_density",
+      "found": "jacobson_density",
+      "held_out": true,
+      "id": "m1000-jacobson-density-theorem-d6a1c874ca",
+      "library": "mathlib",
+      "rank": 1
+    },
+    {
+      "first": "EuclideanGeometry.dist_sq_add_dist_sq_add_dist_sq_add_dist_sq_eq_dist_sq_add_dist_sq_add_four_mul_dist_sq",
+      "found": "EuclideanGeometry.dist_sq_add_dist_sq_add_dist_sq_add_dist_sq_eq_dist_sq_add_dist_sq_add_four_mul_dist_sq",
+      "held_out": true,
+      "id": "m1000-euler-s-quadrilateral-theorem-69bb4ae480",
+      "library": "mathlib",
+      "rank": 1
+    },
+    {
+      "first": "LieSubmodule.lie_comm",
+      "found": null,
+      "held_out": true,
+      "id": "m1000-lie-s-theorem-9249109a42",
+      "library": "mathlib",
+      "rank": null
+    },
+    {
+      "first": "Cardinal.continuum",
+      "found": null,
+      "held_out": false,
+      "id": "m1000-uncountability-of-the-continuum-db362dd316",
+      "library": "mathlib",
+      "rank": null
+    },
+    {
+      "first": "HasFDerivAt.apply_self_eq_nsmul_of_homogeneous",
+      "found": "HasFDerivAt.apply_self_eq_nsmul_of_homogeneous",
+      "held_out": true,
+      "id": "m1000-euler-s-theorem-on-homogeneous-functions-91821d3935",
+      "library": "mathlib",
+      "rank": 1
+    },
+    {
+      "first": "ProbabilityTheory.Kernel.traj",
+      "found": "ProbabilityTheory.Kernel.traj",
+      "held_out": true,
+      "id": "m1000-ionescu-tulcea-theorem-c99b79e9bc",
+      "library": "mathlib",
+      "rank": 1
+    },
+    {
+      "first": "Order.iso_of_countable_dense",
+      "found": "Order.iso_of_countable_dense",
+      "held_out": true,
+      "id": "m1000-cantor-s-isomorphism-theorem-7efcd1aa1a",
+      "library": "mathlib",
+      "rank": 1
+    }
+  ],
+  "reranker": null,
+  "schema_version": 1,
+  "tuning": {
+    "found_in_1": 31,
+    "found_in_10": 73,
+    "found_in_5": 62,
+    "mean_reciprocal_rank": 0.4297,
+    "queries": 101
+  }
+}

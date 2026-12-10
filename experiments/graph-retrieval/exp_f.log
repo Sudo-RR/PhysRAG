@@ -1,0 +1,14 @@
+set-up: 932 queries, scores in 15s
+join: 273,151 of 278,391 rows have a node; heuristic Mathlib name map covers 17,611 nodes; total 16s
+plain    all      covered 650/932 (69.7%); mean 1002 bytes; mean 4.8 files to import
+plain    mathlib  covered 373/584 (63.9%); mean 946 bytes; mean 5.0 files to import
+plain    physics  covered 277/348 (79.6%); mean 1096 bytes; mean 4.4 files to import
+graph    all      covered 662/932 (71.0%); mean 997 bytes; mean 4.8 files to import
+graph    mathlib  covered 383/584 (65.6%); mean 942 bytes; mean 5.0 files to import
+graph    physics  covered 279/348 (80.2%); mean 1089 bytes; mean 4.4 files to import
+grouped  all      covered 629/932 (67.5%); mean 906 bytes; mean 6.0 files to import
+grouped  mathlib  covered 356/584 (61.0%); mean 826 bytes; mean 6.8 files to import
+grouped  physics  covered 273/348 (78.4%); mean 1041 bytes; mean 4.8 files to import
+grouped-in all      covered 635/932 (68.1%); mean 1019 bytes; mean 4.4 files to import
+grouped-in mathlib  covered 358/584 (61.3%); mean 962 bytes; mean 4.6 files to import
+grouped-in physics  covered 277/348 (79.6%); mean 1115 bytes; mean 4.1 files to import

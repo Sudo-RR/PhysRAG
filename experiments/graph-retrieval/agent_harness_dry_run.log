@@ -1,0 +1,4 @@
+DRY RUN with a scripted policy, not a model: checks the harness only.
+arm A: 0/30 tasks; 49 tool calls; 110,687 tool-response bytes
+arm B: 14/30 tasks; 60 tool calls; 101,011 tool-response bytes
+arm C: 13/30 tasks; 60 tool calls; 100,104 tool-response bytes

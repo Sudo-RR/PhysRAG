@@ -1,0 +1,7392 @@
+{
+ "summary": {
+  "all": {
+   "base": {
+    "n": 894,
+    "mrr": 0.49798835268633923,
+    "hit1": 367,
+    "hit5": 557,
+    "hit10": 611
+   },
+   "graph": {
+    "n": 894,
+    "mrr": 0.5134614360285501,
+    "hit1": 382,
+    "hit5": 569,
+    "hit10": 618
+   },
+   "improved": 53,
+   "worsened": 24,
+   "unchanged": 817,
+   "deltaMrr": 0.01547308334221086,
+   "ci95": [
+    0.007508067451439934,
+    0.024184721334469656
+   ],
+   "recoveredFromBeyond200": 2,
+   "beyond200": 130
+  },
+  "mathlib": {
+   "base": {
+    "n": 604,
+    "mrr": 0.4426173394302534,
+    "hit1": 218,
+    "hit5": 337,
+    "hit10": 378
+   },
+   "graph": {
+    "n": 604,
+    "mrr": 0.4655195521917376,
+    "hit1": 233,
+    "hit5": 349,
+    "hit10": 385
+   },
+   "improved": 53,
+   "worsened": 24,
+   "unchanged": 527,
+   "deltaMrr": 0.022902212761484287,
+   "ci95": [
+    0.011238978897298435,
+    0.0355148382476611
+   ],
+   "recoveredFromBeyond200": 2,
+   "beyond200": 120
+  },
+  "physics": {
+   "base": {
+    "n": 290,
+    "mrr": 0.6133128078817734,
+    "hit1": 149,
+    "hit5": 220,
+    "hit10": 233
+   },
+   "graph": {
+    "n": 290,
+    "mrr": 0.6133128078817734,
+    "hit1": 149,
+    "hit5": 220,
+    "hit10": 233
+   },
+   "improved": 0,
+   "worsened": 0,
+   "unchanged": 290,
+   "deltaMrr": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ],
+   "recoveredFromBeyond200": 0,
+   "beyond200": 10
+  },
+  "file:known-answers": {
+   "base": {
+    "n": 28,
+    "mrr": 0.541765873015873,
+    "hit1": 12,
+    "hit5": 21,
+    "hit10": 23
+   },
+   "graph": {
+    "n": 28,
+    "mrr": 0.5405753968253968,
+    "hit1": 12,
+    "hit5": 20,
+    "hit10": 23
+   },
+   "improved": 0,
+   "worsened": 1,
+   "unchanged": 27,
+   "deltaMrr": -0.0011904761904761912,
+   "ci95": [
+    -0.0035714285714285735,
+    0.0
+   ],
+   "recoveredFromBeyond200": 0,
+   "beyond200": 2
+  },
+  "file:mathlib-100": {
+   "base": {
+    "n": 29,
+    "mrr": 0.38011767925561024,
+    "hit1": 9,
+    "hit5": 13,
+    "hit10": 17
+   },
+   "graph": {
+    "n": 29,
+    "mrr": 0.3579501915708812,
+    "hit1": 8,
+    "hit5": 14,
+    "hit10": 17
+   },
+   "improved": 1,
+   "worsened": 3,
+   "unchanged": 25,
+   "deltaMrr": -0.02216748768472906,
+   "ci95": [
+    -0.06321839080459771,
+    0.0045155993431855515
+   ],
+   "recoveredFromBeyond200": 0,
+   "beyond200": 6
+  },
+  "file:mathlib-1000": {
+   "base": {
+    "n": 103,
+    "mrr": 0.4748035136384652,
+    "hit1": 39,
+    "hit5": 63,
+    "hit10": 72
+   },
+   "graph": {
+    "n": 103,
+    "mrr": 0.4724341192787796,
+    "hit1": 38,
+    "hit5": 64,
+    "hit10": 72
+   },
+   "improved": 1,
+   "worsened": 4,
+   "unchanged": 98,
+   "deltaMrr": -0.0023693943596856206,
+   "ci95": [
+    -0.021786870087840957,
+    0.019590846047156732
+   ],
+   "recoveredFromBeyond200": 0,
+   "beyond200": 11
+  },
+  "file:mathlib-undergrad": {
+   "base": {
+    "n": 202,
+    "mrr": 0.35830386610089576,
+    "hit1": 57,
+    "hit5": 94,
+    "hit10": 106
+   },
+   "graph": {
+    "n": 202,
+    "mrr": 0.39756404211849755,
+    "hit1": 67,
+    "hit5": 99,
+    "hit10": 109
+   },
+   "improved": 23,
+   "worsened": 5,
+   "unchanged": 174,
+   "deltaMrr": 0.03926017601760176,
+   "ci95": [
+    0.017747082743988684,
+    0.06302323982398238
+   ],
+   "recoveredFromBeyond200": 0,
+   "beyond200": 65
+  },
+  "file:mathlib-overview": {
+   "base": {
+    "n": 253,
+    "mrr": 0.5121180751615535,
+    "hit1": 110,
+    "hit5": 157,
+    "hit10": 171
+   },
+   "graph": {
+    "n": 253,
+    "mrr": 0.5390849488675575,
+    "hit1": 117,
+    "hit5": 163,
+    "hit10": 175
+   },
+   "improved": 28,
+   "worsened": 11,
+   "unchanged": 214,
+   "deltaMrr": 0.026966873706004143,
+   "ci95": [
+    0.0061937699981178245,
+    0.048207384403036575
+   ],
+   "recoveredFromBeyond200": 2,
+   "beyond200": 36
+  },
+  "file:physlib-api-maps": {
+   "base": {
+    "n": 279,
+    "mrr": 0.602726574500768,
+    "hit1": 140,
+    "hit5": 209,
+    "hit10": 222
+   },
+   "graph": {
+    "n": 279,
+    "mrr": 0.602726574500768,
+    "hit1": 140,
+    "hit5": 209,
+    "hit10": 222
+   },
+   "improved": 0,
+   "worsened": 0,
+   "unchanged": 279,
+   "deltaMrr": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ],
+   "recoveredFromBeyond200": 0,
+   "beyond200": 10
+  }
+ },
+ "queries": [
+  {
+   "file": "known-answers",
+   "id": "addition-commutes",
+   "library": "mathlib",
+   "base": null,
+   "graph": null,
+   "in200": true
+  },
+  {
+   "file": "known-answers",
+   "id": "binomial-theorem",
+   "library": "mathlib",
+   "base": 2,
+   "graph": 2,
+   "in200": true
+  },
+  {
+   "file": "known-answers",
+   "id": "cauchy-schwarz-real",
+   "library": "mathlib",
+   "base": 2,
+   "graph": 2,
+   "in200": true
+  },
+  {
+   "file": "known-answers",
+   "id": "euler-identity",
+   "library": "mathlib",
+   "base": null,
+   "graph": null,
+   "in200": true
+  },
+  {
+   "file": "known-answers",
+   "id": "exponential-of-sum",
+   "library": "mathlib",
+   "base": 4,
+   "graph": 4,
+   "in200": true
+  },
+  {
+   "file": "known-answers",
+   "id": "faraday-law",
+   "library": "physlib",
+   "base": 1,
+   "graph": 1,
+   "in200": true
+  },
+  {
+   "file": "known-answers",
+   "id": "fubini",
+   "library": "mathlib",
+   "base": 4,
+   "graph": 4,
+   "in200": true
+  },
+  {
+   "file": "known-answers",
+   "id": "fundamental-theorem-calculus",
+   "library": "mathlib",
+   "base": 5,
+   "graph": 6,
+   "in200": true
+  },
+  {
+   "file": "known-answers",
+   "id": "gaussian-integral",
+   "library": "mathlib",
+   "base": 3,
+   "graph": 3,
+   "in200": true
+  },
+  {
+   "file": "known-answers",
+   "id": "hermite-polynomials",
+   "library": "physlib",
+   "base": 1,
+   "graph": 1,
+   "in200": true
+  },
+  {
+   "file": "known-answers",
+   "id": "hermitian-eigenvalues",
+   "library": "mathlib",
+   "base": 1,
+   "graph": 1,
+   "in200": true
+  },
+  {
+   "file": "known-answers",
+   "id": "hydrogen-energy-levels",
+   "library": "physlib",
+   "base": 1,
+   "graph": 1,
+   "in200": true
+  },
+  {
+   "file": "known-answers",
+   "id": "intermediate-value",
+   "library": "mathlib",
+   "base": 1,
+   "graph": 1,
+   "in200": true
+  },
+  {
+   "file": "known-answers",
+   "id": "klein-gordon",
+   "library": "physlib-alpha",
+   "base": 1,
+   "graph": 1,
+   "in200": true
+  },
+  {
+   "file": "known-answers",
+   "id": "minkowski-metric",
+   "library": "physlib",
+   "base": 1,
+   "graph": 1,
+   "in200": true
+  },
+  {
+   "file": "known-answers",
+   "id": "norm-of-difference",
+   "library": "mathlib",
+   "base": null,
+   "graph": null,
+   "in200": false
+  },
+  {
+   "file": "known-answers",
+   "id": "oscillator-hamiltonian",
+   "library": "physlib",
+   "base": 2,
+   "graph": 2,
+   "in200": true
+  },
+  {
+   "file": "known-answers",
+   "id": "partition-function",
+   "library": "physlib",
+   "base": 1,
+   "graph": 1,
+   "in200": true
+  },
+  {
+   "file": "known-answers",
+   "id": "product-rule",
+   "library": "mathlib",
+   "base": null,
+   "graph": null,
+   "in200": false
+  },
+  {
+   "file": "known-answers",
+   "id": "pythagoras-orthogonal",
+   "library": "mathlib",
+   "base": 9,
+   "graph": 9,
+   "in200": true
+  },
+  {
+   "file": "known-answers",
+   "id": "quantum-channel",
+   "library": "physlib-alpha",
+   "base": 1,
+   "graph": 1,
+   "in200": true
+  },
+  {
+   "file": "known-answers",
+   "id": "quantum-oscillator-completeness",
+   "library": "physlib",
+   "base": 1,
+   "graph": 1,
+   "in200": true
+  },
+  {
+   "file": "known-answers",
+   "id": "quantum-oscillator-levels",
+   "library": "physlib",
+   "base": 5,
+   "graph": 5,
+   "in200": true
+  },
+  {
+   "file": "known-answers",
+   "id": "sqrt-of-square",
+   "library": "mathlib",
+   "base": 8,
+   "graph": 8,
+   "in200": true
+  },
+  {
+   "file": "known-answers",
+   "id": "taylor-lagrange",
+   "library": "mathlib",
+   "base": 1,
+   "graph": 1,
+   "in200": true
+  },
+  {
+   "file": "known-answers",
+   "id": "tight-binding-energies",
+   "library": "physlib",
+   "base": 1,
+   "graph": 1,
+   "in200": true
+  },
+  {
+   "file": "known-answers",
+   "id": "trace-of-product",
+   "library": "mathlib",
+   "base": null,
+   "graph": null,
+   "in200": true
+  },
+  {
+   "file": "known-answers",
+   "id": "triangle-inequality-norm",
+   "library": "mathlib",
+   "base": 5,
+   "graph": 5,
+   "in200": true
+  },
+  {
+   "file": "mathlib-100",
+   "id": "m100-arithmetic-mean-geometric-mean-aea92132c4",
+   "library": "mathlib",
+   "base": 9,
+   "graph": 9,
+   "in200": true
+  },
+  {
+   "file": "mathlib-100",
+   "id": "m100-bezout-s-theorem-39fa9ec190",
+   "library": "mathlib",
+   "base": null,
+   "graph": null,
+   "in200": true
+  },
+  {
+   "file": "mathlib-100",
+   "id": "m100-cantor-s-theorem-da4ea2a550",
+   "library": "mathlib",
+   "base": null,
+   "graph": null,
+   "in200": true
+  },
+  {
+   "file": "mathlib-100",
+   "id": "m100-cramer-s-rule-d6d824abba",
+   "library": "mathlib",
+   "base": 2,
+   "graph": 3,
+   "in200": true
+  },
+  {
+   "file": "mathlib-100",
+   "id": "m100-de-moivre-s-formula-4523540f15",
+   "library": "mathlib",
+   "base": 1,
+   "graph": 1,
+   "in200": true
+  },
+  {
+   "file": "mathlib-100",
+   "id": "m100-dirichlet-s-theorem-98010bd927",
+   "library": "mathlib",
+   "base": null,
+   "graph": null,
+   "in200": false
+  },
+  {
+   "file": "mathlib-100",
+   "id": "m100-divergence-of-the-harmonic-series-86e5014965",
+   "library": "mathlib",
+   "base": 3,
+   "graph": 4,
+   "in200": true
+  },
+  {
+   "file": "mathlib-100",
+   "id": "m100-e-is-transcendental-49d180ecf5",
+   "library": "mathlib",
+   "base": 2,
+   "graph": 2,
+   "in200": true
+  },
+  {
+   "file": "mathlib-100",
+   "id": "m100-fair-games-theorem-81b8a03f97",
+   "library": "mathlib",
+   "base": 1,
+   "graph": 1,
+   "in200": true
+  },
+  {
+   "file": "mathlib-100",
+   "id": "m100-formula-for-the-number-of-combinations-6208ef0f77",
+   "library": "mathlib",
+   "base": 1,
+   "graph": 1,
+   "in200": true
+  },
+  {
+   "file": "mathlib-100",
+   "id": "m100-fundamental-theorem-of-algebra-d4735e3a26",
+   "library": "mathlib",
+   "base": null,
+   "graph": null,
+   "in200": true
+  },
+  {
+   "file": "mathlib-100",
+   "id": "m100-fundamental-theorem-of-integral-calculus-e629fa6598",
+   "library": "mathlib",
+   "base": null,
+   "graph": null,
+   "in200": true
+  },
+  {
+   "file": "mathlib-100",
+   "id": "m100-greatest-common-divisor-algorithm-c75cb66ae2",
+   "library": "mathlib",
+   "base": null,
+   "graph": null,
+   "in200": false
+  },
+  {
+   "file": "mathlib-100",
+   "id": "m100-lebesgue-measure-and-integration-434c9b5ae5",
+   "library": "mathlib",
+   "base": 7,
+   "graph": 4,
+   "in200": true
+  },
+  {
+   "file": "mathlib-100",
+   "id": "m100-order-of-a-subgroup-7f2253d7e2",
+   "library": "mathlib",
+   "base": null,
+   "graph": null,
+   "in200": true
+  },
+  {
+   "file": "mathlib-100",
+   "id": "m100-product-of-segments-of-chords-02d20bbd7e",
+   "library": "mathlib",
+   "base": null,
+   "graph": null,
+   "in200": false
+  },
+  {
+   "file": "mathlib-100",
+   "id": "m100-ptolemy-s-theorem-ad48ff9941",
+   "library": "mathlib",
+   "base": 1,
+   "graph": 1,
+   "in200": true
+  },
+  {
+   "file": "mathlib-100",
+   "id": "m100-pythagorean-theorem-4b227777d4",
+   "library": "mathlib",
+   "base": 1,
+   "graph": 1,
+   "in200": true
+  },
+  {
+   "file": "mathlib-100",
+   "id": "m100-stirling-s-formula-69f59c273b",
+   "library": "mathlib",
+   "base": null,
+   "graph": null,
+   "in200": true
+  },
+  {
+   "file": "mathlib-100",
+   "id": "m100-sylow-s-theorem-8722616204",
+   "library": "mathlib",
+   "base": 9,
+   "graph": 9,
+   "in200": true
+  },
+  {
+   "file": "mathlib-100",
+   "id": "m100-the-cauchy-schwarz-inequality-349c41201b",
+   "library": "mathlib",
+   "base": 8,
+   "graph": 8,
+   "in200": true
+  },
+  {
+   "file": "mathlib-100",
+   "id": "m100-the-cayley-hamilton-theorem-0e17daca5f",
+   "library": "mathlib",
+   "base": 1,
+   "graph": 1,
+   "in200": true
+  },
+  {
+   "file": "mathlib-100",
+   "id": "m100-the-denumerability-of-the-rational-numbers-4e07408562",
+   "library": "mathlib",
+   "base": 1,
+   "graph": 1,
+   "in200": true
+  },
+  {
+   "file": "mathlib-100",
+   "id": "m100-the-factor-and-remainder-theorems-cd70bea023",
+   "library": "mathlib",
+   "base": null,
+   "graph": null,
+   "in200": false
+  },
+  {
+   "file": "mathlib-100",
+   "id": "m100-the-hermite-lindemann-transcendence-theorem-7688b6ef52",
+   "library": "mathlib",
+   "base": null,
+   "graph": null,
+   "in200": false
+  },
+  {
+   "file": "mathlib-100",
+   "id": "m100-the-infinitude-of-primes-4fc82b26ae",
+   "library": "mathlib",
+   "base": 1,
+   "graph": 2,
+   "in200": true
+  },
+  {
+   "file": "mathlib-100",
+   "id": "m100-the-non-denumerability-of-the-continuum-785f3ec7eb",
+   "library": "mathlib",
+   "base": null,
+   "graph": null,
+   "in200": false
+  },
+  {
+   "file": "mathlib-100",
+   "id": "m100-theorem-of-ceva-d029fa3a95",
+   "library": "mathlib",
+   "base": 5,
+   "graph": 5,
+   "in200": true
+  },
+  {
+   "file": "mathlib-100",
+   "id": "m100-wilson-s-lemma-031b4af519",
+   "library": "mathlib",
+   "base": 1,
+   "graph": 1,
+   "in200": true
+  },
+  {
+   "file": "mathlib-1000",
+   "id": "m1000-bayes-theorem-6cc6457af8",
+   "library": "mathlib",
+   "base": 1,
+   "graph": 1,
+   "in200": true
+  },
+  {
+   "file": "mathlib-1000",
+   "id": "m1000-beatty-s-theorem-6945b0686f",
+   "library": "mathlib",
+   "base": 2,
+   "graph": 2,
+   "in200": true
+  },
+  {
+   "file": "mathlib-1000",
+   "id": "m1000-binomial-theorem-6c6f39f68e",
+   "library": "mathlib",
+   "base": null,
+   "graph": null,
+   "in200": true
+  },
+  {
+   "file": "mathlib-1000",
+   "id": "m1000-birkhoff-s-representation-theorem-de3d4bfa6d",
+   "library": "mathlib",
+   "base": 3,
+   "graph": 3,
+   "in200": true
+  },
+  {
+   "file": "mathlib-1000",
+   "id": "m1000-birkhoff-von-neumann-theorem-5743c3107e",
+   "library": "mathlib",
+   "base": null,
+   "graph": null,
+   "in200": true
+  },
+  {
+   "file": "mathlib-1000",
+   "id": "m1000-bourbaki-witt-theorem-f6939fb539",
+   "library": "mathlib",
+   "base": 1,
+   "graph": 1,
+   "in200": true
+  },
+  {
+   "file": "mathlib-1000",
+   "id": "m1000-british-flag-theorem-a719aaff6d",
+   "library": "mathlib",
+   "base": 3,
+   "graph": 3,
+   "in200": true
+  },
+  {
+   "file": "mathlib-1000",
+   "id": "m1000-cantor-bernstein-schroeder-theorem-1931af5ded",
+   "library": "mathlib",
+   "base": 3,
+   "graph": 3,
+   "in200": true
+  },
+  {
+   "file": "mathlib-1000",
+   "id": "m1000-cantor-s-isomorphism-theorem-7efcd1aa1a",
+   "library": "mathlib",
+   "base": 1,
+   "graph": 1,
+   "in200": true
+  },
+  {
+   "file": "mathlib-1000",
+   "id": "m1000-carath-odory-s-extension-theorem-2837937572",
+   "library": "mathlib",
+   "base": null,
+   "graph": null,
+   "in200": false
+  },
+  {
+   "file": "mathlib-1000",
+   "id": "m1000-carath-odory-s-theorem-measure-theory-fb6dc9fae4",
+   "library": "mathlib",
+   "base": 7,
+   "graph": 1,
+   "in200": true
+  },
+  {
+   "file": "mathlib-1000",
+   "id": "m1000-cauchy-hadamard-theorem-c6225d8ae1",
+   "library": "mathlib",
+   "base": 1,
+   "graph": 1,
+   "in200": true
+  },
+  {
+   "file": "mathlib-1000",
+   "id": "m1000-cauchy-s-theorem-group-theory-e9ba7e42f1",
+   "library": "mathlib",
+   "base": null,
+   "graph": null,
+   "in200": true
+  },
+  {
+   "file": "mathlib-1000",
+   "id": "m1000-cayley-hamilton-theorem-cf6b2b322f",
+   "library": "mathlib",
+   "base": 1,
+   "graph": 1,
+   "in200": true
+  },
+  {
+   "file": "mathlib-1000",
+   "id": "m1000-cayley-s-theorem-4f3ce73573",
+   "library": "mathlib",
+   "base": 7,
+   "graph": 7,
+   "in200": true
+  },
+  {
+   "file": "mathlib-1000",
+   "id": "m1000-central-limit-theorem-ac6bbf8235",
+   "library": "mathlib",
+   "base": 2,
+   "graph": 2,
+   "in200": true
+  },
+  {
+   "file": "mathlib-1000",
+   "id": "m1000-chevalley-warning-theorem-37dcb20d1a",
+   "library": "mathlib",
+   "base": 4,
+   "graph": 4,
+   "in200": true
+  },
+  {
+   "file": "mathlib-1000",
+   "id": "m1000-chinese-remainder-theorem-57033a4ab6",
+   "library": "mathlib",
+   "base": 1,
+   "graph": 1,
+   "in200": true
+  },
+  {
+   "file": "mathlib-1000",
+   "id": "m1000-compactness-theorem-67a698c7f3",
+   "library": "mathlib",
+   "base": null,
+   "graph": null,
+   "in200": false
+  },
+  {
+   "file": "mathlib-1000",
+   "id": "m1000-continuous-mapping-theorem-80ffaa19fb",
+   "library": "mathlib",
+   "base": null,
+   "graph": null,
+   "in200": true
+  },
+  {
+   "file": "mathlib-1000",
+   "id": "m1000-de-moivre-s-theorem-705e5f53a8",
+   "library": "mathlib",
+   "base": null,
+   "graph": null,
+   "in200": false
+  },
+  {
+   "file": "mathlib-1000",
+   "id": "m1000-dimension-theorem-for-vector-spaces-ddfd1d1dfb",
+   "library": "mathlib",
+   "base": null,
+   "graph": null,
+   "in200": false
+  },
+  {
+   "file": "mathlib-1000",
+   "id": "m1000-dini-s-theorem-ef7781103e",
+   "library": "mathlib",
+   "base": 6,
+   "graph": 6,
+   "in200": true
+  },
+  {
+   "file": "mathlib-1000",
+   "id": "m1000-dirichlet-s-approximation-theorem-37d437309b",
+   "library": "mathlib",
+   "base": 1,
+   "graph": 1,
+   "in200": true
+  },
+  {
+   "file": "mathlib-1000",
+   "id": "m1000-dirichlet-s-theorem-on-arithmetic-progressions-4c7020c41d",
+   "library": "mathlib",
+   "base": null,
+   "graph": null,
+   "in200": true
+  },
+  {
+   "file": "mathlib-1000",
+   "id": "m1000-dominated-convergence-theorem-ef9165db9e",
+   "library": "mathlib",
+   "base": 1,
+   "graph": 1,
+   "in200": true
+  },
+  {
+   "file": "mathlib-1000",
+   "id": "m1000-erd-s-ginzburg-ziv-theorem-dde98af34f",
+   "library": "mathlib",
+   "base": 1,
+   "graph": 1,
+   "in200": true
+  },
+  {
+   "file": "mathlib-1000",
+   "id": "m1000-erd-s-ko-rado-theorem-e97cecadd3",
+   "library": "mathlib",
+   "base": 1,
+   "graph": 1,
+   "in200": true
+  },
+  {
+   "file": "mathlib-1000",
+   "id": "m1000-euler-s-partition-theorem-015ad7cafc",
+   "library": "mathlib",
+   "base": null,
+   "graph": null,
+   "in200": false
+  },
+  {
+   "file": "mathlib-1000",
+   "id": "m1000-euler-s-quadrilateral-theorem-69bb4ae480",
+   "library": "mathlib",
+   "base": 1,
+   "graph": 1,
+   "in200": true
+  },
+  {
+   "file": "mathlib-1000",
+   "id": "m1000-euler-s-theorem-on-homogeneous-functions-91821d3935",
+   "library": "mathlib",
+   "base": 1,
+   "graph": 1,
+   "in200": true
+  },
+  {
+   "file": "mathlib-1000",
+   "id": "m1000-fermat-s-little-theorem-ac3fb8818c",
+   "library": "mathlib",
+   "base": 10,
+   "graph": 10,
+   "in200": true
+  },
+  {
+   "file": "mathlib-1000",
+   "id": "m1000-fermat-s-theorem-on-sums-of-two-squares-aedfc8d425",
+   "library": "mathlib",
+   "base": 1,
+   "graph": 1,
+   "in200": true
+  },
+  {
+   "file": "mathlib-1000",
+   "id": "m1000-fermat-s-theorem-stationary-points-0f6c01d271",
+   "library": "mathlib",
+   "base": 10,
+   "graph": 10,
+   "in200": true
+  },
+  {
+   "file": "mathlib-1000",
+   "id": "m1000-focal-subgroup-theorem-fd7cb6e118",
+   "library": "mathlib",
+   "base": 1,
+   "graph": 2,
+   "in200": true
+  },
+  {
+   "file": "mathlib-1000",
+   "id": "m1000-four-functions-theorem-784620a75a",
+   "library": "mathlib",
+   "base": 1,
+   "graph": 1,
+   "in200": true
+  },
+  {
+   "file": "mathlib-1000",
+   "id": "m1000-fubini-s-theorem-bde3ec2400",
+   "library": "mathlib",
+   "base": null,
+   "graph": null,
+   "in200": true
+  },
+  {
+   "file": "mathlib-1000",
+   "id": "m1000-fundamental-theorem-of-algebra-4119b090b7",
+   "library": "mathlib",
+   "base": null,
+   "graph": null,
+   "in200": true
+  },
+  {
+   "file": "mathlib-1000",
+   "id": "m1000-fundamental-theorem-of-arithmetic-13eeb11188",
+   "library": "mathlib",
+   "base": null,
+   "graph": null,
+   "in200": true
+  },
+  {
+   "file": "mathlib-1000",
+   "id": "m1000-gelfand-mazur-theorem-6a913773c5",
+   "library": "mathlib",
+   "base": 1,
+   "graph": 1,
+   "in200": true
+  },
+  {
+   "file": "mathlib-1000",
+   "id": "m1000-geometric-mean-theorem-af0400bad1",
+   "library": "mathlib",
+   "base": null,
+   "graph": null,
+   "in200": true
+  },
+  {
+   "file": "mathlib-1000",
+   "id": "m1000-gershgorin-circle-theorem-59b841c29a",
+   "library": "mathlib",
+   "base": 1,
+   "graph": 1,
+   "in200": true
+  },
+  {
+   "file": "mathlib-1000",
+   "id": "m1000-glaisher-s-theorem-544cc7feea",
+   "library": "mathlib",
+   "base": null,
+   "graph": null,
+   "in200": false
+  },
+  {
+   "file": "mathlib-1000",
+   "id": "m1000-hahn-banach-theorem-8ad1c4e818",
+   "library": "mathlib",
+   "base": 4,
+   "graph": 4,
+   "in200": true
+  },
+  {
+   "file": "mathlib-1000",
+   "id": "m1000-hahn-decomposition-theorem-7e07a5f925",
+   "library": "mathlib",
+   "base": null,
+   "graph": null,
+   "in200": true
+  },
+  {
+   "file": "mathlib-1000",
+   "id": "m1000-hahn-embedding-theorem-02d366d426",
+   "library": "mathlib",
+   "base": 3,
+   "graph": 3,
+   "in200": true
+  },
+  {
+   "file": "mathlib-1000",
+   "id": "m1000-heine-borel-theorem-e35aa1ad04",
+   "library": "mathlib",
+   "base": 3,
+   "graph": 4,
+   "in200": true
+  },
+  {
+   "file": "mathlib-1000",
+   "id": "m1000-heine-cantor-theorem-cd4c1618dd",
+   "library": "mathlib",
+   "base": 1,
+   "graph": 2,
+   "in200": true
+  },
+  {
+   "file": "mathlib-1000",
+   "id": "m1000-hellinger-ndash-toeplitz-theorem-6980bf1cd1",
+   "library": "mathlib",
+   "base": 2,
+   "graph": 2,
+   "in200": true
+  },
+  {
+   "file": "mathlib-1000",
+   "id": "m1000-helly-s-theorem-9d05b3c8b5",
+   "library": "mathlib",
+   "base": 1,
+   "graph": 1,
+   "in200": true
+  },
+  {
+   "file": "mathlib-1000",
+   "id": "m1000-hilbert-s-nullstellensatz-312f1aab6d",
+   "library": "mathlib",
+   "base": null,
+   "graph": null,
+   "in200": true
+  },
+  {
+   "file": "mathlib-1000",
+   "id": "m1000-intersecting-secants-theorem-f504cb72ee",
+   "library": "mathlib",
+   "base": 1,
+   "graph": 1,
+   "in200": true
+  },
+  {
+   "file": "mathlib-1000",
+   "id": "m1000-inverse-function-theorem-1ed444b75b",
+   "library": "mathlib",
+   "base": null,
+   "graph": null,
+   "in200": true
+  },
+  {
+   "file": "mathlib-1000",
+   "id": "m1000-ionescu-tulcea-theorem-c99b79e9bc",
+   "library": "mathlib",
+   "base": 1,
+   "graph": 1,
+   "in200": true
+  },
+  {
+   "file": "mathlib-1000",
+   "id": "m1000-jacobson-density-theorem-d6a1c874ca",
+   "library": "mathlib",
+   "base": 1,
+   "graph": 1,
+   "in200": true
+  },
+  {
+   "file": "mathlib-1000",
+   "id": "m1000-kleene-s-recursion-theorem-0aaa94664d",
+   "library": "mathlib",
+   "base": 1,
+   "graph": 1,
+   "in200": true
+  },
+  {
+   "file": "mathlib-1000",
+   "id": "m1000-knaster-tarski-theorem-cbe0224057",
+   "library": "mathlib",
+   "base": 1,
+   "graph": 1,
+   "in200": true
+  },
+  {
+   "file": "mathlib-1000",
+   "id": "m1000-krull-s-principal-ideal-theorem-aefcf942c8",
+   "library": "mathlib",
+   "base": 1,
+   "graph": 1,
+   "in200": true
+  },
+  {
+   "file": "mathlib-1000",
+   "id": "m1000-l-wenheim-skolem-theorem-a7bafabe70",
+   "library": "mathlib",
+   "base": 2,
+   "graph": 2,
+   "in200": true
+  },
+  {
+   "file": "mathlib-1000",
+   "id": "m1000-lasker-noether-theorem-f950db9b04",
+   "library": "mathlib",
+   "base": null,
+   "graph": null,
+   "in200": false
+  },
+  {
+   "file": "mathlib-1000",
+   "id": "m1000-lattice-theorem-0a75d3c324",
+   "library": "mathlib",
+   "base": null,
+   "graph": null,
+   "in200": false
+  },
+  {
+   "file": "mathlib-1000",
+   "id": "m1000-lax-milgram-theorem-541c81b21f",
+   "library": "mathlib",
+   "base": 1,
+   "graph": 1,
+   "in200": true
+  },
+  {
+   "file": "mathlib-1000",
+   "id": "m1000-lebesgue-differentiation-theorem-fbf6a7782f",
+   "library": "mathlib",
+   "base": null,
+   "graph": null,
+   "in200": true
+  },
+  {
+   "file": "mathlib-1000",
+   "id": "m1000-lebesgue-s-density-theorem-409085b54f",
+   "library": "mathlib",
+   "base": null,
+   "graph": null,
+   "in200": true
+  },
+  {
+   "file": "mathlib-1000",
+   "id": "m1000-lie-s-theorem-9249109a42",
+   "library": "mathlib",
+   "base": null,
+   "graph": null,
+   "in200": true
+  },
+  {
+   "file": "mathlib-1000",
+   "id": "m1000-liouville-s-theorem-complex-analysis-4d5ef801d1",
+   "library": "mathlib",
+   "base": 7,
+   "graph": 8,
+   "in200": true
+  },
+  {
+   "file": "mathlib-1000",
+   "id": "m1000-maschke-s-theorem-f106d41d1c",
+   "library": "mathlib",
+   "base": 4,
+   "graph": 4,
+   "in200": true
+  },
+  {
+   "file": "mathlib-1000",
+   "id": "m1000-matiyasevich-s-theorem-f64d777dab",
+   "library": "mathlib",
+   "base": 1,
+   "graph": 1,
+   "in200": true
+  },
+  {
+   "file": "mathlib-1000",
+   "id": "m1000-morera-s-theorem-2cdecd1424",
+   "library": "mathlib",
+   "base": null,
+   "graph": null,
+   "in200": false
+  },
+  {
+   "file": "mathlib-1000",
+   "id": "m1000-multinomial-theorem-dcde8768f5",
+   "library": "mathlib",
+   "base": null,
+   "graph": null,
+   "in200": true
+  },
+  {
+   "file": "mathlib-1000",
+   "id": "m1000-nielsen-schreier-theorem-b35e39ad13",
+   "library": "mathlib",
+   "base": null,
+   "graph": null,
+   "in200": true
+  },
+  {
+   "file": "mathlib-1000",
+   "id": "m1000-open-mapping-theorem-functional-analysis-a4fb1facb6",
+   "library": "mathlib",
+   "base": 6,
+   "graph": 6,
+   "in200": true
+  },
+  {
+   "file": "mathlib-1000",
+   "id": "m1000-optional-stopping-theorem-a816535f59",
+   "library": "mathlib",
+   "base": 4,
+   "graph": 4,
+   "in200": true
+  },
+  {
+   "file": "mathlib-1000",
+   "id": "m1000-plancherel-theorem-05d7db06f7",
+   "library": "mathlib",
+   "base": 5,
+   "graph": 5,
+   "in200": true
+  },
+  {
+   "file": "mathlib-1000",
+   "id": "m1000-poincar-recurrence-theorem-1805ab3982",
+   "library": "mathlib",
+   "base": 3,
+   "graph": 3,
+   "in200": true
+  },
+  {
+   "file": "mathlib-1000",
+   "id": "m1000-poisson-limit-theorem-a5f3f5bcd6",
+   "library": "mathlib",
+   "base": 1,
+   "graph": 1,
+   "in200": true
+  },
+  {
+   "file": "mathlib-1000",
+   "id": "m1000-primitive-element-theorem-c343a9435f",
+   "library": "mathlib",
+   "base": 2,
+   "graph": 2,
+   "in200": true
+  },
+  {
+   "file": "mathlib-1000",
+   "id": "m1000-prokhorov-s-theorem-1c66496fd7",
+   "library": "mathlib",
+   "base": 5,
+   "graph": 5,
+   "in200": true
+  },
+  {
+   "file": "mathlib-1000",
+   "id": "m1000-pythagorean-theorem-f920bef48d",
+   "library": "mathlib",
+   "base": 1,
+   "graph": 1,
+   "in200": true
+  },
+  {
+   "file": "mathlib-1000",
+   "id": "m1000-rank-nullity-theorem-5f91a2e696",
+   "library": "mathlib",
+   "base": 1,
+   "graph": 1,
+   "in200": true
+  },
+  {
+   "file": "mathlib-1000",
+   "id": "m1000-rational-root-theorem-51cd162522",
+   "library": "mathlib",
+   "base": 2,
+   "graph": 2,
+   "in200": true
+  },
+  {
+   "file": "mathlib-1000",
+   "id": "m1000-riesz-representation-theorem-599ea519a5",
+   "library": "mathlib",
+   "base": null,
+   "graph": null,
+   "in200": false
+  },
+  {
+   "file": "mathlib-1000",
+   "id": "m1000-rolle-s-theorem-def36fae0f",
+   "library": "mathlib",
+   "base": null,
+   "graph": null,
+   "in200": true
+  },
+  {
+   "file": "mathlib-1000",
+   "id": "m1000-schroeder-bernstein-theorem-for-measurable-spa-3a926f459d",
+   "library": "mathlib",
+   "base": 1,
+   "graph": 1,
+   "in200": true
+  },
+  {
+   "file": "mathlib-1000",
+   "id": "m1000-schur-s-lemma-5b2f8596eb",
+   "library": "mathlib",
+   "base": 5,
+   "graph": 5,
+   "in200": true
+  },
+  {
+   "file": "mathlib-1000",
+   "id": "m1000-schur-zassenhaus-theorem-c42e4402d8",
+   "library": "mathlib",
+   "base": null,
+   "graph": null,
+   "in200": false
+  },
+  {
+   "file": "mathlib-1000",
+   "id": "m1000-solutions-to-pell-s-equation-103ae79fac",
+   "library": "mathlib",
+   "base": 6,
+   "graph": 6,
+   "in200": true
+  },
+  {
+   "file": "mathlib-1000",
+   "id": "m1000-sperner-s-theorem-64b809979e",
+   "library": "mathlib",
+   "base": 1,
+   "graph": 1,
+   "in200": true
+  },
+  {
+   "file": "mathlib-1000",
+   "id": "m1000-steinhaus-theorem-aecdbe9f0e",
+   "library": "mathlib",
+   "base": 1,
+   "graph": 1,
+   "in200": true
+  },
+  {
+   "file": "mathlib-1000",
+   "id": "m1000-stirling-s-theorem-f936fd690d",
+   "library": "mathlib",
+   "base": null,
+   "graph": null,
+   "in200": true
+  },
+  {
+   "file": "mathlib-1000",
+   "id": "m1000-structure-theorem-for-finitely-generated-modul-9303d55901",
+   "library": "mathlib",
+   "base": 1,
+   "graph": 1,
+   "in200": true
+  },
+  {
+   "file": "mathlib-1000",
+   "id": "m1000-sylow-theorems-29fddc1de5",
+   "library": "mathlib",
+   "base": 7,
+   "graph": 7,
+   "in200": true
+  },
+  {
+   "file": "mathlib-1000",
+   "id": "m1000-szpilrajn-extension-theorem-8cf8f2a0a0",
+   "library": "mathlib",
+   "base": 1,
+   "graph": 1,
+   "in200": true
+  },
+  {
+   "file": "mathlib-1000",
+   "id": "m1000-tangent-secant-theorem-476222ad61",
+   "library": "mathlib",
+   "base": 1,
+   "graph": 1,
+   "in200": true
+  },
+  {
+   "file": "mathlib-1000",
+   "id": "m1000-taylor-s-theorem-bcaedb5073",
+   "library": "mathlib",
+   "base": null,
+   "graph": null,
+   "in200": true
+  },
+  {
+   "file": "mathlib-1000",
+   "id": "m1000-tur-n-s-theorem-ba4abb15cc",
+   "library": "mathlib",
+   "base": 2,
+   "graph": 2,
+   "in200": true
+  },
+  {
+   "file": "mathlib-1000",
+   "id": "m1000-tychonoff-s-theorem-28e14595b7",
+   "library": "mathlib",
+   "base": 3,
+   "graph": 3,
+   "in200": true
+  },
+  {
+   "file": "mathlib-1000",
+   "id": "m1000-van-der-waerden-s-theorem-2610872235",
+   "library": "mathlib",
+   "base": 1,
+   "graph": 1,
+   "in200": true
+  },
+  {
+   "file": "mathlib-1000",
+   "id": "m1000-varignon-s-theorem-3deb889402",
+   "library": "mathlib",
+   "base": 1,
+   "graph": 1,
+   "in200": true
+  },
+  {
+   "file": "mathlib-1000",
+   "id": "m1000-vieta-s-formulas-2de1a5d80b",
+   "library": "mathlib",
+   "base": 5,
+   "graph": 5,
+   "in200": true
+  },
+  {
+   "file": "mathlib-1000",
+   "id": "m1000-vitali-covering-theorem-219f48348f",
+   "library": "mathlib",
+   "base": 2,
+   "graph": 2,
+   "in200": true
+  },
+  {
+   "file": "mathlib-1000",
+   "id": "m1000-well-ordering-theorem-487d3deca9",
+   "library": "mathlib",
+   "base": 1,
+   "graph": 1,
+   "in200": true
+  },
+  {
+   "file": "mathlib-1000",
+   "id": "m1000-wilson-s-theorem-a8afde216d",
+   "library": "mathlib",
+   "base": 2,
+   "graph": 2,
+   "in200": true
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-0-1-law-54605c5a8f",
+   "library": "mathlib",
+   "base": 2,
+   "graph": 2,
+   "in200": true
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-additive-subgroups-of-r-83b6f7fb4a",
+   "library": "mathlib",
+   "base": null,
+   "graph": null,
+   "in200": true
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-adjoint-endomorphism-0088fcd0a4",
+   "library": "mathlib",
+   "base": null,
+   "graph": null,
+   "in200": true
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-affine-space-540654a981",
+   "library": "mathlib",
+   "base": null,
+   "graph": null,
+   "in200": false
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-affine-span-9b2c479606",
+   "library": "mathlib",
+   "base": 1,
+   "graph": 1,
+   "in200": true
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-algebraic-elements-c1724cf76c",
+   "library": "mathlib",
+   "base": 4,
+   "graph": 4,
+   "in200": true
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-algebraically-closed-fields-0c2dc29627",
+   "library": "mathlib",
+   "base": 3,
+   "graph": 3,
+   "in200": true
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-almost-surely-convergence-06eaed0f1e",
+   "library": "mathlib",
+   "base": null,
+   "graph": null,
+   "in200": false
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-alternating-bilinear-forms-b2e9854725",
+   "library": "mathlib",
+   "base": 1,
+   "graph": 1,
+   "in200": true
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-alternating-group-2eb5ae5bf8",
+   "library": "mathlib",
+   "base": 1,
+   "graph": 1,
+   "in200": true
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-analyticity-of-a-holomorphic-function-113f598d5a",
+   "library": "mathlib",
+   "base": null,
+   "graph": null,
+   "in200": true
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-annihilating-polynomials-c732090137",
+   "library": "mathlib",
+   "base": 2,
+   "graph": 1,
+   "in200": true
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-approximation-by-step-functions-cae8178d13",
+   "library": "mathlib",
+   "base": null,
+   "graph": null,
+   "in200": true
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-banach-open-mapping-theorem-b77b5d3fa4",
+   "library": "mathlib",
+   "base": 2,
+   "graph": 2,
+   "in200": true
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-bases-d0f6b0b5cb",
+   "library": "mathlib",
+   "base": 1,
+   "graph": 2,
+   "in200": true
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-binomial-law-2433c4d43e",
+   "library": "mathlib",
+   "base": 1,
+   "graph": 1,
+   "in200": true
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-borel-cantelli-lemma-easy-direction-db20c7c054",
+   "library": "mathlib",
+   "base": 2,
+   "graph": 2,
+   "in200": true
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-c-is-algebraically-closed-02bfca8020",
+   "library": "mathlib",
+   "base": null,
+   "graph": null,
+   "in200": false
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-cauchy-lipschitz-theorem-f586624cd0",
+   "library": "mathlib",
+   "base": null,
+   "graph": null,
+   "in200": true
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-cauchy-sequences-8a15e9968c",
+   "library": "mathlib",
+   "base": 1,
+   "graph": 1,
+   "in200": true
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-cayley-hamilton-theorem-0be808f831",
+   "library": "mathlib",
+   "base": 1,
+   "graph": 1,
+   "in200": true
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-change-of-basis-c1438e1897",
+   "library": "mathlib",
+   "base": null,
+   "graph": null,
+   "in200": false
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-change-of-variables-for-multiple-integrals-b056733207",
+   "library": "mathlib",
+   "base": null,
+   "graph": null,
+   "in200": true
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-characteristic-of-a-ring-f52d4de316",
+   "library": "mathlib",
+   "base": null,
+   "graph": null,
+   "in200": true
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-chinese-remainder-theorem-2a8762a68b",
+   "library": "mathlib",
+   "base": null,
+   "graph": null,
+   "in200": true
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-class-formula-817db4e077",
+   "library": "mathlib",
+   "base": null,
+   "graph": null,
+   "in200": false
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-cocyclicity-ae86fca908",
+   "library": "mathlib",
+   "base": 8,
+   "graph": 9,
+   "in200": true
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-commutative-ring-valued-matrices-e1ccfc5142",
+   "library": "mathlib",
+   "base": null,
+   "graph": null,
+   "in200": false
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-compact-subsets-of-r-baeae636ba",
+   "library": "mathlib",
+   "base": null,
+   "graph": null,
+   "in200": false
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-comparison-of-a-series-and-an-integral-27de5e317f",
+   "library": "mathlib",
+   "base": null,
+   "graph": null,
+   "in200": false
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-complementary-subspaces-00b0689cb6",
+   "library": "mathlib",
+   "base": null,
+   "graph": null,
+   "in200": false
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-completeness-of-l-2-06fd1900e6",
+   "library": "mathlib",
+   "base": null,
+   "graph": null,
+   "in200": false
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-completeness-of-l-2-efbcd60016",
+   "library": "mathlib",
+   "base": null,
+   "graph": null,
+   "in200": false
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-completeness-of-r-e474693970",
+   "library": "mathlib",
+   "base": null,
+   "graph": null,
+   "in200": false
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-complex-exponential-b0e1568302",
+   "library": "mathlib",
+   "base": 1,
+   "graph": 1,
+   "in200": true
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-conditional-probability-d3e467a72e",
+   "library": "mathlib",
+   "base": 10,
+   "graph": 3,
+   "in200": true
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-congruence-in-z-4a7e1dcc13",
+   "library": "mathlib",
+   "base": null,
+   "graph": null,
+   "in200": false
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-conjugacy-classes-be4c822ddf",
+   "library": "mathlib",
+   "base": 1,
+   "graph": 1,
+   "in200": true
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-connected-components-03b89d5743",
+   "library": "mathlib",
+   "base": 5,
+   "graph": 5,
+   "in200": true
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-continuity-a23c2884fa",
+   "library": "mathlib",
+   "base": 1,
+   "graph": 1,
+   "in200": true
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-continuity-ea80df7327",
+   "library": "mathlib",
+   "base": null,
+   "graph": null,
+   "in200": false
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-continuity-of-integrals-with-respect-to-parame-efc41fecd7",
+   "library": "mathlib",
+   "base": 4,
+   "graph": 4,
+   "in200": true
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-continuity-of-monotone-functions-8e97fc35f7",
+   "library": "mathlib",
+   "base": null,
+   "graph": null,
+   "in200": false
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-continuity-of-the-sum-of-a-series-of-functions-6f0004b649",
+   "library": "mathlib",
+   "base": 2,
+   "graph": 2,
+   "in200": true
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-continuous-functions-274d60e04e",
+   "library": "mathlib",
+   "base": 2,
+   "graph": 2,
+   "in200": true
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-continuous-linear-maps-b56cd1e924",
+   "library": "mathlib",
+   "base": 2,
+   "graph": 1,
+   "in200": true
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-contraction-mapping-theorem-5db130b426",
+   "library": "mathlib",
+   "base": 1,
+   "graph": 2,
+   "in200": true
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-convergence-d22059a5eb",
+   "library": "mathlib",
+   "base": null,
+   "graph": null,
+   "in200": false
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-convergence-in-probability-1917105313",
+   "library": "mathlib",
+   "base": null,
+   "graph": 9,
+   "in200": true
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-convergence-of-p-series-for-p-1-a11a5f9055",
+   "library": "mathlib",
+   "base": 1,
+   "graph": 1,
+   "in200": true
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-convex-hull-of-a-subset-of-an-affine-real-spac-238036e5ce",
+   "library": "mathlib",
+   "base": null,
+   "graph": null,
+   "in200": true
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-convolution-8245ac67c5",
+   "library": "mathlib",
+   "base": 3,
+   "graph": 1,
+   "in200": true
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-convolution-of-two-functions-of-mathcal-s-r-d-1302c0af01",
+   "library": "mathlib",
+   "base": 10,
+   "graph": 10,
+   "in200": true
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-cos-3cd35ba0a6",
+   "library": "mathlib",
+   "base": 9,
+   "graph": 1,
+   "in200": true
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-cos-ea2e16d42d",
+   "library": "mathlib",
+   "base": null,
+   "graph": null,
+   "in200": true
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-counting-measure-f5a503cc91",
+   "library": "mathlib",
+   "base": 3,
+   "graph": 2,
+   "in200": true
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-cyclotomic-polynomials-in-q-x-d985745c12",
+   "library": "mathlib",
+   "base": 1,
+   "graph": 1,
+   "in200": true
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-decomposition-into-cycles-with-disjoint-suppor-f8c6ad443c",
+   "library": "mathlib",
+   "base": null,
+   "graph": null,
+   "in200": true
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-decomposition-of-an-orthogonal-transformation-807f1c15ab",
+   "library": "mathlib",
+   "base": 5,
+   "graph": 5,
+   "in200": true
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-definition-f57a08b614",
+   "library": "mathlib",
+   "base": null,
+   "graph": null,
+   "in200": false
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-derivation-of-tempered-distributions-114a4d4fea",
+   "library": "mathlib",
+   "base": 8,
+   "graph": 8,
+   "in200": true
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-determinant-of-endomorphisms-b73437eba7",
+   "library": "mathlib",
+   "base": 2,
+   "graph": 1,
+   "in200": true
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-diagonalization-of-a-self-adjoint-endomorphism-8bec4d9df7",
+   "library": "mathlib",
+   "base": 3,
+   "graph": 3,
+   "in200": true
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-differentiability-of-integrals-with-respect-to-d5a8d5db8d",
+   "library": "mathlib",
+   "base": null,
+   "graph": null,
+   "in200": true
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-differentiability-of-the-limit-of-a-sequence-o-b0b64b76d8",
+   "library": "mathlib",
+   "base": null,
+   "graph": null,
+   "in200": true
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-differentiability-of-the-sum-of-a-series-of-fu-6c865d8c61",
+   "library": "mathlib",
+   "base": 2,
+   "graph": 2,
+   "in200": true
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-differentiability-with-respect-to-the-complex-77111003db",
+   "library": "mathlib",
+   "base": null,
+   "graph": null,
+   "in200": false
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-differentiable-functions-1e9461320c",
+   "library": "mathlib",
+   "base": null,
+   "graph": null,
+   "in200": false
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-differentiable-functions-42ee699c74",
+   "library": "mathlib",
+   "base": 1,
+   "graph": 1,
+   "in200": true
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-direct-sum-6b87406826",
+   "library": "mathlib",
+   "base": 2,
+   "graph": 2,
+   "in200": true
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-directional-derivative-b1b6204398",
+   "library": "mathlib",
+   "base": 4,
+   "graph": 4,
+   "in200": true
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-discrete-law-b591babb13",
+   "library": "mathlib",
+   "base": null,
+   "graph": null,
+   "in200": false
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-dual-isomorphism-in-the-euclidean-case-cd66f87a08",
+   "library": "mathlib",
+   "base": null,
+   "graph": null,
+   "in200": false
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-dual-space-ec3c4fd5e1",
+   "library": "mathlib",
+   "base": null,
+   "graph": null,
+   "in200": false
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-eigenvalue-3e8a7fcd1c",
+   "library": "mathlib",
+   "base": 2,
+   "graph": 1,
+   "in200": true
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-eisenstein-s-criterion-2e8897303e",
+   "library": "mathlib",
+   "base": 1,
+   "graph": 1,
+   "in200": true
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-equivalence-of-norms-in-finite-dimension-29fb709126",
+   "library": "mathlib",
+   "base": null,
+   "graph": null,
+   "in200": true
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-euclid-s-algorithm-8f27b2827b",
+   "library": "mathlib",
+   "base": null,
+   "graph": null,
+   "in200": false
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-euclidean-rings-3f85386d8b",
+   "library": "mathlib",
+   "base": 1,
+   "graph": 1,
+   "in200": true
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-euler-s-totient-function-varphi-574794e13c",
+   "library": "mathlib",
+   "base": 4,
+   "graph": 2,
+   "in200": true
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-exponential-law-fb3e4c6f0e",
+   "library": "mathlib",
+   "base": null,
+   "graph": null,
+   "in200": true
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-extreme-point-2417984baa",
+   "library": "mathlib",
+   "base": 1,
+   "graph": 1,
+   "in200": true
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-fatou-s-lemma-d387059444",
+   "library": "mathlib",
+   "base": 2,
+   "graph": 2,
+   "in200": true
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-field-of-fractions-of-an-integral-domain-f48d34c0bf",
+   "library": "mathlib",
+   "base": null,
+   "graph": null,
+   "in200": false
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-field-structure-c94282ea1f",
+   "library": "mathlib",
+   "base": null,
+   "graph": null,
+   "in200": false
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-field-valued-matrices-05c1a399f5",
+   "library": "mathlib",
+   "base": null,
+   "graph": null,
+   "in200": false
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-finite-dimensional-vector-valued-integrable-fu-04c6d1ac23",
+   "library": "mathlib",
+   "base": 6,
+   "graph": 1,
+   "in200": true
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-finite-product-of-metric-spaces-d12392be0b",
+   "library": "mathlib",
+   "base": 1,
+   "graph": 1,
+   "in200": true
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-fourier-series-of-locally-integrable-periodic-d3334a325b",
+   "library": "mathlib",
+   "base": null,
+   "graph": null,
+   "in200": false
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-fourier-transform-on-mathrm-l-2-r-d-e880cc9507",
+   "library": "mathlib",
+   "base": 9,
+   "graph": null,
+   "in200": true
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-frobenius-morphisms-123f15fb39",
+   "library": "mathlib",
+   "base": 10,
+   "graph": 10,
+   "in200": true
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-general-linear-group-df254374ed",
+   "library": "mathlib",
+   "base": 1,
+   "graph": 1,
+   "in200": true
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-generalized-eigenspaces-cfe541b185",
+   "library": "mathlib",
+   "base": 3,
+   "graph": 1,
+   "in200": true
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-generating-sets-02a4e12957",
+   "library": "mathlib",
+   "base": null,
+   "graph": null,
+   "in200": false
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-geometric-law-a7001a4f3c",
+   "library": "mathlib",
+   "base": 1,
+   "graph": 1,
+   "in200": true
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-geometric-series-cc923c2cb7",
+   "library": "mathlib",
+   "base": null,
+   "graph": null,
+   "in200": false
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-gradient-vector-7ce4e9bea2",
+   "library": "mathlib",
+   "base": 1,
+   "graph": 1,
+   "in200": true
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-group-3c4f56426e",
+   "library": "mathlib",
+   "base": 1,
+   "graph": 1,
+   "in200": true
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-h-lder-s-inequality-4390c3c00f",
+   "library": "mathlib",
+   "base": null,
+   "graph": null,
+   "in200": true
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-heine-borel-theorem-closed-bounded-subsets-are-7167d5989f",
+   "library": "mathlib",
+   "base": null,
+   "graph": null,
+   "in200": false
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-heine-cantor-theorem-a219756494",
+   "library": "mathlib",
+   "base": 1,
+   "graph": 1,
+   "in200": true
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-hermitian-vector-spaces-ca9552c860",
+   "library": "mathlib",
+   "base": null,
+   "graph": null,
+   "in200": false
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-hilbert-projection-theorem-e35cf9b313",
+   "library": "mathlib",
+   "base": 5,
+   "graph": 6,
+   "in200": true
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-holomorphic-functions-187321a1b4",
+   "library": "mathlib",
+   "base": null,
+   "graph": null,
+   "in200": false
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-holomorphic-stability-under-uniform-convergenc-b510844bf1",
+   "library": "mathlib",
+   "base": 1,
+   "graph": 1,
+   "in200": true
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-hyperbolic-trigonometric-functions-2818ae6faf",
+   "library": "mathlib",
+   "base": 1,
+   "graph": 1,
+   "in200": true
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-ideal-of-a-commutative-ring-4d164fc3aa",
+   "library": "mathlib",
+   "base": 1,
+   "graph": 1,
+   "in200": true
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-implicit-function-theorem-a68da38006",
+   "library": "mathlib",
+   "base": null,
+   "graph": 3,
+   "in200": true
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-independent-sigma-algebra-8086e2060a",
+   "library": "mathlib",
+   "base": 1,
+   "graph": 1,
+   "in200": true
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-inscribed-angle-theorem-351d0b62bb",
+   "library": "mathlib",
+   "base": null,
+   "graph": null,
+   "in200": true
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-integrable-functions-ea77d9b606",
+   "library": "mathlib",
+   "base": 3,
+   "graph": 3,
+   "in200": true
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-integral-of-positive-measurable-functions-f68aca9776",
+   "library": "mathlib",
+   "base": null,
+   "graph": null,
+   "in200": true
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-inverse-fourier-transform-29b1f74fe0",
+   "library": "mathlib",
+   "base": 1,
+   "graph": 1,
+   "in200": true
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-invertible-elements-72f1e8ef72",
+   "library": "mathlib",
+   "base": null,
+   "graph": 3,
+   "in200": true
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-irreducible-elements-1f0c48dc28",
+   "library": "mathlib",
+   "base": 1,
+   "graph": 1,
+   "in200": true
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-irreducible-representation-56fb53c124",
+   "library": "mathlib",
+   "base": 1,
+   "graph": 1,
+   "in200": true
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-isomorphism-with-bidual-2d5ef68504",
+   "library": "mathlib",
+   "base": null,
+   "graph": null,
+   "in200": false
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-jordan-chevalley-dunford-decomposition-d3897a0d92",
+   "library": "mathlib",
+   "base": 7,
+   "graph": 7,
+   "in200": true
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-kernel-of-a-linear-map-edfc61339b",
+   "library": "mathlib",
+   "base": 1,
+   "graph": 1,
+   "in200": true
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-lax-milgram-theorem-d943e35cda",
+   "library": "mathlib",
+   "base": 2,
+   "graph": 1,
+   "in200": true
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-lebesgue-measure-8b42fb38d9",
+   "library": "mathlib",
+   "base": null,
+   "graph": null,
+   "in200": false
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-leibniz-formula-444829b461",
+   "library": "mathlib",
+   "base": null,
+   "graph": null,
+   "in200": false
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-linear-independence-294233f449",
+   "library": "mathlib",
+   "base": 1,
+   "graph": 1,
+   "in200": true
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-linear-map-63a716a2bc",
+   "library": "mathlib",
+   "base": 1,
+   "graph": 1,
+   "in200": true
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-lipschitz-functions-bb54586707",
+   "library": "mathlib",
+   "base": 1,
+   "graph": 1,
+   "in200": true
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-log-5f51c2cae2",
+   "library": "mathlib",
+   "base": null,
+   "graph": null,
+   "in200": false
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-matrix-exponential-a02ef50880",
+   "library": "mathlib",
+   "base": 1,
+   "graph": 1,
+   "in200": true
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-matrix-representation-8946805b9c",
+   "library": "mathlib",
+   "base": null,
+   "graph": null,
+   "in200": true
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-mean-of-a-random-variable-a5145cb93f",
+   "library": "mathlib",
+   "base": null,
+   "graph": null,
+   "in200": false
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-mean-value-theorem-4ee422b35f",
+   "library": "mathlib",
+   "base": null,
+   "graph": null,
+   "in200": false
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-measurable-functions-24ec1f9a6f",
+   "library": "mathlib",
+   "base": 1,
+   "graph": 1,
+   "in200": true
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-measurable-spaces-ec87616b71",
+   "library": "mathlib",
+   "base": 1,
+   "graph": 1,
+   "in200": true
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-metric-structure-65c0e888c1",
+   "library": "mathlib",
+   "base": null,
+   "graph": null,
+   "in200": false
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-minimal-polynomial-7e047d4413",
+   "library": "mathlib",
+   "base": 1,
+   "graph": 1,
+   "in200": true
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-multiplicity-f0ce4661f0",
+   "library": "mathlib",
+   "base": null,
+   "graph": null,
+   "in200": false
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-norm-c41f26cb5d",
+   "library": "mathlib",
+   "base": null,
+   "graph": null,
+   "in200": false
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-norm-of-a-continuous-linear-map-a6ae9c24ec",
+   "library": "mathlib",
+   "base": 1,
+   "graph": 1,
+   "in200": true
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-norms-lvert-cdot-rvert-p-on-r-n-and-c-n-b93edb7bcc",
+   "library": "mathlib",
+   "base": null,
+   "graph": null,
+   "in200": false
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-orbit-8a9150c2eb",
+   "library": "mathlib",
+   "base": 2,
+   "graph": 1,
+   "in200": true
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-order-0a324f57be",
+   "library": "mathlib",
+   "base": null,
+   "graph": null,
+   "in200": false
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-order-of-an-element-5a294db302",
+   "library": "mathlib",
+   "base": 1,
+   "graph": 1,
+   "in200": true
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-orthogonal-complement-44950601c0",
+   "library": "mathlib",
+   "base": null,
+   "graph": null,
+   "in200": true
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-orthogonality-c7bd049aa6",
+   "library": "mathlib",
+   "base": null,
+   "graph": null,
+   "in200": false
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-partial-derivatives-commute-141474afc8",
+   "library": "mathlib",
+   "base": null,
+   "graph": null,
+   "in200": false
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-permutation-group-of-a-type-09842ddb18",
+   "library": "mathlib",
+   "base": null,
+   "graph": null,
+   "in200": false
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-plancherel-s-theorem-54d1dac4b2",
+   "library": "mathlib",
+   "base": 8,
+   "graph": 8,
+   "in200": true
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-poisson-s-formula-6c8ef1fa32",
+   "library": "mathlib",
+   "base": null,
+   "graph": null,
+   "in200": true
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-polar-form-of-a-quadratic-9939d42441",
+   "library": "mathlib",
+   "base": 1,
+   "graph": 1,
+   "in200": true
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-polynomial-functions-a40959eb8c",
+   "library": "mathlib",
+   "base": null,
+   "graph": null,
+   "in200": false
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-positive-measure-782c663436",
+   "library": "mathlib",
+   "base": 2,
+   "graph": 1,
+   "in200": true
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-power-functions-1685bd7e02",
+   "library": "mathlib",
+   "base": null,
+   "graph": null,
+   "in200": true
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-prime-numbers-21c74196c8",
+   "library": "mathlib",
+   "base": 7,
+   "graph": 5,
+   "in200": true
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-principal-ideal-domain-cf76e1c865",
+   "library": "mathlib",
+   "base": null,
+   "graph": null,
+   "in200": false
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-principle-of-isolated-zeros-8fd4f54209",
+   "library": "mathlib",
+   "base": 1,
+   "graph": 1,
+   "in200": true
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-probability-measure-ade50a4136",
+   "library": "mathlib",
+   "base": 9,
+   "graph": 6,
+   "in200": true
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-product-measure-65f4deb930",
+   "library": "mathlib",
+   "base": null,
+   "graph": null,
+   "in200": false
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-product-of-vector-spaces-c54b2b9969",
+   "library": "mathlib",
+   "base": null,
+   "graph": null,
+   "in200": false
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-quotient-group-69f085426f",
+   "library": "mathlib",
+   "base": 4,
+   "graph": 1,
+   "in200": true
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-quotient-space-2f28b6862f",
+   "library": "mathlib",
+   "base": null,
+   "graph": null,
+   "in200": false
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-rank-of-a-linear-map-7f6d93f115",
+   "library": "mathlib",
+   "base": 1,
+   "graph": 1,
+   "in200": true
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-rational-fraction-fields-with-one-indeterminat-0196706295",
+   "library": "mathlib",
+   "base": null,
+   "graph": null,
+   "in200": false
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-riemann-lebesgue-lemma-915f5a03a4",
+   "library": "mathlib",
+   "base": null,
+   "graph": null,
+   "in200": true
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-riemann-sums-93b4b37281",
+   "library": "mathlib",
+   "base": null,
+   "graph": null,
+   "in200": false
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-riesz-lemma-unit-ball-characterization-of-fini-e0ef85d86e",
+   "library": "mathlib",
+   "base": 1,
+   "graph": 1,
+   "in200": true
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-ring-2a2640019c",
+   "library": "mathlib",
+   "base": 1,
+   "graph": 1,
+   "in200": true
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-ring-structure-z-362d4e4342",
+   "library": "mathlib",
+   "base": null,
+   "graph": null,
+   "in200": false
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-rolle-s-theorem-b12f261882",
+   "library": "mathlib",
+   "base": null,
+   "graph": null,
+   "in200": true
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-roots-of-a-polynomial-0a962d97c2",
+   "library": "mathlib",
+   "base": 2,
+   "graph": 2,
+   "in200": true
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-rupture-fields-a21b685c17",
+   "library": "mathlib",
+   "base": null,
+   "graph": null,
+   "in200": false
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-schur-s-lemma-ae2c119920",
+   "library": "mathlib",
+   "base": 4,
+   "graph": 4,
+   "in200": true
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-schwartz-space-of-rapidly-decreasing-functions-08b24d862f",
+   "library": "mathlib",
+   "base": 1,
+   "graph": 1,
+   "in200": true
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-sequential-compactness-is-equivalent-to-compac-894761cf01",
+   "library": "mathlib",
+   "base": 1,
+   "graph": 1,
+   "in200": true
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-sigma-algebra-04fc6de37d",
+   "library": "mathlib",
+   "base": null,
+   "graph": null,
+   "in200": true
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-sigma-algebras-eae2f035af",
+   "library": "mathlib",
+   "base": null,
+   "graph": 7,
+   "in200": true
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-signature-5d03eec834",
+   "library": "mathlib",
+   "base": 1,
+   "graph": 1,
+   "in200": true
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-sin-fef9bde43d",
+   "library": "mathlib",
+   "base": null,
+   "graph": null,
+   "in200": false
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-special-linear-group-0fb74cb49e",
+   "library": "mathlib",
+   "base": 3,
+   "graph": 3,
+   "in200": true
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-special-orthogonal-group-9ba2dc801c",
+   "library": "mathlib",
+   "base": 1,
+   "graph": 1,
+   "in200": true
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-special-unitary-group-de9ec22874",
+   "library": "mathlib",
+   "base": 1,
+   "graph": 1,
+   "in200": true
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-splitting-fields-621235b307",
+   "library": "mathlib",
+   "base": 1,
+   "graph": 1,
+   "in200": true
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-stability-by-derivation-2613cfefb8",
+   "library": "mathlib",
+   "base": null,
+   "graph": null,
+   "in200": false
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-stability-by-multiplication-by-a-slowly-growin-79fce62243",
+   "library": "mathlib",
+   "base": null,
+   "graph": null,
+   "in200": true
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-stabilizer-of-a-point-4aa06074d2",
+   "library": "mathlib",
+   "base": null,
+   "graph": null,
+   "in200": true
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-subrings-a2bb738431",
+   "library": "mathlib",
+   "base": 1,
+   "graph": 1,
+   "in200": true
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-sum-of-subspaces-8b1a8dcde0",
+   "library": "mathlib",
+   "base": null,
+   "graph": null,
+   "in200": false
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-sylvester-s-law-of-inertia-existence-0365edf6ef",
+   "library": "mathlib",
+   "base": 4,
+   "graph": 4,
+   "in200": true
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-sylvester-s-law-of-inertia-uniqueness-9fefec325b",
+   "library": "mathlib",
+   "base": 2,
+   "graph": 2,
+   "in200": true
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-symmetric-bilinear-forms-cbe948143b",
+   "library": "mathlib",
+   "base": 1,
+   "graph": 1,
+   "in200": true
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-taylor-s-theorem-with-integral-form-for-remain-7f272c83ba",
+   "library": "mathlib",
+   "base": 3,
+   "graph": 3,
+   "in200": true
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-taylor-s-theorem-with-lagrange-form-for-remain-57c98765b8",
+   "library": "mathlib",
+   "base": 1,
+   "graph": 1,
+   "in200": true
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-topology-on-a-normed-vector-space-89361dda5b",
+   "library": "mathlib",
+   "base": null,
+   "graph": null,
+   "in200": false
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-uniform-convergence-norm-sup-norm-3487729ed6",
+   "library": "mathlib",
+   "base": null,
+   "graph": null,
+   "in200": false
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-uniformly-continuous-functions-5b9422ef23",
+   "library": "mathlib",
+   "base": null,
+   "graph": null,
+   "in200": false
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-unitary-group-0c2d099c55",
+   "library": "mathlib",
+   "base": 5,
+   "graph": 4,
+   "in200": true
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-unitary-group-5a349d9ffe",
+   "library": "mathlib",
+   "base": 5,
+   "graph": 4,
+   "in200": true
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-variance-of-a-real-valued-random-variable-9ed0c259cc",
+   "library": "mathlib",
+   "base": 1,
+   "graph": 1,
+   "in200": true
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-vector-space-fa555b89bc",
+   "library": "mathlib",
+   "base": null,
+   "graph": null,
+   "in200": false
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-vector-subspace-b6af2f3b93",
+   "library": "mathlib",
+   "base": 1,
+   "graph": 1,
+   "in200": true
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-weierstrass-polynomial-approximation-theorem-fde215cfbe",
+   "library": "mathlib",
+   "base": 1,
+   "graph": 1,
+   "in200": true
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-weierstrass-trigonometric-approximation-theore-f57a1bdc41",
+   "library": "mathlib",
+   "base": null,
+   "graph": null,
+   "in200": false
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-z-is-a-euclidean-ring-6fcb2f7962",
+   "library": "mathlib",
+   "base": null,
+   "graph": null,
+   "in200": false
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-z-n-z-and-its-invertible-elements-18f45186b9",
+   "library": "mathlib",
+   "base": null,
+   "graph": null,
+   "in200": false
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-0-manifolds-are-discrete-spaces-2acfc3cda8",
+   "library": "mathlib",
+   "base": null,
+   "graph": null,
+   "in200": false
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-abel-ruffini-theorem-one-direction-6a9b1125e9",
+   "library": "mathlib",
+   "base": null,
+   "graph": null,
+   "in200": false
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-abelian-category-961e867e35",
+   "library": "mathlib",
+   "base": 1,
+   "graph": 1,
+   "in200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-abelianization-17b6e89cb1",
+   "library": "mathlib",
+   "base": 1,
+   "graph": 1,
+   "in200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-adjunction-741fab82ee",
+   "library": "mathlib",
+   "base": 1,
+   "graph": 1,
+   "in200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-affine-function-45cbab2e09",
+   "library": "mathlib",
+   "base": null,
+   "graph": 2,
+   "in200": false
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-affine-space-659d315a98",
+   "library": "mathlib",
+   "base": null,
+   "graph": null,
+   "in200": false
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-affine-subspace-7a61cc4d6e",
+   "library": "mathlib",
+   "base": 2,
+   "graph": 1,
+   "in200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-ahlswede-zhang-identity-95bde405a1",
+   "library": "mathlib",
+   "base": 3,
+   "graph": 3,
+   "in200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-aleph-numbers-6678cf88eb",
+   "library": "mathlib",
+   "base": 4,
+   "graph": 1,
+   "in200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-algebraic-extension-e25d8947a5",
+   "library": "mathlib",
+   "base": null,
+   "graph": null,
+   "in200": false
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-almost-sure-convergence-fa43f187c2",
+   "library": "mathlib",
+   "base": null,
+   "graph": null,
+   "in200": false
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-alternating-bilinear-form-a679906de6",
+   "library": "mathlib",
+   "base": 1,
+   "graph": 1,
+   "in200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-alternating-group-b937436b3a",
+   "library": "mathlib",
+   "base": 1,
+   "graph": 1,
+   "in200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-alternating-map-46441ea704",
+   "library": "mathlib",
+   "base": 1,
+   "graph": 1,
+   "in200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-analyticity-of-holomorphic-functions-bea86674d2",
+   "library": "mathlib",
+   "base": null,
+   "graph": null,
+   "in200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-arithmetic-functions-7c5f244400",
+   "library": "mathlib",
+   "base": 1,
+   "graph": 1,
+   "in200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-arzela-ascoli-theorem-b0e85b706c",
+   "library": "mathlib",
+   "base": 5,
+   "graph": 5,
+   "in200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-ball-fdae0798ec",
+   "library": "mathlib",
+   "base": 7,
+   "graph": 1,
+   "in200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-banach-steinhaus-theorem-4aee8d862e",
+   "library": "mathlib",
+   "base": 1,
+   "graph": 1,
+   "in200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-bell-numbers-99ce7fe4e5",
+   "library": "mathlib",
+   "base": null,
+   "graph": 10,
+   "in200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-bernoulli-numbers-61a1c255c9",
+   "library": "mathlib",
+   "base": 1,
+   "graph": 1,
+   "in200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-bilinear-form-eeb2a50ff0",
+   "library": "mathlib",
+   "base": 1,
+   "graph": 1,
+   "in200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-borel-sigma-algebra-e13a331358",
+   "library": "mathlib",
+   "base": 1,
+   "graph": 1,
+   "in200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-burnside-lemma-397c940fe4",
+   "library": "mathlib",
+   "base": null,
+   "graph": null,
+   "in200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-cantor-normal-form-85e8281916",
+   "library": "mathlib",
+   "base": 1,
+   "graph": 1,
+   "in200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-carath-odory-s-theorem-c2fd7066e8",
+   "library": "mathlib",
+   "base": null,
+   "graph": null,
+   "in200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-cardinal-5f4765c620",
+   "library": "mathlib",
+   "base": 1,
+   "graph": 1,
+   "in200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-cartesian-closed-50ad03a67b",
+   "library": "mathlib",
+   "base": null,
+   "graph": null,
+   "in200": false
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-category-of-finite-dimensional-representations-ae839be765",
+   "library": "mathlib",
+   "base": null,
+   "graph": null,
+   "in200": false
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-cauchy-integral-formula-8e36e24590",
+   "library": "mathlib",
+   "base": null,
+   "graph": null,
+   "in200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-cayley-hamilton-theorem-0be808f831",
+   "library": "mathlib",
+   "base": 1,
+   "graph": 1,
+   "in200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-cayley-s-theorem-93c24be0a3",
+   "library": "mathlib",
+   "base": 7,
+   "graph": 7,
+   "in200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-chain-complex-b801338d58",
+   "library": "mathlib",
+   "base": 1,
+   "graph": 1,
+   "in200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-change-of-variables-formula-ec0a8d2cdb",
+   "library": "mathlib",
+   "base": null,
+   "graph": null,
+   "in200": false
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-character-1980ceb02d",
+   "library": "mathlib",
+   "base": 6,
+   "graph": 4,
+   "in200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-characteristic-function-d092bc02cc",
+   "library": "mathlib",
+   "base": null,
+   "graph": null,
+   "in200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-characteristic-of-a-ring-c625a06a7c",
+   "library": "mathlib",
+   "base": null,
+   "graph": null,
+   "in200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-characteristic-polynomial-7375803ec8",
+   "library": "mathlib",
+   "base": 1,
+   "graph": 1,
+   "in200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-chebyshev-inequality-fee61c5b19",
+   "library": "mathlib",
+   "base": 5,
+   "graph": 5,
+   "in200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-closed-interval-4b50de55a4",
+   "library": "mathlib",
+   "base": null,
+   "graph": null,
+   "in200": false
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-cofinality-c5753eff70",
+   "library": "mathlib",
+   "base": null,
+   "graph": null,
+   "in200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-compact-open-topology-f24c802ed1",
+   "library": "mathlib",
+   "base": null,
+   "graph": null,
+   "in200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-compactness-in-terms-of-filters-28486dc676",
+   "library": "mathlib",
+   "base": 1,
+   "graph": 1,
+   "in200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-compactness-in-terms-of-open-covers-borel-lebes-2126da6b55",
+   "library": "mathlib",
+   "base": null,
+   "graph": null,
+   "in200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-completion-356dac4d65",
+   "library": "mathlib",
+   "base": 1,
+   "graph": 1,
+   "in200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-complex-number-02fd052eb9",
+   "library": "mathlib",
+   "base": 1,
+   "graph": 1,
+   "in200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-conditional-expectation-7af3c0c3a2",
+   "library": "mathlib",
+   "base": null,
+   "graph": null,
+   "in200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-context-free-grammar-fbb94e4993",
+   "library": "mathlib",
+   "base": 1,
+   "graph": 1,
+   "in200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-contraction-mapping-theorem-85a6738435",
+   "library": "mathlib",
+   "base": 1,
+   "graph": 2,
+   "in200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-convergence-in-distribution-9780131f54",
+   "library": "mathlib",
+   "base": null,
+   "graph": null,
+   "in200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-convex-cone-9d3c51bf8d",
+   "library": "mathlib",
+   "base": 1,
+   "graph": 1,
+   "in200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-cyclic-group-f04506c19b",
+   "library": "mathlib",
+   "base": 1,
+   "graph": 1,
+   "in200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-differentiable-function-between-normed-vector-s-70fb0ecfcb",
+   "library": "mathlib",
+   "base": null,
+   "graph": null,
+   "in200": false
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-discrete-law-b591babb13",
+   "library": "mathlib",
+   "base": null,
+   "graph": null,
+   "in200": false
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-discrete-spaces-are-0-manifolds-9db4ac5aa7",
+   "library": "mathlib",
+   "base": 2,
+   "graph": 2,
+   "in200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-disjoint-union-of-manifolds-cf401cf281",
+   "library": "mathlib",
+   "base": 1,
+   "graph": 1,
+   "in200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-distributions-aaf6245d5d",
+   "library": "mathlib",
+   "base": 1,
+   "graph": 1,
+   "in200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-dominated-convergence-theorem-4b326222c4",
+   "library": "mathlib",
+   "base": 1,
+   "graph": 1,
+   "in200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-doubling-constant-03ff91ddfe",
+   "library": "mathlib",
+   "base": 2,
+   "graph": 3,
+   "in200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-dual-cone-6c5a05d118",
+   "library": "mathlib",
+   "base": 10,
+   "graph": 6,
+   "in200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-dyck-words-96dfc7c639",
+   "library": "mathlib",
+   "base": 1,
+   "graph": 1,
+   "in200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-eigenvalues-from-rayleigh-quotient-98c9268bcb",
+   "library": "mathlib",
+   "base": null,
+   "graph": null,
+   "in200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-eisenstein-s-criterion-3b6c973975",
+   "library": "mathlib",
+   "base": 1,
+   "graph": 1,
+   "in200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-equivalence-of-norms-in-finite-dimension-d8a2041c00",
+   "library": "mathlib",
+   "base": null,
+   "graph": null,
+   "in200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-erd-s-ginzburg-ziv-theorem-e6d349aea0",
+   "library": "mathlib",
+   "base": 1,
+   "graph": 1,
+   "in200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-euclidean-affine-space-35b90cf7ab",
+   "library": "mathlib",
+   "base": null,
+   "graph": null,
+   "in200": false
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-euclidean-domain-41b1fd6167",
+   "library": "mathlib",
+   "base": 1,
+   "graph": 1,
+   "in200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-euler-s-totient-function-varphi-1920d019d2",
+   "library": "mathlib",
+   "base": 4,
+   "graph": 2,
+   "in200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-existence-of-algebraic-closure-of-a-field-a5b149dfc5",
+   "library": "mathlib",
+   "base": 2,
+   "graph": 2,
+   "in200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-existence-of-hilbert-basis-ab5b3233f4",
+   "library": "mathlib",
+   "base": 1,
+   "graph": 2,
+   "in200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-exponential-eac1c0b78b",
+   "library": "mathlib",
+   "base": 2,
+   "graph": 1,
+   "in200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-extension-by-continuity-def4ea8c32",
+   "library": "mathlib",
+   "base": null,
+   "graph": null,
+   "in200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-exterior-algebra-a1b5e25f1a",
+   "library": "mathlib",
+   "base": 1,
+   "graph": 1,
+   "in200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-extreme-value-theorem-b2b06b6f09",
+   "library": "mathlib",
+   "base": null,
+   "graph": null,
+   "in200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-fatou-s-lemma-37399d5f73",
+   "library": "mathlib",
+   "base": 2,
+   "graph": 2,
+   "in200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-field-9e7ac9060f",
+   "library": "mathlib",
+   "base": 1,
+   "graph": 1,
+   "in200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-field-of-fractions-of-an-integral-domain-7eb7ab7b5a",
+   "library": "mathlib",
+   "base": null,
+   "graph": null,
+   "in200": false
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-filter-3d8b4e0636",
+   "library": "mathlib",
+   "base": 1,
+   "graph": 1,
+   "in200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-finite-9f60a25662",
+   "library": "mathlib",
+   "base": null,
+   "graph": null,
+   "in200": false
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-finite-dimensional-normed-spaces-over-complete-c35a3a8bb0",
+   "library": "mathlib",
+   "base": null,
+   "graph": null,
+   "in200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-finite-set-86d59cd7ea",
+   "library": "mathlib",
+   "base": null,
+   "graph": null,
+   "in200": false
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-finitely-supported-function-cbd81764c9",
+   "library": "mathlib",
+   "base": null,
+   "graph": null,
+   "in200": false
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-finiteness-of-the-class-number-b3143e715c",
+   "library": "mathlib",
+   "base": null,
+   "graph": null,
+   "in200": false
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-first-isomorphism-theorem-9cf6993654",
+   "library": "mathlib",
+   "base": 10,
+   "graph": 10,
+   "in200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-first-isomorphism-theorem-for-commutative-rings-d922eca8d6",
+   "library": "mathlib",
+   "base": 1,
+   "graph": 1,
+   "in200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-first-main-theorem-of-value-distribution-theory-8f2c13b44b",
+   "library": "mathlib",
+   "base": null,
+   "graph": null,
+   "in200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-first-order-formula-1d3085f750",
+   "library": "mathlib",
+   "base": 3,
+   "graph": 1,
+   "in200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-first-order-structure-5c46cceef9",
+   "library": "mathlib",
+   "base": 3,
+   "graph": 2,
+   "in200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-first-sylow-theorem-5e88642490",
+   "library": "mathlib",
+   "base": 6,
+   "graph": 6,
+   "in200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-fixed-points-037e693c02",
+   "library": "mathlib",
+   "base": 3,
+   "graph": 3,
+   "in200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-four-functions-theorem-53ae6525d8",
+   "library": "mathlib",
+   "base": 1,
+   "graph": 1,
+   "in200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-fourier-transform-as-an-integral-09b8ef49ca",
+   "library": "mathlib",
+   "base": null,
+   "graph": null,
+   "in200": false
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-fractional-ideal-76e4ce2def",
+   "library": "mathlib",
+   "base": 1,
+   "graph": 1,
+   "in200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-free-algebra-of-a-commutative-ring-a3169b289d",
+   "library": "mathlib",
+   "base": 1,
+   "graph": 2,
+   "in200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-fubini-s-theorem-ad22e9a3e7",
+   "library": "mathlib",
+   "base": null,
+   "graph": null,
+   "in200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-functor-9aac0b9a8f",
+   "library": "mathlib",
+   "base": 1,
+   "graph": 1,
+   "in200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-fundamental-theorem-of-calculus-part-1-005229d27e",
+   "library": "mathlib",
+   "base": null,
+   "graph": null,
+   "in200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-galois-correspondence-c290b3a5fd",
+   "library": "mathlib",
+   "base": null,
+   "graph": null,
+   "in200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-gamma-numbers-64f2b09017",
+   "library": "mathlib",
+   "base": 1,
+   "graph": 1,
+   "in200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-gaussian-law-d35a8598bd",
+   "library": "mathlib",
+   "base": null,
+   "graph": null,
+   "in200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-gaussian-measures-bdd847c478",
+   "library": "mathlib",
+   "base": 1,
+   "graph": 1,
+   "in200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-geometric-law-a7001a4f3c",
+   "library": "mathlib",
+   "base": 1,
+   "graph": 1,
+   "in200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-gromov-hausdorff-space-afd33002c1",
+   "library": "mathlib",
+   "base": 1,
+   "graph": 1,
+   "in200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-group-23c4a64a0f",
+   "library": "mathlib",
+   "base": 1,
+   "graph": 1,
+   "in200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-group-morphism-5c5ac3e140",
+   "library": "mathlib",
+   "base": null,
+   "graph": null,
+   "in200": false
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-h-lder-continuity-d218873c14",
+   "library": "mathlib",
+   "base": 1,
+   "graph": 1,
+   "in200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-hales-jewett-theorem-03d6afb4a0",
+   "library": "mathlib",
+   "base": 3,
+   "graph": 3,
+   "in200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-hall-s-marriage-theorem-4b4e6ec851",
+   "library": "mathlib",
+   "base": 8,
+   "graph": 8,
+   "in200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-harris-kleitman-inequality-c2e41132d5",
+   "library": "mathlib",
+   "base": 3,
+   "graph": 3,
+   "in200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-hausdorff-dimension-086536d441",
+   "library": "mathlib",
+   "base": 4,
+   "graph": 2,
+   "in200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-hausdorff-distance-3721ef7e3f",
+   "library": "mathlib",
+   "base": 3,
+   "graph": 2,
+   "in200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-hausdorff-measure-810ddc17a1",
+   "library": "mathlib",
+   "base": 2,
+   "graph": 1,
+   "in200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-heine-borel-theorem-proper-metric-space-version-3339346c45",
+   "library": "mathlib",
+   "base": 1,
+   "graph": 1,
+   "in200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-hensel-s-lemma-for-mathbb-z-p-628b3e0494",
+   "library": "mathlib",
+   "base": 1,
+   "graph": 1,
+   "in200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-hilbert-basis-theorem-063814b87c",
+   "library": "mathlib",
+   "base": null,
+   "graph": null,
+   "in200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-hyperbolic-trigonometric-functions-e61bc75072",
+   "library": "mathlib",
+   "base": 1,
+   "graph": 1,
+   "in200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-in-terms-of-general-recursive-functions-837603d53a",
+   "library": "mathlib",
+   "base": null,
+   "graph": null,
+   "in200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-in-terms-of-turing-machines-2e87d4127c",
+   "library": "mathlib",
+   "base": null,
+   "graph": null,
+   "in200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-independence-of-random-variables-4995f386e6",
+   "library": "mathlib",
+   "base": null,
+   "graph": null,
+   "in200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-independent-events-45e72590b0",
+   "library": "mathlib",
+   "base": null,
+   "graph": null,
+   "in200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-independent-sigma-algebras-15a0f1f2e6",
+   "library": "mathlib",
+   "base": 1,
+   "graph": 1,
+   "in200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-index-of-a-subgroup-a23e6c8340",
+   "library": "mathlib",
+   "base": 1,
+   "graph": 1,
+   "in200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-infinite-11bb053e40",
+   "library": "mathlib",
+   "base": null,
+   "graph": null,
+   "in200": false
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-infinite-sum-c2e7d71ab2",
+   "library": "mathlib",
+   "base": 6,
+   "graph": 6,
+   "in200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-inner-product-space-over-r-or-c-40c4db799b",
+   "library": "mathlib",
+   "base": 1,
+   "graph": 1,
+   "in200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-integral-curves-f16aab9ead",
+   "library": "mathlib",
+   "base": null,
+   "graph": null,
+   "in200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-integral-of-positive-measurable-functions-4372f281dd",
+   "library": "mathlib",
+   "base": null,
+   "graph": null,
+   "in200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-inverse-function-theorem-cd5617f618",
+   "library": "mathlib",
+   "base": null,
+   "graph": null,
+   "in200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-invertibility-621218de77",
+   "library": "mathlib",
+   "base": null,
+   "graph": null,
+   "in200": false
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-irreducible-polynomial-809b1f2de0",
+   "library": "mathlib",
+   "base": null,
+   "graph": 4,
+   "in200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-jacobi-leibniz-identity-ed7c22e808",
+   "library": "mathlib",
+   "base": 1,
+   "graph": 1,
+   "in200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-jensen-s-inequality-finite-sum-version-f70faa3fc3",
+   "library": "mathlib",
+   "base": 4,
+   "graph": 4,
+   "in200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-jensen-s-inequality-integral-version-cf4cdebd2f",
+   "library": "mathlib",
+   "base": 1,
+   "graph": 1,
+   "in200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-kleitman-s-theorem-e0049d4ed4",
+   "library": "mathlib",
+   "base": null,
+   "graph": null,
+   "in200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-lagrange-s-theorem-15de9a1a2b",
+   "library": "mathlib",
+   "base": null,
+   "graph": null,
+   "in200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-lebesgue-measure-d794d6d80f",
+   "library": "mathlib",
+   "base": null,
+   "graph": null,
+   "in200": false
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-lie-bracket-of-vector-field-e636630ecc",
+   "library": "mathlib",
+   "base": 3,
+   "graph": 3,
+   "in200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-limit-of-a-map-with-respect-to-filters-839860557a",
+   "library": "mathlib",
+   "base": null,
+   "graph": null,
+   "in200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-limits-203635f5f0",
+   "library": "mathlib",
+   "base": null,
+   "graph": null,
+   "in200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-local-convexity-33ff561126",
+   "library": "mathlib",
+   "base": 7,
+   "graph": 7,
+   "in200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-local-existence-of-integral-curves-80e2196c46",
+   "library": "mathlib",
+   "base": 3,
+   "graph": 3,
+   "in200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-local-extrema-ebe3f14930",
+   "library": "mathlib",
+   "base": null,
+   "graph": null,
+   "in200": false
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-local-ring-7fae7d004f",
+   "library": "mathlib",
+   "base": 2,
+   "graph": 1,
+   "in200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-logarithm-b1244fc42c",
+   "library": "mathlib",
+   "base": 2,
+   "graph": 1,
+   "in200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-lucas-lehmer-primality-test-8014d26d19",
+   "library": "mathlib",
+   "base": 1,
+   "graph": 2,
+   "in200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-martingale-ed4d4f9b5b",
+   "library": "mathlib",
+   "base": 1,
+   "graph": 1,
+   "in200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-matrix-representation-of-a-linear-map-6ac6e806a3",
+   "library": "mathlib",
+   "base": 8,
+   "graph": 9,
+   "in200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-maximum-modulus-principle-dbd8e1f25c",
+   "library": "mathlib",
+   "base": 2,
+   "graph": 2,
+   "in200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-mean-of-product-of-independent-random-variables-be57c6ba57",
+   "library": "mathlib",
+   "base": null,
+   "graph": null,
+   "in200": false
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-mean-value-theorem-6908e770e5",
+   "library": "mathlib",
+   "base": null,
+   "graph": null,
+   "in200": false
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-metric-space-e99d022395",
+   "library": "mathlib",
+   "base": 1,
+   "graph": 1,
+   "in200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-minimal-polynomial-7e047d4413",
+   "library": "mathlib",
+   "base": 1,
+   "graph": 1,
+   "in200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-module-630836109c",
+   "library": "mathlib",
+   "base": 1,
+   "graph": 1,
+   "in200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-moment-of-a-random-variable-6edee20d1a",
+   "library": "mathlib",
+   "base": 1,
+   "graph": 1,
+   "in200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-monad-3cc8bc30e8",
+   "library": "mathlib",
+   "base": 1,
+   "graph": 1,
+   "in200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-monoidal-category-6ae70a2b4f",
+   "library": "mathlib",
+   "base": 1,
+   "graph": 1,
+   "in200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-monotone-convergence-theorem-775d05a99e",
+   "library": "mathlib",
+   "base": 1,
+   "graph": 1,
+   "in200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-nfa-2e246c0e4b",
+   "library": "mathlib",
+   "base": 1,
+   "graph": 1,
+   "in200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-nilpotent-group-59978f6036",
+   "library": "mathlib",
+   "base": 1,
+   "graph": 1,
+   "in200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-normed-vector-space-over-a-normed-field-6f228d5604",
+   "library": "mathlib",
+   "base": 1,
+   "graph": 1,
+   "in200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-open-map-5b6c5d2921",
+   "library": "mathlib",
+   "base": 1,
+   "graph": 2,
+   "in200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-order-topology-51fc053bae",
+   "library": "mathlib",
+   "base": 1,
+   "graph": 1,
+   "in200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-ordinal-e26eda4e13",
+   "library": "mathlib",
+   "base": 1,
+   "graph": 1,
+   "in200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-orthogonal-projection-553049f5a5",
+   "library": "mathlib",
+   "base": 4,
+   "graph": 5,
+   "in200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-parseval-formula-for-fourier-series-d67f907dc4",
+   "library": "mathlib",
+   "base": null,
+   "graph": null,
+   "in200": false
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-perfection-of-a-ring-dd1c29ff1c",
+   "library": "mathlib",
+   "base": 1,
+   "graph": 1,
+   "in200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-permutation-group-of-a-type-8cf988e008",
+   "library": "mathlib",
+   "base": null,
+   "graph": null,
+   "in200": false
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-phragmen-lindel-f-principle-699240dd9e",
+   "library": "mathlib",
+   "base": null,
+   "graph": null,
+   "in200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-polynomial-in-one-indeterminate-961b5591cd",
+   "library": "mathlib",
+   "base": null,
+   "graph": 6,
+   "in200": false
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-polynomial-time-computation-0d669e4d3c",
+   "library": "mathlib",
+   "base": null,
+   "graph": null,
+   "in200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-power-series-80b2de0a31",
+   "library": "mathlib",
+   "base": 1,
+   "graph": 1,
+   "in200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-presented-group-10a00c7948",
+   "library": "mathlib",
+   "base": 1,
+   "graph": 1,
+   "in200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-presheafed-space-0e2b83e29d",
+   "library": "mathlib",
+   "base": 1,
+   "graph": 1,
+   "in200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-prime-ideal-e2aa8a91ff",
+   "library": "mathlib",
+   "base": 1,
+   "graph": 1,
+   "in200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-principle-of-isolated-zeros-b640f6b19d",
+   "library": "mathlib",
+   "base": 1,
+   "graph": 1,
+   "in200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-probability-measure-c27b519bed",
+   "library": "mathlib",
+   "base": 9,
+   "graph": 6,
+   "in200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-product-of-finitely-many-measures-e9edf5019b",
+   "library": "mathlib",
+   "base": null,
+   "graph": null,
+   "in200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-pullback-of-vector-fields-66fc964baf",
+   "library": "mathlib",
+   "base": 3,
+   "graph": 3,
+   "in200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-quadratic-form-ae1228fe22",
+   "library": "mathlib",
+   "base": 1,
+   "graph": 1,
+   "in200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-quotient-group-62986c1597",
+   "library": "mathlib",
+   "base": 4,
+   "graph": 1,
+   "in200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-quotient-ring-12b432d4b7",
+   "library": "mathlib",
+   "base": 2,
+   "graph": 2,
+   "in200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-reflection-86cdfd3506",
+   "library": "mathlib",
+   "base": 1,
+   "graph": 1,
+   "in200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-regular-expression-49dbe586a9",
+   "library": "mathlib",
+   "base": 1,
+   "graph": 1,
+   "in200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-regular-language-baa06c76e6",
+   "library": "mathlib",
+   "base": 1,
+   "graph": 1,
+   "in200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-removable-singularity-025dc467aa",
+   "library": "mathlib",
+   "base": 3,
+   "graph": 3,
+   "in200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-rice-theorem-605d7c46b2",
+   "library": "mathlib",
+   "base": 1,
+   "graph": 1,
+   "in200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-riemann-lebesgue-lemma-d84fbaeb2f",
+   "library": "mathlib",
+   "base": null,
+   "graph": null,
+   "in200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-riemannian-manifold-56573a2099",
+   "library": "mathlib",
+   "base": 1,
+   "graph": 1,
+   "in200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-ring-a7df34f3f0",
+   "library": "mathlib",
+   "base": 1,
+   "graph": 1,
+   "in200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-ring-of-witt-vectors-088d059e0b",
+   "library": "mathlib",
+   "base": 1,
+   "graph": 1,
+   "in200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-ring-valued-matrix-ee306a41bc",
+   "library": "mathlib",
+   "base": null,
+   "graph": null,
+   "in200": false
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-roots-of-a-polynomial-bb8ebfe95d",
+   "library": "mathlib",
+   "base": 2,
+   "graph": 2,
+   "in200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-roth-s-theorem-34773f65c8",
+   "library": "mathlib",
+   "base": 5,
+   "graph": 5,
+   "in200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-rupture-field-475d90ef7e",
+   "library": "mathlib",
+   "base": null,
+   "graph": null,
+   "in200": false
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-satisfiability-32c4a09ad7",
+   "library": "mathlib",
+   "base": 2,
+   "graph": 1,
+   "in200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-sauer-shelah-lemma-411f25790b",
+   "library": "mathlib",
+   "base": 1,
+   "graph": 1,
+   "in200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-scheme-b6d5f89425",
+   "library": "mathlib",
+   "base": 1,
+   "graph": 1,
+   "in200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-schreier-s-lemma-773677e82f",
+   "library": "mathlib",
+   "base": null,
+   "graph": null,
+   "in200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-schwarz-lemma-8fe01679dc",
+   "library": "mathlib",
+   "base": null,
+   "graph": null,
+   "in200": false
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-self-adjoint-operator-dae9fbecbb",
+   "library": "mathlib",
+   "base": 1,
+   "graph": 1,
+   "in200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-sequence-52264ca8bc",
+   "library": "mathlib",
+   "base": null,
+   "graph": null,
+   "in200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-sequential-compactness-is-equivalent-to-compact-8b6d764bae",
+   "library": "mathlib",
+   "base": 1,
+   "graph": 1,
+   "in200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-set-6f1b5c1880",
+   "library": "mathlib",
+   "base": 1,
+   "graph": 1,
+   "in200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-sets-without-arithmetic-progressions-c7a615ab9c",
+   "library": "mathlib",
+   "base": 2,
+   "graph": 1,
+   "in200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-sheafed-space-9487a94970",
+   "library": "mathlib",
+   "base": 1,
+   "graph": 1,
+   "in200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-sigma-algebra-39ebb2c4d3",
+   "library": "mathlib",
+   "base": null,
+   "graph": null,
+   "in200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-simple-group-230753f56d",
+   "library": "mathlib",
+   "base": 1,
+   "graph": 1,
+   "in200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-size-balanced-binary-search-tree-ed2e8cda2c",
+   "library": "mathlib",
+   "base": null,
+   "graph": null,
+   "in200": false
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-smooth-bundle-metric-033630f9a2",
+   "library": "mathlib",
+   "base": 6,
+   "graph": 4,
+   "in200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-smooth-direct-sum-of-vector-bundles-4d7fa78499",
+   "library": "mathlib",
+   "base": 1,
+   "graph": 1,
+   "in200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-smooth-hom-bundle-8f1fa9798d",
+   "library": "mathlib",
+   "base": null,
+   "graph": null,
+   "in200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-smooth-immersion-4c5a87255b",
+   "library": "mathlib",
+   "base": 7,
+   "graph": 5,
+   "in200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-smooth-map-between-manifolds-b0467ea712",
+   "library": "mathlib",
+   "base": null,
+   "graph": null,
+   "in200": false
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-smooth-or-analytic-manifold-with-boundary-and-c-7be49d91b6",
+   "library": "mathlib",
+   "base": 1,
+   "graph": 2,
+   "in200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-solutions-to-pell-s-equation-226d7b6e89",
+   "library": "mathlib",
+   "base": 2,
+   "graph": 3,
+   "in200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-sphere-7f0f8353df",
+   "library": "mathlib",
+   "base": 10,
+   "graph": 10,
+   "in200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-stone-cech-compactification-6ad6bd0667",
+   "library": "mathlib",
+   "base": 1,
+   "graph": 1,
+   "in200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-stone-weierstrass-theorem-fa7d242bf7",
+   "library": "mathlib",
+   "base": 5,
+   "graph": 5,
+   "in200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-strong-law-of-large-numbers-797b394cd4",
+   "library": "mathlib",
+   "base": 3,
+   "graph": 3,
+   "in200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-strong-pigeonhole-principle-145193f5e1",
+   "library": "mathlib",
+   "base": 5,
+   "graph": 5,
+   "in200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-strongly-regular-graphs-0ba7a10e03",
+   "library": "mathlib",
+   "base": 1,
+   "graph": 1,
+   "in200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-structure-of-finitely-generated-abelian-groups-8c257091d7",
+   "library": "mathlib",
+   "base": 1,
+   "graph": 1,
+   "in200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-subgroup-9d2be977e7",
+   "library": "mathlib",
+   "base": 1,
+   "graph": 1,
+   "in200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-subgroup-generated-by-a-subset-34dfb9280c",
+   "library": "mathlib",
+   "base": 4,
+   "graph": 2,
+   "in200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-symmetric-bilinear-form-d0b2ed4f08",
+   "library": "mathlib",
+   "base": 1,
+   "graph": 1,
+   "in200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-tangent-map-76758eef47",
+   "library": "mathlib",
+   "base": 1,
+   "graph": 1,
+   "in200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-tensor-algebra-of-a-commutative-ring-fce5c7ce50",
+   "library": "mathlib",
+   "base": 1,
+   "graph": 1,
+   "in200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-test-functions-0bfd3c8cdc",
+   "library": "mathlib",
+   "base": 1,
+   "graph": 1,
+   "in200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-the-category-of-rings-08152e485e",
+   "library": "mathlib",
+   "base": null,
+   "graph": null,
+   "in200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-third-isomorphism-theorem-00af442791",
+   "library": "mathlib",
+   "base": 3,
+   "graph": 3,
+   "in200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-third-sylow-theorem-433dbb1c54",
+   "library": "mathlib",
+   "base": 1,
+   "graph": 2,
+   "in200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-topological-fiber-bundle-4cb3e52c49",
+   "library": "mathlib",
+   "base": 2,
+   "graph": 2,
+   "in200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-topological-group-c1cb0580e1",
+   "library": "mathlib",
+   "base": 1,
+   "graph": 1,
+   "in200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-topological-module-3230727a08",
+   "library": "mathlib",
+   "base": null,
+   "graph": null,
+   "in200": false
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-topological-vector-bundle-0217231714",
+   "library": "mathlib",
+   "base": 1,
+   "graph": 1,
+   "in200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-translation-number-20c0c53144",
+   "library": "mathlib",
+   "base": 2,
+   "graph": 1,
+   "in200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-translation-numbers-define-a-group-action-up-to-d8455955ed",
+   "library": "mathlib",
+   "base": 1,
+   "graph": 1,
+   "in200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-triangle-counting-lemma-975888b234",
+   "library": "mathlib",
+   "base": 1,
+   "graph": 1,
+   "in200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-triangle-removal-lemma-6f79dd7573",
+   "library": "mathlib",
+   "base": 2,
+   "graph": 2,
+   "in200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-tur-n-s-theorem-7987cc5b5b",
+   "library": "mathlib",
+   "base": 2,
+   "graph": 2,
+   "in200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-turing-degrees-f1d0b90ba5",
+   "library": "mathlib",
+   "base": 1,
+   "graph": 1,
+   "in200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-uniform-space-f72a9e7d8a",
+   "library": "mathlib",
+   "base": 1,
+   "graph": 1,
+   "in200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-uniqueness-of-integral-curves-720d62232c",
+   "library": "mathlib",
+   "base": null,
+   "graph": null,
+   "in200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-urysohn-s-lemma-bfad344ee8",
+   "library": "mathlib",
+   "base": null,
+   "graph": null,
+   "in200": false
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-van-der-waerden-theorem-97e498e216",
+   "library": "mathlib",
+   "base": 1,
+   "graph": 1,
+   "in200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-varepsilon-nfa-5d3ef271ee",
+   "library": "mathlib",
+   "base": null,
+   "graph": null,
+   "in200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-variance-of-a-real-valued-random-variable-9ed0c259cc",
+   "library": "mathlib",
+   "base": 1,
+   "graph": 1,
+   "in200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-vc-dimension-92da06c388",
+   "library": "mathlib",
+   "base": 1,
+   "graph": 1,
+   "in200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-w-type-8bb9a5168c",
+   "library": "mathlib",
+   "base": 4,
+   "graph": 1,
+   "in200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-weak-sequence-12efa14551",
+   "library": "mathlib",
+   "base": 2,
+   "graph": 1,
+   "in200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-yoneda-embedding-35a756606b",
+   "library": "mathlib",
+   "base": 1,
+   "graph": 1,
+   "in200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-zariski-topology-e3fa33a1aa",
+   "library": "mathlib",
+   "base": 3,
+   "graph": 3,
+   "in200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-blackbody-a40bc6341a",
+   "library": "physlib-alpha",
+   "base": 1,
+   "graph": 1,
+   "in200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-blackbody-cc6768e3ee",
+   "library": "physlib-alpha",
+   "base": 1,
+   "graph": 1,
+   "in200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-canonicalensemble-237556f345",
+   "library": "physlib",
+   "base": 2,
+   "graph": 2,
+   "in200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-canonicalensemble-56678c1488",
+   "library": "physlib",
+   "base": 1,
+   "graph": 1,
+   "in200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-canonicalensemble-afa4d86644",
+   "library": "physlib",
+   "base": null,
+   "graph": null,
+   "in200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-canonicalensemble-b8c808f066",
+   "library": "physlib",
+   "base": 1,
+   "graph": 1,
+   "in200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-canonicalensemble-c0efc3e779",
+   "library": "physlib",
+   "base": 1,
+   "graph": 1,
+   "in200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-canonicalensemble-c2726a4fcc",
+   "library": "physlib",
+   "base": null,
+   "graph": null,
+   "in200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-canonicalensemble-fb24727e4c",
+   "library": "physlib",
+   "base": 1,
+   "graph": 1,
+   "in200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-canonicalensemble-fcaa019353",
+   "library": "physlib",
+   "base": 2,
+   "graph": 2,
+   "in200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-dampedharmonicoscillator-05815aea9d",
+   "library": "physlib",
+   "base": 2,
+   "graph": 2,
+   "in200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-dampedharmonicoscillator-12ba538d6e",
+   "library": "physlib",
+   "base": 4,
+   "graph": 4,
+   "in200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-dampedharmonicoscillator-184a36ae62",
+   "library": "physlib",
+   "base": 3,
+   "graph": 3,
+   "in200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-dampedharmonicoscillator-32ba94f53b",
+   "library": "physlib",
+   "base": 1,
+   "graph": 1,
+   "in200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-dampedharmonicoscillator-61ea99ea80",
+   "library": "physlib",
+   "base": 1,
+   "graph": 1,
+   "in200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-dampedharmonicoscillator-893062a6d2",
+   "library": "physlib",
+   "base": null,
+   "graph": null,
+   "in200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-dampedharmonicoscillator-caa565347e",
+   "library": "physlib",
+   "base": 2,
+   "graph": 2,
+   "in200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-dampedharmonicoscillator-e71f914db8",
+   "library": "physlib",
+   "base": 1,
+   "graph": 1,
+   "in200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-dampedharmonicoscillator-ec1b653ab0",
+   "library": "physlib",
+   "base": 1,
+   "graph": 1,
+   "in200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-dirac-0f842532f3",
+   "library": "physlib",
+   "base": 1,
+   "graph": 1,
+   "in200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-dirac-163b252171",
+   "library": "physlib",
+   "base": 1,
+   "graph": 1,
+   "in200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-dirac-56f3bf6905",
+   "library": "physlib",
+   "base": 1,
+   "graph": 1,
+   "in200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-dirac-6326293668",
+   "library": "physlib",
+   "base": 1,
+   "graph": 1,
+   "in200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-dirac-72ed967feb",
+   "library": "physlib",
+   "base": 1,
+   "graph": 1,
+   "in200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-dirac-778d24fe25",
+   "library": "physlib",
+   "base": 1,
+   "graph": 1,
+   "in200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-dirac-83c94bc1b6",
+   "library": "physlib",
+   "base": 1,
+   "graph": 1,
+   "in200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-dirac-844ae1f516",
+   "library": "physlib",
+   "base": null,
+   "graph": null,
+   "in200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-dirac-93faff4d90",
+   "library": "physlib",
+   "base": 2,
+   "graph": 2,
+   "in200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-dirac-ccb71baf7c",
+   "library": "physlib",
+   "base": 1,
+   "graph": 1,
+   "in200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-dirac-d0ae1a7f42",
+   "library": "physlib",
+   "base": 1,
+   "graph": 1,
+   "in200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-dirac-dae8821edc",
+   "library": "physlib",
+   "base": 3,
+   "graph": 3,
+   "in200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-dirac-dcd22a0cc0",
+   "library": "physlib",
+   "base": 1,
+   "graph": 1,
+   "in200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-dirac-ee8e90d0d4",
+   "library": "physlib",
+   "base": 1,
+   "graph": 1,
+   "in200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-feynmandiagrams-b1cdbff9b8",
+   "library": "physlib",
+   "base": null,
+   "graph": null,
+   "in200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-flrw-1f83591d67",
+   "library": "physlib",
+   "base": 1,
+   "graph": 1,
+   "in200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-flrw-231a39bca2",
+   "library": "physlib",
+   "base": 1,
+   "graph": 1,
+   "in200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-flrw-32d9bf5425",
+   "library": "physlib",
+   "base": 1,
+   "graph": 1,
+   "in200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-flrw-3c2192c137",
+   "library": "physlib",
+   "base": 1,
+   "graph": 1,
+   "in200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-flrw-67ff96c3ba",
+   "library": "physlib",
+   "base": 1,
+   "graph": 1,
+   "in200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-flrw-7df1f57603",
+   "library": "physlib",
+   "base": 1,
+   "graph": 1,
+   "in200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-flrw-9f107bdd38",
+   "library": "physlib",
+   "base": 1,
+   "graph": 1,
+   "in200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-flrw-a66eaf1dcb",
+   "library": "physlib",
+   "base": 1,
+   "graph": 1,
+   "in200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-flrw-cf8261244a",
+   "library": "physlib",
+   "base": 2,
+   "graph": 2,
+   "in200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-flrw-dbb50afef6",
+   "library": "physlib",
+   "base": 1,
+   "graph": 1,
+   "in200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-flrw-dc289a3ea2",
+   "library": "physlib",
+   "base": 2,
+   "graph": 2,
+   "in200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-flrw-e2bd3115c4",
+   "library": "physlib",
+   "base": 4,
+   "graph": 4,
+   "in200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-flrw-f1c2787cc7",
+   "library": "physlib",
+   "base": 1,
+   "graph": 1,
+   "in200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-flrw-ff2ebc3e11",
+   "library": "physlib",
+   "base": 1,
+   "graph": 1,
+   "in200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-flrw-ff57a829bc",
+   "library": "physlib",
+   "base": 2,
+   "graph": 2,
+   "in200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-fluiddynamics-601c43f399",
+   "library": "physlib",
+   "base": 1,
+   "graph": 1,
+   "in200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-fluiddynamics-7e8412bc95",
+   "library": "physlib",
+   "base": 3,
+   "graph": 3,
+   "in200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-fluiddynamics-fa7561a0f8",
+   "library": "physlib",
+   "base": 1,
+   "graph": 1,
+   "in200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-galileangroup-781cffc877",
+   "library": "physlib",
+   "base": 1,
+   "graph": 1,
+   "in200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-galileangroup-befa153d1d",
+   "library": "physlib",
+   "base": null,
+   "graph": null,
+   "in200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-galileangroup-f0505a5714",
+   "library": "physlib",
+   "base": null,
+   "graph": null,
+   "in200": false
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-gaugegroup-111f66db0f",
+   "library": "physlib",
+   "base": 1,
+   "graph": 1,
+   "in200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-gaugegroup-1477c9d2a9",
+   "library": "physlib",
+   "base": 1,
+   "graph": 1,
+   "in200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-gaugegroup-7c22b18197",
+   "library": "physlib",
+   "base": 1,
+   "graph": 1,
+   "in200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-gaugegroup-fad215223e",
+   "library": "physlib",
+   "base": 1,
+   "graph": 1,
+   "in200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-gaugetheory-309f42d093",
+   "library": "physlib",
+   "base": null,
+   "graph": null,
+   "in200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-gaugetheory-30d252cbf8",
+   "library": "physlib",
+   "base": null,
+   "graph": null,
+   "in200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-gaugetheory-337920cad6",
+   "library": "physlib",
+   "base": 1,
+   "graph": 1,
+   "in200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-gaugetheory-5b4ed3cae2",
+   "library": "physlib",
+   "base": 9,
+   "graph": 9,
+   "in200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-gaugetheory-68b894f21e",
+   "library": "physlib",
+   "base": 1,
+   "graph": 1,
+   "in200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-gaugetheory-946ec7ff22",
+   "library": "physlib",
+   "base": null,
+   "graph": null,
+   "in200": false
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-gaugetheory-a1cc474295",
+   "library": "physlib",
+   "base": null,
+   "graph": null,
+   "in200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-gaugetheory-a26b22bdc9",
+   "library": "physlib",
+   "base": null,
+   "graph": null,
+   "in200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-gaugetheory-f2dd76bccd",
+   "library": "physlib",
+   "base": 3,
+   "graph": 3,
+   "in200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-gaugetheory-f5a270270c",
+   "library": "physlib",
+   "base": 2,
+   "graph": 2,
+   "in200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-geometric-05ba64e149",
+   "library": "physlib",
+   "base": 2,
+   "graph": 2,
+   "in200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-geometric-11cfe2594c",
+   "library": "physlib",
+   "base": 1,
+   "graph": 1,
+   "in200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-geometric-52f87c27ad",
+   "library": "physlib",
+   "base": 1,
+   "graph": 1,
+   "in200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-geometric-7ded9c3fab",
+   "library": "physlib",
+   "base": 1,
+   "graph": 1,
+   "in200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-geometric-b0cba05c10",
+   "library": "physlib",
+   "base": 1,
+   "graph": 1,
+   "in200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-geometric-c9b59f75a9",
+   "library": "physlib",
+   "base": 1,
+   "graph": 1,
+   "in200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-geometric-e793087179",
+   "library": "physlib",
+   "base": 2,
+   "graph": 2,
+   "in200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-greenoperator-534ad85f01",
+   "library": "physlib-alpha",
+   "base": 3,
+   "graph": 3,
+   "in200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-greenoperator-9904b9dddf",
+   "library": "physlib-alpha",
+   "base": 1,
+   "graph": 1,
+   "in200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-greenoperator-9ace832dba",
+   "library": "physlib-alpha",
+   "base": null,
+   "graph": null,
+   "in200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-greenoperator-f0cd1890c7",
+   "library": "physlib-alpha",
+   "base": null,
+   "graph": null,
+   "in200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-hamiltonianmechanics-1638601345",
+   "library": "physlib-alpha",
+   "base": 10,
+   "graph": 10,
+   "in200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-hamiltonianmechanics-40aeaa04e7",
+   "library": "physlib",
+   "base": null,
+   "graph": null,
+   "in200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-hamiltonianmechanics-437f187ae1",
+   "library": "physlib",
+   "base": null,
+   "graph": null,
+   "in200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-hamiltonianmechanics-4a245f495c",
+   "library": "physlib",
+   "base": 1,
+   "graph": 1,
+   "in200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-hamiltonianmechanics-6c08dc8e41",
+   "library": "physlib",
+   "base": 1,
+   "graph": 1,
+   "in200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-hamiltonianmechanics-a4fda12d54",
+   "library": "physlib",
+   "base": 1,
+   "graph": 1,
+   "in200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-hamiltonianmechanics-b964f59140",
+   "library": "physlib-alpha",
+   "base": 1,
+   "graph": 1,
+   "in200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-hamiltonianmechanics-e54917be11",
+   "library": "physlib",
+   "base": 1,
+   "graph": 1,
+   "in200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-hamiltonianmechanics-f1dda5cbef",
+   "library": "physlib",
+   "base": 2,
+   "graph": 2,
+   "in200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-higgsboson-04ea70cc1a",
+   "library": "physlib",
+   "base": 5,
+   "graph": 5,
+   "in200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-higgsboson-13ff6177a2",
+   "library": "physlib",
+   "base": 2,
+   "graph": 2,
+   "in200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-higgsboson-1c69cd6483",
+   "library": "physlib",
+   "base": 1,
+   "graph": 1,
+   "in200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-higgsboson-2c72cc0744",
+   "library": "physlib",
+   "base": 1,
+   "graph": 1,
+   "in200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-higgsboson-4304f6f881",
+   "library": "physlib",
+   "base": 1,
+   "graph": 1,
+   "in200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-higgsboson-66d6da5807",
+   "library": "physlib",
+   "base": 3,
+   "graph": 3,
+   "in200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-higgsboson-7998932538",
+   "library": "physlib",
+   "base": 1,
+   "graph": 1,
+   "in200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-higgsboson-e3c0b31088",
+   "library": "physlib",
+   "base": 1,
+   "graph": 1,
+   "in200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-higgsboson-f008386e07",
+   "library": "physlib",
+   "base": 2,
+   "graph": 2,
+   "in200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-higgsboson-f6fb208f83",
+   "library": "physlib",
+   "base": 1,
+   "graph": 1,
+   "in200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-kinematics-14cec71698",
+   "library": "physlib",
+   "base": 1,
+   "graph": 1,
+   "in200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-kinematics-1cbf03d047",
+   "library": "physlib",
+   "base": 1,
+   "graph": 1,
+   "in200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-kinematics-409e6a0b92",
+   "library": "physlib",
+   "base": 1,
+   "graph": 1,
+   "in200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-kinematics-8a43cf3832",
+   "library": "physlib",
+   "base": null,
+   "graph": null,
+   "in200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-kinematics-cd7b1f82df",
+   "library": "physlib",
+   "base": 1,
+   "graph": 1,
+   "in200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-kinematics-d884171580",
+   "library": "physlib",
+   "base": null,
+   "graph": null,
+   "in200": false
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-kinematics-ec71832f08",
+   "library": "physlib",
+   "base": null,
+   "graph": null,
+   "in200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-kleingordon-4e3e71920f",
+   "library": "physlib-alpha",
+   "base": null,
+   "graph": null,
+   "in200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-kleingordon-6fb195aa43",
+   "library": "physlib-alpha",
+   "base": null,
+   "graph": null,
+   "in200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-kleingordon-b14425e6fa",
+   "library": "physlib-alpha",
+   "base": null,
+   "graph": null,
+   "in200": false
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-kleingordon-dfc8e9523c",
+   "library": "physlib-alpha",
+   "base": null,
+   "graph": null,
+   "in200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-lagrangian-624b22450e",
+   "library": "physlib",
+   "base": 2,
+   "graph": 2,
+   "in200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-lagrangian-97133d7b41",
+   "library": "physlib",
+   "base": 1,
+   "graph": 1,
+   "in200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-lagrangian-b9d7ca767e",
+   "library": "physlib",
+   "base": 5,
+   "graph": 5,
+   "in200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-lorentzgroup-1585f0b16a",
+   "library": "physlib",
+   "base": 3,
+   "graph": 3,
+   "in200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-lorentzgroup-309ce15b42",
+   "library": "physlib",
+   "base": 1,
+   "graph": 1,
+   "in200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-lorentzgroup-8bf978c9c8",
+   "library": "physlib",
+   "base": 3,
+   "graph": 3,
+   "in200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-lorentzgroup-963dc04b55",
+   "library": "physlib",
+   "base": 6,
+   "graph": 6,
+   "in200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-newtoniansystem-048ccda9c4",
+   "library": "physlib",
+   "base": 1,
+   "graph": 1,
+   "in200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-newtoniansystem-3e4cef35a4",
+   "library": "physlib-alpha",
+   "base": 2,
+   "graph": 2,
+   "in200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-newtoniansystem-7fa4f0f011",
+   "library": "physlib",
+   "base": 4,
+   "graph": 4,
+   "in200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-newtoniansystem-9bd538e230",
+   "library": "physlib",
+   "base": 3,
+   "graph": 3,
+   "in200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-newtoniansystem-aefbfb9ad4",
+   "library": "physlib",
+   "base": 1,
+   "graph": 1,
+   "in200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-newtoniansystem-f121a79592",
+   "library": "physlib",
+   "base": 3,
+   "graph": 3,
+   "in200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-newtoniansystem-f25fc0cc8a",
+   "library": "physlib-alpha",
+   "base": 4,
+   "graph": 4,
+   "in200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-operators-114f730bb4",
+   "library": "physlib",
+   "base": null,
+   "graph": null,
+   "in200": false
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-operators-167b1ddb28",
+   "library": "physlib",
+   "base": 4,
+   "graph": 4,
+   "in200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-operators-23385c967d",
+   "library": "physlib",
+   "base": 1,
+   "graph": 1,
+   "in200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-operators-26b2ed97ed",
+   "library": "physlib",
+   "base": 6,
+   "graph": 6,
+   "in200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-operators-4f0b845cc9",
+   "library": "physlib",
+   "base": 1,
+   "graph": 1,
+   "in200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-operators-75e00cb33d",
+   "library": "physlib",
+   "base": 5,
+   "graph": 5,
+   "in200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-operators-86b726d280",
+   "library": "physlib",
+   "base": 1,
+   "graph": 1,
+   "in200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-operators-9dc3830b5b",
+   "library": "physlib",
+   "base": 3,
+   "graph": 3,
+   "in200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-operators-c173c010a3",
+   "library": "physlib",
+   "base": 4,
+   "graph": 4,
+   "in200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-operators-d42fbb9d21",
+   "library": "physlib",
+   "base": 3,
+   "graph": 3,
+   "in200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-operators-d53f50ad42",
+   "library": "physlib",
+   "base": 1,
+   "graph": 1,
+   "in200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-orbitalmechanics-0df2b25578",
+   "library": "physlib",
+   "base": 1,
+   "graph": 1,
+   "in200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-orbitalmechanics-605635869d",
+   "library": "physlib",
+   "base": 1,
+   "graph": 1,
+   "in200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-orbitalmechanics-610fa65954",
+   "library": "physlib",
+   "base": 1,
+   "graph": 1,
+   "in200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-orbitalmechanics-b0862fc009",
+   "library": "physlib-alpha",
+   "base": 2,
+   "graph": 2,
+   "in200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-orbitalmechanics-d18fdf578e",
+   "library": "physlib",
+   "base": 1,
+   "graph": 1,
+   "in200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-pendulum-58266020a2",
+   "library": "physlib",
+   "base": 1,
+   "graph": 1,
+   "in200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-pendulum-ca791e26ed",
+   "library": "physlib",
+   "base": 8,
+   "graph": 8,
+   "in200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-poincare-25923c7090",
+   "library": "physlib-alpha",
+   "base": 3,
+   "graph": 3,
+   "in200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-poincare-37047effad",
+   "library": "physlib-alpha",
+   "base": null,
+   "graph": null,
+   "in200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-poincare-b0b7751645",
+   "library": "physlib-alpha",
+   "base": 1,
+   "graph": 1,
+   "in200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-poincare-b4f59492a9",
+   "library": "physlib-alpha",
+   "base": 5,
+   "graph": 5,
+   "in200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-poincare-bb65468466",
+   "library": "physlib-alpha",
+   "base": 1,
+   "graph": 1,
+   "in200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-poincare-c4387ffb15",
+   "library": "physlib-alpha",
+   "base": 3,
+   "graph": 3,
+   "in200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-quantumsystem-94fdabfe2a",
+   "library": "physlib",
+   "base": 1,
+   "graph": 1,
+   "in200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-qubit-2c728a9d9f",
+   "library": "physlib-alpha",
+   "base": 1,
+   "graph": 1,
+   "in200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-qubit-3f2a0eae71",
+   "library": "physlib-alpha",
+   "base": 1,
+   "graph": 1,
+   "in200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-qubit-582fe3839f",
+   "library": "physlib-alpha",
+   "base": 1,
+   "graph": 1,
+   "in200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-qubit-6520d5c2dc",
+   "library": "physlib-alpha",
+   "base": 1,
+   "graph": 1,
+   "in200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-qubit-da1cc932ca",
+   "library": "physlib-alpha",
+   "base": 1,
+   "graph": 1,
+   "in200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-qubit-f8366edcef",
+   "library": "physlib-alpha",
+   "base": 1,
+   "graph": 1,
+   "in200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-referenceframe-39862ebb91",
+   "library": "physlib",
+   "base": 2,
+   "graph": 2,
+   "in200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-referenceframe-858d6a89ad",
+   "library": "physlib",
+   "base": 1,
+   "graph": 1,
+   "in200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-referenceframe-d94b430f66",
+   "library": "physlib",
+   "base": 1,
+   "graph": 1,
+   "in200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-referenceframe-ee76fd21f2",
+   "library": "physlib",
+   "base": 1,
+   "graph": 1,
+   "in200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-referenceframe-f889fd521a",
+   "library": "physlib",
+   "base": 2,
+   "graph": 2,
+   "in200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-rigidbody-198191fc4d",
+   "library": "physlib",
+   "base": 1,
+   "graph": 1,
+   "in200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-rigidbody-5fa993530b",
+   "library": "physlib",
+   "base": 6,
+   "graph": 6,
+   "in200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-rigidbody-78af883554",
+   "library": "physlib",
+   "base": 5,
+   "graph": 5,
+   "in200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-rigidbody-b9a3de1319",
+   "library": "physlib",
+   "base": 1,
+   "graph": 1,
+   "in200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-simplependulum-21769e7c8e",
+   "library": "physlib",
+   "base": 2,
+   "graph": 2,
+   "in200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-simplependulum-5c20701f12",
+   "library": "physlib",
+   "base": 1,
+   "graph": 1,
+   "in200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-simplependulum-667662cbc6",
+   "library": "physlib",
+   "base": 2,
+   "graph": 2,
+   "in200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-simplependulum-80fa4c09ad",
+   "library": "physlib",
+   "base": 1,
+   "graph": 1,
+   "in200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-simplependulum-8dd5ac4af0",
+   "library": "physlib",
+   "base": 1,
+   "graph": 1,
+   "in200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-simplependulum-bd305ef1e6",
+   "library": "physlib",
+   "base": null,
+   "graph": null,
+   "in200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-simplependulum-c86881e4e9",
+   "library": "physlib",
+   "base": 1,
+   "graph": 1,
+   "in200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-simplependulum-d27a8fe405",
+   "library": "physlib",
+   "base": 1,
+   "graph": 1,
+   "in200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-space-309b147227",
+   "library": "physlib",
+   "base": 1,
+   "graph": 1,
+   "in200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-space-3668461df9",
+   "library": "physlib",
+   "base": 1,
+   "graph": 1,
+   "in200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-space-881f1ae29d",
+   "library": "physlib",
+   "base": 2,
+   "graph": 2,
+   "in200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-space-90c83c7a00",
+   "library": "physlib",
+   "base": 2,
+   "graph": 2,
+   "in200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-space-bcb4054205",
+   "library": "physlib",
+   "base": 1,
+   "graph": 1,
+   "in200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-spaced-0935259f10",
+   "library": "physlib",
+   "base": 2,
+   "graph": 2,
+   "in200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-spaced-6dfc0b9ad1",
+   "library": "physlib",
+   "base": 9,
+   "graph": 9,
+   "in200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-spaced-c528f3a269",
+   "library": "physlib",
+   "base": 2,
+   "graph": 2,
+   "in200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-spacetime-30bdcb6800",
+   "library": "physlib",
+   "base": 10,
+   "graph": 10,
+   "in200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-spacetime-4fc02fb6f6",
+   "library": "physlib",
+   "base": 2,
+   "graph": 2,
+   "in200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-spacetime-6b9847a9d3",
+   "library": "physlib",
+   "base": 1,
+   "graph": 1,
+   "in200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-spacetime-ce2b64ed14",
+   "library": "physlib",
+   "base": null,
+   "graph": null,
+   "in200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-spectraltheory-0ec56df128",
+   "library": "physlib",
+   "base": 1,
+   "graph": 1,
+   "in200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-spectraltheory-136d85e9b2",
+   "library": "physlib",
+   "base": 2,
+   "graph": 2,
+   "in200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-spectraltheory-1baf68cee6",
+   "library": "physlib",
+   "base": 1,
+   "graph": 1,
+   "in200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-spectraltheory-9940777d9a",
+   "library": "physlib",
+   "base": 4,
+   "graph": 4,
+   "in200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-spectraltheory-cafb784b6d",
+   "library": "physlib",
+   "base": 1,
+   "graph": 1,
+   "in200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-spectraltheory-d37b760788",
+   "library": "physlib",
+   "base": 1,
+   "graph": 1,
+   "in200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-spectraltheory-e3933026d0",
+   "library": "physlib",
+   "base": 1,
+   "graph": 1,
+   "in200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-temperature-24a4970abe",
+   "library": "physlib",
+   "base": 4,
+   "graph": 4,
+   "in200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-temperature-31dec6463b",
+   "library": "physlib",
+   "base": 1,
+   "graph": 1,
+   "in200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-temperature-b86ff53a07",
+   "library": "physlib",
+   "base": 1,
+   "graph": 1,
+   "in200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-temperature-b977e3adb8",
+   "library": "physlib",
+   "base": null,
+   "graph": null,
+   "in200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-temperature-dd9c3fc6ed",
+   "library": "physlib",
+   "base": 1,
+   "graph": 1,
+   "in200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-tensorproducts-6840fcf346",
+   "library": "physlib",
+   "base": 1,
+   "graph": 1,
+   "in200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-tensorproducts-8616520f0e",
+   "library": "physlib",
+   "base": 2,
+   "graph": 2,
+   "in200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-tensorproducts-f08346a410",
+   "library": "physlib",
+   "base": 4,
+   "graph": 4,
+   "in200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-tensors-018c261b24",
+   "library": "physlib",
+   "base": 4,
+   "graph": 4,
+   "in200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-tensors-0f2574ae09",
+   "library": "physlib",
+   "base": null,
+   "graph": null,
+   "in200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-tensors-1b850617a9",
+   "library": "physlib",
+   "base": null,
+   "graph": null,
+   "in200": false
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-tensors-263107daa6",
+   "library": "physlib",
+   "base": null,
+   "graph": null,
+   "in200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-tensors-2b39d14ceb",
+   "library": "physlib",
+   "base": 5,
+   "graph": 5,
+   "in200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-tensors-531554bde6",
+   "library": "physlib",
+   "base": null,
+   "graph": null,
+   "in200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-tensors-559db4cba7",
+   "library": "physlib",
+   "base": 1,
+   "graph": 1,
+   "in200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-tensors-5f50273ee3",
+   "library": "physlib",
+   "base": null,
+   "graph": null,
+   "in200": false
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-tensors-69a9068c3b",
+   "library": "physlib",
+   "base": null,
+   "graph": null,
+   "in200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-tensors-6ec25f3de1",
+   "library": "physlib",
+   "base": null,
+   "graph": null,
+   "in200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-tensors-6f04fcaefc",
+   "library": "physlib",
+   "base": null,
+   "graph": null,
+   "in200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-tensors-890a44ac6e",
+   "library": "physlib",
+   "base": 1,
+   "graph": 1,
+   "in200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-tensors-895f1afc3c",
+   "library": "physlib",
+   "base": 2,
+   "graph": 2,
+   "in200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-tensors-9d9524384f",
+   "library": "physlib",
+   "base": 1,
+   "graph": 1,
+   "in200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-tensors-9f2b7a71e3",
+   "library": "physlib",
+   "base": 1,
+   "graph": 1,
+   "in200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-tensors-a330749773",
+   "library": "physlib",
+   "base": null,
+   "graph": null,
+   "in200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-tensors-a7a1179a5b",
+   "library": "physlib",
+   "base": 1,
+   "graph": 1,
+   "in200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-tensors-ab10a3ba13",
+   "library": "physlib",
+   "base": null,
+   "graph": null,
+   "in200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-tensors-c703ea9e94",
+   "library": "physlib",
+   "base": 1,
+   "graph": 1,
+   "in200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-tensors-c8bac36ef5",
+   "library": "physlib",
+   "base": null,
+   "graph": null,
+   "in200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-tensors-e2993d4180",
+   "library": "physlib",
+   "base": 1,
+   "graph": 1,
+   "in200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-tensors-e593eab601",
+   "library": "physlib",
+   "base": 1,
+   "graph": 1,
+   "in200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-tensors-f8169d335d",
+   "library": "physlib",
+   "base": null,
+   "graph": null,
+   "in200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-tensors-fdfc96f6d3",
+   "library": "physlib",
+   "base": 1,
+   "graph": 1,
+   "in200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-time-3667fa03a0",
+   "library": "physlib",
+   "base": 1,
+   "graph": 1,
+   "in200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-time-4b0b6ebd52",
+   "library": "physlib",
+   "base": null,
+   "graph": null,
+   "in200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-time-576da5b8d5",
+   "library": "physlib",
+   "base": 1,
+   "graph": 1,
+   "in200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-time-b5e1977e63",
+   "library": "physlib",
+   "base": null,
+   "graph": null,
+   "in200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-time-baae74c861",
+   "library": "physlib",
+   "base": 1,
+   "graph": 1,
+   "in200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-time-bc797b0fd1",
+   "library": "physlib",
+   "base": null,
+   "graph": null,
+   "in200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-timeandspace-e37708b7af",
+   "library": "physlib",
+   "base": 1,
+   "graph": 1,
+   "in200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-timeandspace-f47036cb17",
+   "library": "physlib",
+   "base": 1,
+   "graph": 1,
+   "in200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-twohdm-2f7abfa35b",
+   "library": "physlib",
+   "base": 5,
+   "graph": 5,
+   "in200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-twohdm-41bf37b96b",
+   "library": "physlib",
+   "base": 1,
+   "graph": 1,
+   "in200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-twohdm-485c31bfbe",
+   "library": "physlib",
+   "base": 1,
+   "graph": 1,
+   "in200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-twohdm-7eeab1e534",
+   "library": "physlib",
+   "base": 2,
+   "graph": 2,
+   "in200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-twohdm-8c29d72444",
+   "library": "physlib",
+   "base": 4,
+   "graph": 4,
+   "in200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-twohdm-98ce70b5da",
+   "library": "physlib",
+   "base": 1,
+   "graph": 1,
+   "in200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-units-152cb3dd8f",
+   "library": "physlib",
+   "base": 2,
+   "graph": 2,
+   "in200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-units-188b55f77f",
+   "library": "physlib",
+   "base": null,
+   "graph": null,
+   "in200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-units-231ed38839",
+   "library": "physlib",
+   "base": 1,
+   "graph": 1,
+   "in200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-units-26fd1e9dbb",
+   "library": "physlib",
+   "base": 2,
+   "graph": 2,
+   "in200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-units-2959a6a6a5",
+   "library": "physlib",
+   "base": null,
+   "graph": null,
+   "in200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-units-2be97f0e4a",
+   "library": "physlib",
+   "base": 5,
+   "graph": 5,
+   "in200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-units-2d855961b3",
+   "library": "physlib",
+   "base": 1,
+   "graph": 1,
+   "in200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-units-31e1337a15",
+   "library": "physlib",
+   "base": 1,
+   "graph": 1,
+   "in200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-units-3f7288d033",
+   "library": "physlib",
+   "base": 1,
+   "graph": 1,
+   "in200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-units-4390538ee4",
+   "library": "physlib",
+   "base": 1,
+   "graph": 1,
+   "in200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-units-4b34a72020",
+   "library": "physlib",
+   "base": null,
+   "graph": null,
+   "in200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-units-4d841bf180",
+   "library": "physlib",
+   "base": 1,
+   "graph": 1,
+   "in200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-units-553a392a5c",
+   "library": "physlib",
+   "base": 10,
+   "graph": 10,
+   "in200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-units-59b7165ed1",
+   "library": "physlib",
+   "base": 1,
+   "graph": 1,
+   "in200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-units-6534b9c0e7",
+   "library": "physlib",
+   "base": 1,
+   "graph": 1,
+   "in200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-units-781860ffce",
+   "library": "physlib",
+   "base": null,
+   "graph": null,
+   "in200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-units-783456ec20",
+   "library": "physlib",
+   "base": null,
+   "graph": null,
+   "in200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-units-7cccd2c2fa",
+   "library": "physlib",
+   "base": null,
+   "graph": null,
+   "in200": false
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-units-87f5d841dd",
+   "library": "physlib",
+   "base": 2,
+   "graph": 2,
+   "in200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-units-959e190a54",
+   "library": "physlib",
+   "base": null,
+   "graph": null,
+   "in200": false
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-units-9b73964485",
+   "library": "physlib",
+   "base": 1,
+   "graph": 1,
+   "in200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-units-a6fbf5d00f",
+   "library": "physlib",
+   "base": 1,
+   "graph": 1,
+   "in200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-units-c1df8ab97a",
+   "library": "physlib",
+   "base": 1,
+   "graph": 1,
+   "in200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-units-c63bcb101d",
+   "library": "physlib",
+   "base": 1,
+   "graph": 1,
+   "in200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-units-c9615fde7a",
+   "library": "physlib",
+   "base": null,
+   "graph": null,
+   "in200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-units-d59af44b7d",
+   "library": "physlib",
+   "base": null,
+   "graph": null,
+   "in200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-units-ef5867f9f3",
+   "library": "physlib",
+   "base": 2,
+   "graph": 2,
+   "in200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-units-ffe0c9b214",
+   "library": "physlib",
+   "base": 1,
+   "graph": 1,
+   "in200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-wavevectorspace-5508a1a24a",
+   "library": "physlib",
+   "base": null,
+   "graph": null,
+   "in200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-wavevectorspace-808f30ad73",
+   "library": "physlib",
+   "base": 1,
+   "graph": 1,
+   "in200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-wavevectorspace-af5f498fe2",
+   "library": "physlib",
+   "base": 1,
+   "graph": 1,
+   "in200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-wavevectorspace-b2edcb6439",
+   "library": "physlib",
+   "base": 10,
+   "graph": 10,
+   "in200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-wavevectorspace-ebe473cdee",
+   "library": "physlib",
+   "base": 1,
+   "graph": 1,
+   "in200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-wavevectorspace-ff9d2cfe2d",
+   "library": "physlib",
+   "base": 4,
+   "graph": 4,
+   "in200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-weyl-10776ba29c",
+   "library": "physlib",
+   "base": 7,
+   "graph": 7,
+   "in200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-weyl-4b6f03fcd4",
+   "library": "physlib",
+   "base": 4,
+   "graph": 4,
+   "in200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-weyl-4f331aee38",
+   "library": "physlib",
+   "base": 7,
+   "graph": 7,
+   "in200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-weyl-513d23da64",
+   "library": "physlib",
+   "base": null,
+   "graph": null,
+   "in200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-weyl-724ee54979",
+   "library": "physlib",
+   "base": null,
+   "graph": null,
+   "in200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-weyl-90127dfe26",
+   "library": "physlib",
+   "base": null,
+   "graph": null,
+   "in200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-weyl-ca121878f7",
+   "library": "physlib",
+   "base": 9,
+   "graph": 9,
+   "in200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-weyl-cd36269a40",
+   "library": "physlib",
+   "base": null,
+   "graph": null,
+   "in200": false
+  }
+ ]
+}

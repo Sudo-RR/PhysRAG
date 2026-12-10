@@ -1,0 +1,14 @@
+mathlib    484  City name has a namespace the index row lacks (same file)   e.g. ('Basis.eq_bot_of_rank_eq_zero', 'Mathlib/LinearAlgebra/Basis/Submodule.lean', 60, 'theorem')
+mathlib      2  instance name not in City   e.g. ('FirstOrder.Language.Ultraproduct.«structure»', 'Mathlib/ModelTheory/Ultraproducts.lean', 74, 'instance')
+mathlib     14  macro-generated name template ($...)   e.g. ('$typeName.instCommMonoid', 'Mathlib/Data/UInt.lean', 91, 'instance')
+mathlib     84  no City declaration with that last component   e.g. ('Additive.«exists»', 'Mathlib/Algebra/Group/TypeTags/Basic.lean', 70, 'lemma')
+mathlib   3439  private in City (exact name only under _private.)   e.g. ('AEMeasurable.funMulInvSnorm', 'Mathlib/MeasureTheory/Integral/MeanInequalities.lean', 102, 'theorem')
+mathlib    500  same last component in same file, different prefix   e.g. ('AddMonoid.MulEquiv.coprodCongr', 'Mathlib/GroupTheory/Coprod/Basic.lean', 650, 'def')
+physlib      3  no City declaration with that last component   e.g. ('ClassicalMechanics.HohmannOptimality.Bielliptic.«example»', 'PhyslibAlpha/ClassicalMechanics/OrbitalMechanics/Hohmann/Optimality/Bielliptic.lean', 90, 'def')
+physlib    693  private in City (exact name only under _private.)   e.g. ('BCR_traceLeft_eq_purify_traceLeft', 'QuantumInfo/Entropy/SSA.lean', 1111, 'lemma')
+mathlib: City declarations kept 602,424; private 92,330; generated 263,619; neither 333,728, of which in the index 245,990
+   private declarations whose exact name is an index row: 0
+   generated declarations whose exact name is an index row: 12
+physlib: City declarations kept 61,743; private 11,059; generated 30,478; neither 30,518, of which in the index 27,146
+   private declarations whose exact name is an index row: 0
+   generated declarations whose exact name is an index row: 2

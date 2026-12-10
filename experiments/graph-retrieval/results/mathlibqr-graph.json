@@ -1,0 +1,5096 @@
+[
+ {
+  "id": "O1",
+  "style": "q1a_lean",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "O1",
+  "style": "q1b_latex",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "O1",
+  "style": "q1c_natural",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "O1",
+  "style": "q2_slogan",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "O1",
+  "style": "q3_nickname",
+  "plain": 1,
+  "graph": 1
+ },
+ {
+  "id": "O2",
+  "style": "q1a_lean",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "O2",
+  "style": "q1b_latex",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "O2",
+  "style": "q1c_natural",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "O2",
+  "style": "q2_slogan",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "O2",
+  "style": "q3_nickname",
+  "plain": 1,
+  "graph": 1
+ },
+ {
+  "id": "O3",
+  "style": "q1a_lean",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "O3",
+  "style": "q1b_latex",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "O3",
+  "style": "q1c_natural",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "O3",
+  "style": "q3_nickname",
+  "plain": 1,
+  "graph": 1
+ },
+ {
+  "id": "O4",
+  "style": "q1a_lean",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "O4",
+  "style": "q1b_latex",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "O4",
+  "style": "q1c_natural",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "O4",
+  "style": "q2_slogan",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "O4",
+  "style": "q3_nickname",
+  "plain": 5,
+  "graph": 5
+ },
+ {
+  "id": "O5",
+  "style": "q1a_lean",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "O5",
+  "style": "q1b_latex",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "O5",
+  "style": "q1c_natural",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "O5",
+  "style": "q2_slogan",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "O5",
+  "style": "q3_nickname",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "O5",
+  "style": "q4_special_case",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "O6",
+  "style": "q1a_lean",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "O6",
+  "style": "q1b_latex",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "O6",
+  "style": "q1c_natural",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "O6",
+  "style": "q2_slogan",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "O7",
+  "style": "q1a_lean",
+  "plain": 5,
+  "graph": 5
+ },
+ {
+  "id": "O7",
+  "style": "q1b_latex",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "O8",
+  "style": "q1a_lean",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "O8",
+  "style": "q1b_latex",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "O8",
+  "style": "q1c_natural",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "O8",
+  "style": "q2_slogan",
+  "plain": 4,
+  "graph": 4
+ },
+ {
+  "id": "O8",
+  "style": "q4_special_case",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "T1",
+  "style": "q1a_lean",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "T1",
+  "style": "q1b_latex",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "T1",
+  "style": "q1c_natural",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "T1",
+  "style": "q2_slogan",
+  "plain": 6,
+  "graph": 2
+ },
+ {
+  "id": "T1",
+  "style": "q3_nickname",
+  "plain": 1,
+  "graph": 1
+ },
+ {
+  "id": "T2",
+  "style": "q1a_lean",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "T2",
+  "style": "q1b_latex",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "T2",
+  "style": "q1c_natural",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "T2",
+  "style": "q2_slogan",
+  "plain": null,
+  "graph": 10
+ },
+ {
+  "id": "T2",
+  "style": "q3_nickname",
+  "plain": 1,
+  "graph": 1
+ },
+ {
+  "id": "T3",
+  "style": "q1a_lean",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "T3",
+  "style": "q1b_latex",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "T3",
+  "style": "q1c_natural",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "T3",
+  "style": "q2_slogan",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "T3",
+  "style": "q3_nickname",
+  "plain": 1,
+  "graph": 1
+ },
+ {
+  "id": "T4",
+  "style": "q1a_lean",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "T4",
+  "style": "q1b_latex",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "T4",
+  "style": "q1c_natural",
+  "plain": 1,
+  "graph": 1
+ },
+ {
+  "id": "T4",
+  "style": "q2_slogan",
+  "plain": 1,
+  "graph": 1
+ },
+ {
+  "id": "T4",
+  "style": "q3_nickname",
+  "plain": 1,
+  "graph": 1
+ },
+ {
+  "id": "T5",
+  "style": "q1a_lean",
+  "plain": 1,
+  "graph": 1
+ },
+ {
+  "id": "T5",
+  "style": "q1b_latex",
+  "plain": 4,
+  "graph": 4
+ },
+ {
+  "id": "T5",
+  "style": "q1c_natural",
+  "plain": 1,
+  "graph": 1
+ },
+ {
+  "id": "T5",
+  "style": "q2_slogan",
+  "plain": 4,
+  "graph": 4
+ },
+ {
+  "id": "T5",
+  "style": "q3_nickname",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "T5",
+  "style": "q4_special_case",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "T6",
+  "style": "q1a_lean",
+  "plain": 1,
+  "graph": 1
+ },
+ {
+  "id": "T6",
+  "style": "q1b_latex",
+  "plain": 1,
+  "graph": 1
+ },
+ {
+  "id": "T6",
+  "style": "q1c_natural",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "T6",
+  "style": "q2_slogan",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "T6",
+  "style": "q4_special_case",
+  "plain": 1,
+  "graph": 1
+ },
+ {
+  "id": "T7",
+  "style": "q1a_lean",
+  "plain": 1,
+  "graph": 1
+ },
+ {
+  "id": "T7",
+  "style": "q1b_latex",
+  "plain": 1,
+  "graph": 1
+ },
+ {
+  "id": "T7",
+  "style": "q1c_natural",
+  "plain": 1,
+  "graph": 1
+ },
+ {
+  "id": "T7",
+  "style": "q2_slogan",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "T7",
+  "style": "q3_nickname",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "T7",
+  "style": "q4_special_case",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "A1",
+  "style": "q1a_lean",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "A1",
+  "style": "q1b_latex",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "A1",
+  "style": "q1c_natural",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "A1",
+  "style": "q2_slogan",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "A1",
+  "style": "q3_nickname",
+  "plain": 1,
+  "graph": 1
+ },
+ {
+  "id": "A2",
+  "style": "q1a_lean",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "A2",
+  "style": "q1b_latex",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "A2",
+  "style": "q1c_natural",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "A2",
+  "style": "q2_slogan",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "A2",
+  "style": "q3_nickname",
+  "plain": 1,
+  "graph": 1
+ },
+ {
+  "id": "A3",
+  "style": "q1a_lean",
+  "plain": 3,
+  "graph": 4
+ },
+ {
+  "id": "A3",
+  "style": "q1b_latex",
+  "plain": 1,
+  "graph": 1
+ },
+ {
+  "id": "A3",
+  "style": "q1c_natural",
+  "plain": 1,
+  "graph": 1
+ },
+ {
+  "id": "A3",
+  "style": "q2_slogan",
+  "plain": 1,
+  "graph": 1
+ },
+ {
+  "id": "A3",
+  "style": "q3_nickname",
+  "plain": 1,
+  "graph": 1
+ },
+ {
+  "id": "A4",
+  "style": "q1a_lean",
+  "plain": 2,
+  "graph": 3
+ },
+ {
+  "id": "A4",
+  "style": "q1b_latex",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "A4",
+  "style": "q1c_natural",
+  "plain": 2,
+  "graph": 2
+ },
+ {
+  "id": "A4",
+  "style": "q2_slogan",
+  "plain": 1,
+  "graph": 3
+ },
+ {
+  "id": "A5",
+  "style": "q1a_lean",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "A5",
+  "style": "q1b_latex",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "A5",
+  "style": "q1c_natural",
+  "plain": 2,
+  "graph": 2
+ },
+ {
+  "id": "A6",
+  "style": "q1a_lean",
+  "plain": 1,
+  "graph": 1
+ },
+ {
+  "id": "A6",
+  "style": "q1b_latex",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "A6",
+  "style": "q1c_natural",
+  "plain": 2,
+  "graph": 2
+ },
+ {
+  "id": "A6",
+  "style": "q2_slogan",
+  "plain": 2,
+  "graph": 3
+ },
+ {
+  "id": "AG1",
+  "style": "q1a_lean",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "AG1",
+  "style": "q1b_latex",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "AG1",
+  "style": "q1c_natural",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "AG1",
+  "style": "q2_slogan",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "AG1",
+  "style": "q3_nickname",
+  "plain": 1,
+  "graph": 1
+ },
+ {
+  "id": "AG2",
+  "style": "q1b_latex",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "AG2",
+  "style": "q1c_natural",
+  "plain": null,
+  "graph": 9
+ },
+ {
+  "id": "AG2",
+  "style": "q2_slogan",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "AG2",
+  "style": "q3_nickname",
+  "plain": 4,
+  "graph": 3
+ },
+ {
+  "id": "AG3",
+  "style": "q1a_lean",
+  "plain": 1,
+  "graph": 1
+ },
+ {
+  "id": "AG3",
+  "style": "q1b_latex",
+  "plain": 1,
+  "graph": 1
+ },
+ {
+  "id": "AG3",
+  "style": "q1c_natural",
+  "plain": 1,
+  "graph": 1
+ },
+ {
+  "id": "AG3",
+  "style": "q2_slogan",
+  "plain": 4,
+  "graph": 4
+ },
+ {
+  "id": "AG3",
+  "style": "q3_nickname",
+  "plain": 4,
+  "graph": 4
+ },
+ {
+  "id": "AG4",
+  "style": "q1a_lean",
+  "plain": 1,
+  "graph": 1
+ },
+ {
+  "id": "AG4",
+  "style": "q1b_latex",
+  "plain": 1,
+  "graph": 1
+ },
+ {
+  "id": "AG4",
+  "style": "q1c_natural",
+  "plain": 1,
+  "graph": 1
+ },
+ {
+  "id": "AG4",
+  "style": "q2_slogan",
+  "plain": 1,
+  "graph": 1
+ },
+ {
+  "id": "AG4",
+  "style": "q3_nickname",
+  "plain": 1,
+  "graph": 1
+ },
+ {
+  "id": "AG5",
+  "style": "q1a_lean",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "AG5",
+  "style": "q1b_latex",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "AG5",
+  "style": "q1c_natural",
+  "plain": 5,
+  "graph": 6
+ },
+ {
+  "id": "AG5",
+  "style": "q2_slogan",
+  "plain": 4,
+  "graph": 4
+ },
+ {
+  "id": "AG6",
+  "style": "q1a_lean",
+  "plain": 3,
+  "graph": 3
+ },
+ {
+  "id": "AG6",
+  "style": "q1b_latex",
+  "plain": 1,
+  "graph": 1
+ },
+ {
+  "id": "AG6",
+  "style": "q1c_natural",
+  "plain": 4,
+  "graph": 4
+ },
+ {
+  "id": "AG6",
+  "style": "q2_slogan",
+  "plain": 1,
+  "graph": 1
+ },
+ {
+  "id": "AG7",
+  "style": "q1a_lean",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "AG7",
+  "style": "q1b_latex",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "AG7",
+  "style": "q1c_natural",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "AG7",
+  "style": "q2_slogan",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "AG8",
+  "style": "q1a_lean",
+  "plain": 5,
+  "graph": 6
+ },
+ {
+  "id": "AG8",
+  "style": "q1b_latex",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "AG8",
+  "style": "q1c_natural",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "AG8",
+  "style": "q2_slogan",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "AG8",
+  "style": "q4_special_case",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "AT2",
+  "style": "q1a_lean",
+  "plain": 2,
+  "graph": 2
+ },
+ {
+  "id": "AT2",
+  "style": "q1b_latex",
+  "plain": 6,
+  "graph": 8
+ },
+ {
+  "id": "AT2",
+  "style": "q1c_natural",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "AT2",
+  "style": "q2_slogan",
+  "plain": 2,
+  "graph": 2
+ },
+ {
+  "id": "AT2",
+  "style": "q3_nickname",
+  "plain": 7,
+  "graph": 6
+ },
+ {
+  "id": "AT3",
+  "style": "q1a_lean",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "AT3",
+  "style": "q1b_latex",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "AT3",
+  "style": "q1c_natural",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "AT3",
+  "style": "q2_slogan",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "AT3",
+  "style": "q3_nickname",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "AT5",
+  "style": "q1a_lean",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "AT5",
+  "style": "q1b_latex",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "AT5",
+  "style": "q1c_natural",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "AT5",
+  "style": "q2_slogan",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "AT5",
+  "style": "q3_nickname",
+  "plain": 3,
+  "graph": 3
+ },
+ {
+  "id": "AT6",
+  "style": "q1a_lean",
+  "plain": 1,
+  "graph": 1
+ },
+ {
+  "id": "AT6",
+  "style": "q1b_latex",
+  "plain": 1,
+  "graph": 1
+ },
+ {
+  "id": "AT6",
+  "style": "q1c_natural",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "AT6",
+  "style": "q2_slogan",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "AT7",
+  "style": "q1a_lean",
+  "plain": 1,
+  "graph": 1
+ },
+ {
+  "id": "AT7",
+  "style": "q1b_latex",
+  "plain": 1,
+  "graph": 1
+ },
+ {
+  "id": "AT7",
+  "style": "q1c_natural",
+  "plain": 6,
+  "graph": 7
+ },
+ {
+  "id": "AT7",
+  "style": "q2_slogan",
+  "plain": 1,
+  "graph": 1
+ },
+ {
+  "id": "An1",
+  "style": "q1a_lean",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "An1",
+  "style": "q1b_latex",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "An1",
+  "style": "q1c_natural",
+  "plain": 1,
+  "graph": 2
+ },
+ {
+  "id": "An1",
+  "style": "q2_slogan",
+  "plain": 3,
+  "graph": 4
+ },
+ {
+  "id": "An1",
+  "style": "q3_nickname",
+  "plain": 1,
+  "graph": 1
+ },
+ {
+  "id": "An2",
+  "style": "q1a_lean",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "An2",
+  "style": "q1b_latex",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "An2",
+  "style": "q1c_natural",
+  "plain": 1,
+  "graph": 1
+ },
+ {
+  "id": "An2",
+  "style": "q2_slogan",
+  "plain": 1,
+  "graph": 1
+ },
+ {
+  "id": "An2",
+  "style": "q3_nickname",
+  "plain": 1,
+  "graph": 1
+ },
+ {
+  "id": "An3",
+  "style": "q1a_lean",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "An3",
+  "style": "q1b_latex",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "An3",
+  "style": "q1c_natural",
+  "plain": 9,
+  "graph": null
+ },
+ {
+  "id": "An3",
+  "style": "q2_slogan",
+  "plain": 6,
+  "graph": 6
+ },
+ {
+  "id": "An3",
+  "style": "q3_nickname",
+  "plain": 1,
+  "graph": 1
+ },
+ {
+  "id": "An4",
+  "style": "q1a_lean",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "An4",
+  "style": "q1b_latex",
+  "plain": 1,
+  "graph": 1
+ },
+ {
+  "id": "An4",
+  "style": "q1c_natural",
+  "plain": 1,
+  "graph": 1
+ },
+ {
+  "id": "An4",
+  "style": "q2_slogan",
+  "plain": 1,
+  "graph": 1
+ },
+ {
+  "id": "An4",
+  "style": "q3_nickname",
+  "plain": 4,
+  "graph": 3
+ },
+ {
+  "id": "An5",
+  "style": "q1a_lean",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "An5",
+  "style": "q1b_latex",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "An5",
+  "style": "q1c_natural",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "An5",
+  "style": "q2_slogan",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "An5",
+  "style": "q3_nickname",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "An5",
+  "style": "q4_special_case",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "An6",
+  "style": "q1a_lean",
+  "plain": 1,
+  "graph": 1
+ },
+ {
+  "id": "An6",
+  "style": "q1b_latex",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "An6",
+  "style": "q1c_natural",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "An6",
+  "style": "q2_slogan",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "An6",
+  "style": "q4_special_case",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "An7",
+  "style": "q1a_lean",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "An7",
+  "style": "q1b_latex",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "An7",
+  "style": "q1c_natural",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "An7",
+  "style": "q2_slogan",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "An7",
+  "style": "q3_nickname",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "An7",
+  "style": "q4_special_case",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "C1",
+  "style": "q1a_lean",
+  "plain": 4,
+  "graph": 1
+ },
+ {
+  "id": "C1",
+  "style": "q1b_latex",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "C1",
+  "style": "q1c_natural",
+  "plain": null,
+  "graph": 3
+ },
+ {
+  "id": "C1",
+  "style": "q2_slogan",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "C1",
+  "style": "q3_nickname",
+  "plain": 1,
+  "graph": 1
+ },
+ {
+  "id": "C2",
+  "style": "q1a_lean",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "C2",
+  "style": "q1b_latex",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "C2",
+  "style": "q1c_natural",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "C2",
+  "style": "q2_slogan",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "C2",
+  "style": "q3_nickname",
+  "plain": 2,
+  "graph": 2
+ },
+ {
+  "id": "C3",
+  "style": "q1a_lean",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "C3",
+  "style": "q1b_latex",
+  "plain": 1,
+  "graph": 1
+ },
+ {
+  "id": "C3",
+  "style": "q1c_natural",
+  "plain": 2,
+  "graph": 1
+ },
+ {
+  "id": "C3",
+  "style": "q2_slogan",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "C3",
+  "style": "q3_nickname",
+  "plain": 2,
+  "graph": 1
+ },
+ {
+  "id": "C4",
+  "style": "q1a_lean",
+  "plain": 1,
+  "graph": 2
+ },
+ {
+  "id": "C4",
+  "style": "q1b_latex",
+  "plain": 2,
+  "graph": 1
+ },
+ {
+  "id": "C4",
+  "style": "q1c_natural",
+  "plain": 1,
+  "graph": 1
+ },
+ {
+  "id": "C4",
+  "style": "q2_slogan",
+  "plain": null,
+  "graph": 3
+ },
+ {
+  "id": "C4",
+  "style": "q3_nickname",
+  "plain": 1,
+  "graph": 1
+ },
+ {
+  "id": "C5",
+  "style": "q1a_lean",
+  "plain": 2,
+  "graph": 2
+ },
+ {
+  "id": "C5",
+  "style": "q1b_latex",
+  "plain": 2,
+  "graph": 2
+ },
+ {
+  "id": "C5",
+  "style": "q1c_natural",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "C5",
+  "style": "q2_slogan",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "C5",
+  "style": "q3_nickname",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "C6",
+  "style": "q1a_lean",
+  "plain": 2,
+  "graph": 2
+ },
+ {
+  "id": "C6",
+  "style": "q1b_latex",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "C6",
+  "style": "q1c_natural",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "C6",
+  "style": "q2_slogan",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "C7",
+  "style": "q1a_lean",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "C7",
+  "style": "q1b_latex",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "C7",
+  "style": "q1c_natural",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "C7",
+  "style": "q2_slogan",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "C8",
+  "style": "q1a_lean",
+  "plain": 1,
+  "graph": 1
+ },
+ {
+  "id": "C8",
+  "style": "q1b_latex",
+  "plain": 7,
+  "graph": 6
+ },
+ {
+  "id": "C8",
+  "style": "q1c_natural",
+  "plain": null,
+  "graph": 7
+ },
+ {
+  "id": "C8",
+  "style": "q2_slogan",
+  "plain": 1,
+  "graph": 2
+ },
+ {
+  "id": "Cb1",
+  "style": "q1a_lean",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "Cb1",
+  "style": "q1b_latex",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "Cb1",
+  "style": "q1c_natural",
+  "plain": null,
+  "graph": 8
+ },
+ {
+  "id": "Cb1",
+  "style": "q2_slogan",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "Cb1",
+  "style": "q3_nickname",
+  "plain": 2,
+  "graph": 1
+ },
+ {
+  "id": "Cb2",
+  "style": "q1a_lean",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "Cb2",
+  "style": "q1b_latex",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "Cb2",
+  "style": "q1c_natural",
+  "plain": 1,
+  "graph": 1
+ },
+ {
+  "id": "Cb2",
+  "style": "q2_slogan",
+  "plain": 3,
+  "graph": 3
+ },
+ {
+  "id": "Cb2",
+  "style": "q3_nickname",
+  "plain": 1,
+  "graph": 1
+ },
+ {
+  "id": "Cb3",
+  "style": "q1a_lean",
+  "plain": 6,
+  "graph": 2
+ },
+ {
+  "id": "Cb3",
+  "style": "q1b_latex",
+  "plain": 2,
+  "graph": 1
+ },
+ {
+  "id": "Cb3",
+  "style": "q1c_natural",
+  "plain": 1,
+  "graph": 1
+ },
+ {
+  "id": "Cb3",
+  "style": "q2_slogan",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "Cb3",
+  "style": "q3_nickname",
+  "plain": 1,
+  "graph": 1
+ },
+ {
+  "id": "Cb4",
+  "style": "q1a_lean",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "Cb4",
+  "style": "q1b_latex",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "Cb4",
+  "style": "q1c_natural",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "Cb4",
+  "style": "q2_slogan",
+  "plain": 1,
+  "graph": 1
+ },
+ {
+  "id": "Cb4",
+  "style": "q3_nickname",
+  "plain": 1,
+  "graph": 1
+ },
+ {
+  "id": "Cb5",
+  "style": "q1a_lean",
+  "plain": 1,
+  "graph": 1
+ },
+ {
+  "id": "Cb5",
+  "style": "q1b_latex",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "Cb5",
+  "style": "q1c_natural",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "Cb5",
+  "style": "q2_slogan",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "Cb6",
+  "style": "q1a_lean",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "Cb6",
+  "style": "q1b_latex",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "Cb6",
+  "style": "q1c_natural",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "Cb6",
+  "style": "q2_slogan",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "Cb6",
+  "style": "q3_nickname",
+  "plain": 10,
+  "graph": 10
+ },
+ {
+  "id": "Cb6",
+  "style": "q4_special_case",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "Cb7",
+  "style": "q1a_lean",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "Cb7",
+  "style": "q1b_latex",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "Cb7",
+  "style": "q1c_natural",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "Cb7",
+  "style": "q2_slogan",
+  "plain": 9,
+  "graph": 9
+ },
+ {
+  "id": "Cb7",
+  "style": "q3_nickname",
+  "plain": 10,
+  "graph": 10
+ },
+ {
+  "id": "Cb7",
+  "style": "q4_special_case",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "Cp1",
+  "style": "q1a_lean",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "Cp1",
+  "style": "q1b_latex",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "Cp1",
+  "style": "q1c_natural",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "Cp1",
+  "style": "q2_slogan",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "Cp1",
+  "style": "q3_nickname",
+  "plain": 1,
+  "graph": 1
+ },
+ {
+  "id": "Cp2",
+  "style": "q1a_lean",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "Cp2",
+  "style": "q1b_latex",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "Cp2",
+  "style": "q1c_natural",
+  "plain": 1,
+  "graph": 3
+ },
+ {
+  "id": "Cp2",
+  "style": "q2_slogan",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "Cp2",
+  "style": "q3_nickname",
+  "plain": 1,
+  "graph": 1
+ },
+ {
+  "id": "Cp3",
+  "style": "q1a_lean",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "Cp3",
+  "style": "q1b_latex",
+  "plain": 1,
+  "graph": 1
+ },
+ {
+  "id": "Cp3",
+  "style": "q1c_natural",
+  "plain": 1,
+  "graph": 1
+ },
+ {
+  "id": "Cp3",
+  "style": "q2_slogan",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "Cp3",
+  "style": "q3_nickname",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "Cp4",
+  "style": "q1a_lean",
+  "plain": 3,
+  "graph": 3
+ },
+ {
+  "id": "Cp4",
+  "style": "q1b_latex",
+  "plain": 1,
+  "graph": 1
+ },
+ {
+  "id": "Cp4",
+  "style": "q1c_natural",
+  "plain": 5,
+  "graph": 5
+ },
+ {
+  "id": "Cp4",
+  "style": "q2_slogan",
+  "plain": 7,
+  "graph": 7
+ },
+ {
+  "id": "Cp4",
+  "style": "q3_nickname",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "Cp5",
+  "style": "q1a_lean",
+  "plain": 4,
+  "graph": 4
+ },
+ {
+  "id": "Cp5",
+  "style": "q1b_latex",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "Cp5",
+  "style": "q1c_natural",
+  "plain": 1,
+  "graph": 2
+ },
+ {
+  "id": "Cp5",
+  "style": "q2_slogan",
+  "plain": 2,
+  "graph": 2
+ },
+ {
+  "id": "Cp6",
+  "style": "q1a_lean",
+  "plain": 1,
+  "graph": 1
+ },
+ {
+  "id": "Cp6",
+  "style": "q1b_latex",
+  "plain": 3,
+  "graph": 3
+ },
+ {
+  "id": "Cp6",
+  "style": "q1c_natural",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "Cp6",
+  "style": "q2_slogan",
+  "plain": 10,
+  "graph": 10
+ },
+ {
+  "id": "Cp7",
+  "style": "q1a_lean",
+  "plain": 7,
+  "graph": 7
+ },
+ {
+  "id": "Cp7",
+  "style": "q1b_latex",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "Cp7",
+  "style": "q1c_natural",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "Cp7",
+  "style": "q2_slogan",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "Cp8",
+  "style": "q1a_lean",
+  "plain": 1,
+  "graph": 1
+ },
+ {
+  "id": "Cp8",
+  "style": "q1b_latex",
+  "plain": 1,
+  "graph": 1
+ },
+ {
+  "id": "Cp8",
+  "style": "q1c_natural",
+  "plain": 1,
+  "graph": 2
+ },
+ {
+  "id": "Cp8",
+  "style": "q2_slogan",
+  "plain": 1,
+  "graph": 1
+ },
+ {
+  "id": "Cd1",
+  "style": "q1a_lean",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "Cd1",
+  "style": "q1b_latex",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "Cd1",
+  "style": "q1c_natural",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "Cd1",
+  "style": "q2_slogan",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "Cd1",
+  "style": "q3_nickname",
+  "plain": 1,
+  "graph": 1
+ },
+ {
+  "id": "Cd2",
+  "style": "q1a_lean",
+  "plain": 2,
+  "graph": 2
+ },
+ {
+  "id": "Cd2",
+  "style": "q1b_latex",
+  "plain": 1,
+  "graph": 1
+ },
+ {
+  "id": "Cd2",
+  "style": "q1c_natural",
+  "plain": 1,
+  "graph": 1
+ },
+ {
+  "id": "Cd2",
+  "style": "q2_slogan",
+  "plain": 1,
+  "graph": 1
+ },
+ {
+  "id": "Cd2",
+  "style": "q3_nickname",
+  "plain": 1,
+  "graph": 1
+ },
+ {
+  "id": "Cd3",
+  "style": "q1a_lean",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "Cd3",
+  "style": "q1b_latex",
+  "plain": 2,
+  "graph": 2
+ },
+ {
+  "id": "Cd3",
+  "style": "q1c_natural",
+  "plain": 3,
+  "graph": 3
+ },
+ {
+  "id": "Cd3",
+  "style": "q2_slogan",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "Cd3",
+  "style": "q3_nickname",
+  "plain": 1,
+  "graph": 1
+ },
+ {
+  "id": "Cd4",
+  "style": "q1a_lean",
+  "plain": 1,
+  "graph": 1
+ },
+ {
+  "id": "Cd4",
+  "style": "q1b_latex",
+  "plain": 1,
+  "graph": 1
+ },
+ {
+  "id": "Cd4",
+  "style": "q1c_natural",
+  "plain": 1,
+  "graph": 1
+ },
+ {
+  "id": "Cd4",
+  "style": "q2_slogan",
+  "plain": 1,
+  "graph": 1
+ },
+ {
+  "id": "Cd4",
+  "style": "q3_nickname",
+  "plain": 3,
+  "graph": 2
+ },
+ {
+  "id": "Cd5",
+  "style": "q1a_lean",
+  "plain": 1,
+  "graph": 1
+ },
+ {
+  "id": "Cd5",
+  "style": "q1b_latex",
+  "plain": 1,
+  "graph": 2
+ },
+ {
+  "id": "Cd5",
+  "style": "q1c_natural",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "Cd5",
+  "style": "q2_slogan",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "Cd5",
+  "style": "q3_nickname",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "Cd7",
+  "style": "q1a_lean",
+  "plain": 1,
+  "graph": 1
+ },
+ {
+  "id": "Cd7",
+  "style": "q1b_latex",
+  "plain": 4,
+  "graph": 4
+ },
+ {
+  "id": "Cd7",
+  "style": "q1c_natural",
+  "plain": 1,
+  "graph": 1
+ },
+ {
+  "id": "Cd7",
+  "style": "q2_slogan",
+  "plain": 1,
+  "graph": 1
+ },
+ {
+  "id": "Cd8",
+  "style": "q1a_lean",
+  "plain": 1,
+  "graph": 1
+ },
+ {
+  "id": "Cd8",
+  "style": "q1b_latex",
+  "plain": 3,
+  "graph": 4
+ },
+ {
+  "id": "Cd8",
+  "style": "q1c_natural",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "Cd8",
+  "style": "q2_slogan",
+  "plain": 1,
+  "graph": 1
+ },
+ {
+  "id": "D1",
+  "style": "q1a_lean",
+  "plain": 1,
+  "graph": 1
+ },
+ {
+  "id": "D1",
+  "style": "q1b_latex",
+  "plain": 1,
+  "graph": 1
+ },
+ {
+  "id": "D1",
+  "style": "q1c_natural",
+  "plain": 1,
+  "graph": 1
+ },
+ {
+  "id": "D1",
+  "style": "q2_slogan",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "D1",
+  "style": "q3_nickname",
+  "plain": 1,
+  "graph": 1
+ },
+ {
+  "id": "D2",
+  "style": "q1a_lean",
+  "plain": 1,
+  "graph": 1
+ },
+ {
+  "id": "D2",
+  "style": "q1b_latex",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "D2",
+  "style": "q1c_natural",
+  "plain": 1,
+  "graph": 1
+ },
+ {
+  "id": "D2",
+  "style": "q2_slogan",
+  "plain": 2,
+  "graph": 1
+ },
+ {
+  "id": "D2",
+  "style": "q3_nickname",
+  "plain": 3,
+  "graph": 3
+ },
+ {
+  "id": "D3",
+  "style": "q1a_lean",
+  "plain": 1,
+  "graph": 1
+ },
+ {
+  "id": "D3",
+  "style": "q1b_latex",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "D3",
+  "style": "q1c_natural",
+  "plain": 1,
+  "graph": 1
+ },
+ {
+  "id": "D3",
+  "style": "q2_slogan",
+  "plain": 3,
+  "graph": 3
+ },
+ {
+  "id": "D3",
+  "style": "q3_nickname",
+  "plain": 1,
+  "graph": 1
+ },
+ {
+  "id": "D4",
+  "style": "q1a_lean",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "D4",
+  "style": "q1b_latex",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "D4",
+  "style": "q1c_natural",
+  "plain": 7,
+  "graph": 3
+ },
+ {
+  "id": "D4",
+  "style": "q2_slogan",
+  "plain": 1,
+  "graph": 1
+ },
+ {
+  "id": "D4",
+  "style": "q3_nickname",
+  "plain": 1,
+  "graph": 1
+ },
+ {
+  "id": "D5",
+  "style": "q1a_lean",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "D5",
+  "style": "q1b_latex",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "D5",
+  "style": "q1c_natural",
+  "plain": 1,
+  "graph": 1
+ },
+ {
+  "id": "D5",
+  "style": "q2_slogan",
+  "plain": 1,
+  "graph": 1
+ },
+ {
+  "id": "D6",
+  "style": "q1a_lean",
+  "plain": 2,
+  "graph": 3
+ },
+ {
+  "id": "D6",
+  "style": "q1b_latex",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "D6",
+  "style": "q1c_natural",
+  "plain": 4,
+  "graph": 5
+ },
+ {
+  "id": "D6",
+  "style": "q2_slogan",
+  "plain": 1,
+  "graph": 1
+ },
+ {
+  "id": "D7",
+  "style": "q1a_lean",
+  "plain": 2,
+  "graph": 2
+ },
+ {
+  "id": "D7",
+  "style": "q1b_latex",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "D7",
+  "style": "q1c_natural",
+  "plain": 1,
+  "graph": 2
+ },
+ {
+  "id": "D7",
+  "style": "q2_slogan",
+  "plain": 2,
+  "graph": 3
+ },
+ {
+  "id": "Dy1",
+  "style": "q1a_lean",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "Dy1",
+  "style": "q1b_latex",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "Dy1",
+  "style": "q1c_natural",
+  "plain": 5,
+  "graph": 5
+ },
+ {
+  "id": "Dy1",
+  "style": "q2_slogan",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "Dy1",
+  "style": "q3_nickname",
+  "plain": 1,
+  "graph": 1
+ },
+ {
+  "id": "Dy2",
+  "style": "q1a_lean",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "Dy2",
+  "style": "q1b_latex",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "Dy2",
+  "style": "q1c_natural",
+  "plain": 1,
+  "graph": 1
+ },
+ {
+  "id": "Dy2",
+  "style": "q2_slogan",
+  "plain": 1,
+  "graph": 1
+ },
+ {
+  "id": "Dy2",
+  "style": "q3_nickname",
+  "plain": 2,
+  "graph": 2
+ },
+ {
+  "id": "Dy3",
+  "style": "q1a_lean",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "Dy3",
+  "style": "q1b_latex",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "Dy3",
+  "style": "q1c_natural",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "Dy3",
+  "style": "q2_slogan",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "Dy3",
+  "style": "q3_nickname",
+  "plain": 2,
+  "graph": 2
+ },
+ {
+  "id": "Dy4",
+  "style": "q1a_lean",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "Dy4",
+  "style": "q1b_latex",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "Dy4",
+  "style": "q1c_natural",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "Dy4",
+  "style": "q2_slogan",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "Dy4",
+  "style": "q3_nickname",
+  "plain": 2,
+  "graph": 1
+ },
+ {
+  "id": "Dy5",
+  "style": "q1a_lean",
+  "plain": 1,
+  "graph": 1
+ },
+ {
+  "id": "Dy5",
+  "style": "q1b_latex",
+  "plain": 1,
+  "graph": 1
+ },
+ {
+  "id": "Dy5",
+  "style": "q1c_natural",
+  "plain": 1,
+  "graph": 1
+ },
+ {
+  "id": "Dy5",
+  "style": "q2_slogan",
+  "plain": 1,
+  "graph": 1
+ },
+ {
+  "id": "Dy6",
+  "style": "q1a_lean",
+  "plain": 2,
+  "graph": 2
+ },
+ {
+  "id": "Dy6",
+  "style": "q1b_latex",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "Dy6",
+  "style": "q1c_natural",
+  "plain": 4,
+  "graph": 4
+ },
+ {
+  "id": "Dy6",
+  "style": "q2_slogan",
+  "plain": 7,
+  "graph": 8
+ },
+ {
+  "id": "Dy7",
+  "style": "q1a_lean",
+  "plain": 3,
+  "graph": 3
+ },
+ {
+  "id": "Dy7",
+  "style": "q1b_latex",
+  "plain": 1,
+  "graph": 1
+ },
+ {
+  "id": "Dy7",
+  "style": "q1c_natural",
+  "plain": 1,
+  "graph": 1
+ },
+ {
+  "id": "Dy7",
+  "style": "q2_slogan",
+  "plain": 2,
+  "graph": 2
+ },
+ {
+  "id": "Dy7",
+  "style": "q3_nickname",
+  "plain": 2,
+  "graph": 2
+ },
+ {
+  "id": "F1",
+  "style": "q1a_lean",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "F1",
+  "style": "q1b_latex",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "F1",
+  "style": "q1c_natural",
+  "plain": 2,
+  "graph": 2
+ },
+ {
+  "id": "F1",
+  "style": "q2_slogan",
+  "plain": 2,
+  "graph": 2
+ },
+ {
+  "id": "F1",
+  "style": "q3_nickname",
+  "plain": 1,
+  "graph": 1
+ },
+ {
+  "id": "F2",
+  "style": "q1a_lean",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "F2",
+  "style": "q1b_latex",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "F2",
+  "style": "q1c_natural",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "F2",
+  "style": "q2_slogan",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "F2",
+  "style": "q3_nickname",
+  "plain": 2,
+  "graph": 2
+ },
+ {
+  "id": "F3",
+  "style": "q1a_lean",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "F3",
+  "style": "q1b_latex",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "F3",
+  "style": "q1c_natural",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "F3",
+  "style": "q2_slogan",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "F3",
+  "style": "q3_nickname",
+  "plain": 3,
+  "graph": 2
+ },
+ {
+  "id": "F4",
+  "style": "q1a_lean",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "F4",
+  "style": "q1b_latex",
+  "plain": 3,
+  "graph": 3
+ },
+ {
+  "id": "F4",
+  "style": "q1c_natural",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "F4",
+  "style": "q2_slogan",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "F4",
+  "style": "q3_nickname",
+  "plain": 2,
+  "graph": 2
+ },
+ {
+  "id": "F5",
+  "style": "q1a_lean",
+  "plain": 8,
+  "graph": 8
+ },
+ {
+  "id": "F5",
+  "style": "q1b_latex",
+  "plain": 4,
+  "graph": 4
+ },
+ {
+  "id": "F5",
+  "style": "q1c_natural",
+  "plain": 1,
+  "graph": 1
+ },
+ {
+  "id": "F5",
+  "style": "q2_slogan",
+  "plain": 3,
+  "graph": 3
+ },
+ {
+  "id": "F6",
+  "style": "q1a_lean",
+  "plain": 1,
+  "graph": 1
+ },
+ {
+  "id": "F6",
+  "style": "q1b_latex",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "F6",
+  "style": "q1c_natural",
+  "plain": 5,
+  "graph": 5
+ },
+ {
+  "id": "F6",
+  "style": "q2_slogan",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "F7",
+  "style": "q1a_lean",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "F7",
+  "style": "q1b_latex",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "F7",
+  "style": "q1c_natural",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "F7",
+  "style": "q2_slogan",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "F8",
+  "style": "q1a_lean",
+  "plain": 1,
+  "graph": 1
+ },
+ {
+  "id": "F8",
+  "style": "q1b_latex",
+  "plain": 5,
+  "graph": 5
+ },
+ {
+  "id": "F8",
+  "style": "q1c_natural",
+  "plain": 1,
+  "graph": 1
+ },
+ {
+  "id": "F8",
+  "style": "q2_slogan",
+  "plain": 1,
+  "graph": 1
+ },
+ {
+  "id": "F8",
+  "style": "q3_nickname",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "G1",
+  "style": "q1a_lean",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "G1",
+  "style": "q1b_latex",
+  "plain": null,
+  "graph": 7
+ },
+ {
+  "id": "G1",
+  "style": "q1c_natural",
+  "plain": 2,
+  "graph": 4
+ },
+ {
+  "id": "G1",
+  "style": "q2_slogan",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "G1",
+  "style": "q3_nickname",
+  "plain": 1,
+  "graph": 1
+ },
+ {
+  "id": "G2",
+  "style": "q1a_lean",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "G2",
+  "style": "q1b_latex",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "G2",
+  "style": "q1c_natural",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "G2",
+  "style": "q2_slogan",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "G2",
+  "style": "q3_nickname",
+  "plain": 1,
+  "graph": 1
+ },
+ {
+  "id": "G3",
+  "style": "q1a_lean",
+  "plain": null,
+  "graph": 10
+ },
+ {
+  "id": "G3",
+  "style": "q1b_latex",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "G3",
+  "style": "q1c_natural",
+  "plain": 1,
+  "graph": 1
+ },
+ {
+  "id": "G3",
+  "style": "q2_slogan",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "G3",
+  "style": "q3_nickname",
+  "plain": 1,
+  "graph": 1
+ },
+ {
+  "id": "G4",
+  "style": "q1a_lean",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "G4",
+  "style": "q1b_latex",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "G4",
+  "style": "q1c_natural",
+  "plain": 10,
+  "graph": 10
+ },
+ {
+  "id": "G4",
+  "style": "q2_slogan",
+  "plain": 1,
+  "graph": 1
+ },
+ {
+  "id": "G4",
+  "style": "q3_nickname",
+  "plain": 1,
+  "graph": 1
+ },
+ {
+  "id": "G5",
+  "style": "q1a_lean",
+  "plain": 1,
+  "graph": 1
+ },
+ {
+  "id": "G5",
+  "style": "q1b_latex",
+  "plain": 4,
+  "graph": 4
+ },
+ {
+  "id": "G5",
+  "style": "q1c_natural",
+  "plain": 3,
+  "graph": 3
+ },
+ {
+  "id": "G5",
+  "style": "q2_slogan",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "G6",
+  "style": "q1a_lean",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "G6",
+  "style": "q1b_latex",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "G6",
+  "style": "q1c_natural",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "G6",
+  "style": "q2_slogan",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "G7",
+  "style": "q1a_lean",
+  "plain": 1,
+  "graph": 1
+ },
+ {
+  "id": "G7",
+  "style": "q1b_latex",
+  "plain": 1,
+  "graph": 1
+ },
+ {
+  "id": "G7",
+  "style": "q1c_natural",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "G7",
+  "style": "q2_slogan",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "G8",
+  "style": "q1a_lean",
+  "plain": 1,
+  "graph": 2
+ },
+ {
+  "id": "G8",
+  "style": "q1b_latex",
+  "plain": 2,
+  "graph": 2
+ },
+ {
+  "id": "G8",
+  "style": "q1c_natural",
+  "plain": 1,
+  "graph": 1
+ },
+ {
+  "id": "G8",
+  "style": "q2_slogan",
+  "plain": 1,
+  "graph": 1
+ },
+ {
+  "id": "Gr1",
+  "style": "q1a_lean",
+  "plain": 1,
+  "graph": 1
+ },
+ {
+  "id": "Gr1",
+  "style": "q1b_latex",
+  "plain": 1,
+  "graph": 1
+ },
+ {
+  "id": "Gr1",
+  "style": "q1c_natural",
+  "plain": 1,
+  "graph": 1
+ },
+ {
+  "id": "Gr1",
+  "style": "q2_slogan",
+  "plain": 1,
+  "graph": 1
+ },
+ {
+  "id": "Gr1",
+  "style": "q3_nickname",
+  "plain": 1,
+  "graph": 1
+ },
+ {
+  "id": "Gr2",
+  "style": "q1a_lean",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "Gr2",
+  "style": "q1b_latex",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "Gr2",
+  "style": "q1c_natural",
+  "plain": 1,
+  "graph": 1
+ },
+ {
+  "id": "Gr2",
+  "style": "q2_slogan",
+  "plain": 10,
+  "graph": null
+ },
+ {
+  "id": "Gr2",
+  "style": "q3_nickname",
+  "plain": 1,
+  "graph": 1
+ },
+ {
+  "id": "Gr3",
+  "style": "q1a_lean",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "Gr3",
+  "style": "q1b_latex",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "Gr3",
+  "style": "q1c_natural",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "Gr3",
+  "style": "q2_slogan",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "Gr3",
+  "style": "q3_nickname",
+  "plain": 5,
+  "graph": 4
+ },
+ {
+  "id": "Gr5",
+  "style": "q1a_lean",
+  "plain": 1,
+  "graph": 1
+ },
+ {
+  "id": "Gr5",
+  "style": "q1b_latex",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "Gr5",
+  "style": "q1c_natural",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "Gr5",
+  "style": "q2_slogan",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "Gr5",
+  "style": "q3_nickname",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "Gr5",
+  "style": "q4_special_case",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "Gr6",
+  "style": "q1a_lean",
+  "plain": 1,
+  "graph": 1
+ },
+ {
+  "id": "Gr6",
+  "style": "q1b_latex",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "Gr6",
+  "style": "q1c_natural",
+  "plain": 1,
+  "graph": 1
+ },
+ {
+  "id": "Gr6",
+  "style": "q2_slogan",
+  "plain": 1,
+  "graph": 1
+ },
+ {
+  "id": "Gr7",
+  "style": "q1a_lean",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "Gr7",
+  "style": "q1b_latex",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "Gr7",
+  "style": "q1c_natural",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "Gr7",
+  "style": "q2_slogan",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "Gr8",
+  "style": "q1a_lean",
+  "plain": 10,
+  "graph": 10
+ },
+ {
+  "id": "Gr8",
+  "style": "q1b_latex",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "Gr8",
+  "style": "q1c_natural",
+  "plain": 2,
+  "graph": 3
+ },
+ {
+  "id": "Gr8",
+  "style": "q2_slogan",
+  "plain": 2,
+  "graph": 2
+ },
+ {
+  "id": "Gr8",
+  "style": "q3_nickname",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "Gr8",
+  "style": "q4_special_case",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "I1",
+  "style": "q1a_lean",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "I1",
+  "style": "q1b_latex",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "I1",
+  "style": "q1c_natural",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "I1",
+  "style": "q2_slogan",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "I1",
+  "style": "q3_nickname",
+  "plain": 1,
+  "graph": 1
+ },
+ {
+  "id": "I3",
+  "style": "q1a_lean",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "I3",
+  "style": "q1b_latex",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "I3",
+  "style": "q1c_natural",
+  "plain": 3,
+  "graph": 6
+ },
+ {
+  "id": "I3",
+  "style": "q2_slogan",
+  "plain": 2,
+  "graph": 3
+ },
+ {
+  "id": "I3",
+  "style": "q3_nickname",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "I4",
+  "style": "q1a_lean",
+  "plain": null,
+  "graph": 8
+ },
+ {
+  "id": "I4",
+  "style": "q1b_latex",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "I4",
+  "style": "q1c_natural",
+  "plain": 4,
+  "graph": 5
+ },
+ {
+  "id": "I4",
+  "style": "q2_slogan",
+  "plain": 1,
+  "graph": 1
+ },
+ {
+  "id": "I4",
+  "style": "q3_nickname",
+  "plain": 1,
+  "graph": 1
+ },
+ {
+  "id": "I5",
+  "style": "q1a_lean",
+  "plain": 1,
+  "graph": 2
+ },
+ {
+  "id": "I5",
+  "style": "q1b_latex",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "I5",
+  "style": "q1c_natural",
+  "plain": 2,
+  "graph": 3
+ },
+ {
+  "id": "I5",
+  "style": "q2_slogan",
+  "plain": 2,
+  "graph": 2
+ },
+ {
+  "id": "I8",
+  "style": "q1a_lean",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "I8",
+  "style": "q1b_latex",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "I8",
+  "style": "q1c_natural",
+  "plain": 1,
+  "graph": 2
+ },
+ {
+  "id": "I8",
+  "style": "q2_slogan",
+  "plain": 1,
+  "graph": 1
+ },
+ {
+  "id": "I8",
+  "style": "q3_nickname",
+  "plain": 1,
+  "graph": 1
+ },
+ {
+  "id": "L1",
+  "style": "q1a_lean",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "L1",
+  "style": "q1b_latex",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "L1",
+  "style": "q1c_natural",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "L1",
+  "style": "q2_slogan",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "L1",
+  "style": "q3_nickname",
+  "plain": 1,
+  "graph": 1
+ },
+ {
+  "id": "L2",
+  "style": "q1a_lean",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "L2",
+  "style": "q1b_latex",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "L2",
+  "style": "q1c_natural",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "L2",
+  "style": "q2_slogan",
+  "plain": 1,
+  "graph": 1
+ },
+ {
+  "id": "L2",
+  "style": "q3_nickname",
+  "plain": 4,
+  "graph": 2
+ },
+ {
+  "id": "L3",
+  "style": "q1a_lean",
+  "plain": 1,
+  "graph": 1
+ },
+ {
+  "id": "L3",
+  "style": "q1b_latex",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "L3",
+  "style": "q1c_natural",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "L3",
+  "style": "q2_slogan",
+  "plain": 1,
+  "graph": 1
+ },
+ {
+  "id": "L3",
+  "style": "q3_nickname",
+  "plain": 2,
+  "graph": 2
+ },
+ {
+  "id": "L4",
+  "style": "q1a_lean",
+  "plain": null,
+  "graph": 4
+ },
+ {
+  "id": "L4",
+  "style": "q1b_latex",
+  "plain": 1,
+  "graph": 1
+ },
+ {
+  "id": "L4",
+  "style": "q1c_natural",
+  "plain": 1,
+  "graph": 1
+ },
+ {
+  "id": "L4",
+  "style": "q2_slogan",
+  "plain": 1,
+  "graph": 1
+ },
+ {
+  "id": "L4",
+  "style": "q3_nickname",
+  "plain": 1,
+  "graph": 1
+ },
+ {
+  "id": "L5",
+  "style": "q1a_lean",
+  "plain": 1,
+  "graph": 1
+ },
+ {
+  "id": "L5",
+  "style": "q1b_latex",
+  "plain": 1,
+  "graph": 1
+ },
+ {
+  "id": "L5",
+  "style": "q1c_natural",
+  "plain": 1,
+  "graph": 2
+ },
+ {
+  "id": "L5",
+  "style": "q2_slogan",
+  "plain": 1,
+  "graph": 1
+ },
+ {
+  "id": "L6",
+  "style": "q1a_lean",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "L6",
+  "style": "q1b_latex",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "L6",
+  "style": "q1c_natural",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "L6",
+  "style": "q2_slogan",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "L7",
+  "style": "q1a_lean",
+  "plain": 2,
+  "graph": 3
+ },
+ {
+  "id": "L7",
+  "style": "q1b_latex",
+  "plain": 2,
+  "graph": 2
+ },
+ {
+  "id": "L7",
+  "style": "q1c_natural",
+  "plain": 5,
+  "graph": 6
+ },
+ {
+  "id": "L7",
+  "style": "q2_slogan",
+  "plain": 6,
+  "graph": 7
+ },
+ {
+  "id": "Lo1",
+  "style": "q1a_lean",
+  "plain": null,
+  "graph": 4
+ },
+ {
+  "id": "Lo1",
+  "style": "q1b_latex",
+  "plain": 1,
+  "graph": 1
+ },
+ {
+  "id": "Lo1",
+  "style": "q1c_natural",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "Lo1",
+  "style": "q2_slogan",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "Lo1",
+  "style": "q3_nickname",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "Lo2",
+  "style": "q1a_lean",
+  "plain": 1,
+  "graph": 2
+ },
+ {
+  "id": "Lo2",
+  "style": "q1b_latex",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "Lo2",
+  "style": "q1c_natural",
+  "plain": 9,
+  "graph": 9
+ },
+ {
+  "id": "Lo2",
+  "style": "q2_slogan",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "Lo2",
+  "style": "q3_nickname",
+  "plain": 2,
+  "graph": 1
+ },
+ {
+  "id": "Lo3",
+  "style": "q1a_lean",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "Lo3",
+  "style": "q1b_latex",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "Lo3",
+  "style": "q1c_natural",
+  "plain": 6,
+  "graph": 2
+ },
+ {
+  "id": "Lo3",
+  "style": "q2_slogan",
+  "plain": null,
+  "graph": 8
+ },
+ {
+  "id": "Lo3",
+  "style": "q3_nickname",
+  "plain": 1,
+  "graph": 1
+ },
+ {
+  "id": "Lo4",
+  "style": "q1a_lean",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "Lo4",
+  "style": "q1b_latex",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "Lo4",
+  "style": "q1c_natural",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "Lo4",
+  "style": "q2_slogan",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "Lo4",
+  "style": "q3_nickname",
+  "plain": 1,
+  "graph": 1
+ },
+ {
+  "id": "Lo5",
+  "style": "q1a_lean",
+  "plain": 2,
+  "graph": 2
+ },
+ {
+  "id": "Lo5",
+  "style": "q1b_latex",
+  "plain": 1,
+  "graph": 2
+ },
+ {
+  "id": "Lo5",
+  "style": "q1c_natural",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "Lo5",
+  "style": "q2_slogan",
+  "plain": 4,
+  "graph": 4
+ },
+ {
+  "id": "Lo6",
+  "style": "q1a_lean",
+  "plain": 2,
+  "graph": 2
+ },
+ {
+  "id": "Lo6",
+  "style": "q1b_latex",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "Lo6",
+  "style": "q1c_natural",
+  "plain": 10,
+  "graph": 10
+ },
+ {
+  "id": "Lo6",
+  "style": "q2_slogan",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "Lo6",
+  "style": "q3_nickname",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "Lo6",
+  "style": "q4_special_case",
+  "plain": 5,
+  "graph": 5
+ },
+ {
+  "id": "Lo7",
+  "style": "q1a_lean",
+  "plain": 2,
+  "graph": 2
+ },
+ {
+  "id": "Lo7",
+  "style": "q1b_latex",
+  "plain": 3,
+  "graph": 3
+ },
+ {
+  "id": "Lo7",
+  "style": "q1c_natural",
+  "plain": 3,
+  "graph": 3
+ },
+ {
+  "id": "Lo7",
+  "style": "q2_slogan",
+  "plain": 3,
+  "graph": 3
+ },
+ {
+  "id": "Lo8",
+  "style": "q1a_lean",
+  "plain": 10,
+  "graph": 10
+ },
+ {
+  "id": "Lo8",
+  "style": "q1b_latex",
+  "plain": 1,
+  "graph": 1
+ },
+ {
+  "id": "Lo8",
+  "style": "q1c_natural",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "Lo8",
+  "style": "q2_slogan",
+  "plain": 1,
+  "graph": 1
+ },
+ {
+  "id": "Lo8",
+  "style": "q4_special_case",
+  "plain": 1,
+  "graph": 1
+ },
+ {
+  "id": "M1",
+  "style": "q1a_lean",
+  "plain": 2,
+  "graph": 2
+ },
+ {
+  "id": "M1",
+  "style": "q1b_latex",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "M1",
+  "style": "q1c_natural",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "M1",
+  "style": "q2_slogan",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "M1",
+  "style": "q3_nickname",
+  "plain": 1,
+  "graph": 1
+ },
+ {
+  "id": "M2",
+  "style": "q1a_lean",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "M2",
+  "style": "q1b_latex",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "M2",
+  "style": "q1c_natural",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "M2",
+  "style": "q2_slogan",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "M2",
+  "style": "q3_nickname",
+  "plain": 1,
+  "graph": 1
+ },
+ {
+  "id": "M3",
+  "style": "q1a_lean",
+  "plain": 1,
+  "graph": 1
+ },
+ {
+  "id": "M3",
+  "style": "q1b_latex",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "M3",
+  "style": "q1c_natural",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "M3",
+  "style": "q2_slogan",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "M3",
+  "style": "q3_nickname",
+  "plain": 1,
+  "graph": 1
+ },
+ {
+  "id": "M4",
+  "style": "q1a_lean",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "M4",
+  "style": "q1b_latex",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "M4",
+  "style": "q1c_natural",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "M4",
+  "style": "q2_slogan",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "M4",
+  "style": "q3_nickname",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "M5",
+  "style": "q1a_lean",
+  "plain": 1,
+  "graph": 1
+ },
+ {
+  "id": "M5",
+  "style": "q1b_latex",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "M5",
+  "style": "q1c_natural",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "M5",
+  "style": "q2_slogan",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "M6",
+  "style": "q1a_lean",
+  "plain": 6,
+  "graph": 6
+ },
+ {
+  "id": "M6",
+  "style": "q1b_latex",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "M6",
+  "style": "q1c_natural",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "M6",
+  "style": "q2_slogan",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "M7",
+  "style": "q1a_lean",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "M7",
+  "style": "q1b_latex",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "M7",
+  "style": "q1c_natural",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "M7",
+  "style": "q2_slogan",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "M7",
+  "style": "q3_nickname",
+  "plain": 4,
+  "graph": 4
+ },
+ {
+  "id": "M8",
+  "style": "q1a_lean",
+  "plain": 1,
+  "graph": 1
+ },
+ {
+  "id": "M8",
+  "style": "q1b_latex",
+  "plain": 2,
+  "graph": 2
+ },
+ {
+  "id": "M8",
+  "style": "q1c_natural",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "M8",
+  "style": "q2_slogan",
+  "plain": 3,
+  "graph": 3
+ },
+ {
+  "id": "MT1",
+  "style": "q1a_lean",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "MT1",
+  "style": "q1b_latex",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "MT1",
+  "style": "q1c_natural",
+  "plain": null,
+  "graph": 8
+ },
+ {
+  "id": "MT1",
+  "style": "q2_slogan",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "MT1",
+  "style": "q3_nickname",
+  "plain": 1,
+  "graph": 1
+ },
+ {
+  "id": "MT2",
+  "style": "q1a_lean",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "MT2",
+  "style": "q1b_latex",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "MT2",
+  "style": "q1c_natural",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "MT2",
+  "style": "q2_slogan",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "MT2",
+  "style": "q3_nickname",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "MT3",
+  "style": "q1a_lean",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "MT3",
+  "style": "q1b_latex",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "MT3",
+  "style": "q1c_natural",
+  "plain": 2,
+  "graph": 2
+ },
+ {
+  "id": "MT3",
+  "style": "q2_slogan",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "MT3",
+  "style": "q3_nickname",
+  "plain": 1,
+  "graph": 1
+ },
+ {
+  "id": "MT4",
+  "style": "q1a_lean",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "MT4",
+  "style": "q1b_latex",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "MT4",
+  "style": "q1c_natural",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "MT4",
+  "style": "q2_slogan",
+  "plain": 1,
+  "graph": 1
+ },
+ {
+  "id": "MT4",
+  "style": "q3_nickname",
+  "plain": 1,
+  "graph": 1
+ },
+ {
+  "id": "MT5",
+  "style": "q1a_lean",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "MT5",
+  "style": "q1b_latex",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "MT5",
+  "style": "q1c_natural",
+  "plain": 1,
+  "graph": 1
+ },
+ {
+  "id": "MT5",
+  "style": "q2_slogan",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "MT6",
+  "style": "q1a_lean",
+  "plain": 1,
+  "graph": 1
+ },
+ {
+  "id": "MT6",
+  "style": "q1b_latex",
+  "plain": 1,
+  "graph": 1
+ },
+ {
+  "id": "MT6",
+  "style": "q1c_natural",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "MT6",
+  "style": "q2_slogan",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "MT7",
+  "style": "q1a_lean",
+  "plain": 3,
+  "graph": 3
+ },
+ {
+  "id": "MT7",
+  "style": "q1b_latex",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "MT7",
+  "style": "q1c_natural",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "MT7",
+  "style": "q2_slogan",
+  "plain": 9,
+  "graph": 10
+ },
+ {
+  "id": "MT7",
+  "style": "q3_nickname",
+  "plain": 3,
+  "graph": 3
+ },
+ {
+  "id": "MT7",
+  "style": "q4_special_case",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "N1",
+  "style": "q1a_lean",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "N1",
+  "style": "q1b_latex",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "N1",
+  "style": "q1c_natural",
+  "plain": 10,
+  "graph": 2
+ },
+ {
+  "id": "N1",
+  "style": "q2_slogan",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "N1",
+  "style": "q3_nickname",
+  "plain": 1,
+  "graph": 1
+ },
+ {
+  "id": "N2",
+  "style": "q1a_lean",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "N2",
+  "style": "q1b_latex",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "N2",
+  "style": "q1c_natural",
+  "plain": 1,
+  "graph": 1
+ },
+ {
+  "id": "N2",
+  "style": "q2_slogan",
+  "plain": null,
+  "graph": 1
+ },
+ {
+  "id": "N2",
+  "style": "q3_nickname",
+  "plain": 1,
+  "graph": 1
+ },
+ {
+  "id": "N3",
+  "style": "q1a_lean",
+  "plain": null,
+  "graph": 8
+ },
+ {
+  "id": "N3",
+  "style": "q1b_latex",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "N3",
+  "style": "q1c_natural",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "N3",
+  "style": "q2_slogan",
+  "plain": 1,
+  "graph": 1
+ },
+ {
+  "id": "N3",
+  "style": "q3_nickname",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "N4",
+  "style": "q1a_lean",
+  "plain": 2,
+  "graph": 2
+ },
+ {
+  "id": "N4",
+  "style": "q1b_latex",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "N4",
+  "style": "q1c_natural",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "N4",
+  "style": "q2_slogan",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "N4",
+  "style": "q3_nickname",
+  "plain": null,
+  "graph": 4
+ },
+ {
+  "id": "N5",
+  "style": "q1a_lean",
+  "plain": 6,
+  "graph": 7
+ },
+ {
+  "id": "N5",
+  "style": "q1b_latex",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "N5",
+  "style": "q1c_natural",
+  "plain": 2,
+  "graph": 3
+ },
+ {
+  "id": "N5",
+  "style": "q2_slogan",
+  "plain": 2,
+  "graph": 3
+ },
+ {
+  "id": "N6",
+  "style": "q1a_lean",
+  "plain": 1,
+  "graph": 1
+ },
+ {
+  "id": "N6",
+  "style": "q1b_latex",
+  "plain": 9,
+  "graph": 9
+ },
+ {
+  "id": "N6",
+  "style": "q1c_natural",
+  "plain": 1,
+  "graph": 1
+ },
+ {
+  "id": "N6",
+  "style": "q2_slogan",
+  "plain": 9,
+  "graph": 9
+ },
+ {
+  "id": "N7",
+  "style": "q1a_lean",
+  "plain": 3,
+  "graph": 4
+ },
+ {
+  "id": "N7",
+  "style": "q1b_latex",
+  "plain": 8,
+  "graph": 8
+ },
+ {
+  "id": "N7",
+  "style": "q1c_natural",
+  "plain": 8,
+  "graph": 8
+ },
+ {
+  "id": "N7",
+  "style": "q2_slogan",
+  "plain": 9,
+  "graph": 9
+ },
+ {
+  "id": "N7",
+  "style": "q3_nickname",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "P1",
+  "style": "q1a_lean",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "P1",
+  "style": "q1b_latex",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "P1",
+  "style": "q1c_natural",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "P1",
+  "style": "q2_slogan",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "P1",
+  "style": "q3_nickname",
+  "plain": 1,
+  "graph": 1
+ },
+ {
+  "id": "P2",
+  "style": "q1a_lean",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "P2",
+  "style": "q1b_latex",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "P2",
+  "style": "q1c_natural",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "P2",
+  "style": "q2_slogan",
+  "plain": 2,
+  "graph": 3
+ },
+ {
+  "id": "P2",
+  "style": "q3_nickname",
+  "plain": 1,
+  "graph": 1
+ },
+ {
+  "id": "P3",
+  "style": "q1a_lean",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "P3",
+  "style": "q1b_latex",
+  "plain": 1,
+  "graph": 1
+ },
+ {
+  "id": "P3",
+  "style": "q1c_natural",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "P3",
+  "style": "q2_slogan",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "P3",
+  "style": "q3_nickname",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "P4",
+  "style": "q1a_lean",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "P4",
+  "style": "q1b_latex",
+  "plain": null,
+  "graph": 8
+ },
+ {
+  "id": "P4",
+  "style": "q1c_natural",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "P4",
+  "style": "q2_slogan",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "P4",
+  "style": "q3_nickname",
+  "plain": 1,
+  "graph": 1
+ },
+ {
+  "id": "P5",
+  "style": "q1a_lean",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "P5",
+  "style": "q1b_latex",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "P5",
+  "style": "q1c_natural",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "P5",
+  "style": "q2_slogan",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "P6",
+  "style": "q1a_lean",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "P6",
+  "style": "q1b_latex",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "P6",
+  "style": "q1c_natural",
+  "plain": 4,
+  "graph": 4
+ },
+ {
+  "id": "P6",
+  "style": "q2_slogan",
+  "plain": 8,
+  "graph": 9
+ },
+ {
+  "id": "P7",
+  "style": "q1a_lean",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "P7",
+  "style": "q1b_latex",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "P7",
+  "style": "q1c_natural",
+  "plain": 1,
+  "graph": 1
+ },
+ {
+  "id": "P7",
+  "style": "q2_slogan",
+  "plain": 7,
+  "graph": 7
+ },
+ {
+  "id": "P7",
+  "style": "q3_nickname",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "R1",
+  "style": "q1a_lean",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "R1",
+  "style": "q1b_latex",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "R1",
+  "style": "q1c_natural",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "R1",
+  "style": "q2_slogan",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "R1",
+  "style": "q3_nickname",
+  "plain": 4,
+  "graph": 4
+ },
+ {
+  "id": "R2",
+  "style": "q1a_lean",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "R2",
+  "style": "q1b_latex",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "R2",
+  "style": "q1c_natural",
+  "plain": 5,
+  "graph": 6
+ },
+ {
+  "id": "R2",
+  "style": "q2_slogan",
+  "plain": 3,
+  "graph": 3
+ },
+ {
+  "id": "R2",
+  "style": "q3_nickname",
+  "plain": 4,
+  "graph": 4
+ },
+ {
+  "id": "R3",
+  "style": "q1a_lean",
+  "plain": 7,
+  "graph": 2
+ },
+ {
+  "id": "R3",
+  "style": "q1b_latex",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "R3",
+  "style": "q1c_natural",
+  "plain": 5,
+  "graph": 1
+ },
+ {
+  "id": "R3",
+  "style": "q2_slogan",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "R3",
+  "style": "q3_nickname",
+  "plain": 2,
+  "graph": 1
+ },
+ {
+  "id": "R4",
+  "style": "q1a_lean",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "R4",
+  "style": "q1b_latex",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "R4",
+  "style": "q1c_natural",
+  "plain": 1,
+  "graph": 1
+ },
+ {
+  "id": "R4",
+  "style": "q2_slogan",
+  "plain": 1,
+  "graph": 1
+ },
+ {
+  "id": "R4",
+  "style": "q3_nickname",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "R5",
+  "style": "q1a_lean",
+  "plain": 2,
+  "graph": 2
+ },
+ {
+  "id": "R5",
+  "style": "q1b_latex",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "R5",
+  "style": "q1c_natural",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "R5",
+  "style": "q2_slogan",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "R6",
+  "style": "q1a_lean",
+  "plain": 1,
+  "graph": 1
+ },
+ {
+  "id": "R6",
+  "style": "q1b_latex",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "R6",
+  "style": "q1c_natural",
+  "plain": 4,
+  "graph": 5
+ },
+ {
+  "id": "R6",
+  "style": "q2_slogan",
+  "plain": 2,
+  "graph": 2
+ },
+ {
+  "id": "R7",
+  "style": "q1a_lean",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "R7",
+  "style": "q1b_latex",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "R7",
+  "style": "q1c_natural",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "R7",
+  "style": "q2_slogan",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "R7",
+  "style": "q3_nickname",
+  "plain": 4,
+  "graph": 4
+ },
+ {
+  "id": "R7",
+  "style": "q4_special_case",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "RT1",
+  "style": "q1a_lean",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "RT1",
+  "style": "q1b_latex",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "RT1",
+  "style": "q1c_natural",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "RT1",
+  "style": "q2_slogan",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "RT1",
+  "style": "q3_nickname",
+  "plain": 9,
+  "graph": 2
+ },
+ {
+  "id": "RT2",
+  "style": "q1a_lean",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "RT2",
+  "style": "q1b_latex",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "RT2",
+  "style": "q1c_natural",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "RT2",
+  "style": "q2_slogan",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "RT2",
+  "style": "q3_nickname",
+  "plain": 8,
+  "graph": 8
+ },
+ {
+  "id": "RT3",
+  "style": "q1a_lean",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "RT3",
+  "style": "q1b_latex",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "RT3",
+  "style": "q1c_natural",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "RT3",
+  "style": "q2_slogan",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "RT3",
+  "style": "q3_nickname",
+  "plain": 1,
+  "graph": 1
+ },
+ {
+  "id": "RT4",
+  "style": "q1a_lean",
+  "plain": 1,
+  "graph": 1
+ },
+ {
+  "id": "RT4",
+  "style": "q1b_latex",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "RT4",
+  "style": "q1c_natural",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "RT4",
+  "style": "q2_slogan",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "RT4",
+  "style": "q3_nickname",
+  "plain": 1,
+  "graph": 1
+ },
+ {
+  "id": "RT5",
+  "style": "q1a_lean",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "RT5",
+  "style": "q1b_latex",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "RT5",
+  "style": "q1c_natural",
+  "plain": 10,
+  "graph": 10
+ },
+ {
+  "id": "RT5",
+  "style": "q2_slogan",
+  "plain": 8,
+  "graph": 8
+ },
+ {
+  "id": "RT6",
+  "style": "q1a_lean",
+  "plain": 1,
+  "graph": 1
+ },
+ {
+  "id": "RT6",
+  "style": "q1b_latex",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "RT6",
+  "style": "q1c_natural",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "RT6",
+  "style": "q2_slogan",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "RT6",
+  "style": "q4_special_case",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "RT7",
+  "style": "q1a_lean",
+  "plain": 1,
+  "graph": 1
+ },
+ {
+  "id": "RT7",
+  "style": "q1b_latex",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "RT7",
+  "style": "q1c_natural",
+  "plain": 8,
+  "graph": 8
+ },
+ {
+  "id": "RT7",
+  "style": "q2_slogan",
+  "plain": 10,
+  "graph": null
+ },
+ {
+  "id": "RT7",
+  "style": "q3_nickname",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "RT7",
+  "style": "q4_special_case",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "RT8",
+  "style": "q1a_lean",
+  "plain": 2,
+  "graph": 2
+ },
+ {
+  "id": "RT8",
+  "style": "q1b_latex",
+  "plain": 1,
+  "graph": 1
+ },
+ {
+  "id": "RT8",
+  "style": "q1c_natural",
+  "plain": 1,
+  "graph": 1
+ },
+ {
+  "id": "RT8",
+  "style": "q2_slogan",
+  "plain": 1,
+  "graph": 1
+ },
+ {
+  "id": "S1",
+  "style": "q1a_lean",
+  "plain": 1,
+  "graph": 1
+ },
+ {
+  "id": "S1",
+  "style": "q1b_latex",
+  "plain": 1,
+  "graph": 1
+ },
+ {
+  "id": "S1",
+  "style": "q1c_natural",
+  "plain": 3,
+  "graph": 4
+ },
+ {
+  "id": "S1",
+  "style": "q2_slogan",
+  "plain": 9,
+  "graph": 5
+ },
+ {
+  "id": "S1",
+  "style": "q3_nickname",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "S2",
+  "style": "q1a_lean",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "S2",
+  "style": "q1b_latex",
+  "plain": 1,
+  "graph": 1
+ },
+ {
+  "id": "S2",
+  "style": "q1c_natural",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "S2",
+  "style": "q2_slogan",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "S2",
+  "style": "q3_nickname",
+  "plain": 1,
+  "graph": 1
+ },
+ {
+  "id": "S3",
+  "style": "q1a_lean",
+  "plain": 2,
+  "graph": 2
+ },
+ {
+  "id": "S3",
+  "style": "q1b_latex",
+  "plain": 1,
+  "graph": 1
+ },
+ {
+  "id": "S3",
+  "style": "q1c_natural",
+  "plain": 1,
+  "graph": 2
+ },
+ {
+  "id": "S3",
+  "style": "q2_slogan",
+  "plain": 2,
+  "graph": 2
+ },
+ {
+  "id": "S3",
+  "style": "q3_nickname",
+  "plain": 4,
+  "graph": 4
+ },
+ {
+  "id": "S4",
+  "style": "q1a_lean",
+  "plain": 1,
+  "graph": 1
+ },
+ {
+  "id": "S4",
+  "style": "q1b_latex",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "S4",
+  "style": "q1c_natural",
+  "plain": 2,
+  "graph": 2
+ },
+ {
+  "id": "S4",
+  "style": "q2_slogan",
+  "plain": 2,
+  "graph": 2
+ },
+ {
+  "id": "S4",
+  "style": "q3_nickname",
+  "plain": 2,
+  "graph": 2
+ },
+ {
+  "id": "S6",
+  "style": "q1a_lean",
+  "plain": 3,
+  "graph": 3
+ },
+ {
+  "id": "S6",
+  "style": "q1b_latex",
+  "plain": 9,
+  "graph": 9
+ },
+ {
+  "id": "S6",
+  "style": "q1c_natural",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "S6",
+  "style": "q2_slogan",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "S6",
+  "style": "q4_special_case",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "S7",
+  "style": "q1a_lean",
+  "plain": 2,
+  "graph": 2
+ },
+ {
+  "id": "S7",
+  "style": "q1b_latex",
+  "plain": 3,
+  "graph": 4
+ },
+ {
+  "id": "S7",
+  "style": "q1c_natural",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "S7",
+  "style": "q2_slogan",
+  "plain": 5,
+  "graph": 5
+ },
+ {
+  "id": "S7",
+  "style": "q3_nickname",
+  "plain": 1,
+  "graph": 2
+ },
+ {
+  "id": "S8",
+  "style": "q1a_lean",
+  "plain": 3,
+  "graph": 5
+ },
+ {
+  "id": "S8",
+  "style": "q1b_latex",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "S8",
+  "style": "q1c_natural",
+  "plain": null,
+  "graph": null
+ },
+ {
+  "id": "S8",
+  "style": "q2_slogan",
+  "plain": null,
+  "graph": null
+ }
+]

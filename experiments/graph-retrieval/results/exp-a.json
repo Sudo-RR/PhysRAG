@@ -1,0 +1,1347 @@
+{
+ "misses": 124,
+ "missesWithoutNode": 0,
+ "mathlibMisses": 110,
+ "results": [
+  {
+   "seedK": 10,
+   "relation": "type out",
+   "depth": 1,
+   "through": "any",
+   "cap": null,
+   "recovered": {
+    "mathlib": 21,
+    "physics": 0
+   },
+   "recoveredTotal": 21,
+   "addedCandidates": {
+    "median": 37.0,
+    "p90": 64.4,
+    "max": 89
+   }
+  },
+  {
+   "seedK": 10,
+   "relation": "type in",
+   "depth": 1,
+   "through": "any",
+   "cap": null,
+   "recovered": {
+    "mathlib": 9,
+    "physics": 4
+   },
+   "recoveredTotal": 13,
+   "addedCandidates": {
+    "median": 125.5,
+    "p90": 2981.900000000001,
+    "max": 26199
+   }
+  },
+  {
+   "seedK": 10,
+   "relation": "proof out",
+   "depth": 1,
+   "through": "any",
+   "cap": null,
+   "recovered": {
+    "mathlib": 16,
+    "physics": 0
+   },
+   "recoveredTotal": 16,
+   "addedCandidates": {
+    "median": 51.5,
+    "p90": 149.5,
+    "max": 263
+   }
+  },
+  {
+   "seedK": 10,
+   "relation": "proof in",
+   "depth": 1,
+   "through": "any",
+   "cap": null,
+   "recovered": {
+    "mathlib": 6,
+    "physics": 5
+   },
+   "recoveredTotal": 11,
+   "addedCandidates": {
+    "median": 167.0,
+    "p90": 2436.1000000000004,
+    "max": 25965
+   }
+  },
+  {
+   "seedK": 10,
+   "relation": "value out",
+   "depth": 1,
+   "through": "any",
+   "cap": null,
+   "recovered": {
+    "mathlib": 11,
+    "physics": 0
+   },
+   "recoveredTotal": 11,
+   "addedCandidates": {
+    "median": 19.0,
+    "p90": 56.7,
+    "max": 98
+   }
+  },
+  {
+   "seedK": 10,
+   "relation": "value in",
+   "depth": 1,
+   "through": "any",
+   "cap": null,
+   "recovered": {
+    "mathlib": 1,
+    "physics": 0
+   },
+   "recoveredTotal": 1,
+   "addedCandidates": {
+    "median": 15.0,
+    "p90": 518.6000000000001,
+    "max": 4087
+   }
+  },
+  {
+   "seedK": 10,
+   "relation": "type both",
+   "depth": 1,
+   "through": "any",
+   "cap": null,
+   "recovered": {
+    "mathlib": 30,
+    "physics": 4
+   },
+   "recoveredTotal": 34,
+   "addedCandidates": {
+    "median": 174.5,
+    "p90": 3003.2000000000007,
+    "max": 26234
+   }
+  },
+  {
+   "seedK": 10,
+   "relation": "proof both",
+   "depth": 1,
+   "through": "any",
+   "cap": null,
+   "recovered": {
+    "mathlib": 22,
+    "physics": 5
+   },
+   "recoveredTotal": 27,
+   "addedCandidates": {
+    "median": 235.5,
+    "p90": 2444.2000000000003,
+    "max": 25995
+   }
+  },
+  {
+   "seedK": 10,
+   "relation": "all out",
+   "depth": 1,
+   "through": "any",
+   "cap": null,
+   "recovered": {
+    "mathlib": 23,
+    "physics": 0
+   },
+   "recoveredTotal": 23,
+   "addedCandidates": {
+    "median": 70.0,
+    "p90": 166.20000000000002,
+    "max": 278
+   }
+  },
+  {
+   "seedK": 10,
+   "relation": "all in",
+   "depth": 1,
+   "through": "any",
+   "cap": null,
+   "recovered": {
+    "mathlib": 11,
+    "physics": 5
+   },
+   "recoveredTotal": 16,
+   "addedCandidates": {
+    "median": 195.0,
+    "p90": 3306.3,
+    "max": 28695
+   }
+  },
+  {
+   "seedK": 10,
+   "relation": "all both",
+   "depth": 1,
+   "through": "any",
+   "cap": null,
+   "recovered": {
+    "mathlib": 33,
+    "physics": 5
+   },
+   "recoveredTotal": 38,
+   "addedCandidates": {
+    "median": 292.5,
+    "p90": 3353.9,
+    "max": 28735
+   }
+  },
+  {
+   "seedK": 50,
+   "relation": "type out",
+   "depth": 1,
+   "through": "any",
+   "cap": null,
+   "recovered": {
+    "mathlib": 27,
+    "physics": 1
+   },
+   "recoveredTotal": 28,
+   "addedCandidates": {
+    "median": 126.5,
+    "p90": 177.7,
+    "max": 233
+   }
+  },
+  {
+   "seedK": 50,
+   "relation": "type in",
+   "depth": 1,
+   "through": "any",
+   "cap": null,
+   "recovered": {
+    "mathlib": 18,
+    "physics": 6
+   },
+   "recoveredTotal": 24,
+   "addedCandidates": {
+    "median": 417.0,
+    "p90": 4168.8,
+    "max": 26237
+   }
+  },
+  {
+   "seedK": 50,
+   "relation": "proof out",
+   "depth": 1,
+   "through": "any",
+   "cap": null,
+   "recovered": {
+    "mathlib": 29,
+    "physics": 1
+   },
+   "recoveredTotal": 30,
+   "addedCandidates": {
+    "median": 234.0,
+    "p90": 492.90000000000003,
+    "max": 790
+   }
+  },
+  {
+   "seedK": 50,
+   "relation": "proof in",
+   "depth": 1,
+   "through": "any",
+   "cap": null,
+   "recovered": {
+    "mathlib": 14,
+    "physics": 5
+   },
+   "recoveredTotal": 19,
+   "addedCandidates": {
+    "median": 537.5,
+    "p90": 4097.400000000002,
+    "max": 26015
+   }
+  },
+  {
+   "seedK": 50,
+   "relation": "value out",
+   "depth": 1,
+   "through": "any",
+   "cap": null,
+   "recovered": {
+    "mathlib": 22,
+    "physics": 0
+   },
+   "recoveredTotal": 22,
+   "addedCandidates": {
+    "median": 71.5,
+    "p90": 179.8,
+    "max": 286
+   }
+  },
+  {
+   "seedK": 50,
+   "relation": "value in",
+   "depth": 1,
+   "through": "any",
+   "cap": null,
+   "recovered": {
+    "mathlib": 3,
+    "physics": 1
+   },
+   "recoveredTotal": 4,
+   "addedCandidates": {
+    "median": 47.0,
+    "p90": 688.8000000000001,
+    "max": 4725
+   }
+  },
+  {
+   "seedK": 50,
+   "relation": "type both",
+   "depth": 1,
+   "through": "any",
+   "cap": null,
+   "recovered": {
+    "mathlib": 43,
+    "physics": 7
+   },
+   "recoveredTotal": 50,
+   "addedCandidates": {
+    "median": 511.0,
+    "p90": 4282.0,
+    "max": 26342
+   }
+  },
+  {
+   "seedK": 50,
+   "relation": "proof both",
+   "depth": 1,
+   "through": "any",
+   "cap": null,
+   "recovered": {
+    "mathlib": 43,
+    "physics": 6
+   },
+   "recoveredTotal": 49,
+   "addedCandidates": {
+    "median": 786.5,
+    "p90": 4294.400000000002,
+    "max": 26124
+   }
+  },
+  {
+   "seedK": 50,
+   "relation": "all out",
+   "depth": 1,
+   "through": "any",
+   "cap": null,
+   "recovered": {
+    "mathlib": 38,
+    "physics": 1
+   },
+   "recoveredTotal": 39,
+   "addedCandidates": {
+    "median": 304.0,
+    "p90": 536.9,
+    "max": 810
+   }
+  },
+  {
+   "seedK": 50,
+   "relation": "all in",
+   "depth": 1,
+   "through": "any",
+   "cap": null,
+   "recovered": {
+    "mathlib": 21,
+    "physics": 6
+   },
+   "recoveredTotal": 27,
+   "addedCandidates": {
+    "median": 663.5,
+    "p90": 5271.8,
+    "max": 28782
+   }
+  },
+  {
+   "seedK": 50,
+   "relation": "all both",
+   "depth": 1,
+   "through": "any",
+   "cap": null,
+   "recovered": {
+    "mathlib": 57,
+    "physics": 7
+   },
+   "recoveredTotal": 64,
+   "addedCandidates": {
+    "median": 918.0,
+    "p90": 5500.7,
+    "max": 28949
+   }
+  },
+  {
+   "seedK": 200,
+   "relation": "type out",
+   "depth": 1,
+   "through": "any",
+   "cap": null,
+   "recovered": {
+    "mathlib": 37,
+    "physics": 4
+   },
+   "recoveredTotal": 41,
+   "addedCandidates": {
+    "median": 369.5,
+    "p90": 472.7,
+    "max": 686
+   }
+  },
+  {
+   "seedK": 200,
+   "relation": "type in",
+   "depth": 1,
+   "through": "any",
+   "cap": null,
+   "recovered": {
+    "mathlib": 22,
+    "physics": 6
+   },
+   "recoveredTotal": 28,
+   "addedCandidates": {
+    "median": 1102.0,
+    "p90": 9094.300000000001,
+    "max": 47344
+   }
+  },
+  {
+   "seedK": 200,
+   "relation": "proof out",
+   "depth": 1,
+   "through": "any",
+   "cap": null,
+   "recovered": {
+    "mathlib": 52,
+    "physics": 5
+   },
+   "recoveredTotal": 57,
+   "addedCandidates": {
+    "median": 851.5,
+    "p90": 1378.6,
+    "max": 2283
+   }
+  },
+  {
+   "seedK": 200,
+   "relation": "proof in",
+   "depth": 1,
+   "through": "any",
+   "cap": null,
+   "recovered": {
+    "mathlib": 21,
+    "physics": 6
+   },
+   "recoveredTotal": 27,
+   "addedCandidates": {
+    "median": 1519.0,
+    "p90": 8682.300000000001,
+    "max": 41874
+   }
+  },
+  {
+   "seedK": 200,
+   "relation": "value out",
+   "depth": 1,
+   "through": "any",
+   "cap": null,
+   "recovered": {
+    "mathlib": 26,
+    "physics": 1
+   },
+   "recoveredTotal": 27,
+   "addedCandidates": {
+    "median": 214.0,
+    "p90": 514.8,
+    "max": 772
+   }
+  },
+  {
+   "seedK": 200,
+   "relation": "value in",
+   "depth": 1,
+   "through": "any",
+   "cap": null,
+   "recovered": {
+    "mathlib": 6,
+    "physics": 2
+   },
+   "recoveredTotal": 8,
+   "addedCandidates": {
+    "median": 215.0,
+    "p90": 1256.8,
+    "max": 6766
+   }
+  },
+  {
+   "seedK": 200,
+   "relation": "type both",
+   "depth": 1,
+   "through": "any",
+   "cap": null,
+   "recovered": {
+    "mathlib": 56,
+    "physics": 9
+   },
+   "recoveredTotal": 65,
+   "addedCandidates": {
+    "median": 1464.0,
+    "p90": 9315.800000000001,
+    "max": 47606
+   }
+  },
+  {
+   "seedK": 200,
+   "relation": "proof both",
+   "depth": 1,
+   "through": "any",
+   "cap": null,
+   "recovered": {
+    "mathlib": 65,
+    "physics": 9
+   },
+   "recoveredTotal": 74,
+   "addedCandidates": {
+    "median": 2461.0,
+    "p90": 9212.2,
+    "max": 42436
+   }
+  },
+  {
+   "seedK": 200,
+   "relation": "all out",
+   "depth": 1,
+   "through": "any",
+   "cap": null,
+   "recovered": {
+    "mathlib": 55,
+    "physics": 6
+   },
+   "recoveredTotal": 61,
+   "addedCandidates": {
+    "median": 995.0,
+    "p90": 1485.9,
+    "max": 2344
+   }
+  },
+  {
+   "seedK": 200,
+   "relation": "all in",
+   "depth": 1,
+   "through": "any",
+   "cap": null,
+   "recovered": {
+    "mathlib": 32,
+    "physics": 7
+   },
+   "recoveredTotal": 39,
+   "addedCandidates": {
+    "median": 1840.0,
+    "p90": 10660.8,
+    "max": 49487
+   }
+  },
+  {
+   "seedK": 200,
+   "relation": "all both",
+   "depth": 1,
+   "through": "any",
+   "cap": null,
+   "recovered": {
+    "mathlib": 74,
+    "physics": 11
+   },
+   "recoveredTotal": 85,
+   "addedCandidates": {
+    "median": 2847.0,
+    "p90": 11261.1,
+    "max": 50052
+   }
+  },
+  {
+   "seedK": 10,
+   "relation": "type both",
+   "depth": 2,
+   "through": "rows",
+   "cap": null,
+   "recovered": {
+    "mathlib": 92,
+    "physics": 6
+   },
+   "recoveredTotal": 98,
+   "addedCandidates": {
+    "median": 87835.5,
+    "p90": 121556.2,
+    "max": 160176
+   }
+  },
+  {
+   "seedK": 10,
+   "relation": "type both",
+   "depth": 2,
+   "through": "rows",
+   "cap": 200,
+   "recovered": {
+    "mathlib": 30,
+    "physics": 3
+   },
+   "recoveredTotal": 33,
+   "addedCandidates": {
+    "median": 282.0,
+    "p90": 511.70000000000005,
+    "max": 720
+   }
+  },
+  {
+   "seedK": 10,
+   "relation": "type both",
+   "depth": 2,
+   "through": "any",
+   "cap": null,
+   "recovered": {
+    "mathlib": 102,
+    "physics": 14
+   },
+   "recoveredTotal": 116,
+   "addedCandidates": {
+    "median": 189617.5,
+    "p90": 207373.1,
+    "max": 225359
+   }
+  },
+  {
+   "seedK": 10,
+   "relation": "type both",
+   "depth": 2,
+   "through": "any",
+   "cap": 200,
+   "recovered": {
+    "mathlib": 32,
+    "physics": 4
+   },
+   "recoveredTotal": 36,
+   "addedCandidates": {
+    "median": 350.0,
+    "p90": 569.7,
+    "max": 887
+   }
+  },
+  {
+   "seedK": 10,
+   "relation": "proof both",
+   "depth": 2,
+   "through": "rows",
+   "cap": null,
+   "recovered": {
+    "mathlib": 78,
+    "physics": 5
+   },
+   "recoveredTotal": 83,
+   "addedCandidates": {
+    "median": 77364.5,
+    "p90": 119542.0,
+    "max": 140612
+   }
+  },
+  {
+   "seedK": 10,
+   "relation": "proof both",
+   "depth": 2,
+   "through": "rows",
+   "cap": 200,
+   "recovered": {
+    "mathlib": 47,
+    "physics": 2
+   },
+   "recoveredTotal": 49,
+   "addedCandidates": {
+    "median": 861.5,
+    "p90": 1754.3,
+    "max": 3186
+   }
+  },
+  {
+   "seedK": 10,
+   "relation": "proof both",
+   "depth": 2,
+   "through": "any",
+   "cap": null,
+   "recovered": {
+    "mathlib": 84,
+    "physics": 11
+   },
+   "recoveredTotal": 95,
+   "addedCandidates": {
+    "median": 176267.0,
+    "p90": 191633.2,
+    "max": 194153
+   }
+  },
+  {
+   "seedK": 10,
+   "relation": "proof both",
+   "depth": 2,
+   "through": "any",
+   "cap": 200,
+   "recovered": {
+    "mathlib": 50,
+    "physics": 5
+   },
+   "recoveredTotal": 55,
+   "addedCandidates": {
+    "median": 1091.5,
+    "p90": 2134.0,
+    "max": 3688
+   }
+  },
+  {
+   "seedK": 10,
+   "relation": "all both",
+   "depth": 2,
+   "through": "rows",
+   "cap": null,
+   "recovered": {
+    "mathlib": 99,
+    "physics": 7
+   },
+   "recoveredTotal": 106,
+   "addedCandidates": {
+    "median": 115336.0,
+    "p90": 149543.6,
+    "max": 177405
+   }
+  },
+  {
+   "seedK": 10,
+   "relation": "all both",
+   "depth": 2,
+   "through": "rows",
+   "cap": 200,
+   "recovered": {
+    "mathlib": 50,
+    "physics": 3
+   },
+   "recoveredTotal": 53,
+   "addedCandidates": {
+    "median": 1125.0,
+    "p90": 1899.9,
+    "max": 3449
+   }
+  },
+  {
+   "seedK": 10,
+   "relation": "all both",
+   "depth": 2,
+   "through": "any",
+   "cap": null,
+   "recovered": {
+    "mathlib": 105,
+    "physics": 14
+   },
+   "recoveredTotal": 119,
+   "addedCandidates": {
+    "median": 221845.0,
+    "p90": 230233.5,
+    "max": 238762
+   }
+  },
+  {
+   "seedK": 10,
+   "relation": "all both",
+   "depth": 2,
+   "through": "any",
+   "cap": 200,
+   "recovered": {
+    "mathlib": 52,
+    "physics": 8
+   },
+   "recoveredTotal": 60,
+   "addedCandidates": {
+    "median": 1461.0,
+    "p90": 2576.9000000000005,
+    "max": 4007
+   }
+  },
+  {
+   "seedK": 10,
+   "relation": "type out",
+   "depth": 2,
+   "through": "rows",
+   "cap": null,
+   "recovered": {
+    "mathlib": 21,
+    "physics": 0
+   },
+   "recoveredTotal": 21,
+   "addedCandidates": {
+    "median": 47.5,
+    "p90": 84.7,
+    "max": 129
+   }
+  },
+  {
+   "seedK": 10,
+   "relation": "type out",
+   "depth": 2,
+   "through": "rows",
+   "cap": 200,
+   "recovered": {
+    "mathlib": 21,
+    "physics": 0
+   },
+   "recoveredTotal": 21,
+   "addedCandidates": {
+    "median": 47.0,
+    "p90": 84.0,
+    "max": 129
+   }
+  },
+  {
+   "seedK": 10,
+   "relation": "type out",
+   "depth": 2,
+   "through": "any",
+   "cap": null,
+   "recovered": {
+    "mathlib": 21,
+    "physics": 0
+   },
+   "recoveredTotal": 21,
+   "addedCandidates": {
+    "median": 63.0,
+    "p90": 109.0,
+    "max": 158
+   }
+  },
+  {
+   "seedK": 10,
+   "relation": "type out",
+   "depth": 2,
+   "through": "any",
+   "cap": 200,
+   "recovered": {
+    "mathlib": 21,
+    "physics": 0
+   },
+   "recoveredTotal": 21,
+   "addedCandidates": {
+    "median": 60.5,
+    "p90": 106.10000000000001,
+    "max": 158
+   }
+  },
+  {
+   "seedK": 10,
+   "relation": "type in",
+   "depth": 2,
+   "through": "rows",
+   "cap": null,
+   "recovered": {
+    "mathlib": 9,
+    "physics": 4
+   },
+   "recoveredTotal": 13,
+   "addedCandidates": {
+    "median": 128.0,
+    "p90": 3402.900000000001,
+    "max": 44866
+   }
+  },
+  {
+   "seedK": 10,
+   "relation": "type in",
+   "depth": 2,
+   "through": "rows",
+   "cap": 200,
+   "recovered": {
+    "mathlib": 1,
+    "physics": 1
+   },
+   "recoveredTotal": 2,
+   "addedCandidates": {
+    "median": 28.0,
+    "p90": 109.4,
+    "max": 334
+   }
+  },
+  {
+   "seedK": 10,
+   "relation": "type in",
+   "depth": 2,
+   "through": "any",
+   "cap": null,
+   "recovered": {
+    "mathlib": 9,
+    "physics": 4
+   },
+   "recoveredTotal": 13,
+   "addedCandidates": {
+    "median": 142.0,
+    "p90": 3404.6000000000013,
+    "max": 47543
+   }
+  },
+  {
+   "seedK": 10,
+   "relation": "type in",
+   "depth": 2,
+   "through": "any",
+   "cap": 200,
+   "recovered": {
+    "mathlib": 1,
+    "physics": 1
+   },
+   "recoveredTotal": 2,
+   "addedCandidates": {
+    "median": 28.0,
+    "p90": 110.0,
+    "max": 334
+   }
+  },
+  {
+   "seedK": 50,
+   "relation": "type both",
+   "depth": 2,
+   "through": "rows",
+   "cap": null,
+   "recovered": {
+    "mathlib": 102,
+    "physics": 9
+   },
+   "recoveredTotal": 111,
+   "addedCandidates": {
+    "median": 144385.0,
+    "p90": 180837.7,
+    "max": 186963
+   }
+  },
+  {
+   "seedK": 50,
+   "relation": "type both",
+   "depth": 2,
+   "through": "rows",
+   "cap": 200,
+   "recovered": {
+    "mathlib": 41,
+    "physics": 5
+   },
+   "recoveredTotal": 46,
+   "addedCandidates": {
+    "median": 1081.0,
+    "p90": 1579.9,
+    "max": 2019
+   }
+  },
+  {
+   "seedK": 50,
+   "relation": "type both",
+   "depth": 2,
+   "through": "any",
+   "cap": null,
+   "recovered": {
+    "mathlib": 107,
+    "physics": 14
+   },
+   "recoveredTotal": 121,
+   "addedCandidates": {
+    "median": 218569.0,
+    "p90": 232571.3,
+    "max": 235206
+   }
+  },
+  {
+   "seedK": 50,
+   "relation": "type both",
+   "depth": 2,
+   "through": "any",
+   "cap": 200,
+   "recovered": {
+    "mathlib": 41,
+    "physics": 6
+   },
+   "recoveredTotal": 47,
+   "addedCandidates": {
+    "median": 1293.0,
+    "p90": 1872.8000000000002,
+    "max": 2312
+   }
+  },
+  {
+   "seedK": 50,
+   "relation": "proof both",
+   "depth": 2,
+   "through": "rows",
+   "cap": null,
+   "recovered": {
+    "mathlib": 93,
+    "physics": 7
+   },
+   "recoveredTotal": 100,
+   "addedCandidates": {
+    "median": 133381.5,
+    "p90": 152929.6,
+    "max": 167649
+   }
+  },
+  {
+   "seedK": 50,
+   "relation": "proof both",
+   "depth": 2,
+   "through": "rows",
+   "cap": 200,
+   "recovered": {
+    "mathlib": 73,
+    "physics": 4
+   },
+   "recoveredTotal": 77,
+   "addedCandidates": {
+    "median": 3772.5,
+    "p90": 5735.500000000001,
+    "max": 7572
+   }
+  },
+  {
+   "seedK": 50,
+   "relation": "proof both",
+   "depth": 2,
+   "through": "any",
+   "cap": null,
+   "recovered": {
+    "mathlib": 96,
+    "physics": 11
+   },
+   "recoveredTotal": 107,
+   "addedCandidates": {
+    "median": 193596.0,
+    "p90": 197619.5,
+    "max": 201133
+   }
+  },
+  {
+   "seedK": 50,
+   "relation": "proof both",
+   "depth": 2,
+   "through": "any",
+   "cap": 200,
+   "recovered": {
+    "mathlib": 78,
+    "physics": 7
+   },
+   "recoveredTotal": 85,
+   "addedCandidates": {
+    "median": 4423.5,
+    "p90": 7060.400000000001,
+    "max": 8636
+   }
+  },
+  {
+   "seedK": 50,
+   "relation": "all both",
+   "depth": 2,
+   "through": "rows",
+   "cap": null,
+   "recovered": {
+    "mathlib": 106,
+    "physics": 10
+   },
+   "recoveredTotal": 116,
+   "addedCandidates": {
+    "median": 172536.5,
+    "p90": 198031.5,
+    "max": 205159
+   }
+  },
+  {
+   "seedK": 50,
+   "relation": "all both",
+   "depth": 2,
+   "through": "rows",
+   "cap": 200,
+   "recovered": {
+    "mathlib": 76,
+    "physics": 5
+   },
+   "recoveredTotal": 81,
+   "addedCandidates": {
+    "median": 4638.0,
+    "p90": 6297.6,
+    "max": 8181
+   }
+  },
+  {
+   "seedK": 50,
+   "relation": "all both",
+   "depth": 2,
+   "through": "any",
+   "cap": null,
+   "recovered": {
+    "mathlib": 109,
+    "physics": 14
+   },
+   "recoveredTotal": 123,
+   "addedCandidates": {
+    "median": 232917.5,
+    "p90": 240835.8,
+    "max": 242411
+   }
+  },
+  {
+   "seedK": 50,
+   "relation": "all both",
+   "depth": 2,
+   "through": "any",
+   "cap": 200,
+   "recovered": {
+    "mathlib": 79,
+    "physics": 8
+   },
+   "recoveredTotal": 87,
+   "addedCandidates": {
+    "median": 5691.5,
+    "p90": 7889.400000000001,
+    "max": 9594
+   }
+  },
+  {
+   "seedK": 50,
+   "relation": "type out",
+   "depth": 2,
+   "through": "rows",
+   "cap": null,
+   "recovered": {
+    "mathlib": 27,
+    "physics": 1
+   },
+   "recoveredTotal": 28,
+   "addedCandidates": {
+    "median": 152.0,
+    "p90": 216.8,
+    "max": 274
+   }
+  },
+  {
+   "seedK": 50,
+   "relation": "type out",
+   "depth": 2,
+   "through": "rows",
+   "cap": 200,
+   "recovered": {
+    "mathlib": 26,
+    "physics": 1
+   },
+   "recoveredTotal": 27,
+   "addedCandidates": {
+    "median": 149.0,
+    "p90": 207.10000000000002,
+    "max": 269
+   }
+  },
+  {
+   "seedK": 50,
+   "relation": "type out",
+   "depth": 2,
+   "through": "any",
+   "cap": null,
+   "recovered": {
+    "mathlib": 27,
+    "physics": 1
+   },
+   "recoveredTotal": 28,
+   "addedCandidates": {
+    "median": 186.0,
+    "p90": 261.6,
+    "max": 338
+   }
+  },
+  {
+   "seedK": 50,
+   "relation": "type out",
+   "depth": 2,
+   "through": "any",
+   "cap": 200,
+   "recovered": {
+    "mathlib": 26,
+    "physics": 1
+   },
+   "recoveredTotal": 27,
+   "addedCandidates": {
+    "median": 182.5,
+    "p90": 245.4,
+    "max": 338
+   }
+  },
+  {
+   "seedK": 50,
+   "relation": "type in",
+   "depth": 2,
+   "through": "rows",
+   "cap": null,
+   "recovered": {
+    "mathlib": 18,
+    "physics": 6
+   },
+   "recoveredTotal": 24,
+   "addedCandidates": {
+    "median": 457.5,
+    "p90": 6330.000000000008,
+    "max": 47153
+   }
+  },
+  {
+   "seedK": 50,
+   "relation": "type in",
+   "depth": 2,
+   "through": "rows",
+   "cap": 200,
+   "recovered": {
+    "mathlib": 5,
+    "physics": 3
+   },
+   "recoveredTotal": 8,
+   "addedCandidates": {
+    "median": 135.5,
+    "p90": 304.50000000000006,
+    "max": 641
+   }
+  },
+  {
+   "seedK": 50,
+   "relation": "type in",
+   "depth": 2,
+   "through": "any",
+   "cap": null,
+   "recovered": {
+    "mathlib": 18,
+    "physics": 6
+   },
+   "recoveredTotal": 24,
+   "addedCandidates": {
+    "median": 471.5,
+    "p90": 6345.700000000008,
+    "max": 49776
+   }
+  },
+  {
+   "seedK": 50,
+   "relation": "type in",
+   "depth": 2,
+   "through": "any",
+   "cap": 200,
+   "recovered": {
+    "mathlib": 5,
+    "physics": 3
+   },
+   "recoveredTotal": 8,
+   "addedCandidates": {
+    "median": 143.5,
+    "p90": 312.20000000000005,
+    "max": 641
+   }
+  },
+  {
+   "seedK": 10,
+   "relation": "physics->mathlib heuristic mask 1",
+   "depth": 1,
+   "recoveredMathlib": 13,
+   "addedCandidates": {
+    "median": 80.5,
+    "p90": 120.0,
+    "max": 141
+   }
+  },
+  {
+   "seedK": 10,
+   "relation": "physics->mathlib heuristic mask 2",
+   "depth": 1,
+   "recoveredMathlib": 13,
+   "addedCandidates": {
+    "median": 197.0,
+    "p90": 369.0,
+    "max": 538
+   }
+  },
+  {
+   "seedK": 10,
+   "relation": "physics->mathlib heuristic mask 7",
+   "depth": 1,
+   "recoveredMathlib": 17,
+   "addedCandidates": {
+    "median": 215.5,
+    "p90": 385.6,
+    "max": 544
+   }
+  },
+  {
+   "seedK": 50,
+   "relation": "physics->mathlib heuristic mask 1",
+   "depth": 1,
+   "recoveredMathlib": 20,
+   "addedCandidates": {
+    "median": 219.0,
+    "p90": 270.3,
+    "max": 309
+   }
+  },
+  {
+   "seedK": 50,
+   "relation": "physics->mathlib heuristic mask 2",
+   "depth": 1,
+   "recoveredMathlib": 28,
+   "addedCandidates": {
+    "median": 628.5,
+    "p90": 903.0000000000001,
+    "max": 1229
+   }
+  },
+  {
+   "seedK": 50,
+   "relation": "physics->mathlib heuristic mask 7",
+   "depth": 1,
+   "recoveredMathlib": 29,
+   "addedCandidates": {
+    "median": 681.5,
+    "p90": 970.1,
+    "max": 1245
+   }
+  },
+  {
+   "seedK": 200,
+   "relation": "physics->mathlib heuristic mask 1",
+   "depth": 1,
+   "recoveredMathlib": 22,
+   "addedCandidates": {
+    "median": 462.0,
+    "p90": 531.5,
+    "max": 576
+   }
+  },
+  {
+   "seedK": 200,
+   "relation": "physics->mathlib heuristic mask 2",
+   "depth": 1,
+   "recoveredMathlib": 34,
+   "addedCandidates": {
+    "median": 1475.0,
+    "p90": 1996.2,
+    "max": 2193
+   }
+  },
+  {
+   "seedK": 200,
+   "relation": "physics->mathlib heuristic mask 7",
+   "depth": 1,
+   "recoveredMathlib": 37,
+   "addedCandidates": {
+    "median": 1544.0,
+    "p90": 2028.3000000000004,
+    "max": 2225
+   }
+  }
+ ]
+}

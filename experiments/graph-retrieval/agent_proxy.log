@@ -1,0 +1,13 @@
+set-up: 894 queries, scores in 18s
+join: 273,151 of 278,391 rows have a node; heuristic Mathlib name map covers 17,611 nodes; total 20s
+100 tasks in 353s
+200 tasks in 740s
+300 tasks in 1112s
+400 tasks in 1464s
+500 tasks in 1836s
+600 tasks in 2193s
+700 tasks in 2287s
+800 tasks in 2349s
+arm A: 51/894 found; 22,492,716 response bytes in all; 6374 tool calls; 441,034 bytes per success
+arm B: 557/894 found; 5,911,749 response bytes in all; 3517 tool calls; 10,614 bytes per success
+arm C: 569/894 found; 5,801,464 response bytes in all; 3459 tool calls; 10,196 bytes per success

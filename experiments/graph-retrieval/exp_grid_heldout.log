@@ -1,0 +1,11 @@
+set-up: 894 queries, scores in 14s
+join: 273,151 of 278,391 rows have a node; heuristic Mathlib name map covers 17,611 nodes; total 16s
+signals for 894 queries in 3s
+baseline all {'n': 894, 'mrr': 0.4979883526863393, 'hit1': 367, 'hit5': 557, 'hit10': 611} | Mathlib {'n': 604, 'mrr': 0.4426173394302534, 'hit1': 218, 'hit5': 337, 'hit10': 378} | physics {'n': 290, 'mrr': 0.6133128078817733, 'hit1': 149, 'hit5': 220, 'hit10': 233}
+{"G": 0.03, "mathOnly": 1}         all 0.5137 +54 -24 | Mathlib 0.4658 +54 -24 | physics 0.6133 +0 -0
+{"P": 0.04}                        all 0.5065 +34 -7 | Mathlib 0.4552 +34 -7 | physics 0.6133 +0 -0
+{"O": 1.0}                         all 0.5054 +41 -7 | Mathlib 0.4536 +41 -7 | physics 0.6133 +0 -0
+{"G": 0.03, "P": 0.02, "mathOnly": 1} all 0.5166 +63 -27 | Mathlib 0.4701 +63 -27 | physics 0.6133 +0 -0
+{"G": 0.03, "O": 1.0, "mathOnly": 1} all 0.5185 +74 -30 | Mathlib 0.4730 +74 -30 | physics 0.6133 +0 -0
+{"G": 0.02, "mathOnly": 1}         all 0.5117 +49 -14 | Mathlib 0.4630 +49 -14 | physics 0.6133 +0 -0
+done in 6s
