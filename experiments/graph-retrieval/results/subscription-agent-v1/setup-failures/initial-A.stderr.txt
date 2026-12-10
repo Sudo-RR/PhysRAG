@@ -1,0 +1,4 @@
+{"timestamp":"2026-12-10T22:19:13.974265Z","level":"ERROR","fields":{"error":"code-mode host is disabled"},"target":"codex_core::tools::router"}
+{"timestamp":"2026-12-10T22:19:15.240572Z","level":"ERROR","fields":{"error":"code-mode host is disabled"},"target":"codex_core::tools::router"}
+{"timestamp":"2026-12-10T22:19:17.989699Z","level":"ERROR","fields":{"error":"code-mode host is disabled"},"target":"codex_core::tools::router"}
+{"timestamp":"2026-12-10T22:19:22.035505Z","level":"ERROR","fields":{"error":"code-mode host is disabled"},"target":"codex_core::tools::router"}

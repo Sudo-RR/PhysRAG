@@ -89,6 +89,7 @@ flowchart LR
 | T25 | Tampered or substituted model and index files | Partly built |
 | T26 | Hostile or stale Physlib City metadata | Partly built |
 | T27 | Hostile City graph bundle or substituted reader | Partly built |
+| T28 | Experimental agent accesses answers, unrelated retrieval, or metered inference | Partly built |
 
 ## Threats
 
@@ -483,6 +484,26 @@ Status is one of:
   - **Not built:** proof of who made the release. Its checksums come from the same workflow, so they show the files are whole, not that City made them. The CLI, MCP and HTTP lookups don't read a graph.
 - **Status:** Partly built
 - **Evidence:** `tests/unit/test_graph.py::test_an_unreviewed_reader_is_never_run`, `tests/unit/test_graph.py::test_every_library_must_carry_the_same_reader`, `tests/unit/test_graph.py::test_malformed_bundles_are_refused`, `tests/unit/test_graph.py::test_shard_errors_found_by_the_reader_are_refused`, `tests/unit/test_graph.py::test_malformed_declarations_are_refused`, `tests/unit/test_graph.py::test_excluded_modules_leave_no_trace`, `tests/unit/test_graph.py::test_references_into_another_mathlib_stay_apart`, `tests/unit/test_graph.py::test_a_saved_graph_is_checked_before_use`, `tests/unit/test_graph.py::test_inconsistent_arrays_are_refused`, `tests/unit/test_graph.py::test_a_graph_of_other_revisions_is_not_joined`, `tests/unit/test_graph.py::test_walks_are_bounded_and_deterministic`, `tests/unit/test_graph_rank.py::test_reached_rows_outside_the_candidates_join_them`, `tests/unit/test_graph_rank.py::test_a_graph_of_other_revisions_is_refused`, `tests/unit/test_graph_rank.py::test_physrag_quality_refuses_a_graph_that_does_not_fit`
+
+### T28: Experimental agent accesses answers, unrelated retrieval, or metered inference
+
+- **Boundary:** Local subscription benchmark only; no production interface changes.
+- **Threat:** An agent reads benchmark answers or earlier results, uses an unrestricted shell,
+  browser or connector, escapes pinned source roots, or falls back to paid API credentials.
+- **Control:** The Codex CLI runs a fresh ephemeral thread per task/arm in an empty temporary
+  directory with no environment access. The adapter disables built-in execution, browsing,
+  connectors, plugins, hooks, memory and skill discovery; only bounded dynamic benchmark tools
+  are supplied. The host checks every tool name and schema, and source reads permit only Lean
+  files in registered roots, excluding Tau Ceti. Source access is `git grep`/`git show` at frozen
+  commits, never upstream builds or scripts. Prompts contain the task only; answers and results
+  remain in the host controller. Inherited API keys/endpoint overrides are removed from the CLI
+  environment, ChatGPT login is required, and every attempt checks ordinary subscription usage
+  is allowed with no funded overflow credits. No credential is copied or passed to a model.
+- **Status:** Partly built. Experimental, pending independent human review. This is capability isolation
+  through the trusted local CLI and tool broker, not a claim that the CLI itself is sandboxed
+  from the host. Model pretraining contamination and shared server prompt caches remain possible.
+- **Evidence:** `tests/unit/test_subscription_experiment.py::test_read_boundary`, `tests/unit/test_subscription_experiment.py::test_additive_tools`, `tests/unit/test_subscription_experiment.py::test_no_paid_fallback`, `tests/unit/test_subscription_experiment.py::test_unexpected_tools_fail_closed`, `tests/unit/test_subscription_experiment.py::test_invalid_tool_arguments_return_error`; the saved smoke gate and raw-event audit in
+  `experiments/graph-retrieval/results/subscription-agent-v1/` verify the observed runs.
 
 ## Keeping this current
 

@@ -1,0 +1,87 @@
+{
+  "A": {
+    "attempts": 10,
+    "successes": 10,
+    "usage": {
+      "totalTokens": 459549,
+      "inputTokens": 456264,
+      "cachedInputTokens": 308096,
+      "cacheWriteInputTokens": 0,
+      "outputTokens": 3285,
+      "reasoningOutputTokens": 138
+    },
+    "observed_usage": {
+      "totalTokens": 459549,
+      "inputTokens": 456264,
+      "cachedInputTokens": 308096,
+      "cacheWriteInputTokens": 0,
+      "outputTokens": 3285,
+      "reasoningOutputTokens": 138
+    },
+    "telemetry_complete": true,
+    "tokens_per_success": {
+      "totalTokens": 45954.9,
+      "inputTokens": 45626.4,
+      "cachedInputTokens": 30809.6,
+      "cacheWriteInputTokens": 0.0,
+      "outputTokens": 328.5,
+      "reasoningOutputTokens": 13.8
+    },
+    "tool_calls": 68,
+    "tool_response_bytes": 178325,
+    "source_files_inspected": 12,
+    "wall_seconds": 140.46799999999348
+  },
+  "B": {
+    "attempts": 10,
+    "successes": 8,
+    "usage": null,
+    "observed_usage": {
+      "totalTokens": 433840,
+      "inputTokens": 431347,
+      "cachedInputTokens": 291840,
+      "cacheWriteInputTokens": 0,
+      "outputTokens": 2493,
+      "reasoningOutputTokens": 102
+    },
+    "telemetry_complete": false,
+    "tokens_per_success": null,
+    "tool_calls": 62,
+    "tool_response_bytes": 134590,
+    "source_files_inspected": 14,
+    "wall_seconds": 128.4550000000745
+  },
+  "C": {
+    "attempts": 10,
+    "successes": 9,
+    "usage": {
+      "totalTokens": 358938,
+      "inputTokens": 356531,
+      "cachedInputTokens": 234752,
+      "cacheWriteInputTokens": 0,
+      "outputTokens": 2407,
+      "reasoningOutputTokens": 113
+    },
+    "observed_usage": {
+      "totalTokens": 358938,
+      "inputTokens": 356531,
+      "cachedInputTokens": 234752,
+      "cacheWriteInputTokens": 0,
+      "outputTokens": 2407,
+      "reasoningOutputTokens": 113
+    },
+    "telemetry_complete": true,
+    "tokens_per_success": {
+      "totalTokens": 39882.0,
+      "inputTokens": 39614.555555555555,
+      "cachedInputTokens": 26083.555555555555,
+      "cacheWriteInputTokens": 0.0,
+      "outputTokens": 267.44444444444446,
+      "reasoningOutputTokens": 12.555555555555555
+    },
+    "tool_calls": 56,
+    "tool_response_bytes": 147627,
+    "source_files_inspected": 14,
+    "wall_seconds": 118.3300000000745
+  }
+}

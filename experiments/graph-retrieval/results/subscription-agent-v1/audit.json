@@ -1,0 +1,97 @@
+{
+  "pairs": 30,
+  "distinct_fresh_sessions": 30,
+  "raw_records_reconciled": true,
+  "index_files_verified": [
+    "records.json",
+    "text-digests.npy",
+    "text-offsets.npy",
+    "texts.bin",
+    "vectors.npy"
+  ],
+  "setup_attempts": [
+    {
+      "file": "bridge-A.jsonl",
+      "observed_usage": null,
+      "tool_calls": 2,
+      "tool_response_bytes": 41,
+      "turn_completed": false,
+      "server_event_span_seconds": 5.489
+    },
+    {
+      "file": "initial-A.jsonl",
+      "observed_usage": {
+        "totalTokens": 27705,
+        "inputTokens": 27401,
+        "cachedInputTokens": 16000,
+        "cacheWriteInputTokens": 0,
+        "outputTokens": 304,
+        "reasoningOutputTokens": 188
+      },
+      "tool_calls": 0,
+      "tool_response_bytes": 0,
+      "turn_completed": true,
+      "server_event_span_seconds": 13.672
+    }
+  ],
+  "all_attempts_observed_usage": {
+    "totalTokens": 1280032,
+    "inputTokens": 1271543,
+    "cachedInputTokens": 850688,
+    "cacheWriteInputTokens": 0,
+    "outputTokens": 8489,
+    "reasoningOutputTokens": 541
+  },
+  "all_attempts_usage_complete": false,
+  "all_attempts_by_arm": {
+    "A": {
+      "attempts_including_setup": 12,
+      "successes": 10,
+      "observed_usage": {
+        "totalTokens": 487254,
+        "inputTokens": 483665,
+        "cachedInputTokens": 324096,
+        "cacheWriteInputTokens": 0,
+        "outputTokens": 3589,
+        "reasoningOutputTokens": 326
+      },
+      "usage_complete": false,
+      "tool_calls": 70,
+      "tool_response_bytes": 178366
+    },
+    "B": {
+      "attempts_including_setup": 10,
+      "successes": 8,
+      "observed_usage": {
+        "totalTokens": 433840,
+        "inputTokens": 431347,
+        "cachedInputTokens": 291840,
+        "cacheWriteInputTokens": 0,
+        "outputTokens": 2493,
+        "reasoningOutputTokens": 102
+      },
+      "usage_complete": false,
+      "tool_calls": 62,
+      "tool_response_bytes": 134590
+    },
+    "C": {
+      "attempts_including_setup": 10,
+      "successes": 9,
+      "observed_usage": {
+        "totalTokens": 358938,
+        "inputTokens": 356531,
+        "cachedInputTokens": 234752,
+        "cacheWriteInputTokens": 0,
+        "outputTokens": 2407,
+        "reasoningOutputTokens": 113
+      },
+      "usage_complete": true,
+      "tool_calls": 56,
+      "tool_response_bytes": 147627
+    }
+  },
+  "limitations": [
+    "One primary B attempt ended before turn completion: its latest token snapshot is incomplete. One setup attempt has no reported token snapshot at all. All-attempt observed totals are lower bounds, not complete consumption.",
+    "No response-byte to token conversion was used."
+  ]
+}

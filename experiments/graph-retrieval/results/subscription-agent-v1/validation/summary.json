@@ -1,0 +1,40 @@
+{
+  "unique_test_cases": 1006,
+  "unique_cases_passed_after_repairs": 1005,
+  "skipped": 1,
+  "focused_adapter_tests_passed": 15,
+  "threat_model_recheck_passed": 4,
+  "coverage_totals": {
+    "covered_lines": 6918,
+    "num_statements": 6955,
+    "percent_covered": 99.22823743048463,
+    "percent_covered_display": "99",
+    "missing_lines": 37,
+    "excluded_lines": 55,
+    "percent_statements_covered": 99.46800862688713,
+    "percent_statements_covered_display": "99",
+    "num_branches": 1856,
+    "num_partial_branches": 31,
+    "covered_branches": 1825,
+    "missing_branches": 31,
+    "percent_branches_covered": 98.32974137931035,
+    "percent_branches_covered_display": "98"
+  },
+  "coverage_threshold": 85,
+  "coverage_gate_passed": true,
+  "branch_coverage": true,
+  "coverage_source": "src/physrag",
+  "environment_check": "passed",
+  "registry_validation": "passed",
+  "mypy": "passed (113 source files)",
+  "changed_python_ruff": "passed",
+  "changed_python_format": "passed",
+  "git_diff_check": "passed",
+  "raw_event_audit": "passed: all 30 task/arm pairs, 30 distinct sessions",
+  "coverage_method": "Four disjoint test-file partitions under coverage run --branch --parallel-mode --source=src/physrag; pytest-cov disabled in those children; coverage combine and coverage report enforce the existing 85% threshold.",
+  "limitations": [
+    "The original package-name coverage target matched the pre-existing nested PhysRAG checkout on case-insensitive Windows, collecting no production coverage.",
+    "The corrected partition run found two formatting failures in the new threat-model entry. Its status vocabulary and summary row were repaired; all four affected documentation tests passed on recheck. The original failed partition log is retained.",
+    "One existing symlink test was skipped because this Windows environment cannot make symlinks."
+  ]
+}
