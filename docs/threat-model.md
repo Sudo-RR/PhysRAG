@@ -53,7 +53,7 @@ flowchart LR
 | --- | --- | --- |
 | B1 | Upstream bytes enter the fetcher | Read as data. Nothing upstream runs here. In Stage 1, `physrag sources resolve`, `physrag benchmark`, `physrag dense`, `physrag quality-sets` and `physrag quality-oracle` play the fetcher; `physrag dense update` also runs as a scheduled GitHub workflow. |
 | B2 | Fetched sources enter the builder | The only place upstream code may run, and only in isolation. |
-| B3 | Build and extraction output leaves the builder | Untrusted data: it came out of a box that ran upstream code. In Stage 1, `physrag overlay` reads Physlib City's declaration metadata, which City's CI extracted (T26). |
+| B3 | Build and extraction output leaves the builder | Untrusted data: it came out of a box that ran upstream code. In Stage 1, `physrag overlay` reads Physlib City's declaration metadata, which City's CI extracted (T26), and `physrag graph build` reads City's declaration-graph releases and runs their reviewed reader (T27). |
 | B4 | Validated snapshots reach the server | Immutable, checksummed and signed. In Stage 1, the scheduled rebuild's publish job publishes the lookup's index as a GitHub release, checksummed but not signed, and `physrag dense download` checks it before it goes live in a user's store. |
 | B5 | Results reach agents; queries reach the server | Retrieved text is data, never instructions. Queries are bounded. In Stage 1, `physrag lookup`, `physrag mcp` and `physrag serve` cross it on the user's own machine: the MCP server talks over standard input and output only, and `physrag serve` listens on 127.0.0.1 unless told otherwise. |
 | B6 | People and agents change PhysRAG's code and configuration | Reviewed pull requests; humans own trust settings. |
@@ -88,6 +88,7 @@ flowchart LR
 | T24 | Leaked or tuned benchmarks | Partly built |
 | T25 | Tampered or substituted model and index files | Partly built |
 | T26 | Hostile or stale Physlib City metadata | Partly built |
+| T27 | Hostile City graph bundle or substituted reader | Partly built |
 
 ## Threats
 
@@ -458,6 +459,30 @@ Status is one of:
   - **Not built:** proof of who made the artifact. Its checksum comes from the same run, so it shows the file is whole, not that City made it.
 - **Status:** Partly built
 - **Evidence:** `tests/unit/test_lookup_overlay.py::test_a_bad_artifact_is_refused`, `tests/unit/test_lookup_overlay.py::test_sizes_are_bounded`, `tests/unit/test_lookup_overlay.py::test_a_bad_overlay_is_refused`, `tests/unit/test_lookup_overlay.py::test_an_overlay_that_does_not_fit_the_index_is_refused`, `tests/unit/test_lookup_overlay.py::test_the_lift_is_bounded_by_the_weight`, `tests/unit/test_lookup_overlay.py::test_the_lookup_orders_its_candidates_with_the_prior`, `tests/unit/test_lookup_overlay.py::test_physrag_quality_refuses_an_overlay_that_does_not_fit`
+
+### T27: Hostile City graph bundle or substituted reader
+
+- **Boundary:** B3
+- **Threat:** `physrag graph build` reads a Physlib City declaration-graph release: about 12 GB of JSON shards, `bundle.json`, `modules.json` and City's reader, `sdk/physrag_artifacts.py`, which PhysRAG imports and runs to read the shards. City's CI made the release by building Mathlib and Physlib with `lake` in its own isolated workers. The release can be:
+  - malformed, oversized, or with paths that escape its directory;
+  - swapped after publication, or carry a changed reader that runs arbitrary code when imported;
+  - built from other revisions than the index's, or mix Physlib's own Mathlib with the indexed Mathlib;
+  - crafted, with edges that pull chosen declarations into a walk;
+  - include declarations of a module the registry excludes, such as Physlib Alpha's Tau Ceti folder.
+- **Control:**
+  - **Built:**
+    - PhysRAG never fetches a release. The maintainer chooses one; on 10 December 2026 they approved downloading the frozen v1 release, checked with `sha256sum -c SHA256SUMS`.
+    - City's reader is imported only if its SHA-256 is one of `REVIEWED_READERS`, versions that were read before use, and every library of the bundle must carry the same bytes. A changed reader stops the build before any of it runs.
+    - The reader checks each shard's size (256 MiB at most), SHA-256, provenance and module coverage before yielding it, and the totals after the last. `bundle.json` is capped at 8 MiB and `modules.json` at 256 MiB; their paths must stay inside the bundle's directory.
+    - The importer checks names, modules and reference kinds field by field, refuses names with line breaks or over 4096 bytes, and leaves out every declaration of a module the registry excludes, with every edge to or from it.
+    - Nodes are (environment, exact name). A reference into a dependency at another revision leads to a node of that dependency, never to the bundle's library of the same name; matching such nodes by name is a separate, labelled heuristic.
+    - A saved graph is written to a staging directory and renamed only when complete. Loading checks every file's SHA-256 against its manifest, the manifest against its digest, and the arrays' shapes and ranges, so a graph that fails is never used.
+    - `physrag graph check --index` joins rows to nodes only when the index and the graph hold the same revision of each source, and by exact name only.
+    - Walks have fixed limits on depth, nodes and, optionally, degree, and return the same nodes on every run.
+    - Only `physrag quality --graph` ranks with a graph, and it refuses one that doesn't hold every source of the index at the index's revision. The ranking adds at most 200 candidates a library and lifts a row by at most 0.03, so crafted edges can reorder hits but can't remove any. An exact name is answered before any ranking.
+  - **Not built:** proof of who made the release. Its checksums come from the same workflow, so they show the files are whole, not that City made them. The CLI, MCP and HTTP lookups don't read a graph.
+- **Status:** Partly built
+- **Evidence:** `tests/unit/test_graph.py::test_an_unreviewed_reader_is_never_run`, `tests/unit/test_graph.py::test_every_library_must_carry_the_same_reader`, `tests/unit/test_graph.py::test_malformed_bundles_are_refused`, `tests/unit/test_graph.py::test_shard_errors_found_by_the_reader_are_refused`, `tests/unit/test_graph.py::test_malformed_declarations_are_refused`, `tests/unit/test_graph.py::test_excluded_modules_leave_no_trace`, `tests/unit/test_graph.py::test_references_into_another_mathlib_stay_apart`, `tests/unit/test_graph.py::test_a_saved_graph_is_checked_before_use`, `tests/unit/test_graph.py::test_inconsistent_arrays_are_refused`, `tests/unit/test_graph.py::test_a_graph_of_other_revisions_is_not_joined`, `tests/unit/test_graph.py::test_walks_are_bounded_and_deterministic`, `tests/unit/test_graph_rank.py::test_reached_rows_outside_the_candidates_join_them`, `tests/unit/test_graph_rank.py::test_a_graph_of_other_revisions_is_refused`, `tests/unit/test_graph_rank.py::test_physrag_quality_refuses_a_graph_that_does_not_fit`
 
 ## Keeping this current
 

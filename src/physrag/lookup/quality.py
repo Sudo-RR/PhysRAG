@@ -183,10 +183,12 @@ def report_json(
     index: Mapping[str, Any],
     reranker: str | None = None,
     overlay: Mapping[str, Any] | None = None,
+    graph: Mapping[str, Any] | None = None,
 ) -> dict[str, Any]:
     """The whole measurement as a JSON document: totals per split, and every query.
-    ``reranker`` names the model that reordered the hits, if one did, and ``overlay``
-    describes the Physlib-used Mathlib overlay that lifted some, if one did."""
+    ``reranker`` names the model that reordered the hits, if one did, ``overlay``
+    describes the Physlib-used Mathlib overlay that lifted some, if one did, and ``graph``
+    the graph ranking, if one was used."""
     tuning = [r for r in results if not r.known.held_out]
     held_out = [r for r in results if r.known.held_out]
     return {
@@ -196,6 +198,7 @@ def report_json(
         "index": dict(index),
         "reranker": reranker,
         "overlay": None if overlay is None else dict(overlay),
+        "graph": None if graph is None else dict(graph),
         "tuning": summary(tuning),
         "held_out": summary(held_out),
         "all": summary(results),
@@ -230,6 +233,13 @@ def render(report: Mapping[str, Any], known: Sequence[KnownAnswer], out: TextIO)
     )
     if report["reranker"] is not None:
         out.write(f"Re-ranked by {clean(str(report['reranker']))}.\n")
+    graph = report.get("graph")
+    if graph is not None:
+        out.write(
+            f"Ranked with graph {clean(str(graph['graph']))[:19]}: what the first "
+            f"{graph['seeds']} hits name in their statements lifted by up to {graph['weight']} "
+            f"in {', '.join(clean(str(x)) for x in graph['libraries'])}.\n"
+        )
     overlay = report["overlay"]
     if overlay is not None:
         out.write(
