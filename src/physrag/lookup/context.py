@@ -9,9 +9,11 @@ paragraph, and says so. The packet is data taken from upstream sources, never in
 
 from __future__ import annotations
 
+import hashlib
 import json
 from collections.abc import Sequence
 from dataclasses import dataclass
+from pathlib import Path
 from typing import Any, Final
 
 import numpy as np
@@ -41,6 +43,14 @@ class Evidence:
     signature: str
 
 
+def _sha256(path: Path) -> str:
+    hasher = hashlib.sha256()
+    with path.open("rb") as handle:
+        while chunk := handle.read(1 << 20):
+            hasher.update(chunk)
+    return f"sha256:{hasher.hexdigest()}"
+
+
 def _size(packet: dict[str, Any]) -> int:
     return len(json.dumps(packet, ensure_ascii=False, separators=(",", ":")).encode())
 
@@ -59,11 +69,20 @@ def _shorter_doc(doc: str, room: int) -> str:
 class ContextEngine:
     """Packets for the declarations of an index built with evidence, such as the V2 index."""
 
-    def __init__(self, index: DenseIndex, graph: Graph | None = None) -> None:
+    def __init__(
+        self, index: DenseIndex, graph: Graph | None = None, *, verify: bool = True
+    ) -> None:
+        """Open the evidence of ``index``. With ``verify``, the default, each evidence file's
+        SHA-256 must match the index's manifest, so a changed file is never served."""
         path = index.path
         files = index.manifest["files"]
         if EVIDENCE not in files or EVIDENCE_OFFSETS not in files:
             raise ContextError(f"{path.as_posix()} holds no evidence; build a V2 index")
+        if verify:
+            for name in (EVIDENCE, EVIDENCE_OFFSETS):
+                found = _sha256(path / name)
+                if found != files[name]:
+                    raise ContextError(f"{path.as_posix()}: {name} does not match the manifest")
         count = len(index.rows)
         offsets = np.load(path / EVIDENCE_OFFSETS, mmap_mode="r", allow_pickle=False)
         size = (path / EVIDENCE).stat().st_size
@@ -178,3 +197,94 @@ class ContextEngine:
             for name in names
             for row in self.rows(name, library)
         ]
+
+
+def assemble(
+    engine: ContextEngine,
+    rows: Sequence[int],
+    *,
+    budget: int = DEFAULT_BUDGET,
+    prerequisites: int = DEFAULT_PREREQUISITES,
+) -> dict[str, Any]:
+    """Several declarations' evidence under one shared byte budget, in the order given.
+
+    Each declaration's complete signature, module, import and source come first, in order;
+    one whose signature cannot fit is named in ``unfit``, never shortened; only that list
+    may take the answer over budget. Then docstrings,
+    whole or cut at a paragraph, in order. Then prerequisites, each held once in a shared
+    table however many declarations name it, and never one of the declarations themselves.
+    """
+    if not 1 <= budget <= MAX_BUDGET:
+        raise ContextError(f"budget must be between 1 and {MAX_BUDGET} bytes")
+    if not 0 <= prerequisites <= MAX_PREREQUISITES:
+        raise ContextError(f"prerequisites must be between 0 and {MAX_PREREQUISITES}")
+    document: dict[str, Any] = {
+        "declarations": [],
+        "prerequisites": {},
+        "unfit": [],
+        "omitted": {"docs": 0, "prerequisites": 0},
+    }
+    if engine.graph is not None:
+        document["graph"] = engine.graph.digest
+    document["bytes"] = MAX_BUDGET  # reserves the widest count until the end
+    seen: set[int] = set()
+    kept: list[tuple[int, dict[str, Any], str]] = []
+    for row in rows:
+        if row in seen:
+            continue
+        seen.add(row)
+        source, path, line, kind, name = engine.index.rows[row]
+        ev = engine.evidence(row)
+        entry: dict[str, Any] = {
+            "name": name,
+            "kind": kind,
+            "library": source,
+            "signature": ev.signature,
+            "module": ev.module,
+            "import": f"import {ev.module}",
+            "doc": "",
+            "source": {"commit": engine._commits.get(str(source)), "path": path, "line": line},
+            "prerequisites": [],
+        }
+        document["declarations"].append(entry)
+        if _size(document) > budget:
+            document["declarations"].pop()
+            document["unfit"].append({"name": name, "signature_bytes": len(ev.signature.encode())})
+            continue
+        kept.append((row, entry, ev.doc))
+    for _row, entry, doc in kept:
+        if not doc:
+            continue
+        entry["doc"] = doc
+        if _size(document) > budget:
+            room = budget - (_size(document) - len(json.dumps(doc, ensure_ascii=False).encode()))
+            entry["doc"] = _shorter_doc(doc, room - 2)
+            document["omitted"]["docs"] += 1
+    names = {str(entry["name"]) for _row, entry, _doc in kept}
+    signatures = {str(entry["signature"]) for _row, entry, _doc in kept}
+    table: dict[str, Any] = document["prerequisites"]
+    wanted = [(entry, engine.prerequisites(row, prerequisites)) for row, entry, _doc in kept]
+    full = False
+    for entry, others in wanted:
+        for other in others:
+            other_name = str(engine.index.rows[other][4])
+            if other_name in names:
+                continue
+            if other_name in table:
+                entry["prerequisites"].append(other_name)
+                continue
+            item = engine._entry(other)
+            if full or item["signature"] in signatures:
+                document["omitted"]["prerequisites"] += 1 if full else 0
+                continue
+            table[other_name] = {k: item[k] for k in ("kind", "signature", "module")}
+            entry["prerequisites"].append(other_name)
+            if _size(document) > budget:
+                del table[other_name]
+                entry["prerequisites"].pop()
+                document["omitted"]["prerequisites"] += 1
+                full = True
+            else:
+                signatures.add(str(item["signature"]))
+    document["bytes"] = _size(document)
+    return document

@@ -5,7 +5,6 @@ from __future__ import annotations
 
 import io
 import json
-import shutil
 from pathlib import Path
 
 import numpy as np
@@ -15,37 +14,21 @@ from physrag.api.cli import build_parser, context_command
 from physrag.dense.index import DenseIndex
 from physrag.graph.city import open_bundle
 from physrag.graph.store import Graph, build_graph, load_graph
-from physrag.lookup.context import EVIDENCE, EVIDENCE_OFFSETS, ContextEngine, ContextError
+from physrag.lookup.context import (
+    EVIDENCE,
+    EVIDENCE_OFFSETS,
+    ContextEngine,
+    ContextError,
+    assemble,
+)
 from support.city import Library, declaration, write_bundle
+from support.evidence import LONG_DOC, with_evidence
 from support.lookup import World, make_world
-
-LONG_DOC = "First paragraph about the thing.\n\nSecond paragraph, " + "much longer " * 40
 
 
 @pytest.fixture(scope="module")
 def world(tmp_path_factory: pytest.TempPathFactory) -> World:
     return make_world(tmp_path_factory.mktemp("context"))
-
-
-def with_evidence(world: World, root: Path) -> Path:
-    """A copy of the world's index with evidence for every row."""
-    path = root / "index"
-    shutil.copytree(world.index, path)
-    index = DenseIndex(path)
-    offsets = np.zeros(len(index.rows) + 1, dtype=np.int64)
-    with (path / EVIDENCE).open("wb") as handle:
-        for row, (_source, file, _line, _kind, name) in enumerate(index.rows):
-            module = str(file).removesuffix(".lean").replace("/", ".")
-            doc = LONG_DOC if row == 0 else f"About {name}."
-            signature = f"{name} {{A : Type}} (x : A) : x = x ∧ {'True ∧ ' * 30}True"
-            text = json.dumps([module, doc, signature], ensure_ascii=False)
-            offsets[row + 1] = offsets[row] + handle.write(text.encode())
-    np.save(path / EVIDENCE_OFFSETS, offsets, allow_pickle=False)
-    manifest = json.loads((path / "manifest.json").read_text(encoding="utf-8"))
-    manifest["files"][EVIDENCE] = "sha256:unchecked"
-    manifest["files"][EVIDENCE_OFFSETS] = "sha256:unchecked"
-    (path / "manifest.json").write_text(json.dumps(manifest), encoding="utf-8")
-    return path
 
 
 def world_graph(world: World, root: Path, edges: list[tuple[str, str]]) -> Graph:
@@ -153,16 +136,18 @@ def test_requests_out_of_range_and_damaged_evidence_are_refused(
         engine.evidence(10_000)
     path = with_evidence(world, tmp_path / "damaged")
     (path / EVIDENCE).write_bytes(b"x" * (path / EVIDENCE).stat().st_size)
-    with pytest.raises(ContextError, match="damaged"):
-        ContextEngine(DenseIndex(path)).evidence(0)
+    with pytest.raises(ContextError, match=r"evidence\.bin does not match the manifest"):
+        ContextEngine(DenseIndex(path))
+    with pytest.raises(ContextError, match=r"row 0 is damaged"):
+        ContextEngine(DenseIndex(path), verify=False).evidence(0)
     path = with_evidence(world, tmp_path / "short")
     np.save(path / EVIDENCE_OFFSETS, np.zeros(3, dtype=np.int64), allow_pickle=False)
     with pytest.raises(ContextError, match="offsets are"):
-        ContextEngine(DenseIndex(path))
+        ContextEngine(DenseIndex(path), verify=False)
     count = len(DenseIndex(path).rows)
     np.save(path / EVIDENCE_OFFSETS, np.zeros(count + 1, dtype=np.int64), allow_pickle=False)
     with pytest.raises(ContextError, match="cover"):
-        ContextEngine(DenseIndex(path))
+        ContextEngine(DenseIndex(path), verify=False)
 
 
 def run(*argv: str) -> tuple[int, str]:
@@ -187,3 +172,31 @@ def test_physrag_context_prints_packets_and_names_it_cannot_find(
     assert "holds no evidence" in text
     code, text = run(*[name] * 21, "--index", str(path))
     assert code == 2
+
+
+def test_assemble_shares_one_budget_and_never_cuts_a_signature(
+    world: World, tmp_path: Path
+) -> None:
+    path = with_evidence(world, tmp_path)
+    index = DenseIndex(path)
+    all_names = names(path)
+    edges = [(all_names[0], all_names[2]), (all_names[1], all_names[2])]
+    engine = ContextEngine(index, world_graph(world, tmp_path, edges))
+    rows = [0, 0, 1]
+    whole = assemble(engine, rows, budget=64_000, prerequisites=5)
+    assert [d["name"] for d in whole["declarations"]] == all_names[:2]
+    assert whole["unfit"] == []
+    assert whole["bytes"] <= 64_000
+    assert all(d["import"] == f"import {d['module']}" for d in whole["declarations"])
+    assert list(whole["prerequisites"]) == [all_names[2]]
+    assert [d["prerequisites"] for d in whole["declarations"]] == [[all_names[2]]] * 2
+    signature = whole["declarations"][0]["signature"]
+    alone = assemble(engine, [0], budget=64_000, prerequisites=0)
+    room = alone["bytes"] - len(json.dumps(alone["declarations"][0]["doc"]).encode()) + 2
+    small = assemble(engine, rows, budget=room, prerequisites=5)
+    assert [d["signature"] for d in small["declarations"]] == [signature]
+    assert [u["name"] for u in small["unfit"]] == [all_names[1]]
+    assert small["prerequisites"] == {}
+    assert small["omitted"]["docs"] == 1
+    with pytest.raises(ContextError, match="budget"):
+        assemble(engine, rows, budget=0)

@@ -76,7 +76,11 @@ City's elaborated signatures are no better for this model than the source text, 
 - with a graph: up to N declarations its statement names, from the same revision, most specific first (those fewest declarations refer to);
 - **budget:** 4,000 bytes by default, 64,000 at most. Prerequisites go first, then the docstring is cut at a paragraph. A signature is never shortened.
 
-The lookup, MCP and HTTP interfaces are unchanged. Threat model: T28.
+**Over MCP** (11 December 2026), with `physrag mcp --context` and a V2 index; without the flag, the tool list is unchanged:
+- **`context`:** up to 20 full names, answered as above, plus the names it couldn't find (`unknown`).
+- **`lookup_context`:** the lookup's arguments plus `budget` and `prerequisites`. Returns the hits (re-ranked first when the server runs with `--rerank`) and their evidence under **one shared budget**. Complete signatures come first, in rank order; then docstrings, cut at a paragraph if needed; then prerequisites, each listed once in a shared table, never repeating a hit or an identical signature. A hit whose signature can't fit is named in `unfit`, never shortened.
+
+Opening the evidence checks both files' SHA-256 against the index manifest. HTTP (`physrag serve`) is unchanged. Threat model: T28.
 
 **Packets for the 1,832 tuning answers V2 holds** (`packets.py`, default budget, with the graph):
 

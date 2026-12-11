@@ -40,4 +40,4 @@ description: Use when changing PhysRAG's candidate generation, scoring, fusion, 
 - [ ] Is the change to recall, to ordering, or to both? Which metric moves?
 - [ ] Is it measured per query file, so concept and formal queries are kept apart?
 - [ ] Is it measured on the frozen tuning split, with a bootstrap interval and counts of improved and worsened queries?
-- [ ] Latency p95 and peak memory, against 200 ms and 4 GB?
+- [ ] Latency p95 and peak memory, against 200 ms and 4 GB for interactive search, and against the agent task's total time and spending for agent use?
