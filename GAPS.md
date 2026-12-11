@@ -102,6 +102,12 @@ bge-small is **not** shown to be exhausted. Only concatenated text was tried; in
 - **Not answered:** whether field vectors recover answers outside the 200 candidates. That needs field vectors for a whole library, or a consistently chosen subset of one.
 - **No full re-embed was justified.** A docstring-only vector for every row that has one, about two thirds of V2, would take about 4 hours on this laptop. It is the next step if the maintainer wants the recall question answered.
 
+**Priority 3, parent-child retrieval: run 11 December 2026** (`experiments/context-engine/parents.log`, V1, all 932 tuning queries, no new embeddings). A declaration's parent is the declaration its name's longest dotted prefix names, for example `Finset.sum_le_sum` → `Finset`. Identities are kept; nothing is merged.
+- **Concept queries often ask for parents:** 113 of 235 `mathlib-overview` answers and 65 of 190 `mathlib-undergrad` answers are declarations with children in the index.
+- **Low recovery ceiling:** of the 124 candidate losses, 34 answers are parents. Only 23 are the parent of a row in the best 200, and 14 of a row in the best 20.
+- **Promotion hurts. Refuted in this form:** placing a parent just above its best child, when at least 2 (or 3) of its children are in the best 20, gains Hit@10 650 → 656 (658). But MRR@10 falls 0.490 → 0.395 (0.405), with 24 improved against 339 worsened. Inserted parents push correct answers down.
+- **Open:** whether *returning* a parent's context next to a child hit helps an agent. That's a context question, for the agent comparison, not a ranking one. A ranking variant would need parents competing on their own score, not inserted.
+
 **Further diagnostics.** Tuning only, existing harnesses, no new dependencies:
 
 1. **A loss table by query form.** Split candidate and ordering losses by query file and by form (a name, a formal statement, prose). Tells which channel to add.
