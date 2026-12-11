@@ -9,7 +9,7 @@ Handover for the brief "PhysRAG V2 — Production Context Engine" (11 December 2
   - with `--graph`, the declarations the statement names, most specific first;
   - byte budget: 4,000 by default, 64,000 at most. Over budget, prerequisites are dropped first, then the docstring is cut at a paragraph. A signature is never shortened.
   - Tests: `tests/unit/test_context.py`. Threat model: T28.
-  - The lookup, MCP and HTTP interfaces are unchanged.
+  - **Over MCP, 11 December 2026:** `physrag mcp --context` adds `context` and `lookup_context` (`src/physrag/mcp/context.py`). `lookup_context` returns hits, re-ranked when the server runs with `--rerank`, with their evidence under one shared budget, built by `assemble()`. Evidence digests are checked when the files are opened. Without `--context` the tools are unchanged; HTTP is unchanged. Tests: `tests/unit/test_mcp_context.py`.
 - **The V2 index** (`experiments/context-engine/build_index.py`), built from City's records:
   - 358,711 rows, against V1's 278,391; digest `sha256:d0ccf27e…`;
   - the same roots, the same Tau Ceti exclusion and the same model (bge-small-en-v1.5);
@@ -35,6 +35,10 @@ Handover for the brief "PhysRAG V2 — Production Context Engine" (11 December 2
 
 - **Authoritative coverage as a ranking lever:** more rows, more twins, lower MRR.
 - **Richer text (B) and graph context (C)** for bge-small.
+- **BM25 over name words as a candidate channel:** recovers 8 to 18 of 124 candidate losses.
+- **Re-ranking the best 50 instead of 10:** +13 Hit@10 answers on 300 queries, no clear MRR gain, about 10 s a query on CPU.
+- **Parent promotion** (a parent placed above its best child): MRR@10 −0.08 to −0.09.
+- **Combining field vectors by rank fusion or mean:** −0.075 and −0.065 within pools. The max over fields and control is inconclusive-positive, not rejected.
 - **Batching the embedder (32 texts a batch):** no faster than batch 1 on this 14-thread laptop, about 14 texts a second.
 
 ## Known limitations
@@ -43,12 +47,12 @@ Handover for the brief "PhysRAG V2 — Production Context Engine" (11 December 2
 - **Representation A vectors on new text:** V2 holds V1's vectors for names V1 holds, so it isn't a pure B index.
 - **`BinaryTree` (one tuning answer) is missing from V2,** cause not traced. The first build also dropped named instances; fixed.
 - **Prerequisites for Physlib declarations** come only from Physlib's own revision. Physlib's references into Mathlib point at Mathlib `fc4f59e`, not the indexed `e97ceade`, so they're left out. A same-name map exists (`same_name_map`), but it's a labelled heuristic and isn't used.
-- **`physrag context`** is CLI only: not in MCP or HTTP, and not in `physrag lookup` results. The evidence digests are recorded but not checked when opened.
+- **Packets aren't in HTTP** (`physrag serve`) or in plain `physrag lookup` output. A twin's text is near-identical to its original's; neither is merged.
 
 ## Unrun
 
 - **Priority 4, adaptive retrieval:** not started.
-- **The subscription agent comparison of packets:** not run. Neither the harness nor `experiments/graph-retrieval/subscription_benchmark.py` (on the unpushed branch `codex/subscription-agent-benchmark`) offers a context tool yet.
+- **The subscription agent comparison of packets:** not run. Codex instructions are below. No paid or Claude inference was used.
 - **MathlibQR on V2:** the coverage gain should show there; 10 of its 21 missing targets were instances.
 - **A full B rebuild:** not justified by the bounded test.
 
@@ -132,6 +136,22 @@ bge-small is **not** shown to be exhausted. Only concatenated text was tried; in
 - graph expansion beyond the best hits;
 - concatenated contextual text;
 - BM25 rank fusion with dictionaries written from tuning misses.
+
+## Agent benchmark: instructions for Codex
+
+The harness is on the maintainer's local, unpushed branch `codex/subscription-agent-benchmark` (commit `5cdf629`). Its method and first results are in that branch's `docs/subscription-agent-benchmark.md`. This branch doesn't contain it, so the work below starts there, after merging `main` into it.
+
+1. **Arms, in `experiments/graph-retrieval/agent_harness.py`, `arm_tools`.** Every arm keeps `grep` and `read` unchanged: 80 lines, 100 matches.
+   - **A:** `grep`, `read`.
+   - **B:** plus `lookup`, ordinary PhysRAG.
+   - **C:** plus `lookup_context`, the same arguments as `lookup` plus `budget` (default 4,000). Back it with `physrag.lookup.context.assemble` over the hits of a `LookupService` started with `rerank=True`, exactly as `src/physrag/mcp/context.py` does.
+   - **One index for B and C:** the V2 index (`runs/v2-index`, `sha256:d0ccf27e…`), because only it holds evidence. Record its digest in a new config.
+   - **C's description says** the evidence holds the complete statement and the import, so no read is needed to check it. Don't change the shared task instructions.
+2. **A new experiment ID:** `subscription-agent-v2.json`, with the same model, effort, limits, task quotas and seed rule. Choose new tasks by the same rule with a new seed, and never reuse or overwrite the v1 results.
+3. **Run gates are unchanged:** subscription authentication only, no API key, stop on exhausted allowance or possible overflow billing.
+   - Run `--phase smoke` (one task per arm), then `--phase remaining`, then `audit_subscription.py`.
+   - Report the reported token totals, tool calls, response bytes, accepted discoveries and explicit reads, with failed attempts included.
+4. **Before claiming savings:** at least 30 tasks per arm. Report tokens per accepted discovery with an interval, and claim no Frontier saving.
 
 ## Artifact locations
 
