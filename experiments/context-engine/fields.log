@@ -1,0 +1,19 @@
+name: 8,415 texts, 0 at the 512-token limit
+signature: 8,415 texts, 25 at the 512-token limit
+doc: 5,422 texts, 1 at the 512-token limit
+200 queries, 8,415 pool rows
+control    MRR@10 0.4242 Hit@10 130  vs control +0.0000 (+0.0000 to +0.0000) +0 -0
+name       MRR@10 0.2471 Hit@10  84  vs control -0.1770 (-0.2420 to -0.1186) +25 -87
+signature  MRR@10 0.2029 Hit@10  77  vs control -0.2213 (-0.2807 to -0.1623) +20 -100
+doc        MRR@10 0.4020 Hit@10 122  vs control -0.0221 (-0.0677 to +0.0268) +35 -48
+max-fields MRR@10 0.4438 Hit@10 130  vs control +0.0196 (-0.0295 to +0.0678) +44 -43
+max-all    MRR@10 0.4610 Hit@10 134  vs control +0.0368 (-0.0099 to +0.0827) +39 -39
+rrf        MRR@10 0.3494 Hit@10 122  vs control -0.0748 (-0.1230 to -0.0271) +40 -60
+mean       MRR@10 0.3591 Hit@10 117  vs control -0.0651 (-0.1080 to -0.0212) +32 -58
+  known-answers      n   9  control 0.611  name 0.166  signature 0.481  doc 0.538  max-fields 0.421  max-all 0.531  rrf 0.460  mean 0.380
+  mathlib-100        n  11  control 0.488  name 0.127  signature 0.192  doc 0.655  max-fields 0.723  max-all 0.713  rrf 0.301  mean 0.530
+  mathlib-1000       n  16  control 0.548  name 0.125  signature 0.125  doc 0.617  max-fields 0.642  max-all 0.642  rrf 0.370  mean 0.391
+  mathlib-overview   n  53  control 0.296  name 0.355  signature 0.125  doc 0.262  max-fields 0.365  max-all 0.367  rrf 0.308  mean 0.282
+  mathlib-undergrad  n  39  control 0.151  name 0.090  signature 0.080  doc 0.135  max-fields 0.166  max-all 0.160  rrf 0.106  mean 0.116
+  physlib-api-maps   n  72  control 0.606  name 0.309  signature 0.311  doc 0.546  max-fields 0.568  max-all 0.606  rrf 0.501  mean 0.512
+exit 0

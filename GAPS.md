@@ -82,13 +82,33 @@ bge-small is **not** shown to be exhausted. Only concatenated text was tried; in
 - **The cost:** scoring 50 takes a median 10.0 s per query (16.3 s at the 95th percentile) on this laptop's CPU, so about 2 s for 10. Both are far over the 200 ms p95 target.
 - **Implication:** the cross-encoder is the strongest lever measured, but on CPU it suits a batch or agent-side "re-rank on request" mode, not interactive lookup. A smaller or distilled cross-encoder, or re-ranking only concept queries, is the next question. Making `--rerank` the default would also need the held-out check and a latency decision from the maintainer.
 
+**Priority 1, independent field vectors: run 11 December 2026** (`experiments/context-engine/fields.log`):
+- **Setup:** 200 answerable tuning queries chosen by hash. Each query's pool is V2's best 50 rows. Each pool row gets three bge-small vectors, embedded separately: name (kind, name and name words), signature, and docstring where one exists. The index vector is the control. Truncation at 512 tokens: 0 names, 25 of 8,415 signatures, 1 of 5,422 docstrings.
+- **This measures ordering within pools, not recall.**
+
+| Scoring | MRR@10 | Hit@10 | Change against control (95% interval) | Improved / worsened |
+| --- | ---: | ---: | --- | --- |
+| Control (index vector) | 0.424 | 130 | | |
+| Name alone | 0.247 | 84 | −0.177 | 25 / 87 |
+| Signature alone | 0.203 | 77 | −0.221 | 20 / 100 |
+| Docstring alone | 0.402 | 122 | −0.022 (−0.068 to +0.027) | 35 / 48 |
+| Max over the three fields | 0.444 | 130 | +0.020 (−0.030 to +0.068) | 44 / 43 |
+| **Max over the fields and the control** | **0.461** | 134 | **+0.037 (−0.010 to +0.083)** | 39 / 39 |
+| Reciprocal rank fusion | 0.349 | 122 | −0.075 | 40 / 60 |
+| Mean of scores | 0.359 | 117 | −0.065 | 32 / 58 |
+
+- **Inconclusive, leaning positive:** the max over fields and control is the only combination above the control, and its interval crosses zero. Fusion and averaging hurt.
+- **The gain is on formal-statement files** (`mathlib-100` 0.49 → 0.71 on 11 queries; `mathlib-1000` 0.55 → 0.64 on 16), driven by the docstring vector. Concept files barely move: `mathlib-undergrad` 0.15 → 0.16.
+- **Not answered:** whether field vectors recover answers outside the 200 candidates. That needs field vectors for a whole library, or a consistently chosen subset of one.
+- **No full re-embed was justified.** A docstring-only vector for every row that has one, about two thirds of V2, would take about 4 hours on this laptop. It is the next step if the maintainer wants the recall question answered.
+
 **Further diagnostics.** Tuning only, existing harnesses, no new dependencies:
 
 1. **A loss table by query form.** Split candidate and ordering losses by query file and by form (a name, a formal statement, prose). Tells which channel to add.
 2. **Name channel recall.** BM25 over name parts (NumPy, about 360,000 rows): its recall@200 alone, then the union with dense. This differs from the rejected test, which fused ranks on 42 queries.
 3. **Type-head reachability.** For formal-statement misses, how often the answer's signature shares the query's head constants: Loogle-like symbolic search, computed from City's signatures.
 4. **Separate representations.** Name words, docstring and signature, each a separate vector, max-pooled per row, in the bounded pool harness (`representation_c.py`). This differs from B and C, which concatenated them.
-5. **Twin grouping.** Collapse `to_additive` and other generated twins to one result in V2, as a mask, to recover the −0.013 V2 cost.
+5. **Twins.** `to_additive` twins are distinct declarations; never merge or alias them. Measure how often the V2 loss is a twin outranking the asked-for one, and whether the query's wording (sum or product, add or mul) separates them.
 
 **Experiments, only if a diagnostic shows room:**
 
