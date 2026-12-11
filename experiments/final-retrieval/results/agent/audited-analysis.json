@@ -1,4 +1,10 @@
 {
+  "backend_gates": {
+    "count": 3,
+    "seconds": 37.813886500080116,
+    "rerank_seconds": 28.59007299982477,
+    "note": "Local CPU setup, excluded from per-task wall time; no model turns"
+  },
   "audit_passed": true,
   "checks": [
     {
@@ -571,6 +577,7 @@
       "reported_tokens_sum": {
         "inputTokens": 696270,
         "cachedInputTokens": 434304,
+        "cacheWriteInputTokens": 0,
         "outputTokens": 3851,
         "reasoningOutputTokens": 465,
         "totalTokens": 700121
@@ -590,6 +597,7 @@
       "reported_tokens_sum": {
         "inputTokens": 825426,
         "cachedInputTokens": 529408,
+        "cacheWriteInputTokens": 0,
         "outputTokens": 4340,
         "reasoningOutputTokens": 661,
         "totalTokens": 829766
@@ -609,6 +617,7 @@
       "reported_tokens_sum": {
         "inputTokens": 637109,
         "cachedInputTokens": 382720,
+        "cacheWriteInputTokens": 0,
         "outputTokens": 3271,
         "reasoningOutputTokens": 348,
         "totalTokens": 640380
@@ -628,6 +637,7 @@
       "reported_tokens_sum": {
         "inputTokens": 722371,
         "cachedInputTokens": 459392,
+        "cacheWriteInputTokens": 0,
         "outputTokens": 3442,
         "reasoningOutputTokens": 172,
         "totalTokens": 725813
@@ -698,6 +708,7 @@
     "reported_tokens_sum": {
       "inputTokens": 3025095,
       "cachedInputTokens": 1902208,
+      "cacheWriteInputTokens": 0,
       "outputTokens": 15874,
       "reasoningOutputTokens": 1887,
       "totalTokens": 3040969
@@ -717,6 +728,7 @@
     "reported_tokens_sum": {
       "inputTokens": 143919,
       "cachedInputTokens": 96384,
+      "cacheWriteInputTokens": 0,
       "outputTokens": 970,
       "reasoningOutputTokens": 241,
       "totalTokens": 144889
@@ -736,6 +748,7 @@
     "reported_tokens_sum": {
       "inputTokens": 497481,
       "cachedInputTokens": 339968,
+      "cacheWriteInputTokens": 0,
       "outputTokens": 2515,
       "reasoningOutputTokens": 41,
       "totalTokens": 499996
@@ -755,6 +768,7 @@
     "reported_tokens_sum": {
       "inputTokens": 3522576,
       "cachedInputTokens": 2242176,
+      "cacheWriteInputTokens": 0,
       "outputTokens": 18389,
       "reasoningOutputTokens": 1928,
       "totalTokens": 3540965
@@ -776,6 +790,7 @@
         "reported_tokens_sum": {
           "inputTokens": 207134,
           "cachedInputTokens": 105728,
+          "cacheWriteInputTokens": 0,
           "outputTokens": 1169,
           "reasoningOutputTokens": 83,
           "totalTokens": 208303
@@ -795,6 +810,7 @@
         "reported_tokens_sum": {
           "inputTokens": 196554,
           "cachedInputTokens": 90496,
+          "cacheWriteInputTokens": 0,
           "outputTokens": 1249,
           "reasoningOutputTokens": 241,
           "totalTokens": 197803
@@ -814,6 +830,7 @@
         "reported_tokens_sum": {
           "inputTokens": 205242,
           "cachedInputTokens": 117376,
+          "cacheWriteInputTokens": 0,
           "outputTokens": 835,
           "reasoningOutputTokens": 24,
           "totalTokens": 206077
@@ -833,6 +850,7 @@
         "reported_tokens_sum": {
           "inputTokens": 238202,
           "cachedInputTokens": 136960,
+          "cacheWriteInputTokens": 0,
           "outputTokens": 1105,
           "reasoningOutputTokens": 57,
           "totalTokens": 239307
@@ -854,6 +872,7 @@
         "reported_tokens_sum": {
           "inputTokens": 171398,
           "cachedInputTokens": 93184,
+          "cacheWriteInputTokens": 0,
           "outputTokens": 951,
           "reasoningOutputTokens": 17,
           "totalTokens": 172349
@@ -873,6 +892,7 @@
         "reported_tokens_sum": {
           "inputTokens": 172913,
           "cachedInputTokens": 111104,
+          "cacheWriteInputTokens": 0,
           "outputTokens": 1065,
           "reasoningOutputTokens": 272,
           "totalTokens": 173978
@@ -892,6 +912,7 @@
         "reported_tokens_sum": {
           "inputTokens": 143878,
           "cachedInputTokens": 64256,
+          "cacheWriteInputTokens": 0,
           "outputTokens": 791,
           "reasoningOutputTokens": 108,
           "totalTokens": 144669
@@ -911,6 +932,7 @@
         "reported_tokens_sum": {
           "inputTokens": 178731,
           "cachedInputTokens": 105600,
+          "cacheWriteInputTokens": 0,
           "outputTokens": 745,
           "reasoningOutputTokens": 28,
           "totalTokens": 179476
@@ -932,6 +954,7 @@
         "reported_tokens_sum": {
           "inputTokens": 317738,
           "cachedInputTokens": 235392,
+          "cacheWriteInputTokens": 0,
           "outputTokens": 1731,
           "reasoningOutputTokens": 365,
           "totalTokens": 319469
@@ -951,6 +974,7 @@
         "reported_tokens_sum": {
           "inputTokens": 455959,
           "cachedInputTokens": 327808,
+          "cacheWriteInputTokens": 0,
           "outputTokens": 2026,
           "reasoningOutputTokens": 148,
           "totalTokens": 457985
@@ -970,6 +994,7 @@
         "reported_tokens_sum": {
           "inputTokens": 287989,
           "cachedInputTokens": 201088,
+          "cacheWriteInputTokens": 0,
           "outputTokens": 1645,
           "reasoningOutputTokens": 216,
           "totalTokens": 289634
@@ -989,6 +1014,7 @@
         "reported_tokens_sum": {
           "inputTokens": 305438,
           "cachedInputTokens": 216832,
+          "cacheWriteInputTokens": 0,
           "outputTokens": 1592,
           "reasoningOutputTokens": 87,
           "totalTokens": 307030

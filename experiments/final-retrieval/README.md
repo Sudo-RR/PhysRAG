@@ -22,7 +22,7 @@ $stronger = 'runs/final-evaluation/stronger'
 repositories, `cache/models`, tuning query vectors and
 `mathlibqr-94f4888cbaf9/MathlibQR.json`. Configurations record content hashes; local
 paths are conveniences, not identities. See the repository GAPS artifact table for
-rebuild instructions. No index, graph, model weights or credentials are committed.
+rebuild instructions. MathlibQR is from [frenzymath/LeanSearch-v2](https://github.com/frenzymath/LeanSearch-v2/blob/94f4888cbaf9/benchmark/MathlibQR.json), Apache-2.0, SHA-256 `0ce093ebb9da90c046d10b4e50a901edd8237a5aef357df1a3e08f5f5c1a1294`; its 946 query variants describe 200 targets. No index, graph, model weights or credentials are committed.
 The scripts use existing `physrag.dense.embed` verified CPU ONNX inference, two
 threads, FP32 vectors and exact NumPy cosine search. No remote inference is called.
 Weights are free downloads with pinned revisions, license checks and SHA-256 checks.

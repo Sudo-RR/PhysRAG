@@ -71,7 +71,9 @@ def main():
         "",
         "The first gate reproduced the frozen V2 baseline: tuning MRR@10 0.4794 and 799/932 "
         "targets in the 200 candidates. The six tuning files total 932 queries. MathlibQR is "
-        "external, with all nonempty query styles and explicit absent-target accounting. "
+        "external ([LeanSearch-v2, Apache-2.0](https://github.com/frenzymath/LeanSearch-v2)), "
+        "pinned at `94f4888cbaf9`, with all nonempty query styles and explicit "
+        "absent-target accounting. "
         "Neither is newly independent held-out validation. Intervals use 2,000 paired bootstrap "
         "resamples, seed 20261211; MathlibQR variants are clustered by target.",
     ]

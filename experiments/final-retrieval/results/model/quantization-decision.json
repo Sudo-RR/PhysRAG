@@ -1,0 +1,5 @@
+{
+  "triggered": false,
+  "performed": false,
+  "reason": "Predeclared substantial positive MRR gain condition was not met; no quantization inference or preservation claim."
+}

@@ -28,6 +28,7 @@ def aggregate(rows):
         for k in (
             "inputTokens",
             "cachedInputTokens",
+            "cacheWriteInputTokens",
             "outputTokens",
             "reasoningOutputTokens",
             "totalTokens",
@@ -235,7 +236,17 @@ def main():
         if "task" in json.loads(p.read_text(encoding="utf-8"))
         and "usage" in json.loads(p.read_text(encoding="utf-8"))
     ]
+    gates = [
+        json.loads(p.read_text(encoding="utf-8"))
+        for p in (HERE / "results/agent").glob("backend-ready-*.json")
+    ]
     result = {
+        "backend_gates": {
+            "count": len(gates),
+            "seconds": sum(g["seconds"] for g in gates),
+            "rerank_seconds": sum(g["rerank_seconds"] for g in gates),
+            "note": "Local CPU setup, excluded from per-task wall time; no model turns",
+        },
         "audit_passed": True,
         "checks": checks,
         "paired_tasks": len(paired),
