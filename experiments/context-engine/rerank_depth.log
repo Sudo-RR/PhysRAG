@@ -1,0 +1,12 @@
+50 queries, 9.55s median to score 50
+100 queries, 9.68s median to score 50
+150 queries, 9.82s median to score 50
+200 queries, 9.93s median to score 50
+250 queries, 9.85s median to score 50
+300 queries, 9.95s median to score 50
+300 tuning queries: lookup {'mrr@10': 0.4917, 'hit@1': 116, 'hit@10': 209}; rerank10 {'mrr@10': 0.5587, 'hit@1': 142, 'hit@10': 209}; rerank50 {'mrr@10': 0.564, 'hit@1': 140, 'hit@10': 222}
+rerank10 against lookup: 73 improved, 35 worsened; MRR@10 +0.0670 (95% interval +0.0317 to +0.1014)
+rerank50 against lookup: 89 improved, 51 worsened; MRR@10 +0.0723 (95% interval +0.0278 to +0.1151)
+rerank50 against rerank10: 25 improved, 38 worsened; MRR@10 +0.0053 (95% interval -0.0198 to +0.0318)
+scoring 50: median 9.95s, p95 16.30s per query (10 would take about a fifth)
+exit 0

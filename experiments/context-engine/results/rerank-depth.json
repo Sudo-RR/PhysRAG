@@ -1,0 +1,2121 @@
+{
+ "summary": {
+  "lookup": {
+   "mrr@10": 0.4917,
+   "hit@1": 116,
+   "hit@10": 209
+  },
+  "rerank10": {
+   "mrr@10": 0.5587,
+   "hit@1": 142,
+   "hit@10": 209
+  },
+  "rerank50": {
+   "mrr@10": 0.564,
+   "hit@1": 140,
+   "hit@10": 222
+  }
+ },
+ "queries": [
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-transcendental-elements-47b476f55a",
+   "lookup": 1,
+   "rerank10": 1,
+   "rerank50": 1
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-inversion-formula-8695f06186",
+   "lookup": null,
+   "rerank10": null,
+   "rerank50": null
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-poincare-18e94c74e4",
+   "lookup": 1,
+   "rerank10": 1,
+   "rerank50": 1
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-inverse-hyperbolic-trigonometric-functions-b71222a2d6",
+   "lookup": null,
+   "rerank10": null,
+   "rerank50": null
+  },
+  {
+   "file": "mathlib-100",
+   "id": "m100-all-primes-1-mod-4-equal-the-sum-of-two-squares-f5ca38f748",
+   "lookup": 2,
+   "rerank10": 1,
+   "rerank50": 1
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-temperature-311cfb736a",
+   "lookup": 2,
+   "rerank10": 1,
+   "rerank50": 1
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-bochner-integral-36c6869e13",
+   "lookup": 3,
+   "rerank10": 1,
+   "rerank50": 1
+  },
+  {
+   "file": "mathlib-1000",
+   "id": "m1000-extreme-value-theorem-bcbcce4b7b",
+   "lookup": null,
+   "rerank10": null,
+   "rerank50": null
+  },
+  {
+   "file": "known-answers",
+   "id": "quantum-oscillator-schrodinger",
+   "lookup": 1,
+   "rerank10": 1,
+   "rerank50": 1
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-borel-sigma-algebras-b84a829375",
+   "lookup": 1,
+   "rerank10": 3,
+   "rerank50": 4
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-affine-span-7cb7570100",
+   "lookup": 1,
+   "rerank10": 1,
+   "rerank50": 1
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-induced-topology-a452df6e1a",
+   "lookup": 2,
+   "rerank10": 1,
+   "rerank50": 2
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-spectraltheory-3c6aaefc4a",
+   "lookup": 1,
+   "rerank10": 1,
+   "rerank50": 1
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-kleingordon-e18b2ce36a",
+   "lookup": null,
+   "rerank10": null,
+   "rerank50": null
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-matiyasevi-s-theorem-8aba85be56",
+   "lookup": 1,
+   "rerank10": 1,
+   "rerank50": 1
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-convex-function-57c1a3fa1c",
+   "lookup": 1,
+   "rerank10": 3,
+   "rerank50": 6
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-weyl-66353612b3",
+   "lookup": null,
+   "rerank10": null,
+   "rerank50": null
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-blackbody-ce6d433f03",
+   "lookup": 1,
+   "rerank10": 1,
+   "rerank50": 1
+  },
+  {
+   "file": "mathlib-1000",
+   "id": "m1000-carath-odory-s-theorem-convex-hull-a6d3549ab6",
+   "lookup": 8,
+   "rerank10": 1,
+   "rerank50": 1
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-uniformly-continuous-function-ee13596f65",
+   "lookup": null,
+   "rerank10": null,
+   "rerank50": null
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-characterization-of-convexity-89c19c400f",
+   "lookup": null,
+   "rerank10": null,
+   "rerank50": null
+  },
+  {
+   "file": "known-answers",
+   "id": "helmholtz-free-energy",
+   "lookup": 2,
+   "rerank10": 3,
+   "rerank50": 3
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-compactness-in-terms-of-open-covers-borel-lebe-9b5d8ff85a",
+   "lookup": 21,
+   "rerank10": 21,
+   "rerank50": 4
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-tensors-5b02070e93",
+   "lookup": 2,
+   "rerank10": 3,
+   "rerank50": 3
+  },
+  {
+   "file": "mathlib-1000",
+   "id": "m1000-akra-bazzi-theorem-1d32371424",
+   "lookup": 5,
+   "rerank10": 3,
+   "rerank50": 3
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-poincare-f508721861",
+   "lookup": 1,
+   "rerank10": 1,
+   "rerank50": 1
+  },
+  {
+   "file": "known-answers",
+   "id": "higgs-potential",
+   "lookup": 2,
+   "rerank10": 9,
+   "rerank50": 21
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-units-5c0e1896fb",
+   "lookup": 18,
+   "rerank10": 18,
+   "rerank50": 4
+  },
+  {
+   "file": "mathlib-1000",
+   "id": "m1000-schwartz-zippel-theorem-c6d37c8dd5",
+   "lookup": 1,
+   "rerank10": 1,
+   "rerank50": 1
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-polynomial-derivative-92f5467f53",
+   "lookup": 2,
+   "rerank10": 1,
+   "rerank50": 1
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-quotient-rings-841d514f47",
+   "lookup": 1,
+   "rerank10": 1,
+   "rerank50": 1
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-operators-cdd5a5a664",
+   "lookup": 10,
+   "rerank10": 1,
+   "rerank50": 1
+  },
+  {
+   "file": "mathlib-1000",
+   "id": "m1000-fundamental-theorem-of-calculus-222c78e005",
+   "lookup": 26,
+   "rerank10": 26,
+   "rerank50": 11
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-language-f47b7b3dbe",
+   "lookup": 1,
+   "rerank10": 1,
+   "rerank50": 3
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-higgsboson-e2b170c5e6",
+   "lookup": 1,
+   "rerank10": 1,
+   "rerank50": 1
+  },
+  {
+   "file": "mathlib-1000",
+   "id": "m1000-binomial-inverse-theorem-299f138d31",
+   "lookup": 2,
+   "rerank10": 1,
+   "rerank50": 1
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-differentiable-functions-on-an-open-subset-of-188e5af775",
+   "lookup": null,
+   "rerank10": null,
+   "rerank50": null
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-quotient-space-2f28b6862f",
+   "lookup": null,
+   "rerank10": null,
+   "rerank50": null
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-l-wenheim-skolem-08d57d618a",
+   "lookup": 3,
+   "rerank10": 1,
+   "rerank50": 1
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-isomorphism-6289d0ad10",
+   "lookup": 2,
+   "rerank10": 1,
+   "rerank50": 2
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-units-2a6c761473",
+   "lookup": 3,
+   "rerank10": 1,
+   "rerank50": 1
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-topology-of-a-metric-space-7ffe9fe1bf",
+   "lookup": null,
+   "rerank10": null,
+   "rerank50": null
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-taylor-s-theorem-with-integral-form-for-remain-349bdc4fc1",
+   "lookup": 9,
+   "rerank10": 4,
+   "rerank50": 4
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-tensors-703f59abde",
+   "lookup": 1,
+   "rerank10": 2,
+   "rerank50": 1
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-units-798d1fe06d",
+   "lookup": null,
+   "rerank10": null,
+   "rerank50": null
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-inverse-hyperbolic-trigonometric-functions-6ee5aed73a",
+   "lookup": null,
+   "rerank10": null,
+   "rerank50": null
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-dual-basis-a462c59102",
+   "lookup": 1,
+   "rerank10": 1,
+   "rerank50": 1
+  },
+  {
+   "file": "known-answers",
+   "id": "ising-energy",
+   "lookup": 1,
+   "rerank10": 1,
+   "rerank50": 1
+  },
+  {
+   "file": "mathlib-1000",
+   "id": "m1000-monotone-convergence-theorem-00a19a57f5",
+   "lookup": 33,
+   "rerank10": 33,
+   "rerank50": 1
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-alternating-series-805cf76987",
+   "lookup": null,
+   "rerank10": null,
+   "rerank50": null
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-units-9063def13a",
+   "lookup": null,
+   "rerank10": null,
+   "rerank50": null
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-units-8dac6187d6",
+   "lookup": null,
+   "rerank10": null,
+   "rerank50": null
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-hamiltonianmechanics-e4aefb4887",
+   "lookup": 2,
+   "rerank10": 2,
+   "rerank50": 2
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-operators-4f31494fbf",
+   "lookup": 33,
+   "rerank10": 33,
+   "rerank50": 11
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-c-k-functions-a2cef385ce",
+   "lookup": null,
+   "rerank10": null,
+   "rerank50": null
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-units-027a8902fc",
+   "lookup": 3,
+   "rerank10": 1,
+   "rerank50": 1
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-ordered-set-5f4b949a84",
+   "lookup": null,
+   "rerank10": null,
+   "rerank50": null
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-spacetime-8ddf326fe8",
+   "lookup": null,
+   "rerank10": null,
+   "rerank50": null
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-wavevectorspace-4b81311d4f",
+   "lookup": 3,
+   "rerank10": 1,
+   "rerank50": 1
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-space-57fe8f2477",
+   "lookup": 1,
+   "rerank10": 1,
+   "rerank50": 1
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-orthogonality-of-irreducible-characters-ef53ca54b5",
+   "lookup": 2,
+   "rerank10": 2,
+   "rerank50": 2
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-chain-rule-09b5f88c6a",
+   "lookup": null,
+   "rerank10": null,
+   "rerank50": null
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-units-5ec462fa3e",
+   "lookup": 2,
+   "rerank10": 1,
+   "rerank50": 1
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-units-06dc3c1a3c",
+   "lookup": 1,
+   "rerank10": 1,
+   "rerank50": 1
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-finite-dimensionality-433808c7ef",
+   "lookup": 1,
+   "rerank10": 1,
+   "rerank50": 1
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-periodic-points-96a2b5e797",
+   "lookup": 1,
+   "rerank10": 1,
+   "rerank50": 1
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-weyl-76eecbd025",
+   "lookup": 1,
+   "rerank10": 1,
+   "rerank50": 1
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-gaugegroup-4b6630e6e0",
+   "lookup": 1,
+   "rerank10": 1,
+   "rerank50": 1
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-orthogonality-of-characters-ff55c86188",
+   "lookup": 2,
+   "rerank10": 1,
+   "rerank50": 1
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-product-of-sigma-algebras-de03f792e2",
+   "lookup": null,
+   "rerank10": null,
+   "rerank50": null
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-matrix-representation-of-a-linear-map-6ac6e806a3",
+   "lookup": 8,
+   "rerank10": 3,
+   "rerank50": 4
+  },
+  {
+   "file": "mathlib-100",
+   "id": "m100-four-squares-theorem-9400f1b21c",
+   "lookup": 1,
+   "rerank10": 2,
+   "rerank50": 2
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-kleingordon-b1a48d8588",
+   "lookup": 9,
+   "rerank10": 1,
+   "rerank50": 1
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-tensors-cf4e0a1d2f",
+   "lookup": 2,
+   "rerank10": 1,
+   "rerank50": 1
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-newtoniansystem-a2e9b9bd30",
+   "lookup": 1,
+   "rerank10": 1,
+   "rerank50": 1
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-field-r-of-real-numbers-870ee3a60d",
+   "lookup": 34,
+   "rerank10": 34,
+   "rerank50": 25
+  },
+  {
+   "file": "mathlib-1000",
+   "id": "m1000-stone-weierstrass-theorem-e272a08b4f",
+   "lookup": 5,
+   "rerank10": 1,
+   "rerank50": 1
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-limit-point-ae29eea1ba",
+   "lookup": null,
+   "rerank10": null,
+   "rerank50": null
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-associative-algebra-over-a-commutative-ring-db167bbbf0",
+   "lookup": 1,
+   "rerank10": 1,
+   "rerank50": 2
+  },
+  {
+   "file": "mathlib-100",
+   "id": "m100-sum-of-the-angles-of-a-triangle-670671cd97",
+   "lookup": 2,
+   "rerank10": 1,
+   "rerank50": 1
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-cauchy-sequence-b3f0e528ca",
+   "lookup": 1,
+   "rerank10": 1,
+   "rerank50": 1
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-tensors-d577571514",
+   "lookup": 1,
+   "rerank10": 2,
+   "rerank50": 2
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-newtoniansystem-6afc2c86c4",
+   "lookup": 3,
+   "rerank10": 2,
+   "rerank50": 2
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-special-unitary-group-56e99c28b4",
+   "lookup": 1,
+   "rerank10": 1,
+   "rerank50": 1
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-omega-limit-sets-9cc768c979",
+   "lookup": 1,
+   "rerank10": 1,
+   "rerank50": 1
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-hamiltonianmechanics-71a6f0dfd7",
+   "lookup": 4,
+   "rerank10": 3,
+   "rerank50": 7
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-weyl-3848b642c7",
+   "lookup": 28,
+   "rerank10": 28,
+   "rerank50": 1
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-beth-numbers-73e6c531ef",
+   "lookup": 1,
+   "rerank10": 1,
+   "rerank50": 1
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-liouville-s-theorem-on-existence-of-transcenden-f6e43b6e8a",
+   "lookup": 21,
+   "rerank10": 21,
+   "rerank50": 4
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-units-7ec3bb62a5",
+   "lookup": 5,
+   "rerank10": 1,
+   "rerank50": 1
+  },
+  {
+   "file": "mathlib-100",
+   "id": "m100-the-triangle-inequality-1da51b8d8f",
+   "lookup": 26,
+   "rerank10": 26,
+   "rerank50": 42
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-approximation-by-convolution-1b1e369b0a",
+   "lookup": 10,
+   "rerank10": 3,
+   "rerank50": 12
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-lorentzgroup-547bb221f8",
+   "lookup": 1,
+   "rerank10": 1,
+   "rerank50": 1
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-norm-of-a-continuous-linear-map-9c94eddf6e",
+   "lookup": 1,
+   "rerank10": 2,
+   "rerank50": 6
+  },
+  {
+   "file": "mathlib-100",
+   "id": "m100-liouville-s-theorem-and-the-construction-of-tra-4ec9599fc2",
+   "lookup": 7,
+   "rerank10": 2,
+   "rerank50": 2
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-bornology-75b69dbe53",
+   "lookup": 1,
+   "rerank10": 1,
+   "rerank50": 1
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-haar-measure-on-a-locally-compact-hausdorff-gro-f2538328d5",
+   "lookup": 2,
+   "rerank10": 1,
+   "rerank50": 1
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-pendulum-d053a457ba",
+   "lookup": 1,
+   "rerank10": 1,
+   "rerank50": 1
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-irreducible-element-54238fe20a",
+   "lookup": 1,
+   "rerank10": 2,
+   "rerank50": 2
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-decomposition-into-sums-of-homogeneous-polynom-4775083ee3",
+   "lookup": 4,
+   "rerank10": 5,
+   "rerank50": 9
+  },
+  {
+   "file": "mathlib-1000",
+   "id": "m1000-basel-problem-9bdc539684",
+   "lookup": null,
+   "rerank10": null,
+   "rerank50": null
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-dual-basis-a462c59102",
+   "lookup": 1,
+   "rerank10": 1,
+   "rerank50": 1
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-spectraltheory-b104b24189",
+   "lookup": 2,
+   "rerank10": 1,
+   "rerank50": 1
+  },
+  {
+   "file": "mathlib-1000",
+   "id": "m1000-tutte-theorem-5a126a798a",
+   "lookup": 1,
+   "rerank10": 1,
+   "rerank50": 1
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-gr-nwall-lemma-f637682d4e",
+   "lookup": 8,
+   "rerank10": 3,
+   "rerank50": 3
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-space-74db9674e0",
+   "lookup": 1,
+   "rerank10": 2,
+   "rerank50": 2
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-complex-roots-of-unity-1aec2ec470",
+   "lookup": 1,
+   "rerank10": 1,
+   "rerank50": 1
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-gaussian-law-d35a8598bd",
+   "lookup": null,
+   "rerank10": null,
+   "rerank50": null
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-the-category-of-algebras-over-a-ring-3651d0b492",
+   "lookup": null,
+   "rerank10": null,
+   "rerank50": null
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-multiset-1b226c1eef",
+   "lookup": 1,
+   "rerank10": 1,
+   "rerank50": 1
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-galileangroup-331e59aaa9",
+   "lookup": 1,
+   "rerank10": 2,
+   "rerank50": 2
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-poincare-23c9b5fea1",
+   "lookup": 3,
+   "rerank10": 1,
+   "rerank50": 1
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-gaugegroup-0c4c34b6f8",
+   "lookup": 1,
+   "rerank10": 1,
+   "rerank50": 3
+  },
+  {
+   "file": "known-answers",
+   "id": "derivative-of-sine",
+   "lookup": 5,
+   "rerank10": 1,
+   "rerank50": 1
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-orbitalmechanics-4c07e73599",
+   "lookup": 1,
+   "rerank10": 1,
+   "rerank50": 1
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-decomposition-into-transpositions-2943d8321a",
+   "lookup": 7,
+   "rerank10": 1,
+   "rerank50": 2
+  },
+  {
+   "file": "mathlib-1000",
+   "id": "m1000-b-zout-s-identity-bcf0276354",
+   "lookup": null,
+   "rerank10": null,
+   "rerank50": null
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-operators-80fa69de5f",
+   "lookup": 21,
+   "rerank10": 21,
+   "rerank50": 1
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-primitive-recursive-function-7cf1f2ebe4",
+   "lookup": 1,
+   "rerank10": 5,
+   "rerank50": 9
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-spacetime-815f036093",
+   "lookup": 18,
+   "rerank10": 18,
+   "rerank50": 1
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-cyclic-group-09de4d5dc8",
+   "lookup": 1,
+   "rerank10": 1,
+   "rerank50": 1
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-field-q-of-rational-numbers-c0d83c37f4",
+   "lookup": null,
+   "rerank10": null,
+   "rerank50": null
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-newtoniansystem-059d6f8505",
+   "lookup": 11,
+   "rerank10": 11,
+   "rerank50": 3
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-mathrm-l-p-convergence-5f626eea8a",
+   "lookup": null,
+   "rerank10": null,
+   "rerank50": null
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-orbitalmechanics-6847787428",
+   "lookup": 2,
+   "rerank10": 1,
+   "rerank50": 1
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-fourier-transforms-on-mathcal-s-r-d-5b016997c7",
+   "lookup": 21,
+   "rerank10": 21,
+   "rerank50": 5
+  },
+  {
+   "file": "mathlib-1000",
+   "id": "m1000-intermediate-value-theorem-b1dc122e69",
+   "lookup": 3,
+   "rerank10": 7,
+   "rerank50": 17
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-grothendieck-topology-c262007602",
+   "lookup": 1,
+   "rerank10": 3,
+   "rerank50": 4
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-tangent-bundle-c0fcbc1de5",
+   "lookup": 1,
+   "rerank10": 1,
+   "rerank50": 1
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-c-is-algebraically-closed-90bd496809",
+   "lookup": null,
+   "rerank10": null,
+   "rerank50": null
+  },
+  {
+   "file": "mathlib-100",
+   "id": "m100-divisibility-by-3-rule-b4944c6ff0",
+   "lookup": 1,
+   "rerank10": 1,
+   "rerank50": 1
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-gaugetheory-2a21e7a789",
+   "lookup": 2,
+   "rerank10": 1,
+   "rerank50": 1
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-absolutely-convergent-series-in-banach-spaces-c57d148221",
+   "lookup": null,
+   "rerank10": null,
+   "rerank50": null
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-time-07e2f105ba",
+   "lookup": null,
+   "rerank10": null,
+   "rerank50": null
+  },
+  {
+   "file": "mathlib-1000",
+   "id": "m1000-intersecting-chords-theorem-902163da51",
+   "lookup": 1,
+   "rerank10": 1,
+   "rerank50": 1
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-chevalley-warning-theorem-50402a21a7",
+   "lookup": 1,
+   "rerank10": 4,
+   "rerank50": 4
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-units-d8de4a587a",
+   "lookup": 1,
+   "rerank10": 1,
+   "rerank50": 1
+  },
+  {
+   "file": "mathlib-1000",
+   "id": "m1000-squeeze-theorem-11d64f0df7",
+   "lookup": 4,
+   "rerank10": 2,
+   "rerank50": 2
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-hamiltonianmechanics-0e7924df23",
+   "lookup": 1,
+   "rerank10": 1,
+   "rerank50": 1
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-schwartz-space-36e420b6eb",
+   "lookup": 6,
+   "rerank10": 6,
+   "rerank50": 19
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-tensors-8803a87ed7",
+   "lookup": 2,
+   "rerank10": 3,
+   "rerank50": 3
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-analytic-function-c9b40d3ee1",
+   "lookup": 1,
+   "rerank10": 2,
+   "rerank50": 4
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-self-adjoint-endomorphism-71763847d6",
+   "lookup": 7,
+   "rerank10": 6,
+   "rerank50": 6
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-gaugetheory-dc7fc09302",
+   "lookup": 2,
+   "rerank10": 1,
+   "rerank50": 1
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-fields-6add9cf9c3",
+   "lookup": 1,
+   "rerank10": 2,
+   "rerank50": 17
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-unique-factorisation-domain-ufd-fd24b2b130",
+   "lookup": 5,
+   "rerank10": 8,
+   "rerank50": 21
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-the-category-of-topological-spaces-21685f12d5",
+   "lookup": 18,
+   "rerank10": 18,
+   "rerank50": 1
+  },
+  {
+   "file": "mathlib-100",
+   "id": "m100-descartes-rule-of-signs-ad57366865",
+   "lookup": 1,
+   "rerank10": 1,
+   "rerank50": 1
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-halting-problem-327ee383da",
+   "lookup": 2,
+   "rerank10": 1,
+   "rerank50": 1
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-higgsboson-d794bfc1a5",
+   "lookup": 1,
+   "rerank10": 1,
+   "rerank50": 1
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-units-a071d53cc1",
+   "lookup": 1,
+   "rerank10": 1,
+   "rerank50": 1
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-mean-value-theorem-b356d1f5d5",
+   "lookup": null,
+   "rerank10": null,
+   "rerank50": null
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-orthogonal-complement-7892694f60",
+   "lookup": 31,
+   "rerank10": 31,
+   "rerank50": 41
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-hamiltonianmechanics-7f8713abe5",
+   "lookup": 5,
+   "rerank10": 1,
+   "rerank50": 1
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-the-category-of-modules-over-a-ring-7a17e553ec",
+   "lookup": null,
+   "rerank10": null,
+   "rerank50": null
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-units-b495ce23f7",
+   "lookup": 15,
+   "rerank10": 15,
+   "rerank50": 3
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-characterizations-of-convexity-ee6dea6857",
+   "lookup": null,
+   "rerank10": null,
+   "rerank50": null
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-canonicalensemble-a01e25a081",
+   "lookup": 1,
+   "rerank10": 1,
+   "rerank50": 1
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-smooth-pullback-vector-bundle-a14eed3e22",
+   "lookup": 1,
+   "rerank10": 2,
+   "rerank50": 2
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-irreducible-polynomial-ab13872d03",
+   "lookup": 23,
+   "rerank10": 23,
+   "rerank50": 46
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-dirac-3dd0aa9077",
+   "lookup": 22,
+   "rerank10": 22,
+   "rerank50": 8
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-units-b31a19a7a9",
+   "lookup": 1,
+   "rerank10": 1,
+   "rerank50": 1
+  },
+  {
+   "file": "mathlib-1000",
+   "id": "m1000-sylvester-s-determinant-theorem-1635ebe8c3",
+   "lookup": null,
+   "rerank10": null,
+   "rerank50": null
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-homeomorphisms-f362583221",
+   "lookup": 1,
+   "rerank10": 9,
+   "rerank50": 47
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-units-df5900f021",
+   "lookup": 1,
+   "rerank10": 2,
+   "rerank50": 2
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-lagrange-polynomial-of-a-function-at-n-1-point-71015b633c",
+   "lookup": 7,
+   "rerank10": 5,
+   "rerank50": 12
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-quotient-space-25fd4316d0",
+   "lookup": null,
+   "rerank10": null,
+   "rerank50": null
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-sperner-s-theorem-7ea3da8999",
+   "lookup": 1,
+   "rerank10": 1,
+   "rerank50": 1
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-maximum-size-of-an-intersecting-family-851fae30f2",
+   "lookup": 4,
+   "rerank10": 3,
+   "rerank50": 3
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-fluiddynamics-2865e34b52",
+   "lookup": 1,
+   "rerank10": 1,
+   "rerank50": 1
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-separable-polynomial-c1bec49e7d",
+   "lookup": 1,
+   "rerank10": 1,
+   "rerank50": 1
+  },
+  {
+   "file": "mathlib-1000",
+   "id": "m1000-gauss-lucas-theorem-4293da038d",
+   "lookup": 1,
+   "rerank10": 1,
+   "rerank50": 1
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-algebra-of-endomorphisms-of-a-vector-space-77f838c088",
+   "lookup": null,
+   "rerank10": null,
+   "rerank50": null
+  },
+  {
+   "file": "mathlib-100",
+   "id": "m100-leibniz-s-series-for-pi-5f9c4ab08c",
+   "lookup": 2,
+   "rerank10": 1,
+   "rerank50": 1
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-tensors-e66194443a",
+   "lookup": 1,
+   "rerank10": 1,
+   "rerank50": 1
+  },
+  {
+   "file": "mathlib-1000",
+   "id": "m1000-closed-graph-theorem-1dc5e5f3c4",
+   "lookup": 1,
+   "rerank10": 1,
+   "rerank50": 1
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-fundamental-theorem-of-algebra-9ecce1b403",
+   "lookup": 13,
+   "rerank10": 13,
+   "rerank50": 2
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-spacetime-367fc0f8c5",
+   "lookup": 1,
+   "rerank10": 1,
+   "rerank50": 1
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-group-of-isometries-of-a-euclidean-affine-spac-666bd9f56e",
+   "lookup": 3,
+   "rerank10": 1,
+   "rerank50": 1
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-existence-of-an-eigenvalue-80f9eebba1",
+   "lookup": 2,
+   "rerank10": 1,
+   "rerank50": 1
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-fundamental-sequences-ed8e60b054",
+   "lookup": 2,
+   "rerank10": 2,
+   "rerank50": 3
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-intermediate-value-theorem-6089a31dfe",
+   "lookup": 3,
+   "rerank10": 7,
+   "rerank50": 14
+  },
+  {
+   "file": "mathlib-1000",
+   "id": "m1000-fatou-lebesgue-theorem-c836e6fd9f",
+   "lookup": 1,
+   "rerank10": 2,
+   "rerank50": 2
+  },
+  {
+   "file": "mathlib-100",
+   "id": "m100-law-of-quadratic-reciprocity-7902699be4",
+   "lookup": 2,
+   "rerank10": 2,
+   "rerank50": 2
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-group-morphism-0fe980854a",
+   "lookup": null,
+   "rerank10": null,
+   "rerank50": null
+  },
+  {
+   "file": "mathlib-100",
+   "id": "m100-heron-s-formula-c837649cce",
+   "lookup": 2,
+   "rerank10": 2,
+   "rerank50": 2
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-twohdm-657002a640",
+   "lookup": 23,
+   "rerank10": 23,
+   "rerank50": 4
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-simplependulum-8496e8e844",
+   "lookup": 3,
+   "rerank10": 1,
+   "rerank50": 1
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-geometric-b8cb5578cc",
+   "lookup": 1,
+   "rerank10": 1,
+   "rerank50": 1
+  },
+  {
+   "file": "known-answers",
+   "id": "norton-dome",
+   "lookup": 1,
+   "rerank10": 1,
+   "rerank50": 1
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-heine-cantor-theorem-7cc046a289",
+   "lookup": 1,
+   "rerank10": 1,
+   "rerank50": 1
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-optional-stopping-theorem-a3c0292c08",
+   "lookup": 4,
+   "rerank10": 1,
+   "rerank50": 1
+  },
+  {
+   "file": "mathlib-1000",
+   "id": "m1000-slutsky-s-theorem-3bc30b56a9",
+   "lookup": 2,
+   "rerank10": 2,
+   "rerank50": 2
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-moments-65b68ece17",
+   "lookup": 1,
+   "rerank10": 1,
+   "rerank50": 1
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-determinant-d4cc83da07",
+   "lookup": 2,
+   "rerank10": 2,
+   "rerank50": 9
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-units-272c15cfaa",
+   "lookup": 5,
+   "rerank10": 1,
+   "rerank50": 1
+  },
+  {
+   "file": "mathlib-100",
+   "id": "m100-the-central-limit-theorem-31489056e0",
+   "lookup": 2,
+   "rerank10": 3,
+   "rerank50": 3
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-sum-of-four-squares-f2f3d2a2d9",
+   "lookup": 1,
+   "rerank10": 1,
+   "rerank50": 1
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-real-classification-9276a7d886",
+   "lookup": null,
+   "rerank10": null,
+   "rerank50": null
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-flrw-ec004d5e79",
+   "lookup": 1,
+   "rerank10": 1,
+   "rerank50": 1
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-kinematics-5bb40f240d",
+   "lookup": 49,
+   "rerank10": 49,
+   "rerank50": 1
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-units-4669099b79",
+   "lookup": 1,
+   "rerank10": 1,
+   "rerank50": 2
+  },
+  {
+   "file": "mathlib-1000",
+   "id": "m1000-mason-stothers-theorem-f753325316",
+   "lookup": 24,
+   "rerank10": 24,
+   "rerank50": 1
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-higgsboson-71f4bba353",
+   "lookup": 1,
+   "rerank10": 1,
+   "rerank50": 1
+  },
+  {
+   "file": "mathlib-1000",
+   "id": "m1000-egorov-s-theorem-4848002fae",
+   "lookup": 1,
+   "rerank10": 2,
+   "rerank50": 2
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-adjoint-operator-56945e2b91",
+   "lookup": 2,
+   "rerank10": 1,
+   "rerank50": 1
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-invariant-subspaces-of-an-endomorphism-efe98070ab",
+   "lookup": null,
+   "rerank10": null,
+   "rerank50": null
+  },
+  {
+   "file": "mathlib-100",
+   "id": "m100-pi-is-transcendental-2858dcd105",
+   "lookup": 3,
+   "rerank10": 1,
+   "rerank50": 1
+  },
+  {
+   "file": "mathlib-1000",
+   "id": "m1000-weierstrass-preparation-theorem-8bd046872c",
+   "lookup": 3,
+   "rerank10": 1,
+   "rerank50": 1
+  },
+  {
+   "file": "mathlib-100",
+   "id": "m100-the-law-of-cosines-e3d6c4d459",
+   "lookup": 1,
+   "rerank10": 2,
+   "rerank50": 2
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-units-c35c5f7ca0",
+   "lookup": null,
+   "rerank10": null,
+   "rerank50": null
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-ackermann-function-6b3dcd85ff",
+   "lookup": 1,
+   "rerank10": 1,
+   "rerank50": 1
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-wavevectorspace-299fbb8340",
+   "lookup": null,
+   "rerank10": null,
+   "rerank50": null
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-simplependulum-c24e064c2f",
+   "lookup": 1,
+   "rerank10": 1,
+   "rerank50": 1
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-tensors-a11f6a19e1",
+   "lookup": 4,
+   "rerank10": 1,
+   "rerank50": 1
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-dfa-e5b1f033f3",
+   "lookup": 1,
+   "rerank10": 1,
+   "rerank50": 1
+  },
+  {
+   "file": "mathlib-1000",
+   "id": "m1000-zeckendorf-s-theorem-fbb246ebcd",
+   "lookup": 1,
+   "rerank10": 1,
+   "rerank50": 1
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-dirichlet-class-number-formula-7a4aa1369f",
+   "lookup": 19,
+   "rerank10": 19,
+   "rerank50": 1
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-behrend-s-construction-1ad26cc0b8",
+   "lookup": null,
+   "rerank10": null,
+   "rerank50": null
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-subgroup-generated-by-a-subset-c3dd015f4a",
+   "lookup": 4,
+   "rerank10": 4,
+   "rerank50": 6
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-liouville-theorem-a040053bb5",
+   "lookup": null,
+   "rerank10": null,
+   "rerank50": null
+  },
+  {
+   "file": "mathlib-1000",
+   "id": "m1000-corners-theorem-b894c052eb",
+   "lookup": 3,
+   "rerank10": 2,
+   "rerank50": 2
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-hamiltonianmechanics-d093cc1b32",
+   "lookup": 1,
+   "rerank10": 1,
+   "rerank50": 1
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-wavevectorspace-27a211f704",
+   "lookup": 1,
+   "rerank10": 1,
+   "rerank50": 1
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-operators-f472598a0c",
+   "lookup": 1,
+   "rerank10": 1,
+   "rerank50": 1
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-tensor-product-5cc510c2cc",
+   "lookup": 1,
+   "rerank10": 1,
+   "rerank50": 1
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-referenceframe-10f801862e",
+   "lookup": 1,
+   "rerank10": 1,
+   "rerank50": 1
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-smooth-vector-bundle-b80c230119",
+   "lookup": null,
+   "rerank10": null,
+   "rerank50": null
+  },
+  {
+   "file": "mathlib-1000",
+   "id": "m1000-mellin-inversion-theorem-c74d8c290f",
+   "lookup": 1,
+   "rerank10": 1,
+   "rerank50": 1
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-localization-f9c42eebc0",
+   "lookup": 17,
+   "rerank10": 17,
+   "rerank50": 1
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-functorial-homology-7f338e1e99",
+   "lookup": null,
+   "rerank10": null,
+   "rerank50": null
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-bolzano-weierstrass-theorem-dc6094058c",
+   "lookup": 14,
+   "rerank10": 14,
+   "rerank50": 3
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-direct-product-of-groups-7e4f96fae4",
+   "lookup": null,
+   "rerank10": null,
+   "rerank50": null
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-basis-2e86b7bde3",
+   "lookup": 1,
+   "rerank10": 4,
+   "rerank50": 13
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-change-of-variable-2ee476df5c",
+   "lookup": null,
+   "rerank10": null,
+   "rerank50": null
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-chinese-remainder-theorem-016fa63656",
+   "lookup": 22,
+   "rerank10": 22,
+   "rerank50": 26
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-freiman-homomorphisms-d2a59d71c9",
+   "lookup": 3,
+   "rerank10": 5,
+   "rerank50": 6
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-tensors-f341cff448",
+   "lookup": 1,
+   "rerank10": 1,
+   "rerank50": 1
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-hamiltonianmechanics-30c1a2c227",
+   "lookup": null,
+   "rerank10": null,
+   "rerank50": null
+  },
+  {
+   "file": "known-answers",
+   "id": "wick-theorem",
+   "lookup": 3,
+   "rerank10": 2,
+   "rerank50": 2
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-angle-a85b0e3754",
+   "lookup": 13,
+   "rerank10": 13,
+   "rerank50": 2
+  },
+  {
+   "file": "mathlib-1000",
+   "id": "m1000-going-up-and-going-down-theorems-423ef9c4e3",
+   "lookup": 7,
+   "rerank10": 1,
+   "rerank50": 1
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-units-97ff7ba52d",
+   "lookup": 1,
+   "rerank10": 1,
+   "rerank50": 1
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-subfield-bf2124b589",
+   "lookup": 1,
+   "rerank10": 1,
+   "rerank50": 1
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-units-f04e050702",
+   "lookup": 1,
+   "rerank10": 1,
+   "rerank50": 3
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-completion-of-a-topological-ring-79789ee170",
+   "lookup": 12,
+   "rerank10": 12,
+   "rerank50": 8
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-higgsboson-784bd72c61",
+   "lookup": 1,
+   "rerank10": 1,
+   "rerank50": 1
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-flrw-b0cce4bb6a",
+   "lookup": 1,
+   "rerank10": 1,
+   "rerank50": 1
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-epsilon-numbers-2841301832",
+   "lookup": 2,
+   "rerank10": 2,
+   "rerank50": 2
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-operators-e7a12cc4a4",
+   "lookup": 1,
+   "rerank10": 1,
+   "rerank50": 1
+  },
+  {
+   "file": "mathlib-100",
+   "id": "m100-solutions-to-pell-s-equation-0b918943df",
+   "lookup": 6,
+   "rerank10": 2,
+   "rerank50": 2
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-tensors-188828682a",
+   "lookup": 1,
+   "rerank10": 1,
+   "rerank50": 1
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-image-of-a-segment-d1c8b7561d",
+   "lookup": null,
+   "rerank10": null,
+   "rerank50": null
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-tensors-9c8853b961",
+   "lookup": 1,
+   "rerank10": 3,
+   "rerank50": 2
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-kolmogorov-s-0-1-law-cbcea03b9f",
+   "lookup": 2,
+   "rerank10": 1,
+   "rerank50": 1
+  },
+  {
+   "file": "mathlib-1000",
+   "id": "m1000-banach-steinhaus-theorem-e0704d4bb4",
+   "lookup": 1,
+   "rerank10": 1,
+   "rerank50": 1
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-configurationspace-1a9b31ec7b",
+   "lookup": 21,
+   "rerank10": 21,
+   "rerank50": 8
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-tensors-132420f674",
+   "lookup": 1,
+   "rerank10": 1,
+   "rerank50": 1
+  },
+  {
+   "file": "mathlib-1000",
+   "id": "m1000-lagrange-s-four-square-theorem-89a4b44381",
+   "lookup": 11,
+   "rerank10": 11,
+   "rerank50": 7
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-change-of-coordinates-04f0afbbce",
+   "lookup": null,
+   "rerank10": null,
+   "rerank50": null
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-tensors-137b693069",
+   "lookup": 1,
+   "rerank10": 1,
+   "rerank50": 1
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-absolutely-convergent-series-in-banach-spaces-dac4f01f4c",
+   "lookup": null,
+   "rerank10": null,
+   "rerank50": null
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-regularization-by-convolution-5882b17664",
+   "lookup": null,
+   "rerank10": null,
+   "rerank50": null
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-mathrm-l-p-spaces-where-1-p-a6b675dc2a",
+   "lookup": 2,
+   "rerank10": 1,
+   "rerank50": 1
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-gaugetheory-4768c0cf1e",
+   "lookup": 1,
+   "rerank10": 1,
+   "rerank50": 1
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-monotone-convergence-theorem-15989c0747",
+   "lookup": 1,
+   "rerank10": 1,
+   "rerank50": 2
+  },
+  {
+   "file": "known-answers",
+   "id": "strong-subadditivity",
+   "lookup": 1,
+   "rerank10": 2,
+   "rerank50": 2
+  },
+  {
+   "file": "mathlib-1000",
+   "id": "m1000-besicovitch-covering-theorem-0da0070024",
+   "lookup": 3,
+   "rerank10": 2,
+   "rerank50": 2
+  },
+  {
+   "file": "mathlib-1000",
+   "id": "m1000-divergence-theorem-20f8552ff3",
+   "lookup": 6,
+   "rerank10": 4,
+   "rerank50": 4
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-banach-open-mapping-theorem-6921fe41a0",
+   "lookup": 2,
+   "rerank10": 1,
+   "rerank50": 1
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-operators-73b38380df",
+   "lookup": 3,
+   "rerank10": 1,
+   "rerank50": 6
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-example-the-hilbert-basis-of-trigonometric-pol-28de949c0a",
+   "lookup": 26,
+   "rerank10": 26,
+   "rerank50": 28
+  },
+  {
+   "file": "known-answers",
+   "id": "lorentz-group",
+   "lookup": 1,
+   "rerank10": 2,
+   "rerank50": 2
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-normal-subgroup-dc9f4d2c2c",
+   "lookup": 1,
+   "rerank10": 1,
+   "rerank50": 1
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-heine-borel-theorem-finite-dimensional-normed-s-1ae9bc5fda",
+   "lookup": 1,
+   "rerank10": 1,
+   "rerank50": 1
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-poincare-60fedebdfb",
+   "lookup": 7,
+   "rerank10": 1,
+   "rerank50": 1
+  },
+  {
+   "file": "mathlib-1000",
+   "id": "m1000-abel-s-theorem-dafadff2dc",
+   "lookup": null,
+   "rerank10": null,
+   "rerank50": null
+  },
+  {
+   "file": "mathlib-1000",
+   "id": "m1000-vitali-convergence-theorem-d7cbd1fa33",
+   "lookup": 8,
+   "rerank10": 2,
+   "rerank50": 2
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-euclid-s-algorithm-1687a7fbbc",
+   "lookup": null,
+   "rerank10": null,
+   "rerank50": null
+  },
+  {
+   "file": "known-answers",
+   "id": "sum-nonnegative",
+   "lookup": 7,
+   "rerank10": 4,
+   "rerank50": 5
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-dirac-9808db403b",
+   "lookup": 2,
+   "rerank10": 1,
+   "rerank50": 1
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-convergence-in-probability-1917105313",
+   "lookup": 12,
+   "rerank10": 12,
+   "rerank50": 39
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-rigidbody-e88b2247d7",
+   "lookup": 1,
+   "rerank10": 1,
+   "rerank50": 1
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-definition-of-r-f121262028",
+   "lookup": null,
+   "rerank10": null,
+   "rerank50": null
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-clifford-algebra-c804a4d9e6",
+   "lookup": 1,
+   "rerank10": 1,
+   "rerank50": 1
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-polynomial-algebra-in-one-or-several-indetermi-64160793b1",
+   "lookup": null,
+   "rerank10": null,
+   "rerank50": null
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-vector-valued-integrable-function-bochner-integ-73d30a2cae",
+   "lookup": null,
+   "rerank10": null,
+   "rerank50": null
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-kinematics-8fc3a6a911",
+   "lookup": 1,
+   "rerank10": 3,
+   "rerank50": 3
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-rigidbody-68066f46a8",
+   "lookup": null,
+   "rerank10": null,
+   "rerank50": null
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-locally-ringed-space-3fff2aeaf6",
+   "lookup": 1,
+   "rerank10": 1,
+   "rerank50": 2
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-rational-functions-a7b9fbadd7",
+   "lookup": 10,
+   "rerank10": 2,
+   "rerank50": 9
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-angles-between-vectors-8233cbee09",
+   "lookup": 6,
+   "rerank10": 3,
+   "rerank50": 9
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-spaced-2e88982af8",
+   "lookup": 6,
+   "rerank10": 1,
+   "rerank50": 1
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-tensors-9e97c8d88d",
+   "lookup": 1,
+   "rerank10": 1,
+   "rerank50": 1
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-timeandspace-aa47e6342d",
+   "lookup": null,
+   "rerank10": null,
+   "rerank50": null
+  },
+  {
+   "file": "mathlib-1000",
+   "id": "m1000-myhill-nerode-theorem-7527fac403",
+   "lookup": 6,
+   "rerank10": 1,
+   "rerank50": 1
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-temperature-890897a0a7",
+   "lookup": 2,
+   "rerank10": 1,
+   "rerank50": 1
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-tensors-03f3d06eb1",
+   "lookup": 1,
+   "rerank10": 1,
+   "rerank50": 3
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-hamiltonianmechanics-576dfa6a5c",
+   "lookup": 2,
+   "rerank10": 1,
+   "rerank50": 1
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-smooth-embedding-67a8df935f",
+   "lookup": 3,
+   "rerank10": 2,
+   "rerank50": 2
+  }
+ ]
+}

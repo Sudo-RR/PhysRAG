@@ -1,0 +1,9 @@
+all                      n  932  top10  650  ordering-loss  158  candidate-loss  124  | bm25 R@200  548 top10  346  rescued @50   8 @200  18
+file known-answers       n   42  top10   35  ordering-loss    3  candidate-loss    4  | bm25 R@200   25 top10   16  rescued @50   0 @200   0
+file mathlib-100         n   37  top10   25  ordering-loss    9  candidate-loss    3  | bm25 R@200   13 top10   10  rescued @50   0 @200   0
+file mathlib-1000        n  101  top10   72  ordering-loss   20  candidate-loss    9  | bm25 R@200   38 top10   25  rescued @50   0 @200   0
+file mathlib-overview    n  235  top10  161  ordering-loss   36  candidate-loss   38  | bm25 R@200  135 top10   92  rescued @50   3 @200   7
+file mathlib-undergrad   n  190  top10  101  ordering-loss   33  candidate-loss   56  | bm25 R@200   78 top10   39  rescued @50   2 @200   8
+file physlib-api-maps    n  327  top10  256  ordering-loss   57  candidate-loss   14  | bm25 R@200  259 top10  164  rescued @50   3 @200   3
+form formal              n   99  top10   66  ordering-loss   15  candidate-loss   18  | bm25 R@200   58 top10   34  rescued @50   1 @200   1
+form prose               n  833  top10  584  ordering-loss  143  candidate-loss  106  | bm25 R@200  490 top10  312  rescued @50   7 @200  17

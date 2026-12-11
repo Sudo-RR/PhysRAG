@@ -52,13 +52,60 @@ Handover for the brief "PhysRAG V2 — Production Context Engine" (11 December 2
 - **MathlibQR on V2:** the coverage gain should show there; 10 of its 21 missing targets were instances.
 - **A full B rebuild:** not justified by the bounded test.
 
-## Next steps, in order
+## Roadmap (engineering review, 11 December 2026)
 
-1. **Add `context` to the MCP server and to the agent harness,** then run a small subscription-only comparison: grep and reads, against lookup, against lookup with packets. The packet's byte saving is the most promising lever for agent cost.
-2. **Return packets for a lookup's top hits** (`physrag lookup --context`), so one call gives ranked names and their statements.
-3. **Measure MathlibQR on V2.** If coverage helps there, try V2 minus generated twins, to keep the instances and drop the near-duplicates. That's a mask, not a rebuild.
-4. **Priority 4:** exact-name routing already exists. The cheapest next test is a lexical score (name-word overlap) only for queries that look like formal statements, where the graph ranking lost.
+From [docs/production-rag-audit.md](docs/production-rag-audit.md); project skills are in `.claude/skills/`. Diagnostics come first: each says *why* the pipeline loses answers before any new architecture.
 
+**Where V1 loses its 932 tuning queries:**
+- 124 answers (13.3%) aren't among the best 200 candidates;
+- 158 (17.0%) are among them, but not in the top 10.
+
+bge-small is **not** shown to be exhausted. Only concatenated text was tried; independent channels and representations were not.
+
+**Diagnostics 1 and 2: run 11 December 2026** (`experiments/context-engine/diagnostics.log`, V1, tuning):
+
+- **Candidate losses are concept queries.** `mathlib-undergrad` has 56 of the 124 and `mathlib-overview` 38. Formal-statement and API-map queries lose little at this stage: 3, 9 and 14 in `mathlib-100`, `mathlib-1000` and `physlib-api-maps`.
+- **The query-form rules** marked 99 queries formal, 833 prose and none as names.
+- **BM25 over name words is a weak channel.** Alone, it finds 548 answers in its best 200, against 808 for dense. Added to the dense 200, it recovers 8 of the 124 candidate losses at its best 50, and 18 at its best 200. **Refuted as a main lever:** a name channel without query-to-name vocabulary mapping adds little recall. Concept queries' words aren't in the answers' names.
+- **Implication:** the 158 ordering losses (in the 200, not the top 10) are the larger and cheaper target. Re-ranking deeper (item 6) moves up; separate representations (item 4) and parent-child retrieval (item 8) are what could reach concept-query candidate losses.
+
+**Item 6, re-ranking depth: run 11 December 2026** (`experiments/context-engine/rerank_depth.log`). 300 tuning queries chosen by hash, V1, gte-reranker-modernbert-base at full precision:
+
+| Order | MRR@10 | Hit@1 | Hit@10 |
+| --- | ---: | ---: | ---: |
+| Lookup alone | 0.4917 | 116 | 209 |
+| Best 10 re-ranked (today's `--rerank`) | 0.5587 | 142 | 209 |
+| Best 50 re-ranked | 0.5640 | 140 | 222 |
+
+- **Re-ranking the best 10 is confirmed on tuning:** +0.067 (95% interval +0.032 to +0.101), with 73 queries improved and 35 worsened.
+- **Going to 50 adds 13 answers to the top 10** (+4.3 points of Hit@10), but no clear MRR gain over 10: +0.005 (−0.020 to +0.032), with 25 improved and 38 worsened.
+- **The cost:** scoring 50 takes a median 10.0 s per query (16.3 s at the 95th percentile) on this laptop's CPU, so about 2 s for 10. Both are far over the 200 ms p95 target.
+- **Implication:** the cross-encoder is the strongest lever measured, but on CPU it suits a batch or agent-side "re-rank on request" mode, not interactive lookup. A smaller or distilled cross-encoder, or re-ranking only concept queries, is the next question. Making `--rerank` the default would also need the held-out check and a latency decision from the maintainer.
+
+**Further diagnostics.** Tuning only, existing harnesses, no new dependencies:
+
+1. **A loss table by query form.** Split candidate and ordering losses by query file and by form (a name, a formal statement, prose). Tells which channel to add.
+2. **Name channel recall.** BM25 over name parts (NumPy, about 360,000 rows): its recall@200 alone, then the union with dense. This differs from the rejected test, which fused ranks on 42 queries.
+3. **Type-head reachability.** For formal-statement misses, how often the answer's signature shares the query's head constants: Loogle-like symbolic search, computed from City's signatures.
+4. **Separate representations.** Name words, docstring and signature, each a separate vector, max-pooled per row, in the bounded pool harness (`representation_c.py`). This differs from B and C, which concatenated them.
+5. **Twin grouping.** Collapse `to_additive` and other generated twins to one result in V2, as a mask, to recover the −0.013 V2 cost.
+
+**Experiments, only if a diagnostic shows room:**
+
+6. **Re-ranking the best 50** instead of the best 10, the strongest measured lever (held out +0.042 at the best 10). Measure Hit@10 and p95 latency.
+7. **Union candidates** from dense and BM25, fused by reciprocal rank, then re-ranked.
+8. **Parent-child retrieval** for concept queries: a structure's members vote for the structure (LlamaIndex auto-merging).
+
+**Context and agent spending:**
+
+9. **Packets in MCP:** `context`, and packets on the best 5 hits, with a threat model update.
+10. **Agent comparison:** grep, lookup, and lookup with packets, subscription-only and with the maintainer's approval, on frozen tasks with conventional tools in every arm.
+
+**Not to repeat without a new hypothesis:**
+- embedding routers by hierarchy;
+- graph expansion beyond the best hits;
+- concatenated contextual text;
+- BM25 rank fusion with dictionaries written from tuning misses.
 
 ## Artifact locations
 
