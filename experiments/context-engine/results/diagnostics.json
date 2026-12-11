@@ -1,0 +1,8484 @@
+{
+ "table": {
+  "all": {
+   "n": 932,
+   "top10": 650,
+   "ordering loss": 158,
+   "candidate loss": 124,
+   "bm25 recall@200": 548,
+   "bm25 top10": 346,
+   "rescued by bm25@50": 8,
+   "rescued by bm25@200": 18
+  },
+  "file known-answers": {
+   "n": 42,
+   "top10": 35,
+   "ordering loss": 3,
+   "candidate loss": 4,
+   "bm25 recall@200": 25,
+   "bm25 top10": 16,
+   "rescued by bm25@50": 0,
+   "rescued by bm25@200": 0
+  },
+  "form prose": {
+   "n": 833,
+   "top10": 584,
+   "ordering loss": 143,
+   "candidate loss": 106,
+   "bm25 recall@200": 490,
+   "bm25 top10": 312,
+   "rescued by bm25@50": 7,
+   "rescued by bm25@200": 17
+  },
+  "file mathlib-100": {
+   "n": 37,
+   "top10": 25,
+   "ordering loss": 9,
+   "candidate loss": 3,
+   "bm25 recall@200": 13,
+   "bm25 top10": 10,
+   "rescued by bm25@50": 0,
+   "rescued by bm25@200": 0
+  },
+  "form formal": {
+   "n": 99,
+   "top10": 66,
+   "ordering loss": 15,
+   "candidate loss": 18,
+   "bm25 recall@200": 58,
+   "bm25 top10": 34,
+   "rescued by bm25@50": 1,
+   "rescued by bm25@200": 1
+  },
+  "file mathlib-1000": {
+   "n": 101,
+   "top10": 72,
+   "ordering loss": 20,
+   "candidate loss": 9,
+   "bm25 recall@200": 38,
+   "bm25 top10": 25,
+   "rescued by bm25@50": 0,
+   "rescued by bm25@200": 0
+  },
+  "file mathlib-undergrad": {
+   "n": 190,
+   "top10": 101,
+   "ordering loss": 33,
+   "candidate loss": 56,
+   "bm25 recall@200": 78,
+   "bm25 top10": 39,
+   "rescued by bm25@50": 2,
+   "rescued by bm25@200": 8
+  },
+  "file mathlib-overview": {
+   "n": 235,
+   "top10": 161,
+   "ordering loss": 36,
+   "candidate loss": 38,
+   "bm25 recall@200": 135,
+   "bm25 top10": 92,
+   "rescued by bm25@50": 3,
+   "rescued by bm25@200": 7
+  },
+  "file physlib-api-maps": {
+   "n": 327,
+   "top10": 256,
+   "ordering loss": 57,
+   "candidate loss": 14,
+   "bm25 recall@200": 259,
+   "bm25 top10": 164,
+   "rescued by bm25@50": 3,
+   "rescued by bm25@200": 3
+  }
+ },
+ "queries": [
+  {
+   "file": "known-answers",
+   "id": "derivative-of-sine",
+   "form": "prose",
+   "dense": 5,
+   "bm25": null,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "known-answers",
+   "id": "infinitely-many-primes",
+   "form": "prose",
+   "dense": 2,
+   "bm25": null,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "known-answers",
+   "id": "mean-value-theorem",
+   "form": "prose",
+   "dense": 2,
+   "bm25": 63,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "known-answers",
+   "id": "determinant-of-product",
+   "form": "prose",
+   "dense": 90,
+   "bm25": null,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "known-answers",
+   "id": "compact-attains-maximum",
+   "form": "prose",
+   "dense": 2,
+   "bm25": null,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "known-answers",
+   "id": "zero-add",
+   "form": "prose",
+   "dense": 27,
+   "bm25": null,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "known-answers",
+   "id": "sub-self",
+   "form": "prose",
+   "dense": null,
+   "bm25": null,
+   "union50": false,
+   "union200": false
+  },
+  {
+   "file": "known-answers",
+   "id": "double-negation",
+   "form": "prose",
+   "dense": null,
+   "bm25": null,
+   "union50": false,
+   "union200": false
+  },
+  {
+   "file": "known-answers",
+   "id": "swap-double-sum",
+   "form": "prose",
+   "dense": null,
+   "bm25": null,
+   "union50": false,
+   "union200": false
+  },
+  {
+   "file": "known-answers",
+   "id": "sum-monotone",
+   "form": "prose",
+   "dense": null,
+   "bm25": null,
+   "union50": false,
+   "union200": false
+  },
+  {
+   "file": "known-answers",
+   "id": "sum-nonnegative",
+   "form": "prose",
+   "dense": 7,
+   "bm25": null,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "known-answers",
+   "id": "integration-by-parts",
+   "form": "prose",
+   "dense": 2,
+   "bm25": null,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "known-answers",
+   "id": "chain-rule",
+   "form": "prose",
+   "dense": 2,
+   "bm25": null,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "known-answers",
+   "id": "sin-sq-add-cos-sq",
+   "form": "prose",
+   "dense": 1,
+   "bm25": null,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "known-answers",
+   "id": "bolzano-weierstrass",
+   "form": "prose",
+   "dense": 2,
+   "bm25": null,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "known-answers",
+   "id": "banach-fixed-point",
+   "form": "prose",
+   "dense": 1,
+   "bm25": 21,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "known-answers",
+   "id": "dominated-convergence",
+   "form": "prose",
+   "dense": 1,
+   "bm25": 5,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "known-answers",
+   "id": "geometric-series",
+   "form": "prose",
+   "dense": 3,
+   "bm25": 1,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "known-answers",
+   "id": "lagrange-subgroup-order",
+   "form": "prose",
+   "dense": 9,
+   "bm25": null,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "known-answers",
+   "id": "weighted-am-gm",
+   "form": "prose",
+   "dense": 7,
+   "bm25": 22,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "known-answers",
+   "id": "spectral-theorem",
+   "form": "prose",
+   "dense": 19,
+   "bm25": null,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "known-answers",
+   "id": "oscillator-energy-conserved",
+   "form": "prose",
+   "dense": 1,
+   "bm25": 11,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "known-answers",
+   "id": "poisson-bracket-antisymmetric",
+   "form": "prose",
+   "dense": 1,
+   "bm25": 2,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "known-answers",
+   "id": "lorentz-group",
+   "form": "prose",
+   "dense": 1,
+   "bm25": 76,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "known-answers",
+   "id": "lorentz-boost",
+   "form": "prose",
+   "dense": 1,
+   "bm25": 14,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "known-answers",
+   "id": "helmholtz-free-energy",
+   "form": "prose",
+   "dense": 2,
+   "bm25": 5,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "known-answers",
+   "id": "quantum-oscillator-schrodinger",
+   "form": "prose",
+   "dense": 1,
+   "bm25": 2,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "known-answers",
+   "id": "ckm-matrix",
+   "form": "prose",
+   "dense": 1,
+   "bm25": 1,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "known-answers",
+   "id": "higgs-potential",
+   "form": "prose",
+   "dense": 2,
+   "bm25": 51,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "known-answers",
+   "id": "wick-theorem",
+   "form": "prose",
+   "dense": 3,
+   "bm25": 2,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "known-answers",
+   "id": "gauss-law",
+   "form": "prose",
+   "dense": 1,
+   "bm25": 1,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "known-answers",
+   "id": "friedmann-equation",
+   "form": "prose",
+   "dense": 1,
+   "bm25": 11,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "known-answers",
+   "id": "euler-lagrange",
+   "form": "prose",
+   "dense": 1,
+   "bm25": 2,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "known-answers",
+   "id": "gamma-anticommutator",
+   "form": "prose",
+   "dense": 2,
+   "bm25": 4,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "known-answers",
+   "id": "robertson-uncertainty",
+   "form": "prose",
+   "dense": 2,
+   "bm25": 1,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "known-answers",
+   "id": "rigid-body-inertia",
+   "form": "prose",
+   "dense": 2,
+   "bm25": 1,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "known-answers",
+   "id": "critical-damping",
+   "form": "prose",
+   "dense": 2,
+   "bm25": 1,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "known-answers",
+   "id": "coulomb-constant",
+   "form": "prose",
+   "dense": 1,
+   "bm25": 1,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "known-answers",
+   "id": "ising-energy",
+   "form": "prose",
+   "dense": 1,
+   "bm25": 5,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "known-answers",
+   "id": "von-neumann-entropy",
+   "form": "prose",
+   "dense": 1,
+   "bm25": null,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "known-answers",
+   "id": "strong-subadditivity",
+   "form": "prose",
+   "dense": 1,
+   "bm25": 1,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "known-answers",
+   "id": "norton-dome",
+   "form": "prose",
+   "dense": 1,
+   "bm25": 20,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-100",
+   "id": "m100-the-irrationality-of-the-square-root-of-2-6b86b273ff",
+   "form": "prose",
+   "dense": 1,
+   "bm25": null,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-100",
+   "id": "m100-law-of-quadratic-reciprocity-7902699be4",
+   "form": "prose",
+   "dense": 2,
+   "bm25": 2,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-100",
+   "id": "m100-euler-s-generalization-of-fermat-s-little-theor-4a44dc1536",
+   "form": "prose",
+   "dense": 37,
+   "bm25": null,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-100",
+   "id": "m100-euler-s-summation-of-1-1-2-2-1-3-2-8527a891e2",
+   "form": "formal",
+   "dense": null,
+   "bm25": null,
+   "union50": false,
+   "union200": false
+  },
+  {
+   "file": "mathlib-100",
+   "id": "m100-liouville-s-theorem-and-the-construction-of-tra-4ec9599fc2",
+   "form": "prose",
+   "dense": 7,
+   "bm25": 1,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-100",
+   "id": "m100-four-squares-theorem-9400f1b21c",
+   "form": "prose",
+   "dense": 1,
+   "bm25": 3,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-100",
+   "id": "m100-all-primes-1-mod-4-equal-the-sum-of-two-squares-f5ca38f748",
+   "form": "prose",
+   "dense": 2,
+   "bm25": null,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-100",
+   "id": "m100-formula-for-pythagorean-triples-535fa30d7e",
+   "form": "prose",
+   "dense": 2,
+   "bm25": 11,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-100",
+   "id": "m100-schroeder-bernstein-theorem-b7a56873cd",
+   "form": "prose",
+   "dense": 2,
+   "bm25": 2,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-100",
+   "id": "m100-leibniz-s-series-for-pi-5f9c4ab08c",
+   "form": "prose",
+   "dense": 2,
+   "bm25": null,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-100",
+   "id": "m100-sum-of-the-angles-of-a-triangle-670671cd97",
+   "form": "prose",
+   "dense": 2,
+   "bm25": null,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-100",
+   "id": "m100-taylor-s-theorem-9f14025af0",
+   "form": "prose",
+   "dense": 47,
+   "bm25": 61,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-100",
+   "id": "m100-solutions-to-pell-s-equation-0b918943df",
+   "form": "prose",
+   "dense": 6,
+   "bm25": 9,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-100",
+   "id": "m100-minkowski-s-fundamental-theorem-d59eced1de",
+   "form": "prose",
+   "dense": 8,
+   "bm25": null,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-100",
+   "id": "m100-the-binomial-theorem-71ee45a3c0",
+   "form": "prose",
+   "dense": 16,
+   "bm25": null,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-100",
+   "id": "m100-the-partition-theorem-811786ad1a",
+   "form": "prose",
+   "dense": null,
+   "bm25": null,
+   "union50": false,
+   "union200": false
+  },
+  {
+   "file": "mathlib-100",
+   "id": "m100-the-central-limit-theorem-31489056e0",
+   "form": "prose",
+   "dense": 2,
+   "bm25": null,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-100",
+   "id": "m100-the-number-of-subsets-of-a-set-41cfc0d1f2",
+   "form": "prose",
+   "dense": 13,
+   "bm25": null,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-100",
+   "id": "m100-pi-is-transcendental-2858dcd105",
+   "form": "prose",
+   "dense": 3,
+   "bm25": 1,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-100",
+   "id": "m100-heron-s-formula-c837649cce",
+   "form": "prose",
+   "dense": 2,
+   "bm25": null,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-100",
+   "id": "m100-the-laws-of-large-numbers-3e1e967e9b",
+   "form": "prose",
+   "dense": 8,
+   "bm25": null,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-100",
+   "id": "m100-l-hopital-s-rule-a68b412c42",
+   "form": "prose",
+   "dense": 2,
+   "bm25": null,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-100",
+   "id": "m100-isosceles-triangle-theorem-108c995b95",
+   "form": "prose",
+   "dense": 4,
+   "bm25": null,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-100",
+   "id": "m100-sum-of-a-geometric-series-3ada92f28b",
+   "form": "prose",
+   "dense": 1,
+   "bm25": 18,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-100",
+   "id": "m100-sum-of-an-arithmetic-series-a21855da08",
+   "form": "prose",
+   "dense": null,
+   "bm25": null,
+   "union50": false,
+   "union200": false
+  },
+  {
+   "file": "mathlib-100",
+   "id": "m100-the-mean-value-theorem-f369cb89fc",
+   "form": "prose",
+   "dense": 59,
+   "bm25": null,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-100",
+   "id": "m100-fourier-series-f74efabef1",
+   "form": "prose",
+   "dense": 31,
+   "bm25": 5,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-100",
+   "id": "m100-sum-of-kth-powers-a88a7902cb",
+   "form": "prose",
+   "dense": 5,
+   "bm25": null,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-100",
+   "id": "m100-the-intermediate-value-theorem-98a3ab7c34",
+   "form": "prose",
+   "dense": 3,
+   "bm25": 3,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-100",
+   "id": "m100-the-fundamental-theorem-of-arithmetic-48449a14a4",
+   "form": "prose",
+   "dense": 107,
+   "bm25": null,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-100",
+   "id": "m100-divergence-of-the-prime-reciprocal-series-5316ca1c5d",
+   "form": "prose",
+   "dense": 50,
+   "bm25": null,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-100",
+   "id": "m100-divisibility-by-3-rule-b4944c6ff0",
+   "form": "prose",
+   "dense": 1,
+   "bm25": null,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-100",
+   "id": "m100-derangements-formula-8b940be7fb",
+   "form": "prose",
+   "dense": 9,
+   "bm25": 3,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-100",
+   "id": "m100-the-triangle-inequality-1da51b8d8f",
+   "form": "prose",
+   "dense": 26,
+   "bm25": null,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-100",
+   "id": "m100-the-law-of-cosines-e3d6c4d459",
+   "form": "prose",
+   "dense": 1,
+   "bm25": null,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-100",
+   "id": "m100-principle-of-inclusion-exclusion-7b1a278f5a",
+   "form": "prose",
+   "dense": 3,
+   "bm25": 1,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-100",
+   "id": "m100-descartes-rule-of-signs-ad57366865",
+   "form": "prose",
+   "dense": 1,
+   "bm25": null,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-1000",
+   "id": "m1000-rademacher-s-theorem-c4baab0e4c",
+   "form": "prose",
+   "dense": 4,
+   "bm25": null,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-1000",
+   "id": "m1000-besicovitch-covering-theorem-0da0070024",
+   "form": "prose",
+   "dense": 3,
+   "bm25": 3,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-1000",
+   "id": "m1000-cpctc-eff24d700c",
+   "form": "prose",
+   "dense": null,
+   "bm25": null,
+   "union50": false,
+   "union200": false
+  },
+  {
+   "file": "mathlib-1000",
+   "id": "m1000-fourier-theorem-8fa5849326",
+   "form": "prose",
+   "dense": 25,
+   "bm25": 22,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-1000",
+   "id": "m1000-integral-root-theorem-d222eaa017",
+   "form": "prose",
+   "dense": 18,
+   "bm25": null,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-1000",
+   "id": "m1000-mean-value-theorem-8e1b656c5c",
+   "form": "prose",
+   "dense": 30,
+   "bm25": null,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-1000",
+   "id": "m1000-euler-s-theorem-01d43a3dd6",
+   "form": "prose",
+   "dense": null,
+   "bm25": null,
+   "union50": false,
+   "union200": false
+  },
+  {
+   "file": "mathlib-1000",
+   "id": "m1000-ceva-s-theorem-fb819bfad9",
+   "form": "prose",
+   "dense": 5,
+   "bm25": null,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-1000",
+   "id": "m1000-banach-fixed-point-theorem-d17eb7b50f",
+   "form": "prose",
+   "dense": 2,
+   "bm25": 19,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-1000",
+   "id": "m1000-intermediate-value-theorem-b1dc122e69",
+   "form": "prose",
+   "dense": 3,
+   "bm25": 3,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-1000",
+   "id": "m1000-pentagonal-number-theorem-5222fefd22",
+   "form": "prose",
+   "dense": 13,
+   "bm25": null,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-1000",
+   "id": "m1000-orbit-stabilizer-theorem-9421a4d4da",
+   "form": "prose",
+   "dense": 1,
+   "bm25": 3,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-1000",
+   "id": "m1000-abel-s-theorem-dafadff2dc",
+   "form": "prose",
+   "dense": null,
+   "bm25": null,
+   "union50": false,
+   "union200": false
+  },
+  {
+   "file": "mathlib-1000",
+   "id": "m1000-divergence-theorem-20f8552ff3",
+   "form": "prose",
+   "dense": 6,
+   "bm25": 40,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-1000",
+   "id": "m1000-prime-number-theorem-0556451a12",
+   "form": "prose",
+   "dense": 151,
+   "bm25": null,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-1000",
+   "id": "m1000-akra-bazzi-theorem-1d32371424",
+   "form": "prose",
+   "dense": 5,
+   "bm25": 48,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-1000",
+   "id": "m1000-myhill-nerode-theorem-7527fac403",
+   "form": "prose",
+   "dense": 6,
+   "bm25": null,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-1000",
+   "id": "m1000-ptolemy-s-theorem-3b9b34d1a5",
+   "form": "prose",
+   "dense": 1,
+   "bm25": null,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-1000",
+   "id": "m1000-bolzano-weierstrass-theorem-70bbeac151",
+   "form": "prose",
+   "dense": 4,
+   "bm25": null,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-1000",
+   "id": "m1000-quadratic-reciprocity-theorem-8bb12db9a5",
+   "form": "prose",
+   "dense": 1,
+   "bm25": 2,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-1000",
+   "id": "m1000-cantor-s-theorem-84459170cb",
+   "form": "prose",
+   "dense": 11,
+   "bm25": 10,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-1000",
+   "id": "m1000-lagrange-s-theorem-group-theory-40b33223ec",
+   "form": "prose",
+   "dense": 2,
+   "bm25": null,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-1000",
+   "id": "m1000-tutte-theorem-5a126a798a",
+   "form": "prose",
+   "dense": 1,
+   "bm25": 1,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-1000",
+   "id": "m1000-picard-lindel-f-theorem-04c3fdbe2d",
+   "form": "prose",
+   "dense": 3,
+   "bm25": 89,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-1000",
+   "id": "m1000-hall-s-marriage-theorem-0806289700",
+   "form": "prose",
+   "dense": 8,
+   "bm25": null,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-1000",
+   "id": "m1000-banach-alaoglu-theorem-b2e3be15fd",
+   "form": "prose",
+   "dense": 2,
+   "bm25": null,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-1000",
+   "id": "m1000-krein-milman-theorem-242cac0209",
+   "form": "prose",
+   "dense": 1,
+   "bm25": null,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-1000",
+   "id": "m1000-slutsky-s-theorem-3bc30b56a9",
+   "form": "prose",
+   "dense": 2,
+   "bm25": null,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-1000",
+   "id": "m1000-hilbert-s-basis-theorem-5d1947c087",
+   "form": "prose",
+   "dense": 58,
+   "bm25": null,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-1000",
+   "id": "m1000-darboux-s-theorem-analysis-016f0f465f",
+   "form": "prose",
+   "dense": 1,
+   "bm25": null,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-1000",
+   "id": "m1000-stewart-s-theorem-68872c9097",
+   "form": "prose",
+   "dense": 1,
+   "bm25": null,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-1000",
+   "id": "m1000-extreme-value-theorem-bcbcce4b7b",
+   "form": "prose",
+   "dense": 63,
+   "bm25": null,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-1000",
+   "id": "m1000-lagrange-s-four-square-theorem-89a4b44381",
+   "form": "prose",
+   "dense": 11,
+   "bm25": 186,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-1000",
+   "id": "m1000-wedderburn-artin-theorem-c66c117558",
+   "form": "prose",
+   "dense": 4,
+   "bm25": null,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-1000",
+   "id": "m1000-basel-problem-9bdc539684",
+   "form": "prose",
+   "dense": null,
+   "bm25": null,
+   "union50": false,
+   "union200": false
+  },
+  {
+   "file": "mathlib-1000",
+   "id": "m1000-implicit-function-theorem-bf351cf041",
+   "form": "prose",
+   "dense": 11,
+   "bm25": 1,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-1000",
+   "id": "m1000-boolean-prime-ideal-theorem-4b93e6aa65",
+   "form": "prose",
+   "dense": 8,
+   "bm25": 91,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-1000",
+   "id": "m1000-apollonius-s-theorem-80c54afca8",
+   "form": "prose",
+   "dense": 1,
+   "bm25": null,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-1000",
+   "id": "m1000-stone-weierstrass-theorem-e272a08b4f",
+   "form": "prose",
+   "dense": 5,
+   "bm25": null,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-1000",
+   "id": "m1000-open-mapping-theorem-complex-analysis-b2ef82e8cc",
+   "form": "prose",
+   "dense": 7,
+   "bm25": null,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-1000",
+   "id": "m1000-gauss-lucas-theorem-4293da038d",
+   "form": "prose",
+   "dense": 1,
+   "bm25": null,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-1000",
+   "id": "m1000-hales-jewett-theorem-69b71f70ed",
+   "form": "prose",
+   "dense": 3,
+   "bm25": null,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-1000",
+   "id": "m1000-identity-theorem-42a4019a67",
+   "form": "prose",
+   "dense": 170,
+   "bm25": null,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-1000",
+   "id": "m1000-cantor-s-intersection-theorem-3547c1d70f",
+   "form": "prose",
+   "dense": 6,
+   "bm25": null,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-1000",
+   "id": "m1000-squeeze-theorem-11d64f0df7",
+   "form": "prose",
+   "dense": 4,
+   "bm25": null,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-1000",
+   "id": "m1000-isomorphism-theorem-de0e2c7687",
+   "form": "prose",
+   "dense": 199,
+   "bm25": null,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-1000",
+   "id": "m1000-bounded-convergence-theorem-59e9163331",
+   "form": "prose",
+   "dense": 17,
+   "bm25": null,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-1000",
+   "id": "m1000-closed-graph-theorem-1dc5e5f3c4",
+   "form": "prose",
+   "dense": 1,
+   "bm25": 40,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-1000",
+   "id": "m1000-k-nig-s-theorem-set-theory-7b9c8300eb",
+   "form": "prose",
+   "dense": 1,
+   "bm25": null,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-1000",
+   "id": "m1000-minkowski-s-theorem-2f47867273",
+   "form": "prose",
+   "dense": 1,
+   "bm25": null,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-1000",
+   "id": "m1000-mitchell-s-embedding-theorem-8c6f73d851",
+   "form": "prose",
+   "dense": 1,
+   "bm25": 2,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-1000",
+   "id": "m1000-monotone-convergence-theorem-00a19a57f5",
+   "form": "prose",
+   "dense": 33,
+   "bm25": null,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-1000",
+   "id": "m1000-fundamental-theorem-on-homomorphisms-d214788b68",
+   "form": "prose",
+   "dense": null,
+   "bm25": null,
+   "union50": false,
+   "union200": false
+  },
+  {
+   "file": "mathlib-1000",
+   "id": "m1000-zeckendorf-s-theorem-fbb246ebcd",
+   "form": "prose",
+   "dense": 1,
+   "bm25": 6,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-1000",
+   "id": "m1000-radon-nikodym-theorem-18529d313d",
+   "form": "prose",
+   "dense": 1,
+   "bm25": null,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-1000",
+   "id": "m1000-egorov-s-theorem-4848002fae",
+   "form": "prose",
+   "dense": 1,
+   "bm25": null,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-1000",
+   "id": "m1000-fundamental-theorem-of-calculus-222c78e005",
+   "form": "prose",
+   "dense": 26,
+   "bm25": null,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-1000",
+   "id": "m1000-tietze-extension-theorem-593ececd03",
+   "form": "prose",
+   "dense": 6,
+   "bm25": null,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-1000",
+   "id": "m1000-banach-steinhaus-theorem-e0704d4bb4",
+   "form": "prose",
+   "dense": 1,
+   "bm25": 1,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-1000",
+   "id": "m1000-parseval-s-theorem-1fd0ff9bb4",
+   "form": "prose",
+   "dense": null,
+   "bm25": null,
+   "union50": false,
+   "union200": false
+  },
+  {
+   "file": "mathlib-1000",
+   "id": "m1000-radon-s-theorem-ae40ecb4ce",
+   "form": "prose",
+   "dense": 3,
+   "bm25": 1,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-1000",
+   "id": "m1000-arzel-ascoli-theorem-b23e6785e1",
+   "form": "prose",
+   "dense": 5,
+   "bm25": 3,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-1000",
+   "id": "m1000-euclid-s-theorem-9725c3a18b",
+   "form": "prose",
+   "dense": 2,
+   "bm25": null,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-1000",
+   "id": "m1000-o-theorem-237b1a1ef3",
+   "form": "prose",
+   "dense": 1,
+   "bm25": null,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-1000",
+   "id": "m1000-binomial-inverse-theorem-299f138d31",
+   "form": "prose",
+   "dense": 2,
+   "bm25": null,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-1000",
+   "id": "m1000-hindman-s-theorem-f35863e923",
+   "form": "prose",
+   "dense": 3,
+   "bm25": 5,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-1000",
+   "id": "m1000-lindemann-weierstrass-theorem-46c784dd07",
+   "form": "prose",
+   "dense": null,
+   "bm25": null,
+   "union50": false,
+   "union200": false
+  },
+  {
+   "file": "mathlib-1000",
+   "id": "m1000-sylvester-s-law-of-inertia-de55cbacd5",
+   "form": "prose",
+   "dense": 4,
+   "bm25": null,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-1000",
+   "id": "m1000-smn-theorem-53301dabf1",
+   "form": "prose",
+   "dense": 2,
+   "bm25": 1,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-1000",
+   "id": "m1000-rice-s-theorem-802554e86c",
+   "form": "prose",
+   "dense": 1,
+   "bm25": 1,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-1000",
+   "id": "m1000-l-vy-continuity-theorem-1241dbb730",
+   "form": "prose",
+   "dense": 1,
+   "bm25": null,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-1000",
+   "id": "m1000-commandino-s-theorem-eef8aa47b6",
+   "form": "prose",
+   "dense": 1,
+   "bm25": null,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-1000",
+   "id": "m1000-intersecting-chords-theorem-902163da51",
+   "form": "prose",
+   "dense": 1,
+   "bm25": null,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-1000",
+   "id": "m1000-going-up-and-going-down-theorems-423ef9c4e3",
+   "form": "prose",
+   "dense": 7,
+   "bm25": 15,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-1000",
+   "id": "m1000-carath-odory-s-theorem-convex-hull-a6d3549ab6",
+   "form": "prose",
+   "dense": 8,
+   "bm25": 62,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-1000",
+   "id": "m1000-jordan-h-lder-theorem-226067411a",
+   "form": "prose",
+   "dense": 11,
+   "bm25": 7,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-1000",
+   "id": "m1000-ostrowski-s-theorem-bc8e6e2617",
+   "form": "prose",
+   "dense": 16,
+   "bm25": null,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-1000",
+   "id": "m1000-kruskal-katona-theorem-a63ba03d95",
+   "form": "prose",
+   "dense": 1,
+   "bm25": 1,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-1000",
+   "id": "m1000-mahler-s-theorem-7fe8a7f047",
+   "form": "prose",
+   "dense": 1,
+   "bm25": 55,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-1000",
+   "id": "m1000-hilbert-projection-theorem-4fe29e2808",
+   "form": "prose",
+   "dense": 5,
+   "bm25": null,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-1000",
+   "id": "m1000-m-riesz-extension-theorem-6c9f68cfba",
+   "form": "prose",
+   "dense": 1,
+   "bm25": 1,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-1000",
+   "id": "m1000-weierstrass-preparation-theorem-8bd046872c",
+   "form": "prose",
+   "dense": 3,
+   "bm25": null,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-1000",
+   "id": "m1000-von-staudt-clausen-theorem-4709518a16",
+   "form": "prose",
+   "dense": 1,
+   "bm25": 1,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-1000",
+   "id": "m1000-hadamard-three-lines-theorem-104358b549",
+   "form": "prose",
+   "dense": 3,
+   "bm25": 37,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-1000",
+   "id": "m1000-kleene-fixed-point-theorem-a33da716d8",
+   "form": "prose",
+   "dense": 1,
+   "bm25": null,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-1000",
+   "id": "m1000-fourier-inversion-theorem-bb794e81c4",
+   "form": "prose",
+   "dense": 5,
+   "bm25": 50,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-1000",
+   "id": "m1000-niven-s-theorem-fb5e9c3b65",
+   "form": "prose",
+   "dense": 1,
+   "bm25": 1,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-1000",
+   "id": "m1000-phragm-n-lindel-f-theorem-3fb588acde",
+   "form": "prose",
+   "dense": 14,
+   "bm25": null,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-1000",
+   "id": "m1000-ax-grothendieck-theorem-351459fe27",
+   "form": "prose",
+   "dense": 4,
+   "bm25": 3,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-1000",
+   "id": "m1000-beck-s-monadicity-theorem-82c9102e4f",
+   "form": "prose",
+   "dense": 2,
+   "bm25": null,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-1000",
+   "id": "m1000-b-zout-s-identity-bcf0276354",
+   "form": "prose",
+   "dense": null,
+   "bm25": null,
+   "union50": false,
+   "union200": false
+  },
+  {
+   "file": "mathlib-1000",
+   "id": "m1000-corners-theorem-b894c052eb",
+   "form": "prose",
+   "dense": 3,
+   "bm25": 3,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-1000",
+   "id": "m1000-exterior-angle-theorem-ba5c984d12",
+   "form": "prose",
+   "dense": 1,
+   "bm25": 1,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-1000",
+   "id": "m1000-fatou-lebesgue-theorem-c836e6fd9f",
+   "form": "prose",
+   "dense": 1,
+   "bm25": null,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-1000",
+   "id": "m1000-fernique-s-theorem-e1138471ec",
+   "form": "prose",
+   "dense": 2,
+   "bm25": null,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-1000",
+   "id": "m1000-mason-stothers-theorem-f753325316",
+   "form": "prose",
+   "dense": 24,
+   "bm25": null,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-1000",
+   "id": "m1000-mellin-inversion-theorem-c74d8c290f",
+   "form": "prose",
+   "dense": 1,
+   "bm25": 2,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-1000",
+   "id": "m1000-schwartz-zippel-theorem-c6d37c8dd5",
+   "form": "prose",
+   "dense": 1,
+   "bm25": 1,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-1000",
+   "id": "m1000-sylvester-s-determinant-theorem-1635ebe8c3",
+   "form": "prose",
+   "dense": 133,
+   "bm25": null,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-1000",
+   "id": "m1000-vitali-convergence-theorem-d7cbd1fa33",
+   "form": "prose",
+   "dense": 8,
+   "bm25": null,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-1000",
+   "id": "m1000-uncountability-of-the-continuum-db362dd316",
+   "form": "prose",
+   "dense": null,
+   "bm25": null,
+   "union50": false,
+   "union200": false
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-existence-of-bases-9374fe5631",
+   "form": "prose",
+   "dense": null,
+   "bm25": null,
+   "union50": false,
+   "union200": false
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-range-of-a-linear-map-5198f8d34a",
+   "form": "prose",
+   "dense": 1,
+   "bm25": 4,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-algebra-of-endomorphisms-of-a-vector-space-77f838c088",
+   "form": "prose",
+   "dense": null,
+   "bm25": null,
+   "union50": false,
+   "union200": false
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-general-linear-group-ee70a484c3",
+   "form": "prose",
+   "dense": 12,
+   "bm25": 3,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-dual-vector-space-7f87f9a552",
+   "form": "prose",
+   "dense": 7,
+   "bm25": 163,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-dual-basis-a462c59102",
+   "form": "prose",
+   "dense": 1,
+   "bm25": 1,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-transpose-of-a-linear-map-9317c7e206",
+   "form": "prose",
+   "dense": 7,
+   "bm25": null,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-finite-dimensionality-433808c7ef",
+   "form": "prose",
+   "dense": 1,
+   "bm25": 81,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-isomorphism-with-k-n-561843793b",
+   "form": "formal",
+   "dense": null,
+   "bm25": null,
+   "union50": false,
+   "union200": false
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-rank-of-a-set-of-vectors-1ec59e1915",
+   "form": "prose",
+   "dense": 1,
+   "bm25": null,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-multilinear-map-58e59f0fef",
+   "form": "prose",
+   "dense": 1,
+   "bm25": 2,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-determinant-of-vectors-37716a3fa7",
+   "form": "prose",
+   "dense": 1,
+   "bm25": null,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-special-linear-group-778858c8b3",
+   "form": "prose",
+   "dense": 3,
+   "bm25": 2,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-orientation-of-a-r-vector-space-930e21e594",
+   "form": "formal",
+   "dense": 2,
+   "bm25": 20,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-matrix-representation-of-a-linear-map-6ac6e806a3",
+   "form": "prose",
+   "dense": 8,
+   "bm25": 74,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-rank-of-a-matrix-2cf4a0a9bc",
+   "form": "prose",
+   "dense": 1,
+   "bm25": 7,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-determinant-d4cc83da07",
+   "form": "prose",
+   "dense": 2,
+   "bm25": null,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-invertibility-621218de77",
+   "form": "prose",
+   "dense": null,
+   "bm25": null,
+   "union50": false,
+   "union200": false
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-gaussian-elimination-70576ce94b",
+   "form": "prose",
+   "dense": null,
+   "bm25": null,
+   "union50": false,
+   "union200": false
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-characteristic-polynomial-7375803ec8",
+   "form": "prose",
+   "dense": 1,
+   "bm25": null,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-eigenvector-90b5ac26c6",
+   "form": "prose",
+   "dense": 1,
+   "bm25": 4,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-invariant-subspaces-of-an-endomorphism-efe98070ab",
+   "form": "prose",
+   "dense": 55,
+   "bm25": null,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-group-morphism-0fe980854a",
+   "form": "prose",
+   "dense": null,
+   "bm25": null,
+   "union50": false,
+   "union200": false
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-direct-product-of-groups-7e4f96fae4",
+   "form": "prose",
+   "dense": null,
+   "bm25": null,
+   "union50": false,
+   "union200": false
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-subgroup-6d307b4c6e",
+   "form": "prose",
+   "dense": 1,
+   "bm25": 3,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-subgroup-generated-by-a-subset-c3dd015f4a",
+   "form": "prose",
+   "dense": 4,
+   "bm25": null,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-normal-subgroup-08ee0566d7",
+   "form": "prose",
+   "dense": 1,
+   "bm25": 1,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-group-action-66796f7735",
+   "form": "prose",
+   "dense": 13,
+   "bm25": 30,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-quotient-space-25fd4316d0",
+   "form": "prose",
+   "dense": null,
+   "bm25": null,
+   "union50": false,
+   "union200": false
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-cyclic-group-09de4d5dc8",
+   "form": "prose",
+   "dense": 1,
+   "bm25": 43,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-finite-type-abelian-groups-a08b64c866",
+   "form": "prose",
+   "dense": 6,
+   "bm25": null,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-complex-roots-of-unity-1aec2ec470",
+   "form": "prose",
+   "dense": 1,
+   "bm25": 1,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-primitive-complex-roots-of-unity-0ce7c2f145",
+   "form": "prose",
+   "dense": 22,
+   "bm25": 138,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-decomposition-into-transpositions-2943d8321a",
+   "form": "prose",
+   "dense": 7,
+   "bm25": null,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-orthogonal-group-050870e3e8",
+   "form": "prose",
+   "dense": 2,
+   "bm25": 1,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-special-unitary-group-56e99c28b4",
+   "form": "prose",
+   "dense": 1,
+   "bm25": 2,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-maschke-theorem-068fed9ce5",
+   "form": "prose",
+   "dense": 5,
+   "bm25": null,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-orthogonality-of-irreducible-characters-ef53ca54b5",
+   "form": "prose",
+   "dense": 2,
+   "bm25": null,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-characters-of-a-finite-dimensional-representat-b0619794ae",
+   "form": "prose",
+   "dense": 11,
+   "bm25": null,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-ring-morphisms-e08ef0ce5c",
+   "form": "prose",
+   "dense": 25,
+   "bm25": 106,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-product-of-rings-fb90cd2664",
+   "form": "prose",
+   "dense": null,
+   "bm25": null,
+   "union50": false,
+   "union200": false
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-quotient-rings-841d514f47",
+   "form": "prose",
+   "dense": 1,
+   "bm25": 187,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-prime-ideals-d93a51ca31",
+   "form": "prose",
+   "dense": 2,
+   "bm25": 140,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-maximal-ideals-57acb5aac1",
+   "form": "prose",
+   "dense": 1,
+   "bm25": 24,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-associative-algebra-over-a-commutative-ring-db167bbbf0",
+   "form": "prose",
+   "dense": 1,
+   "bm25": null,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-coprime-elements-30c2f1ec30",
+   "form": "prose",
+   "dense": 2,
+   "bm25": 6,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-unique-factorisation-domain-ufd-fd24b2b130",
+   "form": "prose",
+   "dense": 5,
+   "bm25": null,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-b-zout-s-identity-b5dfba696c",
+   "form": "prose",
+   "dense": null,
+   "bm25": null,
+   "union50": false,
+   "union200": false
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-k-x-is-a-euclidean-ring-when-k-is-a-field-24945b47d2",
+   "form": "formal",
+   "dense": null,
+   "bm25": null,
+   "union50": false,
+   "union200": false
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-irreducible-polynomial-ab13872d03",
+   "form": "prose",
+   "dense": 23,
+   "bm25": 44,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-polynomial-algebra-in-one-or-several-indetermi-64160793b1",
+   "form": "prose",
+   "dense": null,
+   "bm25": null,
+   "union50": false,
+   "union200": false
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-relationship-between-the-coefficients-and-the-31f0094de9",
+   "form": "prose",
+   "dense": null,
+   "bm25": 109,
+   "union50": false,
+   "union200": true
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-newton-s-identities-316600211d",
+   "form": "prose",
+   "dense": 11,
+   "bm25": null,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-polynomial-derivative-92f5467f53",
+   "form": "prose",
+   "dense": 2,
+   "bm25": 3,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-decomposition-into-sums-of-homogeneous-polynom-4775083ee3",
+   "form": "prose",
+   "dense": 4,
+   "bm25": null,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-symmetric-polynomials-a5cf650712",
+   "form": "prose",
+   "dense": 1,
+   "bm25": 64,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-fields-6add9cf9c3",
+   "form": "prose",
+   "dense": 1,
+   "bm25": null,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-characteristic-zero-c3c17b3190",
+   "form": "prose",
+   "dense": null,
+   "bm25": 141,
+   "union50": false,
+   "union200": true
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-characteristic-p-6cf562706c",
+   "form": "prose",
+   "dense": null,
+   "bm25": 66,
+   "union50": false,
+   "union200": true
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-subfields-5fc8e98cf2",
+   "form": "prose",
+   "dense": 1,
+   "bm25": null,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-field-q-of-rational-numbers-c0d83c37f4",
+   "form": "formal",
+   "dense": null,
+   "bm25": null,
+   "union50": false,
+   "union200": false
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-field-r-of-real-numbers-870ee3a60d",
+   "form": "formal",
+   "dense": 34,
+   "bm25": 10,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-field-c-of-complex-numbers-4997d93543",
+   "form": "formal",
+   "dense": 120,
+   "bm25": 8,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-transcendental-elements-47b476f55a",
+   "form": "prose",
+   "dense": 1,
+   "bm25": 1,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-algebraic-extensions-ddad60ebb1",
+   "form": "prose",
+   "dense": null,
+   "bm25": 103,
+   "union50": false,
+   "union200": true
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-bilinear-forms-0c88e06eb1",
+   "form": "prose",
+   "dense": 1,
+   "bm25": null,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-nondegenerate-forms-1a2ef04fe2",
+   "form": "prose",
+   "dense": 1,
+   "bm25": 33,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-change-of-coordinates-04f0afbbce",
+   "form": "prose",
+   "dense": null,
+   "bm25": null,
+   "union50": false,
+   "union200": false
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-quadratic-form-2f58238ae0",
+   "form": "prose",
+   "dense": 1,
+   "bm25": 1,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-orthogonal-elements-58386265f6",
+   "form": "prose",
+   "dense": 89,
+   "bm25": null,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-real-classification-9276a7d886",
+   "form": "prose",
+   "dense": null,
+   "bm25": null,
+   "union50": false,
+   "union200": false
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-complex-classification-1e615a8179",
+   "form": "prose",
+   "dense": null,
+   "bm25": null,
+   "union50": false,
+   "union200": false
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-gram-schmidt-orthogonalisation-6357d3c620",
+   "form": "prose",
+   "dense": 1,
+   "bm25": 7,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-euclidean-vector-spaces-aec36c9358",
+   "form": "prose",
+   "dense": null,
+   "bm25": null,
+   "union50": false,
+   "union200": false
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-cauchy-schwarz-inequality-28145b6e52",
+   "form": "prose",
+   "dense": 11,
+   "bm25": null,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-orthonormal-bases-a05aa6bd3f",
+   "form": "prose",
+   "dense": 31,
+   "bm25": 200,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-orthogonal-group-6d38ab8115",
+   "form": "prose",
+   "dense": 2,
+   "bm25": 1,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-special-orthogonal-group-73c35dbb4d",
+   "form": "prose",
+   "dense": 1,
+   "bm25": 1,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-self-adjoint-endomorphism-71763847d6",
+   "form": "prose",
+   "dense": 7,
+   "bm25": 11,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-normal-endomorphism-3d9a5bea66",
+   "form": "prose",
+   "dense": null,
+   "bm25": 51,
+   "union50": false,
+   "union200": true
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-cross-product-a74fba9732",
+   "form": "prose",
+   "dense": 1,
+   "bm25": 1,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-triple-product-d2869ddd0b",
+   "form": "prose",
+   "dense": 1,
+   "bm25": 2,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-affine-function-c02b59d52d",
+   "form": "prose",
+   "dense": null,
+   "bm25": 35,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-affine-subspace-2e53e323c2",
+   "form": "prose",
+   "dense": 2,
+   "bm25": 1,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-barycenter-64129504b5",
+   "form": "prose",
+   "dense": 197,
+   "bm25": null,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-affine-groups-c4f1813aa8",
+   "form": "prose",
+   "dense": 1,
+   "bm25": 183,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-convex-subsets-74d9b44e2e",
+   "form": "prose",
+   "dense": 1,
+   "bm25": 30,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-isometries-of-a-euclidean-affine-space-e4830e49e6",
+   "form": "prose",
+   "dense": 6,
+   "bm25": null,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-group-of-isometries-of-a-euclidean-affine-spac-666bd9f56e",
+   "form": "prose",
+   "dense": 3,
+   "bm25": 115,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-angles-between-vectors-8233cbee09",
+   "form": "prose",
+   "dense": 6,
+   "bm25": null,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-definition-of-r-f121262028",
+   "form": "formal",
+   "dense": null,
+   "bm25": null,
+   "union50": false,
+   "union200": false
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-limit-point-ae29eea1ba",
+   "form": "prose",
+   "dense": null,
+   "bm25": null,
+   "union50": false,
+   "union200": false
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-bolzano-weierstrass-theorem-dc6094058c",
+   "form": "prose",
+   "dense": 14,
+   "bm25": null,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-connected-subsets-of-r-64ed2ee227",
+   "form": "formal",
+   "dense": null,
+   "bm25": null,
+   "union50": false,
+   "union200": false
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-alternating-series-805cf76987",
+   "form": "prose",
+   "dense": 126,
+   "bm25": 15,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-limits-c3a2a4ebf0",
+   "form": "prose",
+   "dense": null,
+   "bm25": null,
+   "union50": false,
+   "union200": false
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-intermediate-value-theorem-6089a31dfe",
+   "form": "prose",
+   "dense": 3,
+   "bm25": 3,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-image-of-a-segment-d1c8b7561d",
+   "form": "prose",
+   "dense": null,
+   "bm25": null,
+   "union50": false,
+   "union200": false
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-continuity-of-inverse-functions-c9afe8c27f",
+   "form": "prose",
+   "dense": null,
+   "bm25": null,
+   "union50": false,
+   "union200": false
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-derivative-at-a-point-fe7f0c543c",
+   "form": "prose",
+   "dense": 4,
+   "bm25": null,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-derivative-of-a-composition-of-functions-9b268e83b7",
+   "form": "prose",
+   "dense": null,
+   "bm25": null,
+   "union50": false,
+   "union200": false
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-derivative-of-the-inverse-of-a-function-d6f3544607",
+   "form": "prose",
+   "dense": 4,
+   "bm25": null,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-mean-value-theorem-b356d1f5d5",
+   "form": "prose",
+   "dense": null,
+   "bm25": null,
+   "union50": false,
+   "union200": false
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-higher-order-derivatives-of-functions-20c3b1861e",
+   "form": "prose",
+   "dense": null,
+   "bm25": null,
+   "union50": false,
+   "union200": false
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-c-k-functions-a2cef385ce",
+   "form": "formal",
+   "dense": null,
+   "bm25": null,
+   "union50": false,
+   "union200": false
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-rational-functions-a7b9fbadd7",
+   "form": "prose",
+   "dense": 10,
+   "bm25": null,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-logarithms-535966f832",
+   "form": "prose",
+   "dense": 3,
+   "bm25": null,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-exponential-6c0a42b727",
+   "form": "prose",
+   "dense": 2,
+   "bm25": null,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-trigonometric-functions-c2b8d3bfc5",
+   "form": "prose",
+   "dense": 2,
+   "bm25": null,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-inverse-trigonometric-functions-78af06af70",
+   "form": "prose",
+   "dense": 1,
+   "bm25": null,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-inverse-hyperbolic-trigonometric-functions-6ee5aed73a",
+   "form": "prose",
+   "dense": null,
+   "bm25": null,
+   "union50": false,
+   "union200": false
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-antiderivative-of-a-continuous-function-e2df2cef24",
+   "form": "prose",
+   "dense": null,
+   "bm25": null,
+   "union50": false,
+   "union200": false
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-change-of-variable-2ee476df5c",
+   "form": "prose",
+   "dense": null,
+   "bm25": null,
+   "union50": false,
+   "union200": false
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-integration-by-parts-4ce713d8f4",
+   "form": "prose",
+   "dense": 4,
+   "bm25": null,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-pointwise-convergence-7a4d76dfa9",
+   "form": "prose",
+   "dense": null,
+   "bm25": null,
+   "union50": false,
+   "union200": false
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-uniform-convergence-2923fd4586",
+   "form": "prose",
+   "dense": 2,
+   "bm25": null,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-continuity-of-the-limit-of-a-sequence-of-funct-51f9b712e4",
+   "form": "prose",
+   "dense": null,
+   "bm25": null,
+   "union50": false,
+   "union200": false
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-convex-functions-of-a-real-variable-c12fcf3e49",
+   "form": "prose",
+   "dense": 1,
+   "bm25": null,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-continuity-1298608aac",
+   "form": "prose",
+   "dense": null,
+   "bm25": null,
+   "union50": false,
+   "union200": false
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-characterizations-of-convexity-ee6dea6857",
+   "form": "prose",
+   "dense": 124,
+   "bm25": null,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-radius-of-convergence-0aa9c83d43",
+   "form": "prose",
+   "dense": 1,
+   "bm25": 111,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-sin-11a033bb30",
+   "form": "prose",
+   "dense": 115,
+   "bm25": 10,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-cauchy-formulas-d3484e6e43",
+   "form": "prose",
+   "dense": 57,
+   "bm25": null,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-principle-of-analytic-continuation-05a088b4b5",
+   "form": "prose",
+   "dense": 4,
+   "bm25": null,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-maximum-principle-e3d68f92a9",
+   "form": "prose",
+   "dense": 10,
+   "bm25": null,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-topology-of-a-metric-space-7ffe9fe1bf",
+   "form": "prose",
+   "dense": null,
+   "bm25": null,
+   "union50": false,
+   "union200": false
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-induced-topology-4e8e665aac",
+   "form": "prose",
+   "dense": 2,
+   "bm25": 62,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-limits-of-sequences-e1797a6973",
+   "form": "prose",
+   "dense": null,
+   "bm25": null,
+   "union50": false,
+   "union200": false
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-cluster-points-88fd903d90",
+   "form": "prose",
+   "dense": 1,
+   "bm25": 1,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-homeomorphisms-f362583221",
+   "form": "prose",
+   "dense": 1,
+   "bm25": null,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-compactness-in-terms-of-open-covers-borel-lebe-9b5d8ff85a",
+   "form": "prose",
+   "dense": 21,
+   "bm25": null,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-connectedness-ca4ef1e763",
+   "form": "prose",
+   "dense": 36,
+   "bm25": null,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-path-connectedness-65791c46b3",
+   "form": "prose",
+   "dense": 1,
+   "bm25": 89,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-complete-metric-spaces-edfb2ff98d",
+   "form": "prose",
+   "dense": 5,
+   "bm25": 4,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-absolutely-convergent-series-in-banach-spaces-dac4f01f4c",
+   "form": "prose",
+   "dense": null,
+   "bm25": null,
+   "union50": false,
+   "union200": false
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-normed-space-of-bounded-continuous-functions-60bfb15c6f",
+   "form": "prose",
+   "dense": 1,
+   "bm25": 1,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-completeness-of-the-space-of-bounded-continuou-9f6da71c93",
+   "form": "prose",
+   "dense": 1,
+   "bm25": 8,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-arzela-ascoli-theorem-5d8bd39766",
+   "form": "prose",
+   "dense": 5,
+   "bm25": 3,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-orthogonal-projection-onto-closed-vector-subsp-13d1a08c6e",
+   "form": "prose",
+   "dense": 4,
+   "bm25": 2,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-riesz-representation-theorem-098aa23c6c",
+   "form": "prose",
+   "dense": null,
+   "bm25": null,
+   "union50": false,
+   "union200": false
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-inner-product-space-l-2-5504de140b",
+   "form": "formal",
+   "dense": 5,
+   "bm25": 46,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-inner-product-space-l-2-510017bc13",
+   "form": "formal",
+   "dense": 2,
+   "bm25": 106,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-hilbert-bases-eec2c770c2",
+   "form": "prose",
+   "dense": 1,
+   "bm25": 6,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-example-the-hilbert-basis-of-trigonometric-pol-28de949c0a",
+   "form": "prose",
+   "dense": 26,
+   "bm25": null,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-differentiable-functions-on-an-open-subset-of-188e5af775",
+   "form": "formal",
+   "dense": null,
+   "bm25": 15,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-differentials-linear-tangent-functions-405b4125a1",
+   "form": "prose",
+   "dense": null,
+   "bm25": null,
+   "union50": false,
+   "union200": false
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-chain-rule-09b5f88c6a",
+   "form": "prose",
+   "dense": null,
+   "bm25": null,
+   "union50": false,
+   "union200": false
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-k-times-continuously-differentiable-functions-f742b9bcbe",
+   "form": "formal",
+   "dense": 4,
+   "bm25": null,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-taylor-s-theorem-with-integral-form-for-remain-349bdc4fc1",
+   "form": "prose",
+   "dense": 9,
+   "bm25": null,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-local-extrema-79a337ffa5",
+   "form": "prose",
+   "dense": null,
+   "bm25": null,
+   "union50": false,
+   "union200": false
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-convexity-of-functions-on-an-open-convex-subse-3c63286559",
+   "form": "formal",
+   "dense": 1,
+   "bm25": 127,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-diffeomorphisms-4cd2ac4967",
+   "form": "prose",
+   "dense": 16,
+   "bm25": null,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-inverse-function-theorem-b2b09e1289",
+   "form": "prose",
+   "dense": null,
+   "bm25": null,
+   "union50": false,
+   "union200": false
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-gr-nwall-lemma-f637682d4e",
+   "form": "prose",
+   "dense": 8,
+   "bm25": null,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-product-of-sigma-algebras-de03f792e2",
+   "form": "prose",
+   "dense": null,
+   "bm25": null,
+   "union50": false,
+   "union200": false
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-borel-sigma-algebras-b84a829375",
+   "form": "prose",
+   "dense": 1,
+   "bm25": 6,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-monotone-convergence-theorem-15989c0747",
+   "form": "prose",
+   "dense": 1,
+   "bm25": null,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-dominated-convergence-theorem-6a53b58798",
+   "form": "prose",
+   "dense": 1,
+   "bm25": 2,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-mathrm-l-p-spaces-where-1-p-a6b675dc2a",
+   "form": "formal",
+   "dense": 2,
+   "bm25": null,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-completeness-of-mathrm-l-p-spaces-99098be125",
+   "form": "formal",
+   "dense": 47,
+   "bm25": null,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-fubini-s-theorem-98dfbfccd7",
+   "form": "prose",
+   "dense": 14,
+   "bm25": null,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-change-of-variables-to-polar-co-ordinates-d10e24470b",
+   "form": "prose",
+   "dense": null,
+   "bm25": 190,
+   "union50": false,
+   "union200": true
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-approximation-by-convolution-1b1e369b0a",
+   "form": "prose",
+   "dense": 10,
+   "bm25": 194,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-regularization-by-convolution-5882b17664",
+   "form": "prose",
+   "dense": null,
+   "bm25": null,
+   "union50": false,
+   "union200": false
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-parseval-theorem-28047618e3",
+   "form": "prose",
+   "dense": null,
+   "bm25": null,
+   "union50": false,
+   "union200": false
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-fourier-transform-on-mathrm-l-1-r-d-5977c2ff00",
+   "form": "formal",
+   "dense": 165,
+   "bm25": null,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-fourier-inversion-formula-94ea9c0412",
+   "form": "prose",
+   "dense": 2,
+   "bm25": 49,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-events-113dbc6de6",
+   "form": "prose",
+   "dense": null,
+   "bm25": null,
+   "union50": false,
+   "union200": false
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-independent-events-f74a91542e",
+   "form": "prose",
+   "dense": 17,
+   "bm25": null,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-borel-cantelli-lemma-difficult-direction-3df3513a66",
+   "form": "prose",
+   "dense": 42,
+   "bm25": null,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-probability-density-function-4974c94093",
+   "form": "prose",
+   "dense": 1,
+   "bm25": null,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-independence-of-random-variables-4995f386e6",
+   "form": "prose",
+   "dense": 13,
+   "bm25": null,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-moments-65b68ece17",
+   "form": "prose",
+   "dense": 1,
+   "bm25": null,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-bernoulli-law-189f78ece6",
+   "form": "prose",
+   "dense": 5,
+   "bm25": 95,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-poisson-law-6eee47d794",
+   "form": "prose",
+   "dense": 3,
+   "bm25": 7,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-gaussian-law-d35a8598bd",
+   "form": "prose",
+   "dense": 59,
+   "bm25": 132,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-characteristic-function-aa722063be",
+   "form": "prose",
+   "dense": 22,
+   "bm25": null,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-mathrm-l-p-convergence-5f626eea8a",
+   "form": "formal",
+   "dense": null,
+   "bm25": null,
+   "union50": false,
+   "union200": false
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-markov-inequality-aa287908f5",
+   "form": "prose",
+   "dense": 3,
+   "bm25": null,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-chebyshev-inequality-fee61c5b19",
+   "form": "prose",
+   "dense": 5,
+   "bm25": null,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-strong-law-of-large-numbers-797b394cd4",
+   "form": "prose",
+   "dense": 3,
+   "bm25": 8,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-central-limit-theorem-f33772e1c9",
+   "form": "prose",
+   "dense": 2,
+   "bm25": null,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-smooth-functions-with-compact-support-on-r-d-257f8ed363",
+   "form": "formal",
+   "dense": null,
+   "bm25": null,
+   "union50": false,
+   "union200": false
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-definition-of-distributions-68f450ea59",
+   "form": "prose",
+   "dense": 1,
+   "bm25": null,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-fourier-transforms-on-mathcal-s-r-d-5b016997c7",
+   "form": "formal",
+   "dense": 21,
+   "bm25": null,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-multiplication-by-a-function-c-infty-of-slow-g-6f9e947d2a",
+   "form": "formal",
+   "dense": 33,
+   "bm25": null,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-l-p-functions-ab0fd62c20",
+   "form": "formal",
+   "dense": null,
+   "bm25": null,
+   "union50": false,
+   "union200": false
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-fourier-transforms-600a3951a1",
+   "form": "prose",
+   "dense": 4,
+   "bm25": 10,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-lagrange-interpolation-819dfe5665",
+   "form": "prose",
+   "dense": 1,
+   "bm25": 2,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-undergrad",
+   "id": "under-lagrange-polynomial-of-a-function-at-n-1-point-71015b633c",
+   "form": "prose",
+   "dense": 7,
+   "bm25": 29,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-category-e72b484dac",
+   "form": "prose",
+   "dense": null,
+   "bm25": 1,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-small-category-568076053a",
+   "form": "prose",
+   "dense": 10,
+   "bm25": 6,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-natural-transformation-2ad2142050",
+   "form": "prose",
+   "dense": 2,
+   "bm25": null,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-isomorphism-6289d0ad10",
+   "form": "prose",
+   "dense": 2,
+   "bm25": null,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-comma-category-aa1a881876",
+   "form": "prose",
+   "dense": 1,
+   "bm25": 1,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-grothendieck-topology-c262007602",
+   "form": "prose",
+   "dense": 1,
+   "bm25": 3,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-continued-fraction-286fd4c850",
+   "form": "prose",
+   "dense": 2,
+   "bm25": null,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-real-number-d8efa16784",
+   "form": "prose",
+   "dense": 1,
+   "bm25": null,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-extended-real-number-6ac2d131ee",
+   "form": "prose",
+   "dense": 1,
+   "bm25": null,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-p-adic-number-c0572f0adf",
+   "form": "formal",
+   "dense": 1,
+   "bm25": null,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-p-adic-integer-f0c67428cb",
+   "form": "formal",
+   "dense": 1,
+   "bm25": null,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-hyper-real-number-9174a1ab73",
+   "form": "prose",
+   "dense": 1,
+   "bm25": null,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-group-action-8789f6bc9a",
+   "form": "prose",
+   "dense": 13,
+   "bm25": 30,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-class-formula-9ec9554a49",
+   "form": "prose",
+   "dense": null,
+   "bm25": null,
+   "union50": false,
+   "union200": false
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-normal-subgroup-dc9f4d2c2c",
+   "form": "prose",
+   "dense": 1,
+   "bm25": 1,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-second-isomorphism-theorem-2a568d9184",
+   "form": "prose",
+   "dense": 4,
+   "bm25": null,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-free-group-084764b71f",
+   "form": "prose",
+   "dense": 8,
+   "bm25": 2,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-alternating-groups-on-5-letters-or-more-are-sim-caab4f5d32",
+   "form": "prose",
+   "dense": 1,
+   "bm25": 5,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-classification-of-abelian-simple-groups-e276b453e9",
+   "form": "prose",
+   "dense": null,
+   "bm25": null,
+   "union50": false,
+   "union200": false
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-second-sylow-theorem-3eae89242c",
+   "form": "prose",
+   "dense": 75,
+   "bm25": 94,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-ring-morphism-5c323598d0",
+   "form": "prose",
+   "dense": 37,
+   "bm25": 183,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-subring-60983c5632",
+   "form": "prose",
+   "dense": 1,
+   "bm25": 2,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-localization-f9c42eebc0",
+   "form": "prose",
+   "dense": 17,
+   "bm25": 9,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-noetherian-ring-eba22a9754",
+   "form": "prose",
+   "dense": 1,
+   "bm25": 1,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-ordered-ring-b5681ad780",
+   "form": "prose",
+   "dense": 20,
+   "bm25": 2,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-ideal-of-a-commutative-ring-5ef9e5cb89",
+   "form": "prose",
+   "dense": 1,
+   "bm25": null,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-maximal-ideal-3207dc8ffc",
+   "form": "prose",
+   "dense": 1,
+   "bm25": 2,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-chinese-remainder-theorem-016fa63656",
+   "form": "prose",
+   "dense": 22,
+   "bm25": null,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-irreducible-element-54238fe20a",
+   "form": "prose",
+   "dense": 1,
+   "bm25": 6,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-coprime-element-c5233f9eda",
+   "form": "prose",
+   "dense": 2,
+   "bm25": 29,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-unique-factorisation-domain-ea1735530f",
+   "form": "prose",
+   "dense": 1,
+   "bm25": 193,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-principal-ideal-domain-338cd22a78",
+   "form": "prose",
+   "dense": null,
+   "bm25": 139,
+   "union50": false,
+   "union200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-euclid-s-algorithm-1687a7fbbc",
+   "form": "prose",
+   "dense": null,
+   "bm25": null,
+   "union50": false,
+   "union200": false
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-multiplicity-f15ec90a9f",
+   "form": "prose",
+   "dense": null,
+   "bm25": 30,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-separable-polynomial-c1bec49e7d",
+   "form": "prose",
+   "dense": 1,
+   "bm25": 1,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-k-x-is-euclidean-92dc49ac4c",
+   "form": "formal",
+   "dense": null,
+   "bm25": null,
+   "union50": false,
+   "union200": false
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-a-x-has-gcd-and-lcm-if-a-does-43e27e7f61",
+   "form": "formal",
+   "dense": null,
+   "bm25": null,
+   "union50": false,
+   "union200": false
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-polynomial-in-several-indeterminates-b79ea46259",
+   "form": "prose",
+   "dense": null,
+   "bm25": null,
+   "union50": false,
+   "union200": false
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-associative-algebra-over-a-commutative-ring-825b61445a",
+   "form": "prose",
+   "dense": 1,
+   "bm25": null,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-the-category-of-algebras-over-a-ring-3651d0b492",
+   "form": "prose",
+   "dense": null,
+   "bm25": null,
+   "union50": false,
+   "union200": false
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-tensor-product-of-algebras-a934cd6e82",
+   "form": "prose",
+   "dense": 5,
+   "bm25": null,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-lie-algebra-780538466b",
+   "form": "prose",
+   "dense": 1,
+   "bm25": 2,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-clifford-algebra-c804a4d9e6",
+   "form": "prose",
+   "dense": 1,
+   "bm25": 1,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-subfield-bf2124b589",
+   "form": "prose",
+   "dense": 1,
+   "bm25": 1,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-characteristic-zero-eda81abff3",
+   "form": "prose",
+   "dense": null,
+   "bm25": 141,
+   "union50": false,
+   "union200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-characteristic-p-2b75b7ddd5",
+   "form": "prose",
+   "dense": null,
+   "bm25": 66,
+   "union50": false,
+   "union200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-frobenius-morphism-54d6509b3c",
+   "form": "prose",
+   "dense": 27,
+   "bm25": 5,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-algebraically-closed-field-724e82592b",
+   "form": "prose",
+   "dense": 2,
+   "bm25": 145,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-c-is-algebraically-closed-90bd496809",
+   "form": "formal",
+   "dense": null,
+   "bm25": null,
+   "union50": false,
+   "union200": false
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-splitting-field-7442898a40",
+   "form": "prose",
+   "dense": 1,
+   "bm25": 2,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-perfect-closure-79d0f78862",
+   "form": "prose",
+   "dense": 1,
+   "bm25": 1,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-functorial-homology-7f338e1e99",
+   "form": "prose",
+   "dense": null,
+   "bm25": 53,
+   "union50": false,
+   "union200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-sum-of-two-squares-0600507bf6",
+   "form": "prose",
+   "dense": 48,
+   "bm25": null,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-sum-of-four-squares-f2f3d2a2d9",
+   "form": "prose",
+   "dense": 1,
+   "bm25": 2,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-quadratic-reciprocity-8e70092b7b",
+   "form": "prose",
+   "dense": 4,
+   "bm25": 3,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-matiyasevi-s-theorem-8aba85be56",
+   "form": "prose",
+   "dense": 1,
+   "bm25": null,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-chevalley-warning-theorem-50402a21a7",
+   "form": "prose",
+   "dense": 1,
+   "bm25": null,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-liouville-s-theorem-on-existence-of-transcenden-f6e43b6e8a",
+   "form": "prose",
+   "dense": 21,
+   "bm25": 2,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-dirichlet-class-number-formula-7a4aa1369f",
+   "form": "prose",
+   "dense": 19,
+   "bm25": null,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-representation-70559a2c17",
+   "form": "prose",
+   "dense": 3,
+   "bm25": 1,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-orthogonality-of-characters-ff55c86188",
+   "form": "prose",
+   "dense": 2,
+   "bm25": null,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-linear-map-63a716a2bc",
+   "form": "prose",
+   "dense": 1,
+   "bm25": 7,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-the-category-of-modules-over-a-ring-7a17e553ec",
+   "form": "prose",
+   "dense": null,
+   "bm25": null,
+   "union50": false,
+   "union200": false
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-vector-space-fa555b89bc",
+   "form": "prose",
+   "dense": null,
+   "bm25": null,
+   "union50": false,
+   "union200": false
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-quotient-space-2f28b6862f",
+   "form": "prose",
+   "dense": null,
+   "bm25": null,
+   "union50": false,
+   "union200": false
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-tensor-product-5cc510c2cc",
+   "form": "prose",
+   "dense": 1,
+   "bm25": 2,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-noetherian-module-6d97927c3f",
+   "form": "prose",
+   "dense": 9,
+   "bm25": 1,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-basis-2e86b7bde3",
+   "form": "prose",
+   "dense": 1,
+   "bm25": 51,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-multilinear-map-01a5f7b691",
+   "form": "prose",
+   "dense": 1,
+   "bm25": 2,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-general-linear-group-ee70a484c3",
+   "form": "prose",
+   "dense": 12,
+   "bm25": 3,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-dual-vector-space-7f87f9a552",
+   "form": "prose",
+   "dense": 7,
+   "bm25": 163,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-dual-basis-a462c59102",
+   "form": "prose",
+   "dense": 1,
+   "bm25": 1,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-finite-dimensionality-433808c7ef",
+   "form": "prose",
+   "dense": 1,
+   "bm25": 81,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-isomorphism-with-k-n-561843793b",
+   "form": "formal",
+   "dense": null,
+   "bm25": null,
+   "union50": false,
+   "union200": false
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-isomorphism-with-bidual-2d5ef68504",
+   "form": "prose",
+   "dense": null,
+   "bm25": null,
+   "union50": false,
+   "union200": false
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-structure-theorem-d40268c97e",
+   "form": "prose",
+   "dense": null,
+   "bm25": null,
+   "union50": false,
+   "union200": false
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-determinant-d4cc83da07",
+   "form": "prose",
+   "dense": 2,
+   "bm25": null,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-eigenvalue-3e8a7fcd1c",
+   "form": "prose",
+   "dense": 2,
+   "bm25": 8,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-eigenvector-90b5ac26c6",
+   "form": "prose",
+   "dense": 1,
+   "bm25": 4,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-existence-of-an-eigenvalue-80f9eebba1",
+   "form": "prose",
+   "dense": 2,
+   "bm25": 17,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-matrix-representation-d9b73dfe14",
+   "form": "prose",
+   "dense": 85,
+   "bm25": null,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-polar-form-of-a-quadratic-63795836a2",
+   "form": "prose",
+   "dense": 1,
+   "bm25": 4,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-existence-of-orthonormal-basis-3a3d9be83c",
+   "form": "prose",
+   "dense": 1,
+   "bm25": 2,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-diagonalization-of-self-adjoint-endomorphisms-004f4e8ac9",
+   "form": "prose",
+   "dense": 4,
+   "bm25": null,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-topological-space-10e93659bf",
+   "form": "prose",
+   "dense": 1,
+   "bm25": 1,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-continuous-function-915ea94001",
+   "form": "prose",
+   "dense": 2,
+   "bm25": null,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-the-category-of-topological-spaces-21685f12d5",
+   "form": "prose",
+   "dense": 18,
+   "bm25": null,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-induced-topology-a452df6e1a",
+   "form": "prose",
+   "dense": 2,
+   "bm25": 62,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-closed-map-27444a9113",
+   "form": "prose",
+   "dense": 1,
+   "bm25": 2,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-closure-c181c2a691",
+   "form": "prose",
+   "dense": 1,
+   "bm25": 12,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-cluster-point-f0d4ef3a74",
+   "form": "prose",
+   "dense": 1,
+   "bm25": 2,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-hausdorff-space-43bba4d05d",
+   "form": "prose",
+   "dense": 4,
+   "bm25": null,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-sequential-space-45d3839e3c",
+   "form": "prose",
+   "dense": 1,
+   "bm25": 1,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-connectedness-795039bd55",
+   "form": "prose",
+   "dense": 36,
+   "bm25": null,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-uniformly-continuous-function-ee13596f65",
+   "form": "prose",
+   "dense": null,
+   "bm25": null,
+   "union50": false,
+   "union200": false
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-uniform-convergence-532bdc402a",
+   "form": "prose",
+   "dense": 2,
+   "bm25": null,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-cauchy-filter-a88d8fee34",
+   "form": "prose",
+   "dense": 1,
+   "bm25": 39,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-cauchy-sequence-b3f0e528ca",
+   "form": "prose",
+   "dense": 1,
+   "bm25": 33,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-completeness-5a4961c0d5",
+   "form": "prose",
+   "dense": 36,
+   "bm25": null,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-heine-cantor-theorem-7cc046a289",
+   "form": "prose",
+   "dense": 1,
+   "bm25": null,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-intermediate-value-theorem-17c0db53ad",
+   "form": "prose",
+   "dense": 3,
+   "bm25": 3,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-completion-of-an-abelian-topological-group-ff58178f2c",
+   "form": "prose",
+   "dense": 89,
+   "bm25": 121,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-topological-ring-bef26120b4",
+   "form": "prose",
+   "dense": 1,
+   "bm25": 1,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-completion-of-a-topological-ring-79789ee170",
+   "form": "prose",
+   "dense": 12,
+   "bm25": 7,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-continuous-linear-map-f6428adf69",
+   "form": "prose",
+   "dense": 1,
+   "bm25": 5,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-haar-measure-on-a-locally-compact-hausdorff-gro-f2538328d5",
+   "form": "prose",
+   "dense": 2,
+   "bm25": 27,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-lipschitz-continuity-e1bace8933",
+   "form": "prose",
+   "dense": 1,
+   "bm25": 11,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-bornology-75b69dbe53",
+   "form": "prose",
+   "dense": 1,
+   "bm25": 1,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-weak-topology-for-dualities-7114dd2ff3",
+   "form": "prose",
+   "dense": 32,
+   "bm25": 170,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-topology-on-a-normed-vector-space-9e941acd30",
+   "form": "prose",
+   "dense": null,
+   "bm25": null,
+   "union50": false,
+   "union200": false
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-heine-borel-theorem-finite-dimensional-normed-s-1ae9bc5fda",
+   "form": "prose",
+   "dense": 1,
+   "bm25": 1,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-norm-of-a-continuous-linear-map-9c94eddf6e",
+   "form": "prose",
+   "dense": 1,
+   "bm25": null,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-banach-open-mapping-theorem-6921fe41a0",
+   "form": "prose",
+   "dense": 2,
+   "bm25": null,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-absolutely-convergent-series-in-banach-spaces-c57d148221",
+   "form": "prose",
+   "dense": null,
+   "bm25": null,
+   "union50": false,
+   "union200": false
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-hahn-banach-theorem-dee4aced27",
+   "form": "prose",
+   "dense": 4,
+   "bm25": null,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-dual-of-a-normed-space-f4778058e7",
+   "form": "prose",
+   "dense": null,
+   "bm25": null,
+   "union50": false,
+   "union200": false
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-isometric-inclusion-in-double-dual-21b7489d30",
+   "form": "prose",
+   "dense": 1,
+   "bm25": 2,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-completeness-of-spaces-of-bounded-continuous-fu-f136d30eeb",
+   "form": "prose",
+   "dense": 1,
+   "bm25": null,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-cauchy-schwarz-inequality-6f8416ec4b",
+   "form": "prose",
+   "dense": 11,
+   "bm25": null,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-adjoint-operator-56945e2b91",
+   "form": "prose",
+   "dense": 2,
+   "bm25": 189,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-orthogonal-complement-7892694f60",
+   "form": "prose",
+   "dense": 31,
+   "bm25": 32,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-fr-chet-riesz-representation-of-the-dual-of-a-h-4e7a1992ee",
+   "form": "prose",
+   "dense": 1,
+   "bm25": 57,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-lax-milgram-theorem-e83729a60d",
+   "form": "prose",
+   "dense": 2,
+   "bm25": null,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-derivative-of-a-composition-of-functions-84be1d3f46",
+   "form": "prose",
+   "dense": null,
+   "bm25": null,
+   "union50": false,
+   "union200": false
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-derivative-of-the-inverse-of-a-function-6c3aa02873",
+   "form": "prose",
+   "dense": 2,
+   "bm25": null,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-rolle-s-theorem-f8b86ebc90",
+   "form": "prose",
+   "dense": 21,
+   "bm25": null,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-c-k-function-68d223d11a",
+   "form": "formal",
+   "dense": null,
+   "bm25": null,
+   "union50": false,
+   "union200": false
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-leibniz-formula-8adc8f58cf",
+   "form": "prose",
+   "dense": null,
+   "bm25": null,
+   "union50": false,
+   "union200": false
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-implicit-function-theorem-9572cd8253",
+   "form": "prose",
+   "dense": 11,
+   "bm25": 1,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-analytic-function-c9b40d3ee1",
+   "form": "prose",
+   "dense": 1,
+   "bm25": 10,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-convex-function-57c1a3fa1c",
+   "form": "prose",
+   "dense": 1,
+   "bm25": 61,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-characterization-of-convexity-89c19c400f",
+   "form": "prose",
+   "dense": null,
+   "bm25": null,
+   "union50": false,
+   "union200": false
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-trigonometric-functions-42c521b56b",
+   "form": "prose",
+   "dense": 2,
+   "bm25": null,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-inverse-trigonometric-functions-3900edd1fe",
+   "form": "prose",
+   "dense": 1,
+   "bm25": null,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-inverse-hyperbolic-trigonometric-functions-b71222a2d6",
+   "form": "prose",
+   "dense": null,
+   "bm25": null,
+   "union50": false,
+   "union200": false
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-measurable-function-5f8b8df760",
+   "form": "prose",
+   "dense": 1,
+   "bm25": 28,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-the-category-of-measurable-spaces-d4f81c65cb",
+   "form": "prose",
+   "dense": 3,
+   "bm25": null,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-positive-measure-80e768424e",
+   "form": "prose",
+   "dense": 2,
+   "bm25": null,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-stieltjes-measure-5cefb26e15",
+   "form": "prose",
+   "dense": 1,
+   "bm25": 1,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-giry-monad-f787f62584",
+   "form": "prose",
+   "dense": null,
+   "bm25": null,
+   "union50": false,
+   "union200": false
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-vector-valued-integrable-function-bochner-integ-73d30a2cae",
+   "form": "prose",
+   "dense": null,
+   "bm25": null,
+   "union50": false,
+   "union200": false
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-uniform-integrability-b9e8edca9a",
+   "form": "prose",
+   "dense": 2,
+   "bm25": null,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-l-p-space-0b9e05afa3",
+   "form": "formal",
+   "dense": 13,
+   "bm25": null,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-bochner-integral-36c6869e13",
+   "form": "prose",
+   "dense": 3,
+   "bm25": null,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-fundamental-theorem-of-calculus-part-2-6e98097ee6",
+   "form": "prose",
+   "dense": 10,
+   "bm25": null,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-convolution-df8fc673c0",
+   "form": "prose",
+   "dense": 3,
+   "bm25": 34,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-approximation-by-convolution-fc3af5c880",
+   "form": "prose",
+   "dense": 10,
+   "bm25": 194,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-regularization-by-convolution-f12984c406",
+   "form": "prose",
+   "dense": null,
+   "bm25": null,
+   "union50": false,
+   "union200": false
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-divergence-theorem-f0b44086ca",
+   "form": "prose",
+   "dense": 6,
+   "bm25": 40,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-liouville-theorem-a040053bb5",
+   "form": "prose",
+   "dense": 78,
+   "bm25": null,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-principle-of-analytic-continuation-bbcf7258c8",
+   "form": "prose",
+   "dense": 4,
+   "bm25": null,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-fundamental-theorem-of-algebra-9ecce1b403",
+   "form": "prose",
+   "dense": 13,
+   "bm25": null,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-schwartz-space-36e420b6eb",
+   "form": "prose",
+   "dense": 6,
+   "bm25": 5,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-tempered-distributions-6aeececa24",
+   "form": "prose",
+   "dense": 1,
+   "bm25": 1,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-inversion-formula-8695f06186",
+   "form": "prose",
+   "dense": 144,
+   "bm25": null,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-conditional-probability-28cbdac319",
+   "form": "prose",
+   "dense": 10,
+   "bm25": 21,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-probability-density-function-4974c94093",
+   "form": "prose",
+   "dense": 1,
+   "bm25": null,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-kolmogorov-s-0-1-law-cbcea03b9f",
+   "form": "formal",
+   "dense": 2,
+   "bm25": null,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-bernoulli-law-189f78ece6",
+   "form": "prose",
+   "dense": 5,
+   "bm25": 95,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-binomial-law-2433c4d43e",
+   "form": "prose",
+   "dense": 1,
+   "bm25": 12,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-poisson-law-6eee47d794",
+   "form": "prose",
+   "dense": 3,
+   "bm25": 7,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-exponential-law-fb3e4c6f0e",
+   "form": "prose",
+   "dense": 32,
+   "bm25": null,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-convergence-in-probability-1917105313",
+   "form": "prose",
+   "dense": 12,
+   "bm25": null,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-mathrm-l-p-convergence-5f626eea8a",
+   "form": "formal",
+   "dense": null,
+   "bm25": null,
+   "union50": false,
+   "union200": false
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-markov-inequality-aa287908f5",
+   "form": "prose",
+   "dense": 3,
+   "bm25": null,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-central-limit-theorem-f33772e1c9",
+   "form": "prose",
+   "dense": 2,
+   "bm25": null,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-optional-stopping-theorem-a3c0292c08",
+   "form": "prose",
+   "dense": 4,
+   "bm25": null,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-stopping-time-99cbe1aea7",
+   "form": "prose",
+   "dense": 1,
+   "bm25": 9,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-hitting-time-98a867b072",
+   "form": "prose",
+   "dense": 10,
+   "bm25": 4,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-barycenter-3ea43374a4",
+   "form": "prose",
+   "dense": 197,
+   "bm25": null,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-affine-span-7cb7570100",
+   "form": "prose",
+   "dense": 1,
+   "bm25": 2,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-angle-a85b0e3754",
+   "form": "prose",
+   "dense": 13,
+   "bm25": 99,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-smooth-embedding-67a8df935f",
+   "form": "prose",
+   "dense": 3,
+   "bm25": 1,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-product-of-manifolds-61d6ab968c",
+   "form": "prose",
+   "dense": 2,
+   "bm25": null,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-interior-of-a-manifold-589df9dffb",
+   "form": "prose",
+   "dense": 2,
+   "bm25": null,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-boundary-of-a-manifold-7de42904fb",
+   "form": "prose",
+   "dense": 1,
+   "bm25": 104,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-tangent-bundle-c0fcbc1de5",
+   "form": "prose",
+   "dense": 1,
+   "bm25": 2,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-uniform-time-existence-4b603b1c2e",
+   "form": "prose",
+   "dense": 142,
+   "bm25": null,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-lie-group-6bf5341b83",
+   "form": "prose",
+   "dense": 1,
+   "bm25": 1,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-lie-algebra-of-a-lie-group-02fa9a913d",
+   "form": "prose",
+   "dense": 11,
+   "bm25": 1,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-topological-fiber-bundle-7d907229c4",
+   "form": "prose",
+   "dense": 1,
+   "bm25": 6,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-smooth-vector-bundle-b80c230119",
+   "form": "prose",
+   "dense": 78,
+   "bm25": 26,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-smooth-trivial-vector-bundle-b3a8f744ea",
+   "form": "prose",
+   "dense": 5,
+   "bm25": 3,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-smooth-pullback-vector-bundle-a14eed3e22",
+   "form": "prose",
+   "dense": 1,
+   "bm25": 2,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-covariant-derivatives-c46d5d7846",
+   "form": "prose",
+   "dense": 2,
+   "bm25": 5,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-riemannian-bundle-metric-e19905778e",
+   "form": "prose",
+   "dense": 4,
+   "bm25": 1,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-prime-spectrum-59cf5a09a9",
+   "form": "prose",
+   "dense": 1,
+   "bm25": 2,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-locally-ringed-space-3fff2aeaf6",
+   "form": "prose",
+   "dense": 1,
+   "bm25": 6,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-nullstellensatz-522cf5fed3",
+   "form": "prose",
+   "dense": 5,
+   "bm25": null,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-salient-cone-ba3a3cc086",
+   "form": "prose",
+   "dense": 1,
+   "bm25": 1,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-positive-cone-3b9b1cf784",
+   "form": "prose",
+   "dense": 1,
+   "bm25": 2,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-pointed-cone-1be85fdd18",
+   "form": "prose",
+   "dense": 1,
+   "bm25": 1,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-minimal-tensor-product-7c94158701",
+   "form": "prose",
+   "dense": 3,
+   "bm25": null,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-maximal-tensor-product-46fe21f3dc",
+   "form": "prose",
+   "dense": 3,
+   "bm25": null,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-catalan-numbers-f6b5af27a7",
+   "form": "prose",
+   "dense": 1,
+   "bm25": 1,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-lym-inequality-90dfccc770",
+   "form": "prose",
+   "dense": 1,
+   "bm25": 63,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-sperner-s-theorem-7ea3da8999",
+   "form": "prose",
+   "dense": 1,
+   "bm25": 1,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-maximum-size-of-an-intersecting-family-851fae30f2",
+   "form": "prose",
+   "dense": 4,
+   "bm25": 86,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-kruskal-katona-theorem-cbfc8114d0",
+   "form": "prose",
+   "dense": 1,
+   "bm25": 1,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-simple-graph-5ca1d7a2e4",
+   "form": "prose",
+   "dense": 2,
+   "bm25": 2,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-degree-sum-formula-70f1f4f4f2",
+   "form": "prose",
+   "dense": 7,
+   "bm25": null,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-matching-d8a61e796d",
+   "form": "prose",
+   "dense": 1,
+   "bm25": 3,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-adjacency-matrix-15f1043782",
+   "form": "prose",
+   "dense": 17,
+   "bm25": null,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-regularity-lemma-d07596e6fb",
+   "form": "prose",
+   "dense": 22,
+   "bm25": 3,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-corners-theorem-94860c4467",
+   "form": "prose",
+   "dense": 3,
+   "bm25": 3,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-behrend-s-construction-1ad26cc0b8",
+   "form": "prose",
+   "dense": null,
+   "bm25": 32,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-small-tripling-implies-small-powers-39cdfd3f34",
+   "form": "prose",
+   "dense": 1,
+   "bm25": 1,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-cauchy-davenport-theorem-28ead53a9d",
+   "form": "prose",
+   "dense": 1,
+   "bm25": 1,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-freiman-homomorphisms-d2a59d71c9",
+   "form": "prose",
+   "dense": 3,
+   "bm25": 3,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-translation-number-defines-a-homeomorphism-up-t-7cb8e36474",
+   "form": "prose",
+   "dense": 2,
+   "bm25": 57,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-omega-limit-sets-9cc768c979",
+   "form": "prose",
+   "dense": 1,
+   "bm25": 2,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-periodic-points-96a2b5e797",
+   "form": "prose",
+   "dense": 1,
+   "bm25": 39,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-stream-b83888ed92",
+   "form": "prose",
+   "dense": 1,
+   "bm25": 2,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-multiset-1b226c1eef",
+   "form": "prose",
+   "dense": 1,
+   "bm25": 2,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-ordered-set-5f4b949a84",
+   "form": "prose",
+   "dense": null,
+   "bm25": null,
+   "union50": false,
+   "union200": false
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-key-value-map-c076b82b95",
+   "form": "prose",
+   "dense": null,
+   "bm25": null,
+   "union50": false,
+   "union200": false
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-finite-map-615c237a4a",
+   "form": "prose",
+   "dense": null,
+   "bm25": null,
+   "union50": false,
+   "union200": false
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-tree-7ef080d876",
+   "form": "prose",
+   "dense": 4,
+   "bm25": 3,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-primitive-recursive-function-7cf1f2ebe4",
+   "form": "prose",
+   "dense": 1,
+   "bm25": null,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-ackermann-function-6b3dcd85ff",
+   "form": "prose",
+   "dense": 1,
+   "bm25": null,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-turing-machine-fb2b453257",
+   "form": "prose",
+   "dense": 1,
+   "bm25": 1,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-halting-problem-327ee383da",
+   "form": "prose",
+   "dense": 2,
+   "bm25": 1,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-language-f47b7b3dbe",
+   "form": "prose",
+   "dense": 1,
+   "bm25": 1,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-arden-s-lemma-99c90d5721",
+   "form": "prose",
+   "dense": 34,
+   "bm25": null,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-dfa-e5b1f033f3",
+   "form": "prose",
+   "dense": 1,
+   "bm25": 1,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-context-free-language-d043d08309",
+   "form": "prose",
+   "dense": 2,
+   "bm25": 2,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-fundamental-sequences-ed8e60b054",
+   "form": "prose",
+   "dense": 2,
+   "bm25": 66,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-epsilon-numbers-2841301832",
+   "form": "prose",
+   "dense": 2,
+   "bm25": 2,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-beth-numbers-73e6c531ef",
+   "form": "prose",
+   "dense": 1,
+   "bm25": 5,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-model-of-zfc-b1124c1304",
+   "form": "prose",
+   "dense": 1,
+   "bm25": null,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-substructure-42718c7d78",
+   "form": "prose",
+   "dense": 1,
+   "bm25": 2,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-definable-set-e69d7e0ad2",
+   "form": "prose",
+   "dense": 1,
+   "bm25": 1,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-elementary-embedding-5a2992e871",
+   "form": "prose",
+   "dense": 1,
+   "bm25": 1,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-compactness-theorem-da6288e5ae",
+   "form": "prose",
+   "dense": null,
+   "bm25": null,
+   "union50": false,
+   "union200": false
+  },
+  {
+   "file": "mathlib-overview",
+   "id": "over-l-wenheim-skolem-08d57d618a",
+   "form": "prose",
+   "dense": 3,
+   "bm25": null,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-gaugetheory-ddcdbc5c9d",
+   "form": "formal",
+   "dense": 1,
+   "bm25": 3,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-gaugetheory-2a21e7a789",
+   "form": "formal",
+   "dense": 2,
+   "bm25": 3,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-gaugetheory-632eb099fc",
+   "form": "prose",
+   "dense": 126,
+   "bm25": null,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-gaugetheory-4768c0cf1e",
+   "form": "prose",
+   "dense": 1,
+   "bm25": 64,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-gaugetheory-dc7fc09302",
+   "form": "prose",
+   "dense": 2,
+   "bm25": 2,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-greenoperator-47797bf000",
+   "form": "formal",
+   "dense": 1,
+   "bm25": 105,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-greenoperator-b5e530014c",
+   "form": "formal",
+   "dense": 1,
+   "bm25": 6,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-greenoperator-5527051bc2",
+   "form": "prose",
+   "dense": 1,
+   "bm25": 3,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-greenoperator-f4cf82d93c",
+   "form": "formal",
+   "dense": 7,
+   "bm25": 4,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-greenoperator-6ed82177a5",
+   "form": "formal",
+   "dense": 1,
+   "bm25": null,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-greenoperator-b935cc45af",
+   "form": "prose",
+   "dense": 1,
+   "bm25": 2,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-kleingordon-b1a48d8588",
+   "form": "formal",
+   "dense": 9,
+   "bm25": null,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-kleingordon-e18b2ce36a",
+   "form": "formal",
+   "dense": null,
+   "bm25": null,
+   "union50": false,
+   "union200": false
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-kleingordon-efa6a7a1a8",
+   "form": "formal",
+   "dense": 10,
+   "bm25": null,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-configurationspace-8be2bbf17e",
+   "form": "prose",
+   "dense": 1,
+   "bm25": 36,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-configurationspace-1a9b31ec7b",
+   "form": "prose",
+   "dense": 21,
+   "bm25": null,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-dampedharmonicoscillator-c69cabc5cc",
+   "form": "formal",
+   "dense": 5,
+   "bm25": 21,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-dampedharmonicoscillator-31c0a6452e",
+   "form": "formal",
+   "dense": 1,
+   "bm25": 23,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-dampedharmonicoscillator-2286c7304c",
+   "form": "prose",
+   "dense": 3,
+   "bm25": 13,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-dampedharmonicoscillator-956b4d4fcb",
+   "form": "prose",
+   "dense": 8,
+   "bm25": null,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-dampedharmonicoscillator-1ec12db54f",
+   "form": "prose",
+   "dense": 1,
+   "bm25": 1,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-hamiltonianmechanics-60240e2a72",
+   "form": "formal",
+   "dense": 62,
+   "bm25": null,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-hamiltonianmechanics-a879a862b4",
+   "form": "prose",
+   "dense": 6,
+   "bm25": 8,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-hamiltonianmechanics-50aba25349",
+   "form": "formal",
+   "dense": 18,
+   "bm25": 75,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-hamiltonianmechanics-ce7a355558",
+   "form": "formal",
+   "dense": 1,
+   "bm25": 2,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-hamiltonianmechanics-71a6f0dfd7",
+   "form": "formal",
+   "dense": 4,
+   "bm25": 20,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-hamiltonianmechanics-7f8713abe5",
+   "form": "prose",
+   "dense": 5,
+   "bm25": null,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-hamiltonianmechanics-576dfa6a5c",
+   "form": "formal",
+   "dense": 2,
+   "bm25": null,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-hamiltonianmechanics-e4aefb4887",
+   "form": "prose",
+   "dense": 2,
+   "bm25": 16,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-hamiltonianmechanics-43e08d3938",
+   "form": "prose",
+   "dense": 2,
+   "bm25": 98,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-hamiltonianmechanics-30c1a2c227",
+   "form": "prose",
+   "dense": null,
+   "bm25": null,
+   "union50": false,
+   "union200": false
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-hamiltonianmechanics-f2b950d316",
+   "form": "prose",
+   "dense": 1,
+   "bm25": 15,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-hamiltonianmechanics-c92d8ab97a",
+   "form": "prose",
+   "dense": 1,
+   "bm25": 13,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-hamiltonianmechanics-d093cc1b32",
+   "form": "prose",
+   "dense": 1,
+   "bm25": 1,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-hamiltonianmechanics-0e7924df23",
+   "form": "prose",
+   "dense": 1,
+   "bm25": 1,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-hamiltonianmechanics-9510e6f6e0",
+   "form": "prose",
+   "dense": 1,
+   "bm25": 15,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-hamiltonianmechanics-3bd066824f",
+   "form": "formal",
+   "dense": 2,
+   "bm25": 1,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-geometric-af1ee78d88",
+   "form": "prose",
+   "dense": 2,
+   "bm25": 152,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-geometric-4b242d411a",
+   "form": "prose",
+   "dense": 2,
+   "bm25": 10,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-geometric-b8cb5578cc",
+   "form": "prose",
+   "dense": 1,
+   "bm25": 13,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-geometric-e08e14029b",
+   "form": "prose",
+   "dense": 1,
+   "bm25": 2,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-geometric-fa72fff322",
+   "form": "formal",
+   "dense": 1,
+   "bm25": 1,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-geometric-d4901760ad",
+   "form": "prose",
+   "dense": 2,
+   "bm25": 113,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-lagrangian-cfc7058970",
+   "form": "formal",
+   "dense": 1,
+   "bm25": 39,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-lagrangian-162c448797",
+   "form": "prose",
+   "dense": 6,
+   "bm25": 35,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-lagrangian-7b42b5e12e",
+   "form": "prose",
+   "dense": 1,
+   "bm25": 1,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-orbitalmechanics-7384c6d0ca",
+   "form": "prose",
+   "dense": 1,
+   "bm25": 176,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-orbitalmechanics-6f42a5c859",
+   "form": "prose",
+   "dense": 9,
+   "bm25": null,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-orbitalmechanics-6847787428",
+   "form": "formal",
+   "dense": 2,
+   "bm25": 2,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-orbitalmechanics-83256415e2",
+   "form": "formal",
+   "dense": 1,
+   "bm25": 1,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-orbitalmechanics-4c07e73599",
+   "form": "formal",
+   "dense": 1,
+   "bm25": 1,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-pendulum-ed32aa14a5",
+   "form": "prose",
+   "dense": 1,
+   "bm25": 1,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-pendulum-d053a457ba",
+   "form": "prose",
+   "dense": 1,
+   "bm25": 12,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-pendulum-4978e621d5",
+   "form": "prose",
+   "dense": 1,
+   "bm25": 20,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-simplependulum-fb129dadcc",
+   "form": "prose",
+   "dense": 1,
+   "bm25": 10,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-simplependulum-07d70269ed",
+   "form": "prose",
+   "dense": 1,
+   "bm25": 1,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-simplependulum-8496e8e844",
+   "form": "prose",
+   "dense": 3,
+   "bm25": 13,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-simplependulum-c24e064c2f",
+   "form": "formal",
+   "dense": 1,
+   "bm25": 1,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-simplependulum-7b10142942",
+   "form": "prose",
+   "dense": 1,
+   "bm25": 3,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-simplependulum-85753c87c5",
+   "form": "prose",
+   "dense": 2,
+   "bm25": 37,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-simplependulum-56b67cf4ff",
+   "form": "prose",
+   "dense": 1,
+   "bm25": 3,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-simplependulum-3387ec336a",
+   "form": "prose",
+   "dense": 1,
+   "bm25": 5,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-simplependulum-8d1b57c811",
+   "form": "formal",
+   "dense": 3,
+   "bm25": 1,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-newtoniansystem-059d6f8505",
+   "form": "prose",
+   "dense": 11,
+   "bm25": 8,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-newtoniansystem-ef001a9cf6",
+   "form": "prose",
+   "dense": 1,
+   "bm25": 5,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-newtoniansystem-a2e9b9bd30",
+   "form": "prose",
+   "dense": 1,
+   "bm25": 163,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-newtoniansystem-168034b1c5",
+   "form": "formal",
+   "dense": 1,
+   "bm25": null,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-newtoniansystem-6afc2c86c4",
+   "form": "formal",
+   "dense": 3,
+   "bm25": 2,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-rigidbody-7d3f83f545",
+   "form": "prose",
+   "dense": 2,
+   "bm25": 11,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-rigidbody-62bfaaf419",
+   "form": "prose",
+   "dense": 3,
+   "bm25": 4,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-rigidbody-68066f46a8",
+   "form": "prose",
+   "dense": 107,
+   "bm25": 58,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-rigidbody-e88b2247d7",
+   "form": "formal",
+   "dense": 1,
+   "bm25": 1,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-rigidbody-b89ee900f7",
+   "form": "prose",
+   "dense": 1,
+   "bm25": 4,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-rigidbody-5ee9492b3a",
+   "form": "formal",
+   "dense": 2,
+   "bm25": 3,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-flrw-93647c4838",
+   "form": "prose",
+   "dense": 6,
+   "bm25": 91,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-flrw-c7f8462287",
+   "form": "prose",
+   "dense": 1,
+   "bm25": 1,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-flrw-6798e69d49",
+   "form": "prose",
+   "dense": 2,
+   "bm25": 1,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-flrw-2a7f516d03",
+   "form": "formal",
+   "dense": 3,
+   "bm25": 1,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-flrw-a4320f7924",
+   "form": "formal",
+   "dense": 1,
+   "bm25": 1,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-flrw-929cc9d972",
+   "form": "formal",
+   "dense": 1,
+   "bm25": 1,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-flrw-55215df971",
+   "form": "formal",
+   "dense": 3,
+   "bm25": 3,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-flrw-5eccc890ee",
+   "form": "formal",
+   "dense": 1,
+   "bm25": 1,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-flrw-07bd6bef1e",
+   "form": "formal",
+   "dense": 1,
+   "bm25": 53,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-flrw-8db9928547",
+   "form": "formal",
+   "dense": 1,
+   "bm25": 1,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-flrw-470d3e5432",
+   "form": "formal",
+   "dense": 1,
+   "bm25": 8,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-flrw-23489b32d9",
+   "form": "prose",
+   "dense": 1,
+   "bm25": 1,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-flrw-b0cce4bb6a",
+   "form": "formal",
+   "dense": 1,
+   "bm25": 1,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-flrw-ec004d5e79",
+   "form": "formal",
+   "dense": 1,
+   "bm25": 131,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-flrw-ef8268131f",
+   "form": "prose",
+   "dense": 2,
+   "bm25": 9,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-kinematics-1ac16c9a84",
+   "form": "prose",
+   "dense": 14,
+   "bm25": 5,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-kinematics-5bb40f240d",
+   "form": "prose",
+   "dense": 49,
+   "bm25": null,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-kinematics-8fc3a6a911",
+   "form": "prose",
+   "dense": 1,
+   "bm25": 1,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-fluiddynamics-d4c098c3f8",
+   "form": "formal",
+   "dense": 1,
+   "bm25": 1,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-fluiddynamics-bbb35bab72",
+   "form": "prose",
+   "dense": 2,
+   "bm25": 2,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-fluiddynamics-2865e34b52",
+   "form": "formal",
+   "dense": 1,
+   "bm25": 1,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-twohdm-c8f44ba310",
+   "form": "prose",
+   "dense": 1,
+   "bm25": 1,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-twohdm-6846cad75b",
+   "form": "prose",
+   "dense": 47,
+   "bm25": 136,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-twohdm-24fc0eb417",
+   "form": "prose",
+   "dense": 1,
+   "bm25": 11,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-twohdm-db2c506b32",
+   "form": "prose",
+   "dense": 1,
+   "bm25": 4,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-twohdm-657002a640",
+   "form": "prose",
+   "dense": 23,
+   "bm25": 5,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-twohdm-246cbce691",
+   "form": "prose",
+   "dense": 164,
+   "bm25": 37,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-gaugegroup-f5b7dca33a",
+   "form": "prose",
+   "dense": 97,
+   "bm25": 74,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-gaugegroup-0c4c34b6f8",
+   "form": "prose",
+   "dense": 1,
+   "bm25": 5,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-gaugegroup-5c4aee3548",
+   "form": "prose",
+   "dense": 20,
+   "bm25": 25,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-gaugegroup-4b6630e6e0",
+   "form": "prose",
+   "dense": 1,
+   "bm25": null,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-gaugegroup-203654d9bd",
+   "form": "prose",
+   "dense": 1,
+   "bm25": 1,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-gaugegroup-befc4dd8ec",
+   "form": "prose",
+   "dense": 1,
+   "bm25": 1,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-gaugegroup-0cf8a5572b",
+   "form": "prose",
+   "dense": 2,
+   "bm25": 24,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-higgsboson-e2b170c5e6",
+   "form": "prose",
+   "dense": 1,
+   "bm25": 4,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-higgsboson-691d806e6e",
+   "form": "prose",
+   "dense": 34,
+   "bm25": 29,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-higgsboson-2d6f135933",
+   "form": "prose",
+   "dense": 11,
+   "bm25": 107,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-higgsboson-d29aa889b0",
+   "form": "prose",
+   "dense": null,
+   "bm25": null,
+   "union50": false,
+   "union200": false
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-higgsboson-71f4bba353",
+   "form": "formal",
+   "dense": 1,
+   "bm25": 6,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-higgsboson-84365580f9",
+   "form": "prose",
+   "dense": 1,
+   "bm25": 22,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-higgsboson-a944581811",
+   "form": "prose",
+   "dense": null,
+   "bm25": null,
+   "union50": false,
+   "union200": false
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-higgsboson-784bd72c61",
+   "form": "formal",
+   "dense": 1,
+   "bm25": null,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-higgsboson-3f8770bd4b",
+   "form": "formal",
+   "dense": 2,
+   "bm25": 200,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-higgsboson-4352a80cb5",
+   "form": "prose",
+   "dense": 3,
+   "bm25": 20,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-higgsboson-d794bfc1a5",
+   "form": "prose",
+   "dense": 1,
+   "bm25": 5,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-blackbody-ce6d433f03",
+   "form": "formal",
+   "dense": 1,
+   "bm25": 1,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-blackbody-9fa7c73e9a",
+   "form": "formal",
+   "dense": 6,
+   "bm25": 55,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-spaced-4c043a4ec6",
+   "form": "prose",
+   "dense": 1,
+   "bm25": 196,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-spaced-2e88982af8",
+   "form": "prose",
+   "dense": 6,
+   "bm25": 2,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-spaced-5cb0820b34",
+   "form": "prose",
+   "dense": 5,
+   "bm25": 1,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-spaced-ea285636c5",
+   "form": "prose",
+   "dense": 2,
+   "bm25": 1,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-spaced-d53dcee6b7",
+   "form": "prose",
+   "dense": 18,
+   "bm25": null,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-tensorproducts-c4c0cfb143",
+   "form": "prose",
+   "dense": 5,
+   "bm25": null,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-operators-e3afd917f8",
+   "form": "prose",
+   "dense": 3,
+   "bm25": 1,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-operators-ab377ff94a",
+   "form": "prose",
+   "dense": 5,
+   "bm25": 1,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-operators-73b38380df",
+   "form": "prose",
+   "dense": 3,
+   "bm25": 198,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-operators-a862f1eb7b",
+   "form": "prose",
+   "dense": 1,
+   "bm25": 1,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-operators-f472598a0c",
+   "form": "prose",
+   "dense": 1,
+   "bm25": 1,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-operators-1014904ea4",
+   "form": "prose",
+   "dense": 2,
+   "bm25": 3,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-operators-80fa69de5f",
+   "form": "prose",
+   "dense": 21,
+   "bm25": 77,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-operators-9f32aeba4c",
+   "form": "prose",
+   "dense": 1,
+   "bm25": 5,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-operators-2db3efb189",
+   "form": "prose",
+   "dense": 1,
+   "bm25": 68,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-operators-e7a12cc4a4",
+   "form": "prose",
+   "dense": 1,
+   "bm25": 2,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-operators-cdd5a5a664",
+   "form": "formal",
+   "dense": 10,
+   "bm25": 11,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-operators-b20037d4da",
+   "form": "formal",
+   "dense": 1,
+   "bm25": 24,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-operators-4f31494fbf",
+   "form": "prose",
+   "dense": 33,
+   "bm25": 1,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-operators-989576b1fc",
+   "form": "prose",
+   "dense": 1,
+   "bm25": 6,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-operators-b1569cccb3",
+   "form": "prose",
+   "dense": 1,
+   "bm25": 2,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-operators-ca4cc7e07b",
+   "form": "prose",
+   "dense": 1,
+   "bm25": 2,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-operators-347bf71081",
+   "form": "formal",
+   "dense": 90,
+   "bm25": null,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-operators-d3ae4a34e5",
+   "form": "formal",
+   "dense": 84,
+   "bm25": null,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-operators-0601445983",
+   "form": "prose",
+   "dense": 2,
+   "bm25": 1,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-operators-a42b451c1e",
+   "form": "prose",
+   "dense": 1,
+   "bm25": 1,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-spectraltheory-127e165c33",
+   "form": "prose",
+   "dense": 1,
+   "bm25": 1,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-spectraltheory-45703373a9",
+   "form": "prose",
+   "dense": 1,
+   "bm25": 3,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-spectraltheory-7045ba3d6b",
+   "form": "prose",
+   "dense": 2,
+   "bm25": 3,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-spectraltheory-b104b24189",
+   "form": "prose",
+   "dense": 2,
+   "bm25": 2,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-spectraltheory-07c80737d2",
+   "form": "prose",
+   "dense": 1,
+   "bm25": 1,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-spectraltheory-3c6aaefc4a",
+   "form": "prose",
+   "dense": 1,
+   "bm25": 1,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-spectraltheory-e79c10bd02",
+   "form": "prose",
+   "dense": 1,
+   "bm25": 1,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-spectraltheory-dd68ea4d48",
+   "form": "formal",
+   "dense": 29,
+   "bm25": 7,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-quantumsystem-24463927cf",
+   "form": "prose",
+   "dense": 1,
+   "bm25": 138,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-qubit-4248655a71",
+   "form": "prose",
+   "dense": 1,
+   "bm25": 38,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-qubit-28433189aa",
+   "form": "prose",
+   "dense": 22,
+   "bm25": null,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-qubit-b4883fb0c8",
+   "form": "prose",
+   "dense": 1,
+   "bm25": 2,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-rectangularbarrier-67e018ae30",
+   "form": "prose",
+   "dense": 1,
+   "bm25": 1,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-rectangularbarrier-7ba33dab6d",
+   "form": "prose",
+   "dense": 1,
+   "bm25": 5,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-rectangularbarrier-20e53b2a61",
+   "form": "prose",
+   "dense": 1,
+   "bm25": 3,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-rectangularbarrier-2f98b98e5b",
+   "form": "prose",
+   "dense": 1,
+   "bm25": 4,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-rectangularbarrier-f3cf6ebae1",
+   "form": "prose",
+   "dense": 5,
+   "bm25": 171,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-rectangularbarrier-27c885b8a5",
+   "form": "formal",
+   "dense": 1,
+   "bm25": 1,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-dirac-ca5b32fff5",
+   "form": "prose",
+   "dense": 1,
+   "bm25": null,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-dirac-3dd0aa9077",
+   "form": "prose",
+   "dense": 22,
+   "bm25": null,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-dirac-abf5a495ea",
+   "form": "prose",
+   "dense": null,
+   "bm25": null,
+   "union50": false,
+   "union200": false
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-dirac-3579b3f403",
+   "form": "formal",
+   "dense": 1,
+   "bm25": 1,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-dirac-d1abf4b6af",
+   "form": "formal",
+   "dense": 1,
+   "bm25": null,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-dirac-9808db403b",
+   "form": "prose",
+   "dense": 2,
+   "bm25": null,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-dirac-276342ca5f",
+   "form": "formal",
+   "dense": 1,
+   "bm25": 9,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-weyl-7557f93fe2",
+   "form": "prose",
+   "dense": null,
+   "bm25": null,
+   "union50": false,
+   "union200": false
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-weyl-0d5b116929",
+   "form": "formal",
+   "dense": 122,
+   "bm25": null,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-weyl-3848b642c7",
+   "form": "prose",
+   "dense": 28,
+   "bm25": null,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-weyl-66353612b3",
+   "form": "formal",
+   "dense": 75,
+   "bm25": null,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-weyl-9ed695891a",
+   "form": "formal",
+   "dense": 2,
+   "bm25": 49,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-weyl-20011af38d",
+   "form": "prose",
+   "dense": 154,
+   "bm25": null,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-weyl-76eecbd025",
+   "form": "prose",
+   "dense": 1,
+   "bm25": 1,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-lorentzgroup-e764537b23",
+   "form": "prose",
+   "dense": 32,
+   "bm25": 19,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-lorentzgroup-fc28834886",
+   "form": "prose",
+   "dense": 1,
+   "bm25": 1,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-lorentzgroup-d8345f733e",
+   "form": "prose",
+   "dense": 18,
+   "bm25": 16,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-lorentzgroup-132ec01094",
+   "form": "prose",
+   "dense": 3,
+   "bm25": null,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-lorentzgroup-547bb221f8",
+   "form": "prose",
+   "dense": 1,
+   "bm25": 1,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-lorentzgroup-8394da9066",
+   "form": "prose",
+   "dense": 1,
+   "bm25": 2,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-poincare-60fedebdfb",
+   "form": "formal",
+   "dense": 7,
+   "bm25": 87,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-poincare-a02d6cc249",
+   "form": "prose",
+   "dense": 1,
+   "bm25": 1,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-poincare-18e94c74e4",
+   "form": "formal",
+   "dense": 1,
+   "bm25": 1,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-poincare-f508721861",
+   "form": "prose",
+   "dense": 1,
+   "bm25": 4,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-poincare-863505635e",
+   "form": "formal",
+   "dense": 5,
+   "bm25": 20,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-poincare-23c9b5fea1",
+   "form": "formal",
+   "dense": 3,
+   "bm25": null,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-tensors-f341cff448",
+   "form": "prose",
+   "dense": 1,
+   "bm25": 1,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-tensors-188828682a",
+   "form": "prose",
+   "dense": 1,
+   "bm25": 29,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-tensors-9236d7f834",
+   "form": "prose",
+   "dense": 2,
+   "bm25": 5,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-tensors-03f3d06eb1",
+   "form": "prose",
+   "dense": 1,
+   "bm25": 4,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-tensors-8c261bd25e",
+   "form": "prose",
+   "dense": 21,
+   "bm25": null,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-tensors-137b693069",
+   "form": "prose",
+   "dense": 1,
+   "bm25": null,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-tensors-a11f6a19e1",
+   "form": "prose",
+   "dense": 4,
+   "bm25": 95,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-tensors-8e5b38244d",
+   "form": "prose",
+   "dense": null,
+   "bm25": 43,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-tensors-67fb998a23",
+   "form": "prose",
+   "dense": 9,
+   "bm25": 50,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-tensors-31787db6d7",
+   "form": "prose",
+   "dense": 157,
+   "bm25": 185,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-tensors-c4448c8d66",
+   "form": "prose",
+   "dense": 29,
+   "bm25": null,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-tensors-5e78fe0da3",
+   "form": "prose",
+   "dense": 1,
+   "bm25": 7,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-tensors-9e97c8d88d",
+   "form": "prose",
+   "dense": 1,
+   "bm25": 5,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-tensors-60018efb3d",
+   "form": "prose",
+   "dense": 13,
+   "bm25": 1,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-tensors-03e32edc0a",
+   "form": "prose",
+   "dense": 1,
+   "bm25": 5,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-tensors-21e00fa668",
+   "form": "prose",
+   "dense": 4,
+   "bm25": 3,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-tensors-d577571514",
+   "form": "prose",
+   "dense": 1,
+   "bm25": 2,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-tensors-5b02070e93",
+   "form": "prose",
+   "dense": 2,
+   "bm25": 137,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-tensors-cf4e0a1d2f",
+   "form": "prose",
+   "dense": 2,
+   "bm25": null,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-tensors-40b364d431",
+   "form": "prose",
+   "dense": 5,
+   "bm25": 2,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-tensors-4b609f0769",
+   "form": "prose",
+   "dense": 17,
+   "bm25": null,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-tensors-132420f674",
+   "form": "prose",
+   "dense": 1,
+   "bm25": 3,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-tensors-703f59abde",
+   "form": "prose",
+   "dense": 1,
+   "bm25": 172,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-tensors-e66194443a",
+   "form": "prose",
+   "dense": 1,
+   "bm25": 143,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-tensors-0ca95f2093",
+   "form": "prose",
+   "dense": 1,
+   "bm25": null,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-tensors-7d080bdda7",
+   "form": "prose",
+   "dense": 48,
+   "bm25": 166,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-tensors-b2f65a6bb1",
+   "form": "prose",
+   "dense": 1,
+   "bm25": 15,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-tensors-253b2d40b7",
+   "form": "prose",
+   "dense": 7,
+   "bm25": 69,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-tensors-4cf3905e0a",
+   "form": "prose",
+   "dense": 1,
+   "bm25": 62,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-tensors-9c6c937816",
+   "form": "prose",
+   "dense": 15,
+   "bm25": null,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-tensors-8803a87ed7",
+   "form": "prose",
+   "dense": 2,
+   "bm25": 9,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-tensors-8e72f7befe",
+   "form": "prose",
+   "dense": 1,
+   "bm25": 73,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-tensors-7f999adca7",
+   "form": "prose",
+   "dense": 2,
+   "bm25": 8,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-tensors-9813f6820e",
+   "form": "prose",
+   "dense": 1,
+   "bm25": 1,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-tensors-ba07cfd0d9",
+   "form": "prose",
+   "dense": 3,
+   "bm25": 73,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-tensors-5649d4a2dc",
+   "form": "prose",
+   "dense": 1,
+   "bm25": 4,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-tensors-fdd834c91a",
+   "form": "prose",
+   "dense": 1,
+   "bm25": null,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-tensors-4bf298fcb1",
+   "form": "prose",
+   "dense": 1,
+   "bm25": 1,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-tensors-dfa2082a95",
+   "form": "prose",
+   "dense": 1,
+   "bm25": 1,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-tensors-2ee1bb6cdf",
+   "form": "formal",
+   "dense": 4,
+   "bm25": null,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-tensors-9c8853b961",
+   "form": "formal",
+   "dense": 1,
+   "bm25": 43,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-tensors-de30e4228f",
+   "form": "prose",
+   "dense": 28,
+   "bm25": 29,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-tensors-dd8a01f615",
+   "form": "prose",
+   "dense": 72,
+   "bm25": null,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-tensors-20ac7d64d8",
+   "form": "prose",
+   "dense": 53,
+   "bm25": null,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-galileangroup-b944dada00",
+   "form": "prose",
+   "dense": 1,
+   "bm25": 133,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-galileangroup-331e59aaa9",
+   "form": "prose",
+   "dense": 1,
+   "bm25": 24,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-galileangroup-e87f4bcd9a",
+   "form": "prose",
+   "dense": 3,
+   "bm25": 1,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-galileangroup-69fb01e1fa",
+   "form": "prose",
+   "dense": 1,
+   "bm25": 2,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-galileangroup-245c8321ea",
+   "form": "prose",
+   "dense": 3,
+   "bm25": 16,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-referenceframe-863e2392bc",
+   "form": "prose",
+   "dense": 1,
+   "bm25": 1,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-referenceframe-10f801862e",
+   "form": "prose",
+   "dense": 1,
+   "bm25": 6,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-referenceframe-e413682434",
+   "form": "prose",
+   "dense": 1,
+   "bm25": 1,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-referenceframe-0aa52b80e7",
+   "form": "prose",
+   "dense": 1,
+   "bm25": null,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-referenceframe-1f8360ccde",
+   "form": "prose",
+   "dense": 1,
+   "bm25": 5,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-space-57fe8f2477",
+   "form": "prose",
+   "dense": 1,
+   "bm25": 3,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-space-c3ae569a1c",
+   "form": "prose",
+   "dense": 17,
+   "bm25": 18,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-space-199cfcb41c",
+   "form": "prose",
+   "dense": 21,
+   "bm25": null,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-space-74db9674e0",
+   "form": "prose",
+   "dense": 1,
+   "bm25": 1,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-space-6cd1c02c86",
+   "form": "prose",
+   "dense": 1,
+   "bm25": 12,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-spacetime-8ddf326fe8",
+   "form": "prose",
+   "dense": 126,
+   "bm25": null,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-spacetime-3c0f4d3311",
+   "form": "prose",
+   "dense": 2,
+   "bm25": 1,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-spacetime-367fc0f8c5",
+   "form": "prose",
+   "dense": 1,
+   "bm25": 28,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-spacetime-815f036093",
+   "form": "prose",
+   "dense": 18,
+   "bm25": 2,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-spacetime-fe0876ac00",
+   "form": "prose",
+   "dense": 1,
+   "bm25": 69,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-time-419c01a53a",
+   "form": "prose",
+   "dense": 1,
+   "bm25": null,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-time-07e2f105ba",
+   "form": "prose",
+   "dense": null,
+   "bm25": null,
+   "union50": false,
+   "union200": false
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-time-60deb1c117",
+   "form": "prose",
+   "dense": 1,
+   "bm25": 5,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-timeandspace-0e34c9550d",
+   "form": "prose",
+   "dense": 2,
+   "bm25": 1,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-timeandspace-a7db4fcbd9",
+   "form": "prose",
+   "dense": 2,
+   "bm25": 9,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-timeandspace-aa47e6342d",
+   "form": "prose",
+   "dense": 142,
+   "bm25": null,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-wavevectorspace-4b81311d4f",
+   "form": "prose",
+   "dense": 3,
+   "bm25": 5,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-wavevectorspace-1f5c55e8f7",
+   "form": "formal",
+   "dense": 2,
+   "bm25": 64,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-wavevectorspace-27a211f704",
+   "form": "formal",
+   "dense": 1,
+   "bm25": 23,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-wavevectorspace-982d05bfe4",
+   "form": "prose",
+   "dense": 2,
+   "bm25": null,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-wavevectorspace-299fbb8340",
+   "form": "prose",
+   "dense": null,
+   "bm25": null,
+   "union50": false,
+   "union200": false
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-wavevectorspace-a981b8a1d4",
+   "form": "prose",
+   "dense": 12,
+   "bm25": 99,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-canonicalensemble-edcdbf9c60",
+   "form": "prose",
+   "dense": 1,
+   "bm25": 95,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-canonicalensemble-c8fdb8f671",
+   "form": "prose",
+   "dense": 1,
+   "bm25": 1,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-canonicalensemble-a01e25a081",
+   "form": "prose",
+   "dense": 1,
+   "bm25": 4,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-canonicalensemble-027d0330ea",
+   "form": "prose",
+   "dense": 1,
+   "bm25": 4,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-canonicalensemble-8dc399ef3e",
+   "form": "prose",
+   "dense": 1,
+   "bm25": 1,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-canonicalensemble-71d0b1f23b",
+   "form": "prose",
+   "dense": 1,
+   "bm25": 1,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-temperature-95915561ef",
+   "form": "prose",
+   "dense": 1,
+   "bm25": 3,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-temperature-c16484c888",
+   "form": "prose",
+   "dense": 1,
+   "bm25": 5,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-temperature-23d9e79cd2",
+   "form": "prose",
+   "dense": 2,
+   "bm25": 2,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-temperature-e72d90ce44",
+   "form": "prose",
+   "dense": null,
+   "bm25": 15,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-temperature-a0b988db29",
+   "form": "prose",
+   "dense": 23,
+   "bm25": 23,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-temperature-311cfb736a",
+   "form": "prose",
+   "dense": 2,
+   "bm25": 1,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-temperature-5c05c18af3",
+   "form": "prose",
+   "dense": 1,
+   "bm25": 1,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-temperature-890897a0a7",
+   "form": "prose",
+   "dense": 2,
+   "bm25": 7,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-units-5c0e1896fb",
+   "form": "prose",
+   "dense": 18,
+   "bm25": null,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-units-c150144234",
+   "form": "prose",
+   "dense": 31,
+   "bm25": null,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-units-8243207667",
+   "form": "prose",
+   "dense": 7,
+   "bm25": 68,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-units-8dac6187d6",
+   "form": "prose",
+   "dense": null,
+   "bm25": null,
+   "union50": false,
+   "union200": false
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-units-b495ce23f7",
+   "form": "prose",
+   "dense": 15,
+   "bm25": 33,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-units-a87021d164",
+   "form": "prose",
+   "dense": 1,
+   "bm25": 1,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-units-df5900f021",
+   "form": "prose",
+   "dense": 1,
+   "bm25": 1,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-units-97ff7ba52d",
+   "form": "prose",
+   "dense": 1,
+   "bm25": 3,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-units-2a6c761473",
+   "form": "prose",
+   "dense": 3,
+   "bm25": null,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-units-272c15cfaa",
+   "form": "prose",
+   "dense": 5,
+   "bm25": 7,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-units-c35c5f7ca0",
+   "form": "prose",
+   "dense": 118,
+   "bm25": 71,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-units-f2804cda66",
+   "form": "prose",
+   "dense": 4,
+   "bm25": 56,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-units-b4eee15a32",
+   "form": "prose",
+   "dense": 1,
+   "bm25": null,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-units-d9f5bc3c31",
+   "form": "prose",
+   "dense": 1,
+   "bm25": 3,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-units-3616439f45",
+   "form": "prose",
+   "dense": 2,
+   "bm25": 1,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-units-f04e050702",
+   "form": "prose",
+   "dense": 1,
+   "bm25": 1,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-units-9938a8f8fb",
+   "form": "prose",
+   "dense": 1,
+   "bm25": null,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-units-4669099b79",
+   "form": "prose",
+   "dense": 1,
+   "bm25": null,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-units-82ee765f11",
+   "form": "prose",
+   "dense": 1,
+   "bm25": 11,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-units-027a8902fc",
+   "form": "prose",
+   "dense": 3,
+   "bm25": 3,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-units-5ec462fa3e",
+   "form": "prose",
+   "dense": 2,
+   "bm25": 10,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-units-798d1fe06d",
+   "form": "prose",
+   "dense": null,
+   "bm25": null,
+   "union50": false,
+   "union200": false
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-units-629ea3c244",
+   "form": "prose",
+   "dense": 1,
+   "bm25": 49,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-units-06dc3c1a3c",
+   "form": "prose",
+   "dense": 1,
+   "bm25": 1,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-units-9063def13a",
+   "form": "prose",
+   "dense": null,
+   "bm25": 22,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-units-d17be6f6a1",
+   "form": "prose",
+   "dense": 25,
+   "bm25": 24,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-units-dc3ab1593f",
+   "form": "prose",
+   "dense": 1,
+   "bm25": 1,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-units-ed6cfcb45d",
+   "form": "prose",
+   "dense": 71,
+   "bm25": null,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-units-579519f268",
+   "form": "prose",
+   "dense": null,
+   "bm25": null,
+   "union50": false,
+   "union200": false
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-units-06e2d3a03b",
+   "form": "prose",
+   "dense": 100,
+   "bm25": null,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-units-af3eec3cd3",
+   "form": "prose",
+   "dense": 34,
+   "bm25": 200,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-units-2b8d5ac3f6",
+   "form": "prose",
+   "dense": 135,
+   "bm25": null,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-units-1be03a4cac",
+   "form": "prose",
+   "dense": 1,
+   "bm25": 1,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-units-697813926b",
+   "form": "prose",
+   "dense": 1,
+   "bm25": 3,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-units-874de0bb7b",
+   "form": "prose",
+   "dense": 7,
+   "bm25": 1,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-units-d8de4a587a",
+   "form": "prose",
+   "dense": 1,
+   "bm25": 1,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-units-d50437b03d",
+   "form": "prose",
+   "dense": 2,
+   "bm25": 1,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-units-a071d53cc1",
+   "form": "prose",
+   "dense": 1,
+   "bm25": null,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-units-a8227f31cc",
+   "form": "prose",
+   "dense": 2,
+   "bm25": 2,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-units-b31a19a7a9",
+   "form": "prose",
+   "dense": 1,
+   "bm25": 36,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-units-170369aeb8",
+   "form": "prose",
+   "dense": 71,
+   "bm25": 2,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-units-7ec3bb62a5",
+   "form": "prose",
+   "dense": 5,
+   "bm25": 10,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-units-1083ab255e",
+   "form": "prose",
+   "dense": 9,
+   "bm25": null,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-units-7c85d7090d",
+   "form": "formal",
+   "dense": 18,
+   "bm25": 17,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-units-e3539ca3db",
+   "form": "prose",
+   "dense": 4,
+   "bm25": 2,
+   "union50": true,
+   "union200": true
+  },
+  {
+   "file": "physlib-api-maps",
+   "id": "api-units-c3619d629e",
+   "form": "prose",
+   "dense": 1,
+   "bm25": 1,
+   "union50": true,
+   "union200": true
+  }
+ ]
+}

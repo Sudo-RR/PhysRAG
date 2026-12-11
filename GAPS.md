@@ -62,7 +62,14 @@ From [docs/production-rag-audit.md](docs/production-rag-audit.md); project skill
 
 bge-small is **not** shown to be exhausted. Only concatenated text was tried; independent channels and representations were not.
 
-**Diagnostics.** Tuning only, existing harnesses, no new dependencies:
+**Diagnostics 1 and 2: run 11 December 2026** (`experiments/context-engine/diagnostics.log`, V1, tuning):
+
+- **Candidate losses are concept queries.** `mathlib-undergrad` has 56 of the 124 and `mathlib-overview` 38. Formal-statement and API-map queries lose little at this stage: 3, 9 and 14 in `mathlib-100`, `mathlib-1000` and `physlib-api-maps`.
+- **The query-form rules** marked 99 queries formal, 833 prose and none as names.
+- **BM25 over name words is a weak channel.** Alone, it finds 548 answers in its best 200, against 808 for dense. Added to the dense 200, it recovers 8 of the 124 candidate losses at its best 50, and 18 at its best 200. **Refuted as a main lever:** a name channel without query-to-name vocabulary mapping adds little recall. Concept queries' words aren't in the answers' names.
+- **Implication:** the 158 ordering losses (in the 200, not the top 10) are the larger and cheaper target. Re-ranking deeper (item 6) moves up; separate representations (item 4) and parent-child retrieval (item 8) are what could reach concept-query candidate losses.
+
+**Further diagnostics.** Tuning only, existing harnesses, no new dependencies:
 
 1. **A loss table by query form.** Split candidate and ordering losses by query file and by form (a name, a formal statement, prose). Tells which channel to add.
 2. **Name channel recall.** BM25 over name parts (NumPy, about 360,000 rows): its recall@200 alone, then the union with dense. This differs from the rejected test, which fused ranks on 42 queries.
