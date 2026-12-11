@@ -134,6 +134,21 @@ def audit_record(path, task, config, engine):
         context = value.get("context", value)
         require(len(text.encode()) <= p["arguments"].get("budget", 8000), "Packet overflow")
         require(context["bytes"] == len(text.encode()), "Self-count mismatch")
+        require(context["graph"] == config["graph_digest"], "Graph identity mismatch")
+        for name, prerequisite in context["prerequisites"].items():
+            require(
+                any(
+                    engine.evidence(i).signature == prerequisite["signature"]
+                    and engine.evidence(i).module == prerequisite["module"]
+                    for i in engine.rows(name)
+                ),
+                "Incorrect prerequisite signature",
+            )
+        for declaration in context["declarations"]:
+            require(
+                all(name in context["prerequisites"] for name in declaration["prerequisites"]),
+                "Unresolved prerequisite reference",
+            )
         packets += 1
         for declaration in context["declarations"]:
             source = declaration["source"]

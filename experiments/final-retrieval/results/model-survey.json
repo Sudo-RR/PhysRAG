@@ -1,0 +1,51 @@
+{
+  "selection_before_quality": true,
+  "provider": "CPUExecutionProvider",
+  "gpu_used": false,
+  "additional_inference_payment": false,
+  "selected": "BAAI/bge-large-en-v1.5",
+  "reason": "Largest practical official self-contained ONNX control with matching BGE tokenizer/prefix/CLS semantics; bounded two-thread feasibility probe preceded corpus selection and retrieval outcomes.",
+  "candidates": [
+    {
+      "id": "Qwen/Qwen3-Embedding-0.6B",
+      "revision": "97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3",
+      "license": "Apache-2.0",
+      "tested": false,
+      "source": "https://huggingface.co/Qwen/Qwen3-Embedding-0.6B",
+      "notes": "Instruction-aware query formatting and last-token pooling; community ONNX conversion has unset license metadata and external weights. Not selected for this bounded CPU control; no quality or performance judgment.",
+      "onnx_alternative": {
+        "id": "onnx-community/Qwen3-Embedding-0.6B-ONNX",
+        "revision": "c25a394dd583836952667c12f008335071b3f43d",
+        "graph_bytes": 307161415,
+        "external_data_bytes": 2093436928
+      }
+    },
+    {
+      "id": "BAAI/bge-base-en-v1.5",
+      "revision": "a5beb1e3e68b9ab74eb54cfd186867f64f240e1a",
+      "license": "MIT",
+      "tested": false,
+      "onnx_bytes": 435811539,
+      "source": "https://huggingface.co/BAAI/bge-base-en-v1.5",
+      "notes": "Practical official ONNX fallback; selected larger control after its feasibility probe succeeded."
+    },
+    {
+      "id": "BAAI/bge-large-en-v1.5",
+      "revision": "d4aa6901d3a41ba39fb536a557fa166f842b0e09",
+      "license": "MIT",
+      "tested": true,
+      "onnx_bytes": 1336854281,
+      "source": "https://huggingface.co/BAAI/bge-large-en-v1.5",
+      "notes": "Official self-contained FP32 ONNX, 1024 dimensions, matching tokenizer/query prefix/CLS normalization. Resource cap: selected subset, two threads, batch one, three hours, 10 GB working set."
+    },
+    {
+      "id": "jinaai/jina-embeddings-v2-base-code",
+      "revision": "516f4baf13dec4ddddda8631e019b5737c8bc250",
+      "license": "Apache-2.0",
+      "tested": false,
+      "onnx_bytes": 641517466,
+      "source": "https://huggingface.co/jinaai/jina-embeddings-v2-base-code",
+      "notes": "Available open code-oriented ONNX candidate, existing cache only tokenizer. Deferred to isolate encoder capacity within the same BGE representation/tokenization family; no Lean retrieval result is claimed."
+    }
+  ]
+}

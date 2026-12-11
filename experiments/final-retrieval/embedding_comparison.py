@@ -182,6 +182,13 @@ def evaluate(corpus, assets, models, work):
     small = embed.load(
         MODELS[LOOKUP_MODEL], assets / "cache/models", max_tokens=512, batch_size=1, threads=2
     )
+    small_document_start = time.perf_counter()
+    small_document_vectors = small.embed(texts)
+    small_document_seconds = time.perf_counter() - small_document_start
+    reused_documents = np.asarray(corpus.index.vectors[selected])
+    document_agreement = float(np.max(np.abs(small_document_vectors - reused_documents)))
+    if document_agreement > 1e-4:
+        raise RuntimeError("Fresh small embeddings differ from the reused control vectors")
     external_needed = [i for i in covered if i >= len(corpus.tuning)]
     small_times = []
     small_values = {}
@@ -192,6 +199,9 @@ def evaluate(corpus, assets, models, work):
     qexternal = [small_values[i] for i in external_needed]
     qsmall = {i: corpus.query_vectors[i] for i in covered if i < len(corpus.tuning)}
     qsmall.update(dict(zip(external_needed, qexternal, strict=True)))
+    query_agreement = max(float(np.max(np.abs(qsmall[i] - small_values[i]))) for i in covered)
+    if query_agreement > 1e-4:
+        raise RuntimeError("Fresh small query embeddings differ from cached tuning vectors")
     qlarge = dict(zip(covered, qlarge, strict=True))
     positions = {r: i for i, r in enumerate(rows)}
     large_vectors = np.load(work / "large-documents.npy", mmap_mode="r")
@@ -237,6 +247,9 @@ def evaluate(corpus, assets, models, work):
         "covered_queries": len(covered),
         "all_queries": len(queries),
         "large_query_embedding_seconds": query_seconds,
+        "small_document_embedding_seconds": small_document_seconds,
+        "small_document_control_max_abs_difference": document_agreement,
+        "small_query_control_max_abs_difference": query_agreement,
         "query_embedding_latency_seconds": {
             name: {
                 "observations": len(values),
@@ -259,6 +272,8 @@ def evaluate(corpus, assets, models, work):
             ),
         },
         "large_process_memory": large_memory,
+        "query_embedding_samples_seconds": {"small": small_times, "large": large_times},
+        "search_samples_seconds": latency,
         "search_latency_seconds": {
             k: {"median": float(np.median(v)), "p95": float(np.quantile(v, 0.95))}
             for k, v in latency.items()

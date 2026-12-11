@@ -187,6 +187,9 @@ def embed_docs(corpus, assets, work):
 
 def evaluate(corpus, assets, work):
     evaluation_start = time.perf_counter()
+    query_log = RESULT / "queries.jsonl"
+    if query_log.exists():
+        raise RuntimeError("Preserve the existing evaluation log; use a new experiment for reruns")
     config = json.loads((HERE / "field-config.json").read_text(encoding="utf-8"))
     progress = json.loads((work / "doc-progress.json").read_text())
     docrows = np.load(work / "doc-rows.npy")
@@ -273,10 +276,20 @@ def evaluate(corpus, assets, work):
             rerank_times.append(time.perf_counter() - t)
             ranked = [pool[j] for j in sorted(range(len(pool)), key=lambda j: -scores[j])]
             r["methods"]["E"] = outcome(corpus, q, craw, ranked)
+            r["rerank_seconds"] = rerank_times[-1]
+            show({"reranked": len(rerank_times), "query": q["id"], "seconds": rerank_times[-1]})
         records.append(r)
+        with query_log.open("a", encoding="utf-8") as stream:
+            stream.write(json.dumps(r, ensure_ascii=False) + "\n")
         if i % 100 == 0:
             show({"queries": i + 1, "total": len(queries), "reranked": len(rerank_times)})
     summaries = summarise(records, list("ABCDE"))
+    baseline_result = json.loads((RESULT / "baseline.json").read_text(encoding="utf-8"))
+    if (
+        summaries["tuning:all"]["metrics"]["A"]
+        != baseline_result["summary"]["tuning:all"]["metrics"]["A"]
+    ):
+        raise RuntimeError("Final combined-channel baseline differs from the pre-embedding gate")
     rerank_subset = [r for r in records if "E" in r["methods"]]
     result = {
         "config": config,
@@ -289,6 +302,7 @@ def evaluate(corpus, assets, work):
             for m, v in latency.items()
         },
         "rerank_seconds": rerank_times,
+        "candidate_search_samples_seconds": latency,
         "doc_vectors_sha256": digest(work / "doc-vectors.npy"),
         "evaluation_seconds": time.perf_counter() - evaluation_start,
         "process_memory": memory_mb(),
