@@ -1,0 +1,123 @@
+{
+  "task": "m1000-continuous-mapping-theorem-80ffaa19fb",
+  "arm": "A",
+  "success": true,
+  "answer": [
+    "MeasureTheory.TendstoInDistribution.continuous_comp",
+    "Mathlib.MeasureTheory.Function.ConvergenceInDistribution"
+  ],
+  "tool_calls": 4,
+  "tool_response_bytes": 11891,
+  "source_files_inspected": [
+    "Mathlib/MeasureTheory/Function/ConvergenceInDistribution.lean"
+  ],
+  "usage": {
+    "totalTokens": 38773,
+    "inputTokens": 38560,
+    "cachedInputTokens": 24320,
+    "cacheWriteInputTokens": 0,
+    "outputTokens": 213,
+    "reasoningOutputTokens": 0
+  },
+  "error": null,
+  "tool_trace": [
+    {
+      "name": "grep",
+      "input": {
+        "library": "mathlib",
+        "pattern": "[Cc]ontinuous [Mm]apping [Tt]heorem|continuousMapping"
+      },
+      "bytes": 303
+    },
+    {
+      "name": "read",
+      "input": {
+        "path": "Mathlib/MeasureTheory/Function/ConvergenceInDistribution.lean",
+        "line": 120,
+        "count": 40
+      },
+      "bytes": 2192
+    },
+    {
+      "name": "grep",
+      "input": {
+        "library": "mathlib",
+        "pattern": "^namespace .*"
+      },
+      "bytes": 6636
+    },
+    {
+      "name": "read",
+      "input": {
+        "path": "Mathlib/MeasureTheory/Function/ConvergenceInDistribution.lean",
+        "line": 1,
+        "count": 65
+      },
+      "bytes": 2760
+    }
+  ],
+  "model": "gpt-6.2-sol",
+  "reasoning": "medium",
+  "session": {
+    "model": "gpt-6.2-sol",
+    "modelProvider": "openai",
+    "reasoningEffort": "medium",
+    "instructionSources": [],
+    "serviceTier": null
+  },
+  "thread_id": "01a26679-3fe1-7572-a861-0a390532d249",
+  "final_text": "ANSWER MeasureTheory.TendstoInDistribution.continuous_comp Mathlib.MeasureTheory.Function.ConvergenceInDistribution",
+  "turn_status": "completed",
+  "wall_seconds": 12.969000000040978,
+  "telemetry_complete": true,
+  "backend_events": [
+    {
+      "name": "grep",
+      "input": {
+        "library": "mathlib",
+        "pattern": "[Cc]ontinuous [Mm]apping [Tt]heorem|continuousMapping"
+      },
+      "bytes": 303,
+      "seconds": 0.36806050001177937,
+      "rerank_seconds": 0.0,
+      "error": false
+    },
+    {
+      "name": "read",
+      "input": {
+        "path": "Mathlib/MeasureTheory/Function/ConvergenceInDistribution.lean",
+        "line": 120,
+        "count": 40
+      },
+      "bytes": 2192,
+      "seconds": 0.0539823001017794,
+      "rerank_seconds": 0.0,
+      "error": false
+    },
+    {
+      "name": "grep",
+      "input": {
+        "library": "mathlib",
+        "pattern": "^namespace .*"
+      },
+      "bytes": 6636,
+      "seconds": 0.3937908000079915,
+      "rerank_seconds": 0.0,
+      "error": false
+    },
+    {
+      "name": "read",
+      "input": {
+        "path": "Mathlib/MeasureTheory/Function/ConvergenceInDistribution.lean",
+        "line": 1,
+        "count": 65
+      },
+      "bytes": 2760,
+      "seconds": 0.05616569996345788,
+      "rerank_seconds": 0.0,
+      "error": false
+    }
+  ],
+  "failure_category": null,
+  "uncached_input_tokens": 14240
+}

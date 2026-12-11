@@ -1,0 +1,23 @@
+{
+  "reranker": {
+    "id": "gte-reranker-modernbert-base",
+    "repository": "Alibaba-NLP/gte-reranker-modernbert-base",
+    "revision": "f7481e6055501a30fb19d090657df9ec1f79ab2c",
+    "license": "Apache-2.0",
+    "files": [
+      {
+        "path": "onnx/model.onnx",
+        "bytes": 598803940,
+        "sha256": "c6d3226502addbcd4d2cf273802957ebf8a2a6bf94037dcb9b1d95bfc01e5d93"
+      },
+      {
+        "path": "tokenizer.json",
+        "bytes": 3583499,
+        "sha256": "2aea6ff4701d063e7e029b6be695a1659f2caaa2ae4fb0e8b18285818271becd"
+      }
+    ]
+  },
+  "cpu_threads": 2,
+  "index": "sha256:d0ccf27ed617959dc0c7e5246e98e2d9382a522dda5c84365778b0ced00582de",
+  "graph": "sha256:6135e584a43d510cf73f2f25396e493db943d4e7ffc03fad771be6651203ea7b"
+}

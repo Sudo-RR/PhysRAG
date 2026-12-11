@@ -1,0 +1,83 @@
+{
+  "task": "m1000-szpilrajn-extension-theorem-8cf8f2a0a0",
+  "arm": "A",
+  "success": true,
+  "answer": [
+    "extend_partialOrder",
+    "Mathlib.Order.Extension.Linear"
+  ],
+  "tool_calls": 2,
+  "tool_response_bytes": 1554,
+  "source_files_inspected": [
+    "Mathlib/Order/Extension/Linear.lean"
+  ],
+  "usage": {
+    "totalTokens": 16410,
+    "inputTokens": 16322,
+    "cachedInputTokens": 4992,
+    "cacheWriteInputTokens": 0,
+    "outputTokens": 88,
+    "reasoningOutputTokens": 0
+  },
+  "error": null,
+  "tool_trace": [
+    {
+      "name": "grep",
+      "input": {
+        "library": "mathlib",
+        "pattern": "Szpilrajn"
+      },
+      "bytes": 132
+    },
+    {
+      "name": "read",
+      "input": {
+        "path": "Mathlib/Order/Extension/Linear.lean",
+        "line": 15,
+        "count": 35
+      },
+      "bytes": 1422
+    }
+  ],
+  "model": "gpt-6.2-sol",
+  "reasoning": "medium",
+  "session": {
+    "model": "gpt-6.2-sol",
+    "modelProvider": "openai",
+    "reasoningEffort": "medium",
+    "instructionSources": [],
+    "serviceTier": null
+  },
+  "thread_id": "01a2666f-4418-7901-8ba9-9a4d34d4f2ef",
+  "final_text": "ANSWER extend_partialOrder Mathlib.Order.Extension.Linear",
+  "turn_status": "completed",
+  "wall_seconds": 6.296999999904074,
+  "telemetry_complete": true,
+  "backend_events": [
+    {
+      "name": "grep",
+      "input": {
+        "library": "mathlib",
+        "pattern": "Szpilrajn"
+      },
+      "bytes": 132,
+      "seconds": 0.3421433001058176,
+      "rerank_seconds": 0.0,
+      "error": false
+    },
+    {
+      "name": "read",
+      "input": {
+        "path": "Mathlib/Order/Extension/Linear.lean",
+        "line": 15,
+        "count": 35
+      },
+      "bytes": 1422,
+      "seconds": 0.03725809999741614,
+      "rerank_seconds": 0.0,
+      "error": false
+    }
+  ],
+  "failure_category": null,
+  "uncached_input_tokens": 11330
+}

@@ -1,0 +1,70 @@
+{
+  "id": "full-v2-docstrings-20261211",
+  "sampling_status": "proposed",
+  "corpus": "complete eligible V2 index",
+  "index_digest": "sha256:d0ccf27ed617959dc0c7e5246e98e2d9382a522dda5c84365778b0ced00582de",
+  "index_rows": 358711,
+  "doc_rows": 111723,
+  "model": {
+    "id": "bge-small-en-v1.5",
+    "repository": "BAAI/bge-small-en-v1.5",
+    "revision": "5c38ec7c405ec4b44b94cc5a9bb96e735b38267a",
+    "licence": "MIT",
+    "files": {
+      "onnx/model.onnx": "sha256:828e1496d7fabb79cfa4dcd84fa38625c0d3d21da474a00f08db0f559940cf35",
+      "tokenizer.json": "sha256:d241a60d5e8f04cc1b2b3e9ef7a4921b27bf526d9f6050ab90f9267a1f9e5c66"
+    },
+    "dimensions": 384,
+    "pooling": "cls",
+    "query_prefix": "Represent this sentence for searching relevant passages: ",
+    "document_prefix": ""
+  },
+  "max_tokens": 512,
+  "threads": 2,
+  "batch_size": 1,
+  "tuning_vector_sha256": "sha256:e5d79a689334699ff919a5e742615e8f1a1f0de6c28e939ca306200bb9caf288",
+  "external_sha256": "sha256:0ce093ebb9da90c046d10b4e50a901edd8237a5aef357df1a3e08f5f5c1a1294",
+  "candidate_depths": [
+    50,
+    100,
+    200
+  ],
+  "methods": {
+    "A": "combined representation, cosine candidates then existing namespace ordering",
+    "B": "docstrings only; rows without docstrings have no vector",
+    "C": "balanced deduplicated A/B candidate union at the same total K budget; combined-score namespace ordering",
+    "D": "raw maximum cosine across combined/docstring channels, full-corpus search, namespace ordering",
+    "E": "C union of 200 candidates, every candidate cross-encoded on 24 hash-selected tuning queries"
+  },
+  "rerank_queries": [
+    "api-flrw-55215df971",
+    "api-units-8dac6187d6",
+    "over-heine-borel-theorem-finite-dimensional-normed-s-1ae9bc5fda",
+    "over-stopping-time-99cbe1aea7",
+    "over-subfield-bf2124b589",
+    "api-spectraltheory-7045ba3d6b",
+    "api-flrw-5eccc890ee",
+    "under-quadratic-form-2f58238ae0",
+    "over-convex-function-57c1a3fa1c",
+    "under-associative-algebra-over-a-commutative-ring-db167bbbf0",
+    "api-hamiltonianmechanics-3bd066824f",
+    "api-units-e3539ca3db",
+    "api-flrw-ef8268131f",
+    "api-hamiltonianmechanics-e4aefb4887",
+    "infinitely-many-primes",
+    "over-tensor-product-of-algebras-a934cd6e82",
+    "under-maximum-principle-e3d68f92a9",
+    "api-units-df5900f021",
+    "m1000-stewart-s-theorem-68872c9097",
+    "api-tensors-9813f6820e",
+    "under-change-of-variable-2ee476df5c",
+    "under-isometries-of-a-euclidean-affine-space-e4830e49e6",
+    "m1000-sylvester-s-determinant-theorem-1635ebe8c3",
+    "api-spaced-ea285636c5"
+  ],
+  "bootstrap": {
+    "resamples": 2000,
+    "seed": 20261211,
+    "external_cluster": "target"
+  }
+}

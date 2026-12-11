@@ -1,0 +1,90 @@
+{
+  "arms": {
+    "A": {
+      "attempts": 3,
+      "accepted": 3,
+      "usage": {
+        "totalTokens": 128878,
+        "inputTokens": 128219,
+        "cachedInputTokens": 85504,
+        "cacheWriteInputTokens": 0,
+        "outputTokens": 659,
+        "reasoningOutputTokens": 19
+      },
+      "telemetry_complete": true,
+      "total_tokens_per_accepted": 42959.333333333336,
+      "uncached_input_tokens": 42715,
+      "tool_calls": 12,
+      "response_bytes": 50760,
+      "explicit_source_reads": 4,
+      "wall_seconds": 38.12399999983609,
+      "retrieval_seconds": 0,
+      "rerank_seconds": 0.0,
+      "failures": {}
+    },
+    "B": {
+      "attempts": 3,
+      "accepted": 2,
+      "usage": null,
+      "telemetry_complete": false,
+      "total_tokens_per_accepted": null,
+      "uncached_input_tokens": null,
+      "tool_calls": 12,
+      "response_bytes": 37018,
+      "explicit_source_reads": 4,
+      "wall_seconds": 33.75,
+      "retrieval_seconds": 1.2757064000470564,
+      "rerank_seconds": 0.0,
+      "failures": {
+        "execution": 1
+      }
+    },
+    "C": {
+      "attempts": 3,
+      "accepted": 3,
+      "usage": {
+        "totalTokens": 148562,
+        "inputTokens": 147948,
+        "cachedInputTokens": 101888,
+        "cacheWriteInputTokens": 0,
+        "outputTokens": 614,
+        "reasoningOutputTokens": 0
+      },
+      "telemetry_complete": true,
+      "total_tokens_per_accepted": 49520.666666666664,
+      "uncached_input_tokens": 46060,
+      "tool_calls": 18,
+      "response_bytes": 64683,
+      "explicit_source_reads": 2,
+      "wall_seconds": 36.32799999997951,
+      "retrieval_seconds": 6.504527100012638,
+      "rerank_seconds": 0.0,
+      "failures": {}
+    },
+    "D": {
+      "attempts": 3,
+      "accepted": 3,
+      "usage": {
+        "totalTokens": 141286,
+        "inputTokens": 140536,
+        "cachedInputTokens": 98304,
+        "cacheWriteInputTokens": 0,
+        "outputTokens": 750,
+        "reasoningOutputTokens": 22
+      },
+      "telemetry_complete": true,
+      "total_tokens_per_accepted": 47095.333333333336,
+      "uncached_input_tokens": 42232,
+      "tool_calls": 16,
+      "response_bytes": 38513,
+      "explicit_source_reads": 5,
+      "wall_seconds": 43.578000000095926,
+      "retrieval_seconds": 2.956300299963914,
+      "rerank_seconds": 0.03397029999177903,
+      "failures": {}
+    }
+  },
+  "paired_task_blocks": 3,
+  "paired_intervals": {},
+  "confidence": "Continuity queries; new task sample disjoint from v1. Small samples cannot rank methods decisively."
+}

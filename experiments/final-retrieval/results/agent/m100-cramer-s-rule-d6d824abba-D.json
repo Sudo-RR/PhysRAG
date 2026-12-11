@@ -1,0 +1,125 @@
+{
+  "task": "m100-cramer-s-rule-d6d824abba",
+  "arm": "D",
+  "success": true,
+  "answer": [
+    "Matrix.mulVec_cramer",
+    "Mathlib.LinearAlgebra.Matrix.Adjugate"
+  ],
+  "tool_calls": 4,
+  "tool_response_bytes": 16696,
+  "source_files_inspected": [
+    "Mathlib/LinearAlgebra/Matrix/Adjugate.lean"
+  ],
+  "usage": {
+    "totalTokens": 47737,
+    "inputTokens": 47546,
+    "cachedInputTokens": 30336,
+    "cacheWriteInputTokens": 0,
+    "outputTokens": 191,
+    "reasoningOutputTokens": 28
+  },
+  "error": null,
+  "tool_trace": [
+    {
+      "name": "lookup_context",
+      "input": {
+        "query": "Cramer's Rule",
+        "maths": true,
+        "budget": 13000
+      },
+      "bytes": 12968
+    },
+    {
+      "name": "grep",
+      "input": {
+        "library": "mathlib",
+        "pattern": "Cramer.s [Rr]ule"
+      },
+      "bytes": 1367
+    },
+    {
+      "name": "read",
+      "input": {
+        "path": "Mathlib/LinearAlgebra/Matrix/Adjugate.lean",
+        "line": 14,
+        "count": 34
+      },
+      "bytes": 1256
+    },
+    {
+      "name": "read",
+      "input": {
+        "path": "Mathlib/LinearAlgebra/Matrix/Adjugate.lean",
+        "line": 270,
+        "count": 22
+      },
+      "bytes": 1105
+    }
+  ],
+  "model": "gpt-6.2-sol",
+  "reasoning": "medium",
+  "session": {
+    "model": "gpt-6.2-sol",
+    "modelProvider": "openai",
+    "reasoningEffort": "medium",
+    "instructionSources": [],
+    "serviceTier": null
+  },
+  "thread_id": "01a2667c-690d-7d21-9603-bf0747dd0313",
+  "final_text": "ANSWER Matrix.mulVec_cramer Mathlib.LinearAlgebra.Matrix.Adjugate",
+  "turn_status": "completed",
+  "wall_seconds": 28.51500000001397,
+  "telemetry_complete": true,
+  "backend_events": [
+    {
+      "name": "lookup_context",
+      "input": {
+        "query": "Cramer's Rule",
+        "maths": true,
+        "budget": 13000
+      },
+      "bytes": 12968,
+      "seconds": 17.21205510001164,
+      "rerank_seconds": 17.099765799939632,
+      "error": false
+    },
+    {
+      "name": "grep",
+      "input": {
+        "library": "mathlib",
+        "pattern": "Cramer.s [Rr]ule"
+      },
+      "bytes": 1367,
+      "seconds": 0.2675032000988722,
+      "rerank_seconds": 0.0,
+      "error": false
+    },
+    {
+      "name": "read",
+      "input": {
+        "path": "Mathlib/LinearAlgebra/Matrix/Adjugate.lean",
+        "line": 14,
+        "count": 34
+      },
+      "bytes": 1256,
+      "seconds": 0.050769400084391236,
+      "rerank_seconds": 0.0,
+      "error": false
+    },
+    {
+      "name": "read",
+      "input": {
+        "path": "Mathlib/LinearAlgebra/Matrix/Adjugate.lean",
+        "line": 270,
+        "count": 22
+      },
+      "bytes": 1105,
+      "seconds": 0.049400400021113455,
+      "rerank_seconds": 0.0,
+      "error": false
+    }
+  ],
+  "failure_category": null,
+  "uncached_input_tokens": 17210
+}

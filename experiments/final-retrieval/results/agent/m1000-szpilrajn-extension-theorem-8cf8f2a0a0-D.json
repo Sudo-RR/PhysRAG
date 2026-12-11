@@ -1,0 +1,60 @@
+{
+  "task": "m1000-szpilrajn-extension-theorem-8cf8f2a0a0",
+  "arm": "D",
+  "success": true,
+  "answer": [
+    "extend_partialOrder",
+    "Mathlib.Order.Extension.Linear"
+  ],
+  "tool_calls": 1,
+  "tool_response_bytes": 7979,
+  "source_files_inspected": [],
+  "usage": {
+    "totalTokens": 13909,
+    "inputTokens": 13867,
+    "cachedInputTokens": 5504,
+    "cacheWriteInputTokens": 0,
+    "outputTokens": 42,
+    "reasoningOutputTokens": 0
+  },
+  "error": null,
+  "tool_trace": [
+    {
+      "name": "lookup_context",
+      "input": {
+        "query": "Szpilrajn extension theorem",
+        "maths": true
+      },
+      "bytes": 7979
+    }
+  ],
+  "model": "gpt-6.2-sol",
+  "reasoning": "medium",
+  "session": {
+    "model": "gpt-6.2-sol",
+    "modelProvider": "openai",
+    "reasoningEffort": "medium",
+    "instructionSources": [],
+    "serviceTier": null
+  },
+  "thread_id": "01a26676-8175-79e2-8301-0c143a62ad5f",
+  "final_text": "ANSWER extend_partialOrder Mathlib.Order.Extension.Linear",
+  "turn_status": "completed",
+  "wall_seconds": 22.07799999997951,
+  "telemetry_complete": true,
+  "backend_events": [
+    {
+      "name": "lookup_context",
+      "input": {
+        "query": "Szpilrajn extension theorem",
+        "maths": true
+      },
+      "bytes": 7979,
+      "seconds": 18.141731600044295,
+      "rerank_seconds": 16.60089199990034,
+      "error": false
+    }
+  ],
+  "failure_category": null,
+  "uncached_input_tokens": 8363
+}

@@ -1,0 +1,5 @@
+{
+  "valid_treatment_comparison": false,
+  "reason": "First smoke acceptance gate failed to detect missing full-precision reranker weights; D fell back to conventional search. Initial collection was stopped, with one interrupted B attempt. All raw attempts are preserved and count in total expenditure.",
+  "repair": "Fetched repository-pinned Apache-2.0 FP32 model and added CPU-only natural-language reranker/evidence gate before agent inference."
+}

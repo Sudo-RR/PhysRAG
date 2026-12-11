@@ -5,6 +5,7 @@ No API clients, keys, metered inference or production-default changes.
 
 from __future__ import annotations
 
+# ruff: noqa: E402 -- set CPU limits before importing NumPy
 import os
 
 for _variable in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS"):
@@ -92,7 +93,17 @@ class TimedReranker:
 
 
 class Tools:
-    _git = Backend._git
+    def _git(self, source, *args):
+        result = subprocess.run(  # noqa: S603 - pinned source read, no upstream execution
+            ["git", f"--git-dir={self.gits[source]}", "-c", "core.longpaths=true", *args],  # noqa: S607
+            capture_output=True,
+            check=False,
+            timeout=20,
+        )
+        if result.returncode not in (0, 1):
+            raise RuntimeError(result.stderr.decode("utf-8", errors="replace").strip())
+        return result.stdout.decode("utf-8", errors="replace")
+
     grep = Backend.grep
     read = Backend.read
     EXCLUDED = Backend.EXCLUDED
@@ -110,7 +121,7 @@ class Tools:
             lib.id: [r.module.replace(".", "/") + "/*" for r in lib.roots]
             for lib in self.order.libraries
         }
-        common = dict(verify=False, threads=2, cache_dir=assets / "cache")
+        common = {"verify": False, "threads": 2, "cache_dir": assets / "cache"}
         self.plain = LookupService(assets / "v2-index", self.order, registry.sources, **common)
         self.reranked = LookupService(
             assets / "v2-index", self.order, registry.sources, rerank=True, **common
@@ -131,7 +142,8 @@ class Tools:
     def tools(self, arm, adapter, settings):
         tools = arm_tools("A", self)
         tools[1][0]["description"] += (
-            " Paths must be relative .lean files under Mathlib/, Physlib/, PhyslibAlpha/ or QuantumInfo/."
+            " Paths must be relative .lean files under Mathlib/, Physlib/, "
+            "PhyslibAlpha/ or QuantumInfo/."
         )
         for tool in self.extra.get(arm, []):
             schema = json.loads(json.dumps(tool.input_schema))
@@ -149,7 +161,7 @@ class Tools:
                 return tool.call(args)
 
             tools.append(
-                (dict(name=tool.name, description=tool.description, input_schema=schema), call)
+                ({"name": tool.name, "description": tool.description, "input_schema": schema}, call)
             )
         wrapped = []
         for schema, function in tools:
@@ -163,18 +175,21 @@ class Tools:
                     text = "error: " + str(error)
                 remaining = settings["max_tool_bytes"] - adapter.returned_bytes
                 if len(text.encode()) > remaining:
-                    text = "error: response exceeds remaining byte budget; answer using existing evidence"
+                    text = (
+                        "error: response exceeds remaining byte budget; "
+                        "answer using existing evidence"
+                    )
                 if len(text.encode()) > remaining:
                     text = ""  # never send a partial signature or partial JSON packet
                 self.events.append(
-                    dict(
-                        name=name,
-                        input=given,
-                        bytes=len(text.encode()),
-                        seconds=time.perf_counter() - start,
-                        rerank_seconds=self.rerank_seconds - before,
-                        error=not text.strip() or text.startswith("error:"),
-                    )
+                    {
+                        "name": name,
+                        "input": given,
+                        "bytes": len(text.encode()),
+                        "seconds": time.perf_counter() - start,
+                        "rerank_seconds": self.rerank_seconds - before,
+                        "error": not text.strip() or text.startswith("error:"),
+                    }
                 )
                 return text
 
@@ -182,7 +197,7 @@ class Tools:
         return wrapped
 
 
-def prepare(backend, assets):
+def prepare(backend):
     old = json.loads(
         (ROOT / "experiments/graph-retrieval/subscription-agent-v1.json").read_text(
             encoding="utf-8"
@@ -208,13 +223,13 @@ def prepare(backend, assets):
                     answers[a] = backend.evidence.evidence(r).module
             if answers:
                 pool.append(
-                    dict(
-                        id=q.id,
-                        prompt="Find the declaration for: " + q.query,
-                        library=q.library,
-                        answers=answers,
-                        file=name,
-                    )
+                    {
+                        "id": q.id,
+                        "prompt": "Find the declaration for: " + q.query,
+                        "library": q.library,
+                        "answers": answers,
+                        "file": name,
+                    }
                 )
         pools[name] = sorted(
             pool, key=lambda x: hashlib.sha256(("20261211:" + x["id"]).encode()).hexdigest()
@@ -248,42 +263,45 @@ def prepare(backend, assets):
         task = pools[file].pop(0)
         task["category"] = category
         tasks.append(task)
-    config = dict(
-        id="context-agent-20261211-v1",
-        sampling_status="proposed",
-        selection_sealed_before_inference=True,
-        seed=20261211,
-        model="gpt-6.2-sol",
-        effort="medium",
-        max_tool_calls=24,
-        max_tool_bytes=96000,
-        max_seconds=300,
-        context_budget=8000,
-        threads=2,
-        reserve_percent=30,
-        instructions=INSTRUCTIONS,
-        baseline_main="383129959837db605d6725a9c94c6d18b073cb7b",
-        source_commits=backend.commits,
-        index_digest=backend.index.manifest["digest"],
-        index_manifest_sha256=sha(backend.index.path / "manifest.json"),
-        graph_digest=backend.graph.digest,
-        tasks=tasks,
-        excluded_historical_tasks=sorted(excluded),
-        arms={
+    config = {
+        "id": "context-agent-20261211-v1",
+        "sampling_status": "proposed",
+        "selection_sealed_before_inference": True,
+        "seed": 20261211,
+        "model": "gpt-6.2-sol",
+        "effort": "medium",
+        "max_tool_calls": 24,
+        "max_tool_bytes": 96000,
+        "max_seconds": 300,
+        "context_budget": 8000,
+        "threads": 2,
+        "reserve_percent": 30,
+        "instructions": INSTRUCTIONS,
+        "baseline_main": "383129959837db605d6725a9c94c6d18b073cb7b",
+        "source_commits": backend.commits,
+        "index_digest": backend.index.manifest["digest"],
+        "index_manifest_sha256": sha(backend.index.path / "manifest.json"),
+        "graph_digest": backend.graph.digest,
+        "tasks": tasks,
+        "excluded_historical_tasks": sorted(excluded),
+        "arms": {
             "A": ["grep", "read"],
             "B": ["grep", "read", "lookup"],
             "C": ["grep", "read", "lookup", "context", "lookup_context"],
             "D": ["grep", "read", "lookup", "context", "lookup_context"],
         },
-        variation="D alone enables the pinned cross-encoder; C/D use the same checked evidence graph without graph ranking",
-        query_files={
+        "variation": (
+            "D alone enables the pinned cross-encoder; C/D use the same "
+            "checked evidence graph without graph ranking"
+        ),
+        "query_files": {
             str(p.relative_to(ROOT)): sha(p)
             for p in [
                 ROOT / "benchmarks/known-answers.yaml",
                 *sorted((ROOT / "benchmarks/query-sets").glob("*.yaml")),
             ]
         },
-    )
+    }
     if CONFIG.exists():
         if json.loads(CONFIG.read_text(encoding="utf-8")) != config:
             raise RuntimeError("Sealed configuration changed")
@@ -339,23 +357,23 @@ def audit(config):
             {k: sum(r["usage"][k] for r in group) for k in group[0]["usage"]} if complete else None
         )
         good = sum(r["success"] for r in group)
-        summary[arm] = dict(
-            attempts=len(group),
-            accepted=good,
-            usage=usage,
-            telemetry_complete=complete,
-            total_tokens_per_accepted=usage["totalTokens"] / good if usage and good else None,
-            uncached_input_tokens=usage["inputTokens"] - usage["cachedInputTokens"]
+        summary[arm] = {
+            "attempts": len(group),
+            "accepted": good,
+            "usage": usage,
+            "telemetry_complete": complete,
+            "total_tokens_per_accepted": usage["totalTokens"] / good if usage and good else None,
+            "uncached_input_tokens": usage["inputTokens"] - usage["cachedInputTokens"]
             if usage
             else None,
-            tool_calls=sum(r["tool_calls"] for r in group),
-            response_bytes=sum(r["tool_response_bytes"] for r in group),
-            explicit_source_reads=sum(
+            "tool_calls": sum(r["tool_calls"] for r in group),
+            "response_bytes": sum(r["tool_response_bytes"] for r in group),
+            "explicit_source_reads": sum(
                 sum(e["name"] == "read" and not e["error"] for e in r["backend_events"])
                 for r in group
             ),
-            wall_seconds=sum(r["wall_seconds"] for r in group),
-            retrieval_seconds=sum(
+            "wall_seconds": sum(r["wall_seconds"] for r in group),
+            "retrieval_seconds": sum(
                 sum(
                     e["seconds"]
                     for e in r["backend_events"]
@@ -363,14 +381,14 @@ def audit(config):
                 )
                 for r in group
             ),
-            rerank_seconds=sum(
+            "rerank_seconds": sum(
                 sum(e["rerank_seconds"] for e in r["backend_events"]) for r in group
             ),
-            failures={
+            "failures": {
                 c: sum(r["failure_category"] == c for r in group)
                 for c in sorted({r["failure_category"] for r in group if r["failure_category"]})
             },
-        )
+        }
     paired = []
     for task in config["tasks"]:
         block = {r["arm"]: r for r in records if r["task"] == task["id"]}
@@ -393,24 +411,27 @@ def audit(config):
                         for a in ("A", arm)
                     }
                     savings.append(1 - costs[arm] / costs["A"])
-            intervals[arm] = dict(
-                paired_tasks=len(paired),
-                savings_interval_95=np.quantile(savings, [0.025, 0.975]).tolist()
+            intervals[arm] = {
+                "paired_tasks": len(paired),
+                "savings_interval_95": np.quantile(savings, [0.025, 0.975]).tolist()
                 if savings
                 else None,
-                success_rate_change_interval_95=np.quantile(
+                "success_rate_change_interval_95": np.quantile(
                     success_changes, [0.025, 0.975]
                 ).tolist(),
-                resamples=2000,
-            )
+                "resamples": 2000,
+            }
     write(
         OUT / "summary.json",
-        dict(
-            arms=summary,
-            paired_task_blocks=len(paired),
-            paired_intervals=intervals,
-            confidence="Continuity queries; new task sample disjoint from v1. Small samples cannot rank methods decisively.",
-        ),
+        {
+            "arms": summary,
+            "paired_task_blocks": len(paired),
+            "paired_intervals": intervals,
+            "confidence": (
+                "Continuity queries; new task sample disjoint from v1. "
+                "Small samples cannot rank methods decisively."
+            ),
+        },
     )
     return records
 
@@ -427,9 +448,33 @@ def main():
         audit(json.loads(CONFIG.read_text(encoding="utf-8")))
         return
     backend = Tools(args.assets)
-    config = prepare(backend, args.assets)
+    config = prepare(backend)
     if args.phase == "prepare":
         return
+    start = time.perf_counter()
+    before = backend.rerank_seconds
+    probe = backend.reranked.answer(
+        "finite dimensional vector spaces", mathematics=True, per_library=1
+    )
+    if backend.rerank_seconds <= before:
+        raise RuntimeError("Reranker backend was not exercised")
+    name = next(h["name"] for g in probe["groups"] for h in g["hits"])
+    packet = json.loads(
+        context_tools(backend.plain, backend.graph)[0].call({"names": [name], "budget": 64000})
+    )
+    if not packet["declarations"]:
+        raise RuntimeError("Evidence backend returned no complete signature")
+    write(
+        OUT / f"backend-ready-{args.phase}-{time.time_ns()}.json",
+        {
+            "query": "finite dimensional vector spaces",
+            "reranker": backend.reranked.reranker.model.id,
+            "rerank_seconds": backend.rerank_seconds - before,
+            "seconds": time.perf_counter() - start,
+            "evidence_declarations": len(packet["declarations"]),
+            "graph": packet.get("graph"),
+        },
+    )
     if args.phase != "smoke":
         gate = json.loads((OUT / "smoke-gate.json").read_text(encoding="utf-8"))
         if not gate["passed"]:
@@ -463,12 +508,12 @@ def main():
                     ):
                         write(
                             OUT / "allowance-stop.json",
-                            dict(
-                                task=row["id"],
-                                arm=arm,
-                                limits=rate,
-                                reserve_percent=config["reserve_percent"],
-                            ),
+                            {
+                                "task": row["id"],
+                                "arm": arm,
+                                "limits": rate,
+                                "reserve_percent": config["reserve_percent"],
+                            },
                         )
                         audit(config)
                         return
@@ -527,7 +572,7 @@ def main():
                 r["telemetry_complete"] and r["usage"] and r["tool_calls"] > 0 and not r["error"]
                 for r in block
             )
-            write(OUT / "smoke-gate.json", dict(passed=passed, task=row["id"], arms=order))
+            write(OUT / "smoke-gate.json", {"passed": passed, "task": row["id"], "arms": order})
             if not passed:
                 raise RuntimeError("Smoke failed")
 
