@@ -113,3 +113,8 @@ this opt-in graph, graph-derived prerequisites are unavailable. The previous MCP
 never supplied a graph to its context engine.
 
 Regression evidence: `tests/unit/test_mcp_context.py` and `tests/unit/test_context.py`.
+
+
+The legacy single-packet API still returns an oversized required signature for backwards
+compatibility, but now marks `budget_exceeded: true` and reports its exact compact JSON size.
+The shared MCP assembly never uses this exception: it reports `unfit` or a tool error instead.

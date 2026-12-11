@@ -165,6 +165,7 @@ class ContextEngine:
             "prerequisites": [],
             "omitted": {"prerequisites": 0, "doc": False},
         }
+        packet["bytes"] = MAX_BUDGET
         if self.graph is not None:
             packet["graph"] = self.graph.digest
         if _size(packet) > budget and ev.doc:
@@ -183,7 +184,15 @@ class ContextEngine:
                 packet["omitted"]["prerequisites"] = len(wanted) - len(packet["prerequisites"])
                 break
             seen.add(entry["signature"])
-        packet["bytes"] = _size(packet)
+        if _size(packet) > budget:
+            # Legacy per-packet callers still receive the required complete statement.
+            # Make the exception explicit; shared MCP responses use strict assemble().
+            packet["budget_exceeded"] = True
+        for _ in range(4):
+            size = _size(packet)
+            if packet["bytes"] == size:
+                break
+            packet["bytes"] = size
         return packet
 
     def packets(

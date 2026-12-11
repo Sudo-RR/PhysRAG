@@ -91,6 +91,10 @@ def test_a_small_budget_drops_prerequisites_then_doc_but_never_the_signature(
     least = engine.packet(row, budget=1)
     assert least["doc"] == ""
     assert least["signature"] == whole["signature"]
+    assert least["budget_exceeded"] is True
+    assert least["bytes"] == len(
+        json.dumps(least, ensure_ascii=False, separators=(",", ":")).encode()
+    )
 
 
 def test_requests_out_of_range_and_damaged_evidence_are_refused(
