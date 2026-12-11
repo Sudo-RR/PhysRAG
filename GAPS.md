@@ -9,7 +9,7 @@ Handover for the brief "PhysRAG V2 — Production Context Engine" (11 December 2
   - with `--graph`, the declarations the statement names, most specific first;
   - byte budget: 4,000 by default, 64,000 at most. Over budget, prerequisites are dropped first, then the docstring is cut at a paragraph. A signature is never shortened.
   - Tests: `tests/unit/test_context.py`. Threat model: T28.
-  - The lookup, MCP and HTTP interfaces are unchanged.
+  - **Over MCP, 11 December 2026:** `physrag mcp --context` adds `context` and `lookup_context` (`src/physrag/mcp/context.py`). `lookup_context` returns hits, re-ranked when the server runs with `--rerank`, with their evidence under one shared budget, built by `assemble()`. Evidence digests are checked when the files are opened. Without `--context` the tools are unchanged; HTTP is unchanged. Tests: `tests/unit/test_mcp_context.py`.
 - **The V2 index** (`experiments/context-engine/build_index.py`), built from City's records:
   - 358,711 rows, against V1's 278,391; digest `sha256:d0ccf27e…`;
   - the same roots, the same Tau Ceti exclusion and the same model (bge-small-en-v1.5);
@@ -35,6 +35,10 @@ Handover for the brief "PhysRAG V2 — Production Context Engine" (11 December 2
 
 - **Authoritative coverage as a ranking lever:** more rows, more twins, lower MRR.
 - **Richer text (B) and graph context (C)** for bge-small.
+- **BM25 over name words as a candidate channel:** recovers 8 to 18 of 124 candidate losses.
+- **Re-ranking the best 50 instead of 10:** +13 Hit@10 answers on 300 queries, no clear MRR gain, about 10 s a query on CPU.
+- **Parent promotion** (a parent placed above its best child): MRR@10 −0.08 to −0.09.
+- **Combining field vectors by rank fusion or mean:** −0.075 and −0.065 within pools. The max over fields and control is inconclusive-positive, not rejected.
 - **Batching the embedder (32 texts a batch):** no faster than batch 1 on this 14-thread laptop, about 14 texts a second.
 
 ## Known limitations
@@ -43,12 +47,12 @@ Handover for the brief "PhysRAG V2 — Production Context Engine" (11 December 2
 - **Representation A vectors on new text:** V2 holds V1's vectors for names V1 holds, so it isn't a pure B index.
 - **`BinaryTree` (one tuning answer) is missing from V2,** cause not traced. The first build also dropped named instances; fixed.
 - **Prerequisites for Physlib declarations** come only from Physlib's own revision. Physlib's references into Mathlib point at Mathlib `fc4f59e`, not the indexed `e97ceade`, so they're left out. A same-name map exists (`same_name_map`), but it's a labelled heuristic and isn't used.
-- **`physrag context`** is CLI only: not in MCP or HTTP, and not in `physrag lookup` results. The evidence digests are recorded but not checked when opened.
+- **Packets aren't in HTTP** (`physrag serve`) or in plain `physrag lookup` output. A twin's text is near-identical to its original's; neither is merged.
 
 ## Unrun
 
 - **Priority 4, adaptive retrieval:** not started.
-- **The subscription agent comparison of packets:** not run. Neither the harness nor `experiments/graph-retrieval/subscription_benchmark.py` (on the unpushed branch `codex/subscription-agent-benchmark`) offers a context tool yet.
+- **The subscription agent comparison of packets:** not run. Codex instructions are below. No paid or Claude inference was used.
 - **MathlibQR on V2:** the coverage gain should show there; 10 of its 21 missing targets were instances.
 - **A full B rebuild:** not justified by the bounded test.
 
@@ -82,13 +86,39 @@ bge-small is **not** shown to be exhausted. Only concatenated text was tried; in
 - **The cost:** scoring 50 takes a median 10.0 s per query (16.3 s at the 95th percentile) on this laptop's CPU, so about 2 s for 10. Both are far over the 200 ms p95 target.
 - **Implication:** the cross-encoder is the strongest lever measured, but on CPU it suits a batch or agent-side "re-rank on request" mode, not interactive lookup. A smaller or distilled cross-encoder, or re-ranking only concept queries, is the next question. Making `--rerank` the default would also need the held-out check and a latency decision from the maintainer.
 
+**Priority 1, independent field vectors: run 11 December 2026** (`experiments/context-engine/fields.log`):
+- **Setup:** 200 answerable tuning queries chosen by hash. Each query's pool is V2's best 50 rows. Each pool row gets three bge-small vectors, embedded separately: name (kind, name and name words), signature, and docstring where one exists. The index vector is the control. Truncation at 512 tokens: 0 names, 25 of 8,415 signatures, 1 of 5,422 docstrings.
+- **This measures ordering within pools, not recall.**
+
+| Scoring | MRR@10 | Hit@10 | Change against control (95% interval) | Improved / worsened |
+| --- | ---: | ---: | --- | --- |
+| Control (index vector) | 0.424 | 130 | | |
+| Name alone | 0.247 | 84 | −0.177 | 25 / 87 |
+| Signature alone | 0.203 | 77 | −0.221 | 20 / 100 |
+| Docstring alone | 0.402 | 122 | −0.022 (−0.068 to +0.027) | 35 / 48 |
+| Max over the three fields | 0.444 | 130 | +0.020 (−0.030 to +0.068) | 44 / 43 |
+| **Max over the fields and the control** | **0.461** | 134 | **+0.037 (−0.010 to +0.083)** | 39 / 39 |
+| Reciprocal rank fusion | 0.349 | 122 | −0.075 | 40 / 60 |
+| Mean of scores | 0.359 | 117 | −0.065 | 32 / 58 |
+
+- **Inconclusive, leaning positive:** the max over fields and control is the only combination above the control, and its interval crosses zero. Fusion and averaging hurt.
+- **The gain is on formal-statement files** (`mathlib-100` 0.49 → 0.71 on 11 queries; `mathlib-1000` 0.55 → 0.64 on 16), driven by the docstring vector. Concept files barely move: `mathlib-undergrad` 0.15 → 0.16.
+- **Not answered:** whether field vectors recover answers outside the 200 candidates. That needs field vectors for a whole library, or a consistently chosen subset of one.
+- **No full re-embed was justified.** A docstring-only vector for every row that has one, about two thirds of V2, would take about 4 hours on this laptop. It is the next step if the maintainer wants the recall question answered.
+
+**Priority 3, parent-child retrieval: run 11 December 2026** (`experiments/context-engine/parents.log`, V1, all 932 tuning queries, no new embeddings). A declaration's parent is the declaration its name's longest dotted prefix names, for example `Finset.sum_le_sum` → `Finset`. Identities are kept; nothing is merged.
+- **Concept queries often ask for parents:** 113 of 235 `mathlib-overview` answers and 65 of 190 `mathlib-undergrad` answers are declarations with children in the index.
+- **Low recovery ceiling:** of the 124 candidate losses, 34 answers are parents. Only 23 are the parent of a row in the best 200, and 14 of a row in the best 20.
+- **Promotion hurts. Refuted in this form:** placing a parent just above its best child, when at least 2 (or 3) of its children are in the best 20, gains Hit@10 650 → 656 (658). But MRR@10 falls 0.490 → 0.395 (0.405), with 24 improved against 339 worsened. Inserted parents push correct answers down.
+- **Open:** whether *returning* a parent's context next to a child hit helps an agent. That's a context question, for the agent comparison, not a ranking one. A ranking variant would need parents competing on their own score, not inserted.
+
 **Further diagnostics.** Tuning only, existing harnesses, no new dependencies:
 
 1. **A loss table by query form.** Split candidate and ordering losses by query file and by form (a name, a formal statement, prose). Tells which channel to add.
 2. **Name channel recall.** BM25 over name parts (NumPy, about 360,000 rows): its recall@200 alone, then the union with dense. This differs from the rejected test, which fused ranks on 42 queries.
 3. **Type-head reachability.** For formal-statement misses, how often the answer's signature shares the query's head constants: Loogle-like symbolic search, computed from City's signatures.
 4. **Separate representations.** Name words, docstring and signature, each a separate vector, max-pooled per row, in the bounded pool harness (`representation_c.py`). This differs from B and C, which concatenated them.
-5. **Twin grouping.** Collapse `to_additive` and other generated twins to one result in V2, as a mask, to recover the −0.013 V2 cost.
+5. **Twins.** `to_additive` twins are distinct declarations; never merge or alias them. Measure how often the V2 loss is a twin outranking the asked-for one, and whether the query's wording (sum or product, add or mul) separates them.
 
 **Experiments, only if a diagnostic shows room:**
 
@@ -106,6 +136,22 @@ bge-small is **not** shown to be exhausted. Only concatenated text was tried; in
 - graph expansion beyond the best hits;
 - concatenated contextual text;
 - BM25 rank fusion with dictionaries written from tuning misses.
+
+## Agent benchmark: instructions for Codex
+
+The harness is on the maintainer's local, unpushed branch `codex/subscription-agent-benchmark` (commit `5cdf629`). Its method and first results are in that branch's `docs/subscription-agent-benchmark.md`. This branch doesn't contain it, so the work below starts there, after merging `main` into it.
+
+1. **Arms, in `experiments/graph-retrieval/agent_harness.py`, `arm_tools`.** Every arm keeps `grep` and `read` unchanged: 80 lines, 100 matches.
+   - **A:** `grep`, `read`.
+   - **B:** plus `lookup`, ordinary PhysRAG.
+   - **C:** plus `lookup_context`, the same arguments as `lookup` plus `budget` (default 4,000). Back it with `physrag.lookup.context.assemble` over the hits of a `LookupService` started with `rerank=True`, exactly as `src/physrag/mcp/context.py` does.
+   - **One index for B and C:** the V2 index (`runs/v2-index`, `sha256:d0ccf27e…`), because only it holds evidence. Record its digest in a new config.
+   - **C's description says** the evidence holds the complete statement and the import, so no read is needed to check it. Don't change the shared task instructions.
+2. **A new experiment ID:** `subscription-agent-v2.json`, with the same model, effort, limits, task quotas and seed rule. Choose new tasks by the same rule with a new seed, and never reuse or overwrite the v1 results.
+3. **Run gates are unchanged:** subscription authentication only, no API key, stop on exhausted allowance or possible overflow billing.
+   - Run `--phase smoke` (one task per arm), then `--phase remaining`, then `audit_subscription.py`.
+   - Report the reported token totals, tool calls, response bytes, accepted discoveries and explicit reads, with failed attempts included.
+4. **Before claiming savings:** at least 30 tasks per arm. Report tokens per accepted discovery with an interval, and claim no Frontier saving.
 
 ## Artifact locations
 

@@ -259,6 +259,12 @@ def _add_mcp(commands: argparse._SubParsersAction[argparse.ArgumentParser]) -> N
         "(needs the dense extra)",
     )
     _add_service_options(mcp)
+    mcp.add_argument(
+        "--context",
+        action="store_true",
+        help="also offer the experimental context and lookup_context tools: evidence "
+        "packets from an index built with evidence",
+    )
 
 
 def _add_serve(commands: argparse._SubParsersAction[argparse.ArgumentParser]) -> None:
@@ -1324,7 +1330,12 @@ def mcp_command(
     from physrag.mcp.lookup import lookup_tool
     from physrag.mcp.protocol import Server
 
-    Server([lookup_tool(service)], name="physrag", version=__version__).serve(reader, writer)
+    tools = [lookup_tool(service)]
+    if args.context:
+        from physrag.mcp.context import context_tools
+
+        tools.extend(context_tools(service))
+    Server(tools, name="physrag", version=__version__).serve(reader, writer)
     return 0
 
 

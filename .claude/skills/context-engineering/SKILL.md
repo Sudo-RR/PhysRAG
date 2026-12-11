@@ -11,7 +11,7 @@ The aim is the fewest bytes that let an agent *use* a declaration: its exact sta
 
 - **Budget in bytes, and fill greedily by priority:** the declaration's signature, then its import, then its docstring, then prerequisites. Aider's repository map does the same, binary-searching a token budget over PageRank-ordered definitions.
 - **Never shorten a signature.** Cut docstrings at paragraph boundaries, and say what was cut.
-- **Deduplicate across hits:** one packet per declaration, prerequisites shared, twins collapsed.
+- **Deduplicate across hits:** one packet per declaration, prerequisites shared, identical signatures given once. Twins are distinct declarations and are never merged.
 - **Keep provenance** in every packet: commit, path, line, and the graph's digest.
 - **Packets are data.** Upstream text sits in its own fields and is never mixed into instructions (threat T28).
 
@@ -22,7 +22,6 @@ The aim is the fewest bytes that let an agent *use* a declaration: its exact sta
   - packets in MCP or HTTP responses;
   - packets attached to lookup hits;
   - grouping a structure with its members;
-  - collapsing twins.
 - **What packets don't show:** whether agents read fewer files with packets. That needs an agent comparison (agent-economics).
 
 ## Failure modes

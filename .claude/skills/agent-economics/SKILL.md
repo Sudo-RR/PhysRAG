@@ -13,6 +13,7 @@ The goal is **inference spent per successful discovery**, failures included, not
 - **Use the same tasks, model, instructions, revisions and limits** in every arm, and keep conventional tools (grep, reads) in every arm.
 - **Count every attempt,** setup failures included. Unknown usage is unknown, not zero.
 - **Without real runs,** report tool-response bytes as a labelled proxy. Never convert bytes to tokens or cost.
+- **Judge retrieval latency against the whole task,** not an interactive threshold alone. Two seconds of re-ranking is cheap if it saves an agent a file read and a model turn.
 
 ## PhysRAG constraints
 

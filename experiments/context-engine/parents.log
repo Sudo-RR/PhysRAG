@@ -1,0 +1,10 @@
+932 tuning queries; answers that are parents: 257; candidate losses 124, of which the answer is a parent 34, the parent of a best-200 row 23, of a best-20 row 14
+lookup    MRR@10 0.4895 Hit@10 650  vs lookup +0.0000 (+0.0000 to +0.0000) +0 -0
+promote2  MRR@10 0.3950 Hit@10 656  vs lookup -0.0945 (-0.1086 to -0.0808) +24 -339
+promote3  MRR@10 0.4051 Hit@10 658  vs lookup -0.0844 (-0.0973 to -0.0708) +22 -294
+  known-answers      {'n': 42, 'parent answers': 4, 'lost': 4, 'lost, reachable via best 20': 0}  lookup 0.578  promote2 0.451  promote3 0.453
+  mathlib-100        {'n': 37, 'parent answers': 1, 'lost': 3, 'lost, reachable via best 20': 0}  lookup 0.341  promote2 0.297  promote3 0.302
+  mathlib-1000       {'n': 101, 'parent answers': 0, 'lost': 9, 'lost, reachable via best 20': 0}  lookup 0.432  promote2 0.350  promote3 0.377
+  mathlib-overview   {'n': 235, 'parent answers': 113, 'lost': 38, 'lost, reachable via best 20': 6}  lookup 0.496  promote2 0.439  promote3 0.443
+  mathlib-undergrad  {'n': 190, 'parent answers': 65, 'lost': 56, 'lost, reachable via best 20': 8}  lookup 0.333  promote2 0.287  promote3 0.294
+  physlib-api-maps   {'n': 327, 'parent answers': 74, 'lost': 14, 'lost, reachable via best 20': 0}  lookup 0.599  promote2 0.444  promote3 0.457

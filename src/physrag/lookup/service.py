@@ -111,6 +111,10 @@ class LookupService:
             self._embedder = embedder
         return embedder.embed([query], query=True)
 
+    def live_index(self) -> DenseIndex:
+        """The live index, opened again if the store has moved on."""
+        return self._open()[0]
+
     def answer(self, text: str, *, mathematics: bool, per_library: int | None) -> dict[str, Any]:
         """The answer as ``physrag lookup --json`` gives it. Raises one of
         :data:`UNAVAILABLE`."""

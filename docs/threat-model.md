@@ -488,16 +488,18 @@ Status is one of:
 ### T28: Evidence packets carry hostile or misleading upstream text
 
 - **Boundary:** B5
-- **Threat:** `physrag context` (experimental) prints, for each exact name asked for, the declaration's docstring and elaborated signature from City's release, and those of declarations its statement names. An agent reads them instead of the source file. Upstream text can hold instructions aimed at the agent; an oversized packet can flood its context; a shortened signature could change what a statement means; a packet could name a revision other than the one it came from.
+- **Threat:** `physrag context` (experimental), and the `context` and `lookup_context` tools of `physrag mcp --context`, return, for each exact name asked for, the declaration's docstring and elaborated signature from City's release, and those of declarations its statement names. An agent reads them instead of the source file. Upstream text can hold instructions aimed at the agent; an oversized packet can flood its context; a shortened signature could change what a statement means; a packet could name a revision other than the one it came from.
 - **Control:**
   - **Built:**
     - Packets are one JSON document on standard output, with each upstream string in its own field, never mixed into PhysRAG's own text. PhysRAG doesn't act on their content.
     - Each packet has a byte budget, 4,000 by default and 64,000 at most, and at most 20 prerequisites and 20 names a call. Over budget, prerequisites go first, then the docstring is cut at a paragraph and marked as cut. A signature is never shortened, so a packet whose signature alone is over budget is returned whole and reports its size.
     - A packet names the commit of the index's corpus it came from. Prerequisites come only from a graph that holds every source of the index at the index's revision, joined by exact name, so they are never from another Mathlib.
     - An index without evidence, or with evidence offsets that don't cover the file in order, is refused; a damaged record is refused, not guessed at.
-  - **Not built:** `physrag mcp` and `physrag serve` don't offer packets. The evidence files' digests are recorded in the V2 manifest but not checked when opened.
+    - Each evidence file's SHA-256 must match the index's manifest when it is opened, unless verification is turned off for the whole service.
+    - Over MCP, the tools are offered only with `--context`. Several declarations share one budget: complete signatures first, then docstrings, then prerequisites, each given once. A declaration whose signature can't fit is named in `unfit`, not shortened. Tool descriptions say the text is upstream data.
+  - **Not built:** `physrag serve` doesn't offer packets.
 - **Status:** Partly built
-- **Evidence:** `tests/unit/test_context.py::test_a_small_budget_drops_prerequisites_then_doc_but_never_the_signature`, `tests/unit/test_context.py::test_requests_out_of_range_and_damaged_evidence_are_refused`, `tests/unit/test_context.py::test_physrag_context_prints_packets_and_names_it_cannot_find`
+- **Evidence:** `tests/unit/test_context.py::test_a_small_budget_drops_prerequisites_then_doc_but_never_the_signature`, `tests/unit/test_context.py::test_assemble_shares_one_budget_and_never_cuts_a_signature`, `tests/unit/test_mcp_context.py::test_a_changed_evidence_file_is_a_tool_error`, `tests/unit/test_mcp_context.py::test_lookup_context_returns_hits_with_their_evidence_under_one_budget`, `tests/unit/test_context.py::test_requests_out_of_range_and_damaged_evidence_are_refused`, `tests/unit/test_context.py::test_physrag_context_prints_packets_and_names_it_cannot_find`
 
 ## Keeping this current
 
