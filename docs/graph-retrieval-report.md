@@ -213,7 +213,14 @@ This is the strongest evidence that the graph ranking isn't a general improvemen
 
 ## Token efficiency (§8)
 
-**Not measured: agent inference cost.** Running an agent would call a model billed to the maintainer, which the maintainer has ruled out. So no tokens, cached or uncached, and no cost per success were measured, and no Frontier saving is claimed.
+**Follow-up, 10 December 2026:** the subscription-only real-agent experiment is documented
+in [the agent benchmark report](subscription-agent-benchmark.md), with its raw CLI events,
+failures and accounting limitations. The results below are the original scripted experiments;
+they remain proxies, not agent token measurements. Neither experiment establishes Frontier savings.
+
+**Not measured in the original experiment: agent inference cost.** Paid model calls were ruled out,
+so that experiment measured no tokens or cost per success. The subsequent subscription-only run
+above records actual CLI token usage, with accounting limitations; no Frontier saving is claimed.
 
 **Built: an executable, architecture-independent harness,** [agent_harness.py](../experiments/graph-retrieval/agent_harness.py).
 - **Same for every arm:** the tasks, instructions, success check and accounting.
@@ -285,7 +292,7 @@ Latency was measured on 10 December 2026: two runs of each, alternating, through
 - **Index the generated declarations,** such as `to_additive` twins and `simps` lemmas, as aliases of their source declarations, rather than embedding them.
 - **A graph of Mathlib at Physlib's pinned revision,** so physics-to-Mathlib edges become verified rather than heuristic.
 - **Physics-labelled Mathlib queries,** to tell physics conditioning from popularity in Experiment E.
-- **Run the §8 harness with a model,** once someone accepts the billing.
+- **Extend the subscription-based §8 run** with complete accounting, a stable adapter and more tasks.
 
 ## Reproducing
 

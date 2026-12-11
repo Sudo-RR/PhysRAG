@@ -1,0 +1,58 @@
+{
+  "task": "over-uniqueness-of-integral-curves-720d62232c",
+  "arm": "B",
+  "success": false,
+  "answer": null,
+  "tool_calls": 4,
+  "tool_response_bytes": 4429,
+  "source_files_inspected": [
+    "Mathlib/Geometry/Manifold/IntegralCurve/ExistUnique.lean"
+  ],
+  "usage": {
+    "totalTokens": 11095,
+    "inputTokens": 10988,
+    "cachedInputTokens": 4992,
+    "cacheWriteInputTokens": 0,
+    "outputTokens": 107,
+    "reasoningOutputTokens": 0
+  },
+  "error": "ValidationError: 90 is greater than the maximum of 80\n\nFailed validating 'maximum' in schema['properties']['count']:\n    {'type': 'integer', 'minimum': 1, 'maximum': 80}\n\nOn instance['count']:\n    90",
+  "tool_trace": [
+    {
+      "name": "lookup",
+      "input": {
+        "query": "uniqueness integral curves"
+      },
+      "bytes": 1943
+    },
+    {
+      "name": "grep",
+      "input": {
+        "library": "mathlib",
+        "pattern": "[Uu]niqueness of (global |local |manifold )?integral curves|^.*theorem .*IntegralCurve.*(eq|unique)|^.*lemma .*IntegralCurve.*(eqOn|unique)"
+      },
+      "bytes": 955
+    },
+    {
+      "name": "read",
+      "input": {
+        "path": "Mathlib/Geometry/Manifold/IntegralCurve/ExistUnique.lean",
+        "line": 1,
+        "count": 40
+      },
+      "bytes": 1531
+    }
+  ],
+  "model": "gpt-6.2-sol",
+  "reasoning": "medium",
+  "session": {
+    "model": "gpt-6.2-sol",
+    "modelProvider": "openai",
+    "reasoningEffort": "medium",
+    "instructionSources": [],
+    "serviceTier": null
+  },
+  "thread_id": "01a2620e-b15e-7ac0-8e0c-7e936889eeb6",
+  "wall_seconds": 8.125,
+  "read_source": true
+}

@@ -1,0 +1,65 @@
+Name                                     Stmts   Miss Branch BrPart  Cover   Missing
+------------------------------------------------------------------------------------
+src\physrag\__init__.py                      3      0      0      0   100%
+src\physrag\api\__init__.py                  0      0      0      0   100%
+src\physrag\api\cli.py                     699      2    170      1    99%   1509-1510
+src\physrag\benchmark\__init__.py            0      0      0      0   100%
+src\physrag\benchmark\baseline_a.py        204      0     60      0   100%
+src\physrag\benchmark\common.py             43      0      8      0   100%
+src\physrag\benchmark\labels.py             64      0     10      0   100%
+src\physrag\benchmark\lean_files.py         55      0     24      0   100%
+src\physrag\benchmark\queries.py            68      0     14      0   100%
+src\physrag\benchmark\rules.py             141      0     40      0   100%
+src\physrag\benchmark\tasks.py             492      0    142      0   100%
+src\physrag\dense\__init__.py                0      0      0      0   100%
+src\physrag\dense\additive.py              363      0    132      0   100%
+src\physrag\dense\commands.py              241      0     36      0   100%
+src\physrag\dense\download.py              214      0     80      0   100%
+src\physrag\dense\embed.py                  80      0     22      0   100%
+src\physrag\dense\index.py                 297      0     86      0   100%
+src\physrag\dense\models.py                133      0     28      0   100%
+src\physrag\dense\records.py               121      0     30      0   100%
+src\physrag\dense\release.py                61      0     10      0   100%
+src\physrag\dense\rerank.py                 41      0      6      0   100%
+src\physrag\dense\store.py                 113      0     24      0   100%
+src\physrag\dense\update.py                 64      0      2      0   100%
+src\physrag\documents.py                   103      0     30      0   100%
+src\physrag\graph\__init__.py                0      0      0      0   100%
+src\physrag\graph\city.py                  107      3     34      3    96%   69, 89, 124
+src\physrag\graph\commands.py               56      0     14      1    99%   93->105
+src\physrag\graph\join.py                   63      0     14      0   100%
+src\physrag\graph\rank.py                   69      1     22      2    97%   77->75, 105
+src\physrag\graph\store.py                 466     30    154     23    91%   129, 158->164, 160, 227, 229, 292, 329, 375, 377, 386-387, 422, 457, 558, 561-562, 564, 584-585, 614, 616, 620, 622, 624, 628, 630, 638, 641, 645, 647, 739
+src\physrag\lookup\__init__.py               0      0      0      0   100%
+src\physrag\lookup\arguments.py             31      0      4      0   100%
+src\physrag\lookup\commands.py              53      0     14      0   100%
+src\physrag\lookup\engine.py               159      1     46      1    99%   234
+src\physrag\lookup\hierarchy.py             51      0     10      0   100%
+src\physrag\lookup\oracle.py               166      0     42      0   100%
+src\physrag\lookup\order.py                 90      0     20      0   100%
+src\physrag\lookup\overlay.py              217      0     76      0   100%
+src\physrag\lookup\quality.py              132      0     26      0   100%
+src\physrag\lookup\service.py               74      0      6      0   100%
+src\physrag\lookup\sets.py                 267      0     78      0   100%
+src\physrag\mcp\__init__.py                  0      0      0      0   100%
+src\physrag\mcp\lookup.py                   20      0      0      0   100%
+src\physrag\mcp\protocol.py                 98      0     36      0   100%
+src\physrag\operations\__init__.py           0      0      0      0   100%
+src\physrag\operations\doctor.py            50      0      4      0   100%
+src\physrag\policy\__init__.py               7      0      0      0   100%
+src\physrag\policy\base.py                  36      0      0      0   100%
+src\physrag\policy\tauceti_security.py     104      0     34      0   100%
+src\physrag\registry\__init__.py             0      0      0      0   100%
+src\physrag\registry\checks.py             104      0     60      0   100%
+src\physrag\registry\loader.py              52      0      6      0   100%
+src\physrag\registry\models.py              65      0      0      0   100%
+src\physrag\registry\urls.py                 6      0      0      0   100%
+src\physrag\resolve\__init__.py              0      0      0      0   100%
+src\physrag\resolve\git.py                 299      0     86      0   100%
+src\physrag\resolve\lake.py                133      0     50      0   100%
+src\physrag\resolve\ledger.py               25      0      4      0   100%
+src\physrag\resolve\resolver.py            227      0     38      0   100%
+src\physrag\web\__init__.py                  0      0      0      0   100%
+src\physrag\web\server.py                  128      0     24      0   100%
+------------------------------------------------------------------------------------
+TOTAL                                     6955     37   1856     31    99%

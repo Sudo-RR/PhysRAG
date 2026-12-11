@@ -1,0 +1,7 @@
+{
+  "available": true,
+  "inference_enabled": false,
+  "auth_method": "none",
+  "subscription_authenticated": false,
+  "reason": "Secondary inference remains gated pending local isolation, billing and telemetry smoke test"
+}

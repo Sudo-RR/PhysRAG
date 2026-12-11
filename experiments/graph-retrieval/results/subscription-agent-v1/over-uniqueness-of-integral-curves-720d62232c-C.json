@@ -1,0 +1,81 @@
+{
+  "task": "over-uniqueness-of-integral-curves-720d62232c",
+  "arm": "C",
+  "success": false,
+  "answer": [
+    "isMIntegralCurveOn_Ioo_eqOn_of_contMDiff",
+    "Mathlib.Geometry.Manifold.IntegralCurve.ExistUnique"
+  ],
+  "tool_calls": 5,
+  "tool_response_bytes": 12577,
+  "source_files_inspected": [
+    "Mathlib/Geometry/Manifold/IntegralCurve/ExistUnique.lean",
+    "Mathlib/Geometry/Manifold/IntegralCurve/UniformTime.lean"
+  ],
+  "usage": {
+    "totalTokens": 37277,
+    "inputTokens": 37051,
+    "cachedInputTokens": 27136,
+    "cacheWriteInputTokens": 0,
+    "outputTokens": 226,
+    "reasoningOutputTokens": 24
+  },
+  "error": null,
+  "tool_trace": [
+    {
+      "name": "lookup",
+      "input": {
+        "query": "integral curve unique"
+      },
+      "bytes": 1869
+    },
+    {
+      "name": "read",
+      "input": {
+        "path": "Mathlib/Geometry/Manifold/IntegralCurve/ExistUnique.lean",
+        "line": 170,
+        "count": 80
+      },
+      "bytes": 4575
+    },
+    {
+      "name": "read",
+      "input": {
+        "path": "Mathlib/Geometry/Manifold/IntegralCurve/ExistUnique.lean",
+        "line": 1,
+        "count": 65
+      },
+      "bytes": 2236
+    },
+    {
+      "name": "lookup",
+      "input": {
+        "query": "uniqueness of integral curves"
+      },
+      "bytes": 2004
+    },
+    {
+      "name": "read",
+      "input": {
+        "path": "Mathlib/Geometry/Manifold/IntegralCurve/UniformTime.lean",
+        "line": 32,
+        "count": 35
+      },
+      "bytes": 1893
+    }
+  ],
+  "model": "gpt-6.2-sol",
+  "reasoning": "medium",
+  "session": {
+    "model": "gpt-6.2-sol",
+    "modelProvider": "openai",
+    "reasoningEffort": "medium",
+    "instructionSources": [],
+    "serviceTier": null
+  },
+  "thread_id": "01a2620e-3fbb-7df0-9d0b-a504490d15ae",
+  "final_text": "ANSWER isMIntegralCurveOn_Ioo_eqOn_of_contMDiff Mathlib.Geometry.Manifold.IntegralCurve.ExistUnique",
+  "turn_status": "completed",
+  "wall_seconds": 10.219000000040978,
+  "read_source": true
+}

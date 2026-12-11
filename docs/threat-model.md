@@ -91,6 +91,8 @@ flowchart LR
 | T27 | Hostile City graph bundle or substituted reader | Partly built |
 | T28 | Evidence packets carry hostile or misleading upstream text | Partly built |
 
+| T29 | Experimental agent accesses answers, unrelated retrieval, or metered inference | Partly built |
+
 ## Threats
 
 Status is one of:
@@ -500,6 +502,26 @@ Status is one of:
   - **Not built:** `physrag serve` doesn't offer packets.
 - **Status:** Partly built
 - **Evidence:** `tests/unit/test_context.py::test_a_small_budget_drops_prerequisites_then_doc_but_never_the_signature`, `tests/unit/test_context.py::test_assemble_shares_one_budget_and_never_cuts_a_signature`, `tests/unit/test_mcp_context.py::test_a_changed_evidence_file_is_a_tool_error`, `tests/unit/test_mcp_context.py::test_lookup_context_returns_hits_with_their_evidence_under_one_budget`, `tests/unit/test_context.py::test_requests_out_of_range_and_damaged_evidence_are_refused`, `tests/unit/test_context.py::test_physrag_context_prints_packets_and_names_it_cannot_find`
+
+### T29: Experimental agent accesses answers, unrelated retrieval, or metered inference
+
+- **Boundary:** Local subscription benchmark only; no production interface changes.
+- **Threat:** An agent reads benchmark answers or earlier results, uses an unrestricted shell,
+  browser or connector, escapes pinned source roots, or falls back to paid API credentials.
+- **Control:** The Codex CLI runs a fresh ephemeral thread per task/arm in an empty temporary
+  directory with no environment access. The adapter disables built-in execution, browsing,
+  connectors, plugins, hooks, memory and skill discovery; only bounded dynamic benchmark tools
+  are supplied. The host checks every tool name and schema, and source reads permit only Lean
+  files in registered roots, excluding Tau Ceti. Source access is `git grep`/`git show` at frozen
+  commits, never upstream builds or scripts. Prompts contain the task only; answers and results
+  remain in the host controller. Inherited API keys/endpoint overrides are removed from the CLI
+  environment, ChatGPT login is required, and every attempt checks ordinary subscription usage
+  is allowed with no funded overflow credits. No credential is copied or passed to a model.
+- **Status:** Partly built. Experimental, pending independent human review. This is capability isolation
+  through the trusted local CLI and tool broker, not a claim that the CLI itself is sandboxed
+  from the host. Model pretraining contamination and shared server prompt caches remain possible.
+- **Evidence:** `tests/unit/test_subscription_experiment.py::test_read_boundary`, `tests/unit/test_subscription_experiment.py::test_additive_tools`, `tests/unit/test_subscription_experiment.py::test_no_paid_fallback`, `tests/unit/test_subscription_experiment.py::test_unexpected_tools_fail_closed`, `tests/unit/test_subscription_experiment.py::test_invalid_tool_arguments_return_error`; the saved smoke gate and raw-event audit in
+  `experiments/graph-retrieval/results/subscription-agent-v1/` verify the observed runs.
 
 ## Keeping this current
 
