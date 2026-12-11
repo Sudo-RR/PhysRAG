@@ -29,6 +29,12 @@ Weights are free downloads with pinned revisions, license checks and SHA-256 che
 
 ## Subscription agent
 
+If the pinned reranker is not already cached, fetch its free files before the backend gate:
+
+```powershell
+.venv/Scripts/physrag.exe dense fetch --model gte-reranker-modernbert-base --cache-dir "$assets/cache"
+```
+
 ```powershell
 .venv/Scripts/python.exe experiments/final-retrieval/agent_evaluation.py --assets $assets --phase prepare
 .venv/Scripts/python.exe experiments/final-retrieval/agent_evaluation.py --assets $assets --phase smoke

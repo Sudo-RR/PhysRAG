@@ -23,5 +23,7 @@
   },
   "offline_agent_audit": "passed, all 70 main attempts, 17 complete paired blocks, 43 packets and 367 declaration signatures",
   "sensitive_json_key_scan": "No nonempty email/accountId/accessToken/refreshToken/apiKey/idToken/authorization fields found in final-experiment raw results",
-  "note": "Full suite collected before the four new metric tests were added; those passed separately. Scripts that do not affect production code may receive subsequent lint/audit checks."
+  "note": "Full suite collected before the four new metric tests were added; those passed separately. Scripts that do not affect production code may receive subsequent lint/audit checks.",
+  "model_artifact_audit": "passed: 2346x1024 finite unit vectors, file checksum, rank/recall/candidate-budget and missing-target invariants",
+  "field_artifact_audit": "passed: sealed configs, 111723x384 finite/unit vectors, checksums, all 1878 incremental query records, 24 sealed rerank IDs, rank/recall/budget and missing-target invariants"
 }

@@ -137,9 +137,9 @@ bge-small is **not** shown to be exhausted. Only concatenated text was tried; in
 - concatenated contextual text;
 - BM25 rank fusion with dictionaries written from tuning misses.
 
-## Agent benchmark: instructions for Codex
+## Historical agent brief (superseded by the final evaluation below)
 
-The harness is on the maintainer's local, unpushed branch `codex/subscription-agent-benchmark` (commit `5cdf629`). Its method and first results are in that branch's `docs/subscription-agent-benchmark.md`. This branch doesn't contain it, so the work below starts there, after merging `main` into it.
+At the time of this earlier brief, the harness was on the maintainer's local, unpushed branch `codex/subscription-agent-benchmark` (commit `5cdf629`). Its method and first results are in that branch's `docs/subscription-agent-benchmark.md`. That pilot has now been merged into the experimental follow-up branch and preserved unchanged. The instructions below record the earlier three-arm proposal; the final four-arm protocol and results below supersede it.
 
 1. **Arms, in `experiments/graph-retrieval/agent_harness.py`, `arm_tools`.** Every arm keeps `grep` and `read` unchanged: 80 lines, 100 matches.
    - **A:** `grep`, `read`.
@@ -164,3 +164,76 @@ Not in Git: the repository forbids committing indexes.
 | City frozen v1 release | the maintainer's extracted copy (about 12 GB) | download the `city-frozen-v1-…` release and check `SHA256SUMS` |
 | Graph | `runs/graph-prod` | `physrag graph build` (docs/graph.md) |
 | Query vectors | `runs/vectors/{tuning,heldout}-vectors.npy` | `experiments/hierarchical-retrieval` encodes them |
+
+
+## Final retrieval diagnostics — completed 11 December 2026
+
+Experimental branch: `codex/final-retrieval-evaluation`, based on main
+`383129959837db605d6725a9c94c6d18b073cb7b`, with the previous subscription pilot merged
+and preserved. The new sampling rules remain **proposed**, not a change to frozen
+fixtures or release gates. No production retrieval defaults, index, graph, registry,
+serving architecture or dependencies were changed.
+
+- **Context correctness completed:** the entire successful MCP JSON text, including
+  hits, query, provenance and byte count, fits the shared budget. Required signatures
+  are complete or explicitly unfit; impossible metadata budgets fail explicitly.
+  MCP evidence checksums are mandatory. `--context-graph` supplies revision-checked
+  prerequisites independently of ranking. The legacy single-packet CLI preserves
+  oversized required signatures and now marks `budget_exceeded`. Regression tests
+  cover Unicode, checksums, missing evidence, incompatible graphs and full signatures.
+- **Subscription agent completed within the stopping policy:** 17 complete A/B/C/D
+  blocks, plus two unmatched failures, using `gpt-6.2-sol` / medium / summary none.
+  Accepted discoveries: 13/11/12/13. C's total tokens per accepted discovery are
+  53,365 versus A's 53,855, with an interval spanning substantial gain and loss.
+  No token-saving claim is established. All 70 main attempts have actual final token
+  telemetry. Twelve invalid setup attempts are preserved separately and included in
+  whole-execution expenditure; one interrupted setup attempt makes that total a
+  lower bound. Expansion stopped at the predeclared 30% allowance reserve (70%
+  primary / 22% secondary used), not at 30 completed tasks. Claude Code is installed
+  but its fresh read-only probe is unauthenticated; no Claude inference was attempted.
+  See [context-agent-evaluation](docs/context-agent-evaluation.md).
+- **Independent docstrings completed on the full eligible corpus:** 111,723 docstring
+  vectors alongside all 358,711 combined rows; 932 tuning and 946 MathlibQR variants.
+  Balanced union tuning MRR: 0.4815 versus 0.4794, inconclusive. External candidate
+  recall@200 rises from 59.1% to 65.2% (paired target-cluster interval +4.05 to +8.46
+  percentage points), while MRR change remains inconclusive. Candidate recovery and
+  final ranking are different outcomes. All 24 fixed 200-candidate cross-encoder
+  controls completed; their MRR change is also inconclusive. No additional field,
+  mean-pooling or generic fusion loop was started. See
+  [field-retrieval-evaluation](docs/field-retrieval-evaluation.md).
+- **Stronger free CPU control completed:** BGE-large versus BGE-small on identical
+  2,346 source/kind-selected rows and texts, checked input conventions and exact
+  NumPy search. Covered tuning MRR falls from 0.7528 to 0.7009; large-model indexing
+  takes 2,084 seconds versus 177 seconds for a fresh small-model control. The subset
+  covers 94 tuning queries, mostly physics, and 69 external variants, but **no**
+  Mathlib-100/1000 targets. It is not a full-library comparison or proof that stronger
+  encoders cannot help. The sealed positive-gain trigger was not met, so quantization
+  was not run. Qwen3, BGE-base and a Jina code encoder were investigated, not measured.
+  See [embedding-model-comparison](docs/embedding-model-comparison.md).
+
+### Recommended operating choices and remaining gaps
+
+Keep basic lookup and BGE-small defaults. Opt-in complete evidence is useful to agents
+for fewer explicit source inspections; it has not demonstrated expenditure savings.
+Use cross-encoding only when its measured accuracy benefit justifies CPU latency.
+The independent channel supplies complementary external candidates, but default
+ranking adoption needs fresh validation and a bounded way to rank recovered candidates.
+Do not add more representation channels simply to continue tuning.
+
+The evidence does not identify small-model capacity as the principal bottleneck.
+The stronger-model control lacks formal-theorem coverage, and the current queries
+have been inspected previously. Remaining work is a fresh independent evaluation,
+a larger paired agent study (at least 30 before a savings claim), and an outcome-blind
+stronger-model corpus with adequate theorem-target coverage. Any further subscription
+inference needs a separately identified continuation and available ordinary allowance;
+never enable payment or overflow credits to finish a sample.
+
+Retain local exact NumPy search at this scale. These quality experiments do not justify
+new server infrastructure or a hosted vector database. No Frontier token, currency,
+architecture or proof-discovery benefit follows from this isolated experiment.
+
+Raw observations, sealed configurations, reproduction commands, resource/validation
+records and limitations are in [experiments/final-retrieval](experiments/final-retrieval/README.md).
+Weights and generated arrays remain ignored under `runs/`; the existing frozen assets
+are reused from `C:/Users/rithw/source/repos/PhysRAG/runs`. Independent human review of
+benchmark methodology, schemas and trust boundaries remains required before adoption.
