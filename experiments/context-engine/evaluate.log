@@ -1,0 +1,30 @@
+tuning: 932 queries; v1 278,391 rows, v2 358,711, common names 272,795
+v1         answerable 932 MRR@10 0.4895 Hit@1 357 Hit@10 650 (69.7%) recall@200 808 (86.7%)
+v2         answerable 931 MRR@10 0.4794 Hit@1 346 Hit@10 645 (69.2%) recall@200 799 (85.7%)
+v1-common  answerable 931 MRR@10 0.4925 Hit@1 360 Hit@10 653 (70.1%) recall@200 808 (86.7%)
+v2-common  answerable 931 MRR@10 0.4925 Hit@1 360 Hit@10 653 (70.1%) recall@200 808 (86.7%)
+  v1         known-answers        n   42 answerable   42 MRR@10 0.5777 Hit@10   35 R@200   38
+  v1         mathlib-100          n   37 answerable   37 MRR@10 0.3411 Hit@10   25 R@200   34
+  v1         mathlib-1000         n  101 answerable  101 MRR@10 0.4322 Hit@10   72 R@200   92
+  v1         mathlib-overview     n  235 answerable  235 MRR@10 0.4957 Hit@10  161 R@200  197
+  v1         mathlib-undergrad    n  190 answerable  190 MRR@10 0.3335 Hit@10  101 R@200  134
+  v1         physlib-api-maps     n  327 answerable  327 MRR@10 0.5988 Hit@10  256 R@200  313
+  v2         known-answers        n   42 answerable   42 MRR@10 0.5651 Hit@10   35 R@200   38
+  v2         mathlib-100          n   37 answerable   37 MRR@10 0.3379 Hit@10   25 R@200   34
+  v2         mathlib-1000         n  101 answerable  101 MRR@10 0.4217 Hit@10   72 R@200   90
+  v2         mathlib-overview     n  235 answerable  234 MRR@10 0.4863 Hit@10  156 R@200  192
+  v2         mathlib-undergrad    n  190 answerable  190 MRR@10 0.3292 Hit@10  100 R@200  132
+  v2         physlib-api-maps     n  327 answerable  327 MRR@10 0.5845 Hit@10  257 R@200  313
+  v1-common  known-answers        n   42 answerable   42 MRR@10 0.5777 Hit@10   35 R@200   38
+  v1-common  mathlib-100          n   37 answerable   37 MRR@10 0.3546 Hit@10   25 R@200   34
+  v1-common  mathlib-1000         n  101 answerable  101 MRR@10 0.4352 Hit@10   73 R@200   92
+  v1-common  mathlib-overview     n  235 answerable  234 MRR@10 0.4979 Hit@10  161 R@200  196
+  v1-common  mathlib-undergrad    n  190 answerable  190 MRR@10 0.3390 Hit@10  102 R@200  134
+  v1-common  physlib-api-maps     n  327 answerable  327 MRR@10 0.6000 Hit@10  257 R@200  314
+  v2-common  known-answers        n   42 answerable   42 MRR@10 0.5777 Hit@10   35 R@200   38
+  v2-common  mathlib-100          n   37 answerable   37 MRR@10 0.3546 Hit@10   25 R@200   34
+  v2-common  mathlib-1000         n  101 answerable  101 MRR@10 0.4352 Hit@10   73 R@200   92
+  v2-common  mathlib-overview     n  235 answerable  234 MRR@10 0.4979 Hit@10  161 R@200  196
+  v2-common  mathlib-undergrad    n  190 answerable  190 MRR@10 0.3390 Hit@10  102 R@200  134
+  v2-common  physlib-api-maps     n  327 answerable  327 MRR@10 0.6000 Hit@10  257 R@200  314
+representation B against A on common names: 0 improved, 0 worsened

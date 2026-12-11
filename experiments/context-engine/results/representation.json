@@ -1,0 +1,1068 @@
+{
+ "summary": {
+  "a": {
+   "mrr@10": 0.4755,
+   "hit@10": 100
+  },
+  "b": {
+   "mrr@10": 0.463,
+   "hit@10": 100
+  },
+  "c": {
+   "mrr@10": 0.4338,
+   "hit@10": 95
+  }
+ },
+ "queries": [
+  {
+   "file": "benchmarks/query-sets/physlib-api-maps.yaml",
+   "id": "api-poincare-863505635e",
+   "a": 5,
+   "b": 6,
+   "c": 3
+  },
+  {
+   "file": "benchmarks/query-sets/mathlib-undergrad.yaml",
+   "id": "under-invertibility-621218de77",
+   "a": null,
+   "b": null,
+   "c": null
+  },
+  {
+   "file": "benchmarks/query-sets/mathlib-overview.yaml",
+   "id": "over-p-adic-integer-f0c67428cb",
+   "a": 1,
+   "b": 1,
+   "c": 2
+  },
+  {
+   "file": "benchmarks/query-sets/mathlib-overview.yaml",
+   "id": "over-splitting-field-7442898a40",
+   "a": 1,
+   "b": 1,
+   "c": 1
+  },
+  {
+   "file": "benchmarks/query-sets/physlib-api-maps.yaml",
+   "id": "api-gaugegroup-203654d9bd",
+   "a": 1,
+   "b": 1,
+   "c": 1
+  },
+  {
+   "file": "benchmarks/query-sets/physlib-api-maps.yaml",
+   "id": "api-newtoniansystem-6afc2c86c4",
+   "a": 3,
+   "b": 3,
+   "c": 3
+  },
+  {
+   "file": "benchmarks/query-sets/mathlib-overview.yaml",
+   "id": "over-matrix-representation-d9b73dfe14",
+   "a": null,
+   "b": null,
+   "c": null
+  },
+  {
+   "file": "benchmarks/query-sets/mathlib-overview.yaml",
+   "id": "over-tempered-distributions-6aeececa24",
+   "a": 1,
+   "b": 1,
+   "c": 1
+  },
+  {
+   "file": "benchmarks/query-sets/mathlib-overview.yaml",
+   "id": "over-heine-cantor-theorem-7cc046a289",
+   "a": 1,
+   "b": 2,
+   "c": 4
+  },
+  {
+   "file": "benchmarks/query-sets/physlib-api-maps.yaml",
+   "id": "api-units-dc3ab1593f",
+   "a": 1,
+   "b": 1,
+   "c": 1
+  },
+  {
+   "file": "benchmarks/known-answers.yaml",
+   "id": "quantum-oscillator-schrodinger",
+   "a": 1,
+   "b": 1,
+   "c": 2
+  },
+  {
+   "file": "benchmarks/query-sets/physlib-api-maps.yaml",
+   "id": "api-dirac-3579b3f403",
+   "a": 1,
+   "b": 1,
+   "c": 1
+  },
+  {
+   "file": "benchmarks/known-answers.yaml",
+   "id": "chain-rule",
+   "a": 2,
+   "b": 6,
+   "c": 4
+  },
+  {
+   "file": "benchmarks/query-sets/mathlib-100.yaml",
+   "id": "m100-l-hopital-s-rule-a68b412c42",
+   "a": 2,
+   "b": 3,
+   "c": 5
+  },
+  {
+   "file": "benchmarks/query-sets/physlib-api-maps.yaml",
+   "id": "api-tensors-132420f674",
+   "a": 1,
+   "b": 1,
+   "c": 2
+  },
+  {
+   "file": "benchmarks/query-sets/mathlib-overview.yaml",
+   "id": "over-noetherian-ring-eba22a9754",
+   "a": 1,
+   "b": 1,
+   "c": 1
+  },
+  {
+   "file": "benchmarks/query-sets/mathlib-undergrad.yaml",
+   "id": "under-parseval-theorem-28047618e3",
+   "a": null,
+   "b": null,
+   "c": null
+  },
+  {
+   "file": "benchmarks/query-sets/mathlib-overview.yaml",
+   "id": "over-riemannian-bundle-metric-e19905778e",
+   "a": 3,
+   "b": 2,
+   "c": 4
+  },
+  {
+   "file": "benchmarks/query-sets/mathlib-1000.yaml",
+   "id": "m1000-sylvester-s-determinant-theorem-1635ebe8c3",
+   "a": null,
+   "b": null,
+   "c": null
+  },
+  {
+   "file": "benchmarks/query-sets/physlib-api-maps.yaml",
+   "id": "api-higgsboson-4352a80cb5",
+   "a": 3,
+   "b": 2,
+   "c": 1
+  },
+  {
+   "file": "benchmarks/query-sets/mathlib-undergrad.yaml",
+   "id": "under-differentiable-functions-on-an-open-subset-of-188e5af775",
+   "a": null,
+   "b": null,
+   "c": null
+  },
+  {
+   "file": "benchmarks/query-sets/mathlib-overview.yaml",
+   "id": "over-eigenvector-90b5ac26c6",
+   "a": 1,
+   "b": 1,
+   "c": 3
+  },
+  {
+   "file": "benchmarks/query-sets/mathlib-overview.yaml",
+   "id": "over-sperner-s-theorem-7ea3da8999",
+   "a": 1,
+   "b": 1,
+   "c": 1
+  },
+  {
+   "file": "benchmarks/query-sets/mathlib-overview.yaml",
+   "id": "over-free-group-084764b71f",
+   "a": 34,
+   "b": 30,
+   "c": 21
+  },
+  {
+   "file": "benchmarks/query-sets/physlib-api-maps.yaml",
+   "id": "api-referenceframe-e413682434",
+   "a": 1,
+   "b": 1,
+   "c": 1
+  },
+  {
+   "file": "benchmarks/query-sets/physlib-api-maps.yaml",
+   "id": "api-tensors-8c261bd25e",
+   "a": 24,
+   "b": 38,
+   "c": 32
+  },
+  {
+   "file": "benchmarks/query-sets/mathlib-undergrad.yaml",
+   "id": "under-inverse-trigonometric-functions-78af06af70",
+   "a": 1,
+   "b": 3,
+   "c": 31
+  },
+  {
+   "file": "benchmarks/query-sets/mathlib-1000.yaml",
+   "id": "m1000-weierstrass-preparation-theorem-8bd046872c",
+   "a": 3,
+   "b": 3,
+   "c": 6
+  },
+  {
+   "file": "benchmarks/query-sets/mathlib-undergrad.yaml",
+   "id": "under-chain-rule-09b5f88c6a",
+   "a": null,
+   "b": null,
+   "c": null
+  },
+  {
+   "file": "benchmarks/query-sets/mathlib-undergrad.yaml",
+   "id": "under-subgroup-6d307b4c6e",
+   "a": 1,
+   "b": 1,
+   "c": 1
+  },
+  {
+   "file": "benchmarks/query-sets/physlib-api-maps.yaml",
+   "id": "api-weyl-20011af38d",
+   "a": null,
+   "b": null,
+   "c": null
+  },
+  {
+   "file": "benchmarks/query-sets/mathlib-undergrad.yaml",
+   "id": "under-bilinear-forms-0c88e06eb1",
+   "a": 1,
+   "b": 1,
+   "c": 1
+  },
+  {
+   "file": "benchmarks/query-sets/mathlib-undergrad.yaml",
+   "id": "under-convexity-of-functions-on-an-open-convex-subse-3c63286559",
+   "a": 1,
+   "b": 48,
+   "c": 46
+  },
+  {
+   "file": "benchmarks/query-sets/mathlib-overview.yaml",
+   "id": "over-isomorphism-with-k-n-561843793b",
+   "a": null,
+   "b": null,
+   "c": null
+  },
+  {
+   "file": "benchmarks/query-sets/mathlib-1000.yaml",
+   "id": "m1000-isomorphism-theorem-de0e2c7687",
+   "a": null,
+   "b": null,
+   "c": null
+  },
+  {
+   "file": "benchmarks/query-sets/mathlib-undergrad.yaml",
+   "id": "under-arzela-ascoli-theorem-5d8bd39766",
+   "a": 5,
+   "b": 10,
+   "c": 18
+  },
+  {
+   "file": "benchmarks/query-sets/physlib-api-maps.yaml",
+   "id": "api-flrw-23489b32d9",
+   "a": 1,
+   "b": 1,
+   "c": 1
+  },
+  {
+   "file": "benchmarks/query-sets/physlib-api-maps.yaml",
+   "id": "api-weyl-3848b642c7",
+   "a": 28,
+   "b": 14,
+   "c": 49
+  },
+  {
+   "file": "benchmarks/query-sets/physlib-api-maps.yaml",
+   "id": "api-lagrangian-cfc7058970",
+   "a": 1,
+   "b": 1,
+   "c": 1
+  },
+  {
+   "file": "benchmarks/query-sets/mathlib-undergrad.yaml",
+   "id": "under-alternating-series-805cf76987",
+   "a": null,
+   "b": null,
+   "c": null
+  },
+  {
+   "file": "benchmarks/query-sets/mathlib-undergrad.yaml",
+   "id": "under-chebyshev-inequality-fee61c5b19",
+   "a": 5,
+   "b": 8,
+   "c": 4
+  },
+  {
+   "file": "benchmarks/query-sets/mathlib-undergrad.yaml",
+   "id": "under-completeness-of-the-space-of-bounded-continuou-9f6da71c93",
+   "a": 1,
+   "b": 1,
+   "c": 1
+  },
+  {
+   "file": "benchmarks/query-sets/mathlib-1000.yaml",
+   "id": "m1000-m-riesz-extension-theorem-6c9f68cfba",
+   "a": 1,
+   "b": 1,
+   "c": 1
+  },
+  {
+   "file": "benchmarks/query-sets/physlib-api-maps.yaml",
+   "id": "api-spacetime-815f036093",
+   "a": 18,
+   "b": 13,
+   "c": 12
+  },
+  {
+   "file": "benchmarks/query-sets/mathlib-undergrad.yaml",
+   "id": "under-determinant-d4cc83da07",
+   "a": 2,
+   "b": 3,
+   "c": 6
+  },
+  {
+   "file": "benchmarks/query-sets/mathlib-1000.yaml",
+   "id": "m1000-prime-number-theorem-0556451a12",
+   "a": null,
+   "b": null,
+   "c": null
+  },
+  {
+   "file": "benchmarks/query-sets/mathlib-overview.yaml",
+   "id": "over-real-number-d8efa16784",
+   "a": 2,
+   "b": 1,
+   "c": 1
+  },
+  {
+   "file": "benchmarks/query-sets/mathlib-undergrad.yaml",
+   "id": "under-cauchy-schwarz-inequality-28145b6e52",
+   "a": 11,
+   "b": 10,
+   "c": 6
+  },
+  {
+   "file": "benchmarks/query-sets/physlib-api-maps.yaml",
+   "id": "api-tensors-7f999adca7",
+   "a": 2,
+   "b": 22,
+   "c": 14
+  },
+  {
+   "file": "benchmarks/query-sets/physlib-api-maps.yaml",
+   "id": "api-dirac-3dd0aa9077",
+   "a": 22,
+   "b": 10,
+   "c": 14
+  },
+  {
+   "file": "benchmarks/query-sets/physlib-api-maps.yaml",
+   "id": "api-lorentzgroup-8394da9066",
+   "a": 1,
+   "b": 1,
+   "c": 2
+  },
+  {
+   "file": "benchmarks/query-sets/physlib-api-maps.yaml",
+   "id": "api-operators-989576b1fc",
+   "a": 1,
+   "b": 2,
+   "c": 1
+  },
+  {
+   "file": "benchmarks/query-sets/physlib-api-maps.yaml",
+   "id": "api-twohdm-246cbce691",
+   "a": null,
+   "b": null,
+   "c": null
+  },
+  {
+   "file": "benchmarks/known-answers.yaml",
+   "id": "infinitely-many-primes",
+   "a": 3,
+   "b": 5,
+   "c": 6
+  },
+  {
+   "file": "benchmarks/query-sets/mathlib-overview.yaml",
+   "id": "over-locally-ringed-space-3fff2aeaf6",
+   "a": 1,
+   "b": 1,
+   "c": 1
+  },
+  {
+   "file": "benchmarks/query-sets/mathlib-1000.yaml",
+   "id": "m1000-carath-odory-s-theorem-convex-hull-a6d3549ab6",
+   "a": 8,
+   "b": 1,
+   "c": 5
+  },
+  {
+   "file": "benchmarks/query-sets/mathlib-overview.yaml",
+   "id": "over-uniform-time-existence-4b603b1c2e",
+   "a": null,
+   "b": null,
+   "c": null
+  },
+  {
+   "file": "benchmarks/query-sets/mathlib-overview.yaml",
+   "id": "over-product-of-manifolds-61d6ab968c",
+   "a": 1,
+   "b": 1,
+   "c": 1
+  },
+  {
+   "file": "benchmarks/known-answers.yaml",
+   "id": "geometric-series",
+   "a": 3,
+   "b": 1,
+   "c": 7
+  },
+  {
+   "file": "benchmarks/query-sets/physlib-api-maps.yaml",
+   "id": "api-geometric-af1ee78d88",
+   "a": 4,
+   "b": 3,
+   "c": 3
+  },
+  {
+   "file": "benchmarks/query-sets/physlib-api-maps.yaml",
+   "id": "api-flrw-93647c4838",
+   "a": 10,
+   "b": 2,
+   "c": 2
+  },
+  {
+   "file": "benchmarks/query-sets/physlib-api-maps.yaml",
+   "id": "api-dirac-9808db403b",
+   "a": 2,
+   "b": 2,
+   "c": 2
+  },
+  {
+   "file": "benchmarks/query-sets/mathlib-overview.yaml",
+   "id": "over-central-limit-theorem-f33772e1c9",
+   "a": 1,
+   "b": 2,
+   "c": 5
+  },
+  {
+   "file": "benchmarks/query-sets/mathlib-overview.yaml",
+   "id": "over-cauchy-schwarz-inequality-6f8416ec4b",
+   "a": 11,
+   "b": 10,
+   "c": 6
+  },
+  {
+   "file": "benchmarks/query-sets/physlib-api-maps.yaml",
+   "id": "api-operators-ab377ff94a",
+   "a": 8,
+   "b": 8,
+   "c": 3
+  },
+  {
+   "file": "benchmarks/query-sets/physlib-api-maps.yaml",
+   "id": "api-poincare-a02d6cc249",
+   "a": 1,
+   "b": 5,
+   "c": 2
+  },
+  {
+   "file": "benchmarks/query-sets/mathlib-undergrad.yaml",
+   "id": "under-fubini-s-theorem-98dfbfccd7",
+   "a": 15,
+   "b": 17,
+   "c": 27
+  },
+  {
+   "file": "benchmarks/query-sets/mathlib-undergrad.yaml",
+   "id": "under-maximum-principle-e3d68f92a9",
+   "a": 17,
+   "b": 46,
+   "c": 43
+  },
+  {
+   "file": "benchmarks/query-sets/physlib-api-maps.yaml",
+   "id": "api-fluiddynamics-2865e34b52",
+   "a": 1,
+   "b": 1,
+   "c": 1
+  },
+  {
+   "file": "benchmarks/query-sets/mathlib-overview.yaml",
+   "id": "over-probability-density-function-4974c94093",
+   "a": 1,
+   "b": 1,
+   "c": 6
+  },
+  {
+   "file": "benchmarks/known-answers.yaml",
+   "id": "poisson-bracket-antisymmetric",
+   "a": 1,
+   "b": 1,
+   "c": 1
+  },
+  {
+   "file": "benchmarks/query-sets/mathlib-overview.yaml",
+   "id": "over-comma-category-aa1a881876",
+   "a": 1,
+   "b": 1,
+   "c": 1
+  },
+  {
+   "file": "benchmarks/query-sets/mathlib-undergrad.yaml",
+   "id": "under-orientation-of-a-r-vector-space-930e21e594",
+   "a": 4,
+   "b": 14,
+   "c": 22
+  },
+  {
+   "file": "benchmarks/query-sets/mathlib-overview.yaml",
+   "id": "over-hausdorff-space-43bba4d05d",
+   "a": 3,
+   "b": 1,
+   "c": 1
+  },
+  {
+   "file": "benchmarks/query-sets/physlib-api-maps.yaml",
+   "id": "api-higgsboson-71f4bba353",
+   "a": 1,
+   "b": 1,
+   "c": 1
+  },
+  {
+   "file": "benchmarks/query-sets/physlib-api-maps.yaml",
+   "id": "api-hamiltonianmechanics-a879a862b4",
+   "a": 6,
+   "b": 6,
+   "c": 5
+  },
+  {
+   "file": "benchmarks/query-sets/mathlib-1000.yaml",
+   "id": "m1000-krein-milman-theorem-242cac0209",
+   "a": 1,
+   "b": 1,
+   "c": 1
+  },
+  {
+   "file": "benchmarks/query-sets/mathlib-overview.yaml",
+   "id": "over-smooth-embedding-67a8df935f",
+   "a": 2,
+   "b": 2,
+   "c": 1
+  },
+  {
+   "file": "benchmarks/query-sets/physlib-api-maps.yaml",
+   "id": "api-hamiltonianmechanics-f2b950d316",
+   "a": 1,
+   "b": 1,
+   "c": 1
+  },
+  {
+   "file": "benchmarks/query-sets/mathlib-1000.yaml",
+   "id": "m1000-basel-problem-9bdc539684",
+   "a": null,
+   "b": null,
+   "c": null
+  },
+  {
+   "file": "benchmarks/query-sets/mathlib-undergrad.yaml",
+   "id": "under-characteristic-p-6cf562706c",
+   "a": null,
+   "b": null,
+   "c": null
+  },
+  {
+   "file": "benchmarks/query-sets/physlib-api-maps.yaml",
+   "id": "api-tensors-0ca95f2093",
+   "a": 1,
+   "b": 1,
+   "c": 1
+  },
+  {
+   "file": "benchmarks/query-sets/mathlib-undergrad.yaml",
+   "id": "under-quotient-rings-841d514f47",
+   "a": 1,
+   "b": 1,
+   "c": 1
+  },
+  {
+   "file": "benchmarks/query-sets/physlib-api-maps.yaml",
+   "id": "api-gaugegroup-befc4dd8ec",
+   "a": 1,
+   "b": 1,
+   "c": 1
+  },
+  {
+   "file": "benchmarks/query-sets/physlib-api-maps.yaml",
+   "id": "api-temperature-e72d90ce44",
+   "a": null,
+   "b": null,
+   "c": null
+  },
+  {
+   "file": "benchmarks/query-sets/mathlib-undergrad.yaml",
+   "id": "under-group-action-66796f7735",
+   "a": null,
+   "b": null,
+   "c": null
+  },
+  {
+   "file": "benchmarks/query-sets/mathlib-1000.yaml",
+   "id": "m1000-fundamental-theorem-of-calculus-222c78e005",
+   "a": 27,
+   "b": 17,
+   "c": 19
+  },
+  {
+   "file": "benchmarks/query-sets/physlib-api-maps.yaml",
+   "id": "api-poincare-60fedebdfb",
+   "a": 7,
+   "b": 7,
+   "c": 2
+  },
+  {
+   "file": "benchmarks/query-sets/mathlib-undergrad.yaml",
+   "id": "under-events-113dbc6de6",
+   "a": null,
+   "b": null,
+   "c": null
+  },
+  {
+   "file": "benchmarks/query-sets/mathlib-undergrad.yaml",
+   "id": "under-uniform-convergence-2923fd4586",
+   "a": 2,
+   "b": 4,
+   "c": 2
+  },
+  {
+   "file": "benchmarks/query-sets/physlib-api-maps.yaml",
+   "id": "api-kinematics-1ac16c9a84",
+   "a": 14,
+   "b": 27,
+   "c": 30
+  },
+  {
+   "file": "benchmarks/query-sets/physlib-api-maps.yaml",
+   "id": "api-units-d9f5bc3c31",
+   "a": 1,
+   "b": 1,
+   "c": 1
+  },
+  {
+   "file": "benchmarks/query-sets/mathlib-undergrad.yaml",
+   "id": "under-regularization-by-convolution-5882b17664",
+   "a": null,
+   "b": null,
+   "c": null
+  },
+  {
+   "file": "benchmarks/query-sets/mathlib-undergrad.yaml",
+   "id": "under-gaussian-law-d35a8598bd",
+   "a": null,
+   "b": null,
+   "c": null
+  },
+  {
+   "file": "benchmarks/query-sets/mathlib-undergrad.yaml",
+   "id": "under-complex-roots-of-unity-1aec2ec470",
+   "a": 1,
+   "b": 1,
+   "c": 1
+  },
+  {
+   "file": "benchmarks/query-sets/mathlib-overview.yaml",
+   "id": "over-conditional-probability-28cbdac319",
+   "a": 8,
+   "b": 14,
+   "c": 29
+  },
+  {
+   "file": "benchmarks/query-sets/physlib-api-maps.yaml",
+   "id": "api-dirac-276342ca5f",
+   "a": 1,
+   "b": 1,
+   "c": 1
+  },
+  {
+   "file": "benchmarks/query-sets/mathlib-overview.yaml",
+   "id": "over-p-adic-number-c0572f0adf",
+   "a": 1,
+   "b": 1,
+   "c": 1
+  },
+  {
+   "file": "benchmarks/query-sets/mathlib-1000.yaml",
+   "id": "m1000-banach-steinhaus-theorem-e0704d4bb4",
+   "a": 1,
+   "b": 1,
+   "c": 1
+  },
+  {
+   "file": "benchmarks/query-sets/mathlib-1000.yaml",
+   "id": "m1000-vitali-convergence-theorem-d7cbd1fa33",
+   "a": 8,
+   "b": 2,
+   "c": 13
+  },
+  {
+   "file": "benchmarks/query-sets/mathlib-undergrad.yaml",
+   "id": "under-derivative-of-a-composition-of-functions-9b268e83b7",
+   "a": null,
+   "b": null,
+   "c": null
+  },
+  {
+   "file": "benchmarks/query-sets/mathlib-100.yaml",
+   "id": "m100-the-triangle-inequality-1da51b8d8f",
+   "a": 34,
+   "b": 22,
+   "c": 21
+  },
+  {
+   "file": "benchmarks/query-sets/mathlib-overview.yaml",
+   "id": "over-lym-inequality-90dfccc770",
+   "a": 1,
+   "b": 2,
+   "c": 1
+  },
+  {
+   "file": "benchmarks/query-sets/mathlib-undergrad.yaml",
+   "id": "under-polynomial-algebra-in-one-or-several-indetermi-64160793b1",
+   "a": null,
+   "b": null,
+   "c": null
+  },
+  {
+   "file": "benchmarks/query-sets/physlib-api-maps.yaml",
+   "id": "api-units-5ec462fa3e",
+   "a": 3,
+   "b": 2,
+   "c": 3
+  },
+  {
+   "file": "benchmarks/query-sets/mathlib-undergrad.yaml",
+   "id": "under-differentials-linear-tangent-functions-405b4125a1",
+   "a": null,
+   "b": null,
+   "c": null
+  },
+  {
+   "file": "benchmarks/query-sets/physlib-api-maps.yaml",
+   "id": "api-rectangularbarrier-67e018ae30",
+   "a": 1,
+   "b": 1,
+   "c": 1
+  },
+  {
+   "file": "benchmarks/query-sets/mathlib-overview.yaml",
+   "id": "over-ideal-of-a-commutative-ring-5ef9e5cb89",
+   "a": null,
+   "b": null,
+   "c": null
+  },
+  {
+   "file": "benchmarks/query-sets/physlib-api-maps.yaml",
+   "id": "api-units-d17be6f6a1",
+   "a": 42,
+   "b": 32,
+   "c": 22
+  },
+  {
+   "file": "benchmarks/query-sets/physlib-api-maps.yaml",
+   "id": "api-rigidbody-5ee9492b3a",
+   "a": 2,
+   "b": 3,
+   "c": 2
+  },
+  {
+   "file": "benchmarks/query-sets/physlib-api-maps.yaml",
+   "id": "api-flrw-470d3e5432",
+   "a": 1,
+   "b": 1,
+   "c": 1
+  },
+  {
+   "file": "benchmarks/query-sets/physlib-api-maps.yaml",
+   "id": "api-poincare-18e94c74e4",
+   "a": 1,
+   "b": 2,
+   "c": 1
+  },
+  {
+   "file": "benchmarks/query-sets/physlib-api-maps.yaml",
+   "id": "api-referenceframe-863e2392bc",
+   "a": 1,
+   "b": 1,
+   "c": 1
+  },
+  {
+   "file": "benchmarks/query-sets/mathlib-undergrad.yaml",
+   "id": "under-invariant-subspaces-of-an-endomorphism-efe98070ab",
+   "a": null,
+   "b": null,
+   "c": null
+  },
+  {
+   "file": "benchmarks/query-sets/physlib-api-maps.yaml",
+   "id": "api-spectraltheory-7045ba3d6b",
+   "a": 2,
+   "b": 2,
+   "c": 1
+  },
+  {
+   "file": "benchmarks/query-sets/mathlib-overview.yaml",
+   "id": "over-multiplicity-f15ec90a9f",
+   "a": null,
+   "b": null,
+   "c": null
+  },
+  {
+   "file": "benchmarks/query-sets/physlib-api-maps.yaml",
+   "id": "api-greenoperator-47797bf000",
+   "a": 1,
+   "b": 1,
+   "c": 1
+  },
+  {
+   "file": "benchmarks/query-sets/mathlib-overview.yaml",
+   "id": "over-the-category-of-algebras-over-a-ring-3651d0b492",
+   "a": null,
+   "b": null,
+   "c": null
+  },
+  {
+   "file": "benchmarks/query-sets/mathlib-100.yaml",
+   "id": "m100-sum-of-kth-powers-a88a7902cb",
+   "a": 5,
+   "b": 2,
+   "c": 2
+  },
+  {
+   "file": "benchmarks/query-sets/physlib-api-maps.yaml",
+   "id": "api-spectraltheory-45703373a9",
+   "a": 1,
+   "b": 1,
+   "c": 1
+  },
+  {
+   "file": "benchmarks/known-answers.yaml",
+   "id": "spectral-theorem",
+   "a": 22,
+   "b": 49,
+   "c": 30
+  },
+  {
+   "file": "benchmarks/query-sets/mathlib-1000.yaml",
+   "id": "m1000-l-vy-continuity-theorem-1241dbb730",
+   "a": 1,
+   "b": 3,
+   "c": 1
+  },
+  {
+   "file": "benchmarks/query-sets/mathlib-undergrad.yaml",
+   "id": "under-affine-function-c02b59d52d",
+   "a": null,
+   "b": null,
+   "c": null
+  },
+  {
+   "file": "benchmarks/query-sets/mathlib-overview.yaml",
+   "id": "over-linear-map-63a716a2bc",
+   "a": 1,
+   "b": 1,
+   "c": 7
+  },
+  {
+   "file": "benchmarks/query-sets/mathlib-1000.yaml",
+   "id": "m1000-fernique-s-theorem-e1138471ec",
+   "a": 2,
+   "b": 2,
+   "c": 6
+  },
+  {
+   "file": "benchmarks/query-sets/mathlib-undergrad.yaml",
+   "id": "under-unique-factorisation-domain-ufd-fd24b2b130",
+   "a": 7,
+   "b": 1,
+   "c": 1
+  },
+  {
+   "file": "benchmarks/query-sets/mathlib-overview.yaml",
+   "id": "over-maximum-size-of-an-intersecting-family-851fae30f2",
+   "a": 4,
+   "b": 6,
+   "c": 8
+  },
+  {
+   "file": "benchmarks/known-answers.yaml",
+   "id": "gamma-anticommutator",
+   "a": 2,
+   "b": 3,
+   "c": 1
+  },
+  {
+   "file": "benchmarks/query-sets/mathlib-1000.yaml",
+   "id": "m1000-euclid-s-theorem-9725c3a18b",
+   "a": 2,
+   "b": 2,
+   "c": 4
+  },
+  {
+   "file": "benchmarks/query-sets/mathlib-1000.yaml",
+   "id": "m1000-binomial-inverse-theorem-299f138d31",
+   "a": 2,
+   "b": 2,
+   "c": 2
+  },
+  {
+   "file": "benchmarks/query-sets/mathlib-undergrad.yaml",
+   "id": "under-derivative-at-a-point-fe7f0c543c",
+   "a": 9,
+   "b": 10,
+   "c": 49
+  },
+  {
+   "file": "benchmarks/query-sets/mathlib-overview.yaml",
+   "id": "over-adjacency-matrix-15f1043782",
+   "a": 17,
+   "b": 21,
+   "c": 15
+  },
+  {
+   "file": "benchmarks/query-sets/mathlib-overview.yaml",
+   "id": "over-context-free-language-d043d08309",
+   "a": 2,
+   "b": 2,
+   "c": 2
+  },
+  {
+   "file": "benchmarks/query-sets/mathlib-overview.yaml",
+   "id": "over-subfield-bf2124b589",
+   "a": 1,
+   "b": 1,
+   "c": 1
+  },
+  {
+   "file": "benchmarks/query-sets/physlib-api-maps.yaml",
+   "id": "api-flrw-8db9928547",
+   "a": 1,
+   "b": 1,
+   "c": 1
+  },
+  {
+   "file": "benchmarks/query-sets/physlib-api-maps.yaml",
+   "id": "api-spacetime-3c0f4d3311",
+   "a": 2,
+   "b": 2,
+   "c": 3
+  },
+  {
+   "file": "benchmarks/query-sets/mathlib-undergrad.yaml",
+   "id": "under-euclidean-vector-spaces-aec36c9358",
+   "a": null,
+   "b": null,
+   "c": null
+  },
+  {
+   "file": "benchmarks/query-sets/physlib-api-maps.yaml",
+   "id": "api-units-f2804cda66",
+   "a": 4,
+   "b": 3,
+   "c": 3
+  },
+  {
+   "file": "benchmarks/query-sets/mathlib-overview.yaml",
+   "id": "over-tangent-bundle-c0fcbc1de5",
+   "a": 2,
+   "b": 1,
+   "c": 2
+  },
+  {
+   "file": "benchmarks/query-sets/mathlib-1000.yaml",
+   "id": "m1000-lagrange-s-four-square-theorem-89a4b44381",
+   "a": 11,
+   "b": 5,
+   "c": 4
+  },
+  {
+   "file": "benchmarks/query-sets/physlib-api-maps.yaml",
+   "id": "api-operators-4f31494fbf",
+   "a": 38,
+   "b": 43,
+   "c": 25
+  },
+  {
+   "file": "benchmarks/query-sets/mathlib-undergrad.yaml",
+   "id": "under-dominated-convergence-theorem-6a53b58798",
+   "a": 1,
+   "b": 1,
+   "c": 3
+  },
+  {
+   "file": "benchmarks/query-sets/mathlib-1000.yaml",
+   "id": "m1000-fourier-inversion-theorem-bb794e81c4",
+   "a": 5,
+   "b": 5,
+   "c": 5
+  },
+  {
+   "file": "benchmarks/query-sets/physlib-api-maps.yaml",
+   "id": "api-temperature-5c05c18af3",
+   "a": 1,
+   "b": 1,
+   "c": 1
+  },
+  {
+   "file": "benchmarks/known-answers.yaml",
+   "id": "banach-fixed-point",
+   "a": 1,
+   "b": 1,
+   "c": 1
+  },
+  {
+   "file": "benchmarks/query-sets/mathlib-undergrad.yaml",
+   "id": "under-sin-11a033bb30",
+   "a": null,
+   "b": null,
+   "c": null
+  },
+  {
+   "file": "benchmarks/query-sets/mathlib-undergrad.yaml",
+   "id": "under-product-of-sigma-algebras-de03f792e2",
+   "a": null,
+   "b": null,
+   "c": null
+  },
+  {
+   "file": "benchmarks/query-sets/mathlib-undergrad.yaml",
+   "id": "under-primitive-complex-roots-of-unity-0ce7c2f145",
+   "a": 25,
+   "b": 22,
+   "c": 35
+  },
+  {
+   "file": "benchmarks/query-sets/mathlib-overview.yaml",
+   "id": "over-category-e72b484dac",
+   "a": null,
+   "b": null,
+   "c": null
+  },
+  {
+   "file": "benchmarks/query-sets/physlib-api-maps.yaml",
+   "id": "api-tensors-5649d4a2dc",
+   "a": 1,
+   "b": 1,
+   "c": 1
+  }
+ ]
+}

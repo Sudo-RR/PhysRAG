@@ -89,6 +89,7 @@ flowchart LR
 | T25 | Tampered or substituted model and index files | Partly built |
 | T26 | Hostile or stale Physlib City metadata | Partly built |
 | T27 | Hostile City graph bundle or substituted reader | Partly built |
+| T28 | Evidence packets carry hostile or misleading upstream text | Partly built |
 
 ## Threats
 
@@ -483,6 +484,20 @@ Status is one of:
   - **Not built:** proof of who made the release. Its checksums come from the same workflow, so they show the files are whole, not that City made them. The CLI, MCP and HTTP lookups don't read a graph.
 - **Status:** Partly built
 - **Evidence:** `tests/unit/test_graph.py::test_an_unreviewed_reader_is_never_run`, `tests/unit/test_graph.py::test_every_library_must_carry_the_same_reader`, `tests/unit/test_graph.py::test_malformed_bundles_are_refused`, `tests/unit/test_graph.py::test_shard_errors_found_by_the_reader_are_refused`, `tests/unit/test_graph.py::test_malformed_declarations_are_refused`, `tests/unit/test_graph.py::test_excluded_modules_leave_no_trace`, `tests/unit/test_graph.py::test_references_into_another_mathlib_stay_apart`, `tests/unit/test_graph.py::test_a_saved_graph_is_checked_before_use`, `tests/unit/test_graph.py::test_inconsistent_arrays_are_refused`, `tests/unit/test_graph.py::test_a_graph_of_other_revisions_is_not_joined`, `tests/unit/test_graph.py::test_walks_are_bounded_and_deterministic`, `tests/unit/test_graph_rank.py::test_reached_rows_outside_the_candidates_join_them`, `tests/unit/test_graph_rank.py::test_a_graph_of_other_revisions_is_refused`, `tests/unit/test_graph_rank.py::test_physrag_quality_refuses_a_graph_that_does_not_fit`
+
+### T28: Evidence packets carry hostile or misleading upstream text
+
+- **Boundary:** B5
+- **Threat:** `physrag context` (experimental) prints, for each exact name asked for, the declaration's docstring and elaborated signature from City's release, and those of declarations its statement names. An agent reads them instead of the source file. Upstream text can hold instructions aimed at the agent; an oversized packet can flood its context; a shortened signature could change what a statement means; a packet could name a revision other than the one it came from.
+- **Control:**
+  - **Built:**
+    - Packets are one JSON document on standard output, with each upstream string in its own field, never mixed into PhysRAG's own text. PhysRAG doesn't act on their content.
+    - Each packet has a byte budget, 4,000 by default and 64,000 at most, and at most 20 prerequisites and 20 names a call. Over budget, prerequisites go first, then the docstring is cut at a paragraph and marked as cut. A signature is never shortened, so a packet whose signature alone is over budget is returned whole and reports its size.
+    - A packet names the commit of the index's corpus it came from. Prerequisites come only from a graph that holds every source of the index at the index's revision, joined by exact name, so they are never from another Mathlib.
+    - An index without evidence, or with evidence offsets that don't cover the file in order, is refused; a damaged record is refused, not guessed at.
+  - **Not built:** `physrag mcp` and `physrag serve` don't offer packets. The evidence files' digests are recorded in the V2 manifest but not checked when opened.
+- **Status:** Partly built
+- **Evidence:** `tests/unit/test_context.py::test_a_small_budget_drops_prerequisites_then_doc_but_never_the_signature`, `tests/unit/test_context.py::test_requests_out_of_range_and_damaged_evidence_are_refused`, `tests/unit/test_context.py::test_physrag_context_prints_packets_and_names_it_cannot_find`
 
 ## Keeping this current
 
