@@ -1,0 +1,180 @@
+"""Evidence packets: what an agent needs to use a declaration, without reading its file.
+
+A packet holds the declaration's exact name, its complete elaborated signature, its module
+and the import that brings it in, its docstring, the source revision it comes from and, with
+a graph, a few declarations its statement names. Signatures are never shortened: a packet
+that cannot fit its budget drops prerequisites first, then shortens the docstring at a
+paragraph, and says so. The packet is data taken from upstream sources, never instructions.
+"""
+
+from __future__ import annotations
+
+import json
+from collections.abc import Sequence
+from dataclasses import dataclass
+from typing import Any, Final
+
+import numpy as np
+from numpy.typing import NDArray
+
+from physrag.dense.index import DenseIndex
+from physrag.graph.join import check_revisions, join_rows
+from physrag.graph.store import TYPE, Graph, degree, neighbours
+
+EVIDENCE: Final = "evidence.bin"
+EVIDENCE_OFFSETS: Final = "evidence-offsets.npy"
+DEFAULT_BUDGET: Final = 4000
+MAX_BUDGET: Final = 64_000
+DEFAULT_PREREQUISITES: Final = 5
+MAX_PREREQUISITES: Final = 20
+_ELLIPSIS: Final = " …"
+
+
+class ContextError(ValueError):
+    """The index holds no evidence, or a request is out of range."""
+
+
+@dataclass(frozen=True, slots=True)
+class Evidence:
+    module: str
+    doc: str
+    signature: str
+
+
+def _size(packet: dict[str, Any]) -> int:
+    return len(json.dumps(packet, ensure_ascii=False, separators=(",", ":")).encode())
+
+
+def _shorter_doc(doc: str, room: int) -> str:
+    """The longest run of whole paragraphs of ``doc`` within ``room`` bytes, or ""."""
+    kept = ""
+    for paragraph in doc.split("\n\n"):
+        candidate = f"{kept}\n\n{paragraph}" if kept else paragraph
+        if len((candidate + _ELLIPSIS).encode()) > room:
+            break
+        kept = candidate
+    return kept + _ELLIPSIS if kept else ""
+
+
+class ContextEngine:
+    """Packets for the declarations of an index built with evidence, such as the V2 index."""
+
+    def __init__(self, index: DenseIndex, graph: Graph | None = None) -> None:
+        path = index.path
+        files = index.manifest["files"]
+        if EVIDENCE not in files or EVIDENCE_OFFSETS not in files:
+            raise ContextError(f"{path.as_posix()} holds no evidence; build a V2 index")
+        count = len(index.rows)
+        offsets = np.load(path / EVIDENCE_OFFSETS, mmap_mode="r", allow_pickle=False)
+        size = (path / EVIDENCE).stat().st_size
+        if offsets.dtype != np.int64 or offsets.shape != (count + 1,):
+            raise ContextError(f"evidence offsets are {offsets.dtype} {offsets.shape}")
+        if offsets[0] != 0 or offsets[-1] != size or bool((np.diff(offsets) < 0).any()):
+            raise ContextError("evidence offsets do not cover the evidence in order")
+        self._data = np.memmap(path / EVIDENCE, dtype=np.uint8, mode="r") if size else b""
+        self._offsets: NDArray[np.int64] = offsets
+        self.index = index
+        self._rows: dict[str, list[int]] = {}
+        for row, record in enumerate(index.rows):
+            self._rows.setdefault(str(record[4]), []).append(row)
+        self._commits = {str(c["source"]): str(c["commit"]) for c in index.manifest["corpus"]}
+        self.graph = graph
+        if graph is not None:
+            check_revisions(graph, index.manifest["corpus"])
+            self._row_node = join_rows(graph, index.rows).row_node
+            self._node_row = {int(n): r for r, n in enumerate(self._row_node.tolist()) if n >= 0}
+            self._in_degree = degree(graph, "in")
+
+    def evidence(self, row: int) -> Evidence:
+        if not 0 <= row < len(self.index.rows):
+            raise ContextError(f"row {row} is not in the index")
+        start, end = int(self._offsets[row]), int(self._offsets[row + 1])
+        try:
+            module, doc, signature = json.loads(bytes(self._data[start:end]).decode())
+        except (ValueError, UnicodeDecodeError) as error:
+            raise ContextError(f"the evidence of row {row} is damaged") from error
+        return Evidence(str(module), str(doc), str(signature))
+
+    def rows(self, name: str, library: str | None = None) -> list[int]:
+        found = self._rows.get(name, [])
+        return [r for r in found if library is None or str(self.index.rows[r][0]) == library]
+
+    def prerequisites(self, row: int, limit: int) -> list[int]:
+        """Rows of what the declaration's statement names, most specific first: those
+        fewest other declarations refer to. Only declarations of the same revision."""
+        if self.graph is None or limit < 1:
+            return []
+        node = int(self._row_node[row])
+        if node < 0:
+            return []
+        reached = neighbours(self.graph, [node], kinds=TYPE, direction="out")
+        rows = [self._node_row[int(n)] for n in reached.tolist() if int(n) in self._node_row]
+        rows = [r for r in rows if r != row]
+        rows.sort(key=lambda r: (int(self._in_degree[int(self._row_node[r])]), r))
+        return rows[:limit]
+
+    def _entry(self, row: int) -> dict[str, Any]:
+        kind, name = self.index.rows[row][3:5]
+        ev = self.evidence(row)
+        return {"name": name, "kind": kind, "signature": ev.signature, "module": ev.module}
+
+    def packet(
+        self,
+        row: int,
+        *,
+        budget: int = DEFAULT_BUDGET,
+        prerequisites: int = DEFAULT_PREREQUISITES,
+    ) -> dict[str, Any]:
+        if not 1 <= budget <= MAX_BUDGET:
+            raise ContextError(f"budget must be between 1 and {MAX_BUDGET} bytes")
+        if not 0 <= prerequisites <= MAX_PREREQUISITES:
+            raise ContextError(f"prerequisites must be between 0 and {MAX_PREREQUISITES}")
+        source, path, line, kind, name = self.index.rows[row]
+        ev = self.evidence(row)
+        packet: dict[str, Any] = {
+            "name": name,
+            "kind": kind,
+            "library": source,
+            "signature": ev.signature,
+            "module": ev.module,
+            "import": f"import {ev.module}",
+            "doc": ev.doc,
+            "source": {"commit": self._commits.get(str(source)), "path": path, "line": line},
+            "prerequisites": [],
+            "omitted": {"prerequisites": 0, "doc": False},
+        }
+        if self.graph is not None:
+            packet["graph"] = self.graph.digest
+        if _size(packet) > budget and ev.doc:
+            room = budget - (_size(packet) - len(json.dumps(ev.doc, ensure_ascii=False).encode()))
+            packet["doc"] = _shorter_doc(ev.doc, room - 2)
+            packet["omitted"]["doc"] = True
+        wanted = self.prerequisites(row, prerequisites)
+        seen = {ev.signature}
+        for other in wanted:
+            entry = self._entry(other)
+            if entry["signature"] in seen:
+                continue
+            packet["prerequisites"].append(entry)
+            if _size(packet) > budget:
+                packet["prerequisites"].pop()
+                packet["omitted"]["prerequisites"] = len(wanted) - len(packet["prerequisites"])
+                break
+            seen.add(entry["signature"])
+        packet["bytes"] = _size(packet)
+        return packet
+
+    def packets(
+        self,
+        names: Sequence[str],
+        *,
+        library: str | None = None,
+        budget: int = DEFAULT_BUDGET,
+        prerequisites: int = DEFAULT_PREREQUISITES,
+    ) -> list[dict[str, Any]]:
+        """One packet per row of each name, in order; an unknown name gives none."""
+        return [
+            self.packet(row, budget=budget, prerequisites=prerequisites)
+            for name in names
+            for row in self.rows(name, library)
+        ]

@@ -175,6 +175,7 @@ def build_parser() -> argparse.ArgumentParser:
     _add_quality_oracle(commands)
     _add_overlay(commands)
     _add_graph(commands)
+    _add_context(commands)
     return parser
 
 
@@ -411,6 +412,76 @@ def _add_overlay(commands: argparse._SubParsersAction[argparse.ArgumentParser]) 
         default="mathlib",
         help="the lookup library whose rows the overlay lifts (default: %(default)s)",
     )
+
+
+def _add_context(commands: argparse._SubParsersAction[argparse.ArgumentParser]) -> None:
+    from physrag.lookup.context import (
+        DEFAULT_BUDGET,
+        DEFAULT_PREREQUISITES,
+        MAX_BUDGET,
+        MAX_PREREQUISITES,
+    )
+
+    context = commands.add_parser(
+        "context",
+        help="print evidence packets for declarations by exact name (experimental; needs an "
+        "index built with evidence)",
+    )
+    context.add_argument("names", nargs="+", help="exact declaration names, at most 20")
+    context.add_argument(
+        "--index", type=Path, required=True, help="a store or index directory with evidence"
+    )
+    context.add_argument(
+        "--graph", type=Path, help="a graph from physrag graph build, to add prerequisites"
+    )
+    context.add_argument("--library", help="only rows of this source, such as mathlib")
+    context.add_argument(
+        "--budget",
+        type=_positive,
+        default=DEFAULT_BUDGET,
+        help=f"most UTF-8 bytes per packet, at most {MAX_BUDGET} (default: %(default)s); "
+        "a signature is never shortened",
+    )
+    context.add_argument(
+        "--prerequisites",
+        type=int,
+        default=DEFAULT_PREREQUISITES,
+        help=f"most declarations the statement names to add, at most {MAX_PREREQUISITES} "
+        "(default: %(default)s)",
+    )
+
+
+def context_command(args: argparse.Namespace, out: TextIO) -> int:
+    """Run ``physrag context``: one JSON document with a packet per row of each name."""
+    from physrag.dense.index import DenseIndex, DenseIndexError
+    from physrag.dense.store import StoreError, live_index
+    from physrag.graph.store import GraphError, load_graph
+    from physrag.lookup.context import ContextEngine, ContextError
+
+    if len(args.names) > 20:
+        out.write("error: give at most 20 names\n")
+        return 2
+    try:
+        index = DenseIndex(live_index(args.index))
+        graph = None if args.graph is None else load_graph(args.graph)
+        engine = ContextEngine(index, graph)
+        packets = engine.packets(
+            args.names,
+            library=args.library,
+            budget=args.budget,
+            prerequisites=args.prerequisites,
+        )
+    except (DenseIndexError, StoreError, GraphError, ContextError) as error:
+        out.write(f"error: {error}\n")
+        return 1
+    found = {str(packet["name"]) for packet in packets}
+    document = {
+        "index": index.manifest["digest"],
+        "packets": packets,
+        "unknown": [name for name in args.names if name not in found],
+    }
+    out.write(json.dumps(document, ensure_ascii=False, indent=2) + "\n")
+    return 0 if packets else 3
 
 
 def _add_graph(commands: argparse._SubParsersAction[argparse.ArgumentParser]) -> None:
@@ -1508,4 +1579,6 @@ def main(argv: Sequence[str] | None = None) -> int:
         return overlay_command(args, sys.stdout, sys.stderr)
     if args.command == "graph":
         return graph_command(args, sys.stdout)
+    if args.command == "context":
+        return context_command(args, sys.stdout)
     raise AssertionError(f"unhandled command: {args.command}")  # pragma: no cover
