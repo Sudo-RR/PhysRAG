@@ -94,3 +94,22 @@ Opening the evidence checks both files' SHA-256 against the index manifest. HTTP
 - **Speed:** a packet takes 0.14 ms median, 0.38 ms at the 95th percentile.
 - **What's shown:** a packet answers "what does this declaration state and how do I import it" in about half the bytes of one bounded read.
 - **What's not shown:** whether an agent reads less overall, or spends fewer tokens. No agent comparison was run in this budget.
+
+
+## Final diagnostic corrections (11 December 2026)
+
+The shared budget now measures the complete UTF-8 tool JSON text, including ranked hits,
+query/reranker metadata, unknown names, omission identities and the count field itself.
+MCP/JSON-RPC transport framing is outside this application-payload budget. Required metadata
+that cannot fit raises a tool error suggesting a larger budget or fewer hits. Signatures are
+never shortened: a declaration that cannot fit is listed in `unfit`. Docstrings are cut only
+at paragraph boundaries, counting JSON escaping and UTF-8 correctly.
+
+Evidence SHA-256 verification is mandatory for context tools even when ordinary lookup's
+`--verify` option is absent. Missing evidence and incompatible graph revisions are explicit
+tool errors. `physrag mcp --context --context-graph GRAPH` enables checked, revision-matched
+prerequisites; it does not enable graph reranking or change the default tool list. Without
+this opt-in graph, graph-derived prerequisites are unavailable. The previous MCP implementation
+never supplied a graph to its context engine.
+
+Regression evidence: `tests/unit/test_mcp_context.py` and `tests/unit/test_context.py`.

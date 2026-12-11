@@ -12,8 +12,6 @@ import pytest
 
 from physrag.api.cli import build_parser, context_command
 from physrag.dense.index import DenseIndex
-from physrag.graph.city import open_bundle
-from physrag.graph.store import Graph, build_graph, load_graph
 from physrag.lookup.context import (
     EVIDENCE,
     EVIDENCE_OFFSETS,
@@ -21,39 +19,13 @@ from physrag.lookup.context import (
     ContextError,
     assemble,
 )
-from support.city import Library, declaration, write_bundle
-from support.evidence import LONG_DOC, with_evidence
+from support.evidence import LONG_DOC, with_evidence, world_graph
 from support.lookup import World, make_world
 
 
 @pytest.fixture(scope="module")
 def world(tmp_path_factory: pytest.TempPathFactory) -> World:
     return make_world(tmp_path_factory.mktemp("context"))
-
-
-def world_graph(world: World, root: Path, edges: list[tuple[str, str]]) -> Graph:
-    """A graph of the world's index rows at the index's revisions, with TYPE edges."""
-    index = DenseIndex(world.index)
-    commits = {str(c["source"]): str(c["commit"]) for c in index.manifest["corpus"]}
-    libraries = {
-        source: Library(source, commit, f"https://example.invalid/{source}")
-        for source, commit in commits.items()
-    }
-    source_of: dict[str, str] = {}
-    for source, path, _line, _kind, name in index.rows:
-        module = str(path).removesuffix(".lean").replace("/", ".")
-        libraries[str(source)].add(module, declaration(str(name), module))
-        source_of[str(name)] = str(source)
-    for start, end in edges:
-        libraries[source_of[start]].edge(start, end, "type")
-    out = root / f"graph-{len(edges)}"
-    build_graph(
-        open_bundle(write_bundle(out / "bundle", *libraries.values())),
-        out / "g",
-        roots={},
-        excludes={},
-    )
-    return load_graph(out / "g")
 
 
 def names(path: Path) -> list[str]:
@@ -192,11 +164,32 @@ def test_assemble_shares_one_budget_and_never_cuts_a_signature(
     assert [d["prerequisites"] for d in whole["declarations"]] == [[all_names[2]]] * 2
     signature = whole["declarations"][0]["signature"]
     alone = assemble(engine, [0], budget=64_000, prerequisites=0)
-    room = alone["bytes"] - len(json.dumps(alone["declarations"][0]["doc"]).encode()) + 2
+    minimal = json.loads(json.dumps(alone))
+    minimal["declarations"][0]["doc"] = ""
+    minimal["unfit"] = [
+        {"name": all_names[1], "signature_bytes": len(engine.evidence(1).signature.encode())}
+    ]
+    minimal["bytes"] = 64_000  # the assembler reserves the widest count
+    room = len(json.dumps(minimal, ensure_ascii=False, separators=(",", ":")).encode())
     small = assemble(engine, rows, budget=room, prerequisites=5)
+    assert len(json.dumps(small, ensure_ascii=False, separators=(",", ":")).encode()) <= room
     assert [d["signature"] for d in small["declarations"]] == [signature]
     assert [u["name"] for u in small["unfit"]] == [all_names[1]]
     assert small["prerequisites"] == {}
     assert small["omitted"]["docs"] == 1
     with pytest.raises(ContextError, match="budget"):
         assemble(engine, rows, budget=0)
+
+
+def test_oversized_signature_is_explicitly_unfit_and_never_truncated(
+    world: World, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    from physrag.lookup.context import Evidence
+
+    engine = ContextEngine(DenseIndex(with_evidence(world, tmp_path)))
+    signature = "全" * 10000
+    monkeypatch.setattr(engine, "evidence", lambda _row: Evidence("Example", "", signature))
+    result = assemble(engine, [0], budget=1000)
+    assert result["declarations"] == []
+    assert result["unfit"][0]["signature_bytes"] == len(signature.encode())
+    assert result["bytes"] <= 1000

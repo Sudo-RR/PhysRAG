@@ -523,6 +523,11 @@ Status is one of:
 - **Evidence:** `tests/unit/test_subscription_experiment.py::test_read_boundary`, `tests/unit/test_subscription_experiment.py::test_additive_tools`, `tests/unit/test_subscription_experiment.py::test_no_paid_fallback`, `tests/unit/test_subscription_experiment.py::test_unexpected_tools_fail_closed`, `tests/unit/test_subscription_experiment.py::test_invalid_tool_arguments_return_error`; the saved smoke gate and raw-event audit in
   `experiments/graph-retrieval/results/subscription-agent-v1/` verify the observed runs.
 
+The complete context response budget and mandatory MCP evidence verification are checked by
+`tests/unit/test_mcp_context.py::test_whole_response_including_unknown_names_and_hits_obeys_budget`,
+`tests/unit/test_mcp_context.py::test_mcp_evidence_checksums_are_mandatory_even_without_lookup_verify`
+and `tests/unit/test_mcp_context.py::test_mcp_graph_supplies_prerequisites_and_rejects_incompatible_revisions`.
+
 ## Keeping this current
 
 A pull request that does any of the following updates this file in the same change, and ticks "Trust or policy" in the pull request template:

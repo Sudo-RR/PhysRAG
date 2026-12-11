@@ -9,7 +9,7 @@ from physrag.dense.index import DenseIndex
 from physrag.dense.store import IndexStore
 from physrag.mcp.context import context_tools
 from physrag.mcp.protocol import Tool, ToolFailed
-from support.evidence import with_evidence
+from support.evidence import with_evidence, world_graph
 from support.lookup import FIRST, Models, World, make_world, service_for
 
 
@@ -62,3 +62,64 @@ def test_a_changed_evidence_file_is_a_tool_error(tools: dict[str, Tool], tmp_pat
     evidence.write_bytes(b"x" * evidence.stat().st_size)
     with pytest.raises(ToolFailed, match="does not match the manifest"):
         tools["context"].call({"names": ["Anything"]})
+
+
+def test_whole_response_including_unknown_names_and_hits_obeys_budget(
+    tools: dict[str, Tool], world: World
+) -> None:
+    name = str(DenseIndex(world.index).rows[0][4])
+    for tool, given in (
+        ("context", {"names": [name, "missing" + "語" * 90]}),
+        ("lookup_context", {"query": name}),
+    ):
+        for budget in (1500, 2200, 4000, 64000):
+            text = tools[tool].call({**given, "budget": budget})
+            answer = json.loads(text)
+            document = answer["context"] if tool == "lookup_context" else answer
+            assert len(text.encode("utf-8")) <= budget
+            assert document["bytes"] == len(text.encode("utf-8"))
+        with pytest.raises(ToolFailed, match="required response metadata"):
+            tools[tool].call({**given, "budget": 1})
+
+
+def test_mcp_evidence_checksums_are_mandatory_even_without_lookup_verify(
+    world: World, monkeypatch: pytest.MonkeyPatch, tmp_path: Path
+) -> None:
+    Models(world, monkeypatch)
+    path = with_evidence(world, tmp_path)
+    service = service_for(world, path)
+    service.verify = False
+    engine_tools = {t.name: t for t in context_tools(service)}
+    evidence = path / "evidence.bin"
+    evidence.write_bytes(b"x" * evidence.stat().st_size)
+    with pytest.raises(ToolFailed, match="does not match the manifest"):
+        engine_tools["context"].call({"names": [str(DenseIndex(world.index).rows[0][4])]})
+
+
+def test_mcp_graph_supplies_prerequisites_and_rejects_incompatible_revisions(
+    world: World, monkeypatch: pytest.MonkeyPatch, tmp_path: Path
+) -> None:
+
+    Models(world, monkeypatch)
+    path = with_evidence(world, tmp_path)
+    index = DenseIndex(path)
+    first, second = (str(r[4]) for r in index.rows[:2])
+    graph = world_graph(world, tmp_path, [(first, second)])
+    service = service_for(world, path)
+    tool = context_tools(service, graph)[0]
+    answer = json.loads(tool.call({"names": [first], "budget": 64000}))
+    assert second in answer["prerequisites"]
+    assert answer["graph"] == graph.digest
+    index.manifest["corpus"][0]["commit"] = "f" * 40
+    monkeypatch.setattr(service, "live_index", lambda: index)
+    with pytest.raises(ToolFailed, match="incompatible context graph"):
+        context_tools(service, graph)[0].call({"names": [first]})
+
+
+def test_missing_evidence_is_an_explicit_tool_error(
+    world: World, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    Models(world, monkeypatch)
+    service = service_for(world, world.index)
+    with pytest.raises(ToolFailed, match="holds no evidence"):
+        context_tools(service)[0].call({"names": ["Anything"]})

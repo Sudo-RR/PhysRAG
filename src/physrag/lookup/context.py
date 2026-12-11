@@ -11,7 +11,7 @@ from __future__ import annotations
 
 import hashlib
 import json
-from collections.abc import Sequence
+from collections.abc import Callable, Sequence
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any, Final
@@ -21,7 +21,7 @@ from numpy.typing import NDArray
 
 from physrag.dense.index import DenseIndex
 from physrag.graph.join import check_revisions, join_rows
-from physrag.graph.store import TYPE, Graph, degree, neighbours
+from physrag.graph.store import TYPE, Graph, GraphError, degree, neighbours
 
 EVIDENCE: Final = "evidence.bin"
 EVIDENCE_OFFSETS: Final = "evidence-offsets.npy"
@@ -60,7 +60,7 @@ def _shorter_doc(doc: str, room: int) -> str:
     kept = ""
     for paragraph in doc.split("\n\n"):
         candidate = f"{kept}\n\n{paragraph}" if kept else paragraph
-        if len((candidate + _ELLIPSIS).encode()) > room:
+        if len(json.dumps(candidate + _ELLIPSIS, ensure_ascii=False).encode()) - 2 > room:
             break
         kept = candidate
     return kept + _ELLIPSIS if kept else ""
@@ -99,7 +99,10 @@ class ContextEngine:
         self._commits = {str(c["source"]): str(c["commit"]) for c in index.manifest["corpus"]}
         self.graph = graph
         if graph is not None:
-            check_revisions(graph, index.manifest["corpus"])
+            try:
+                check_revisions(graph, index.manifest["corpus"])
+            except GraphError as error:
+                raise ContextError(f"incompatible context graph: {error}") from error
             self._row_node = join_rows(graph, index.rows).row_node
             self._node_row = {int(n): r for r, n in enumerate(self._row_node.tolist()) if n >= 0}
             self._in_degree = degree(graph, "in")
@@ -205,12 +208,14 @@ def assemble(
     *,
     budget: int = DEFAULT_BUDGET,
     prerequisites: int = DEFAULT_PREREQUISITES,
+    measure: Callable[[dict[str, Any]], int] | None = None,
 ) -> dict[str, Any]:
     """Several declarations' evidence under one shared byte budget, in the order given.
 
     Each declaration's complete signature, module, import and source come first, in order;
-    one whose signature cannot fit is named in ``unfit``, never shortened; only that list
-    may take the answer over budget. Then docstrings,
+    one whose signature cannot fit is named in ``unfit``, never shortened. ``measure``
+    includes a caller's outer metadata in the same budget. If even the required metadata
+    cannot fit, raise ContextError rather than silently exceed the budget. Then docstrings,
     whole or cut at a paragraph, in order. Then prerequisites, each held once in a shared
     table however many declarations name it, and never one of the declarations themselves.
     """
@@ -218,6 +223,7 @@ def assemble(
         raise ContextError(f"budget must be between 1 and {MAX_BUDGET} bytes")
     if not 0 <= prerequisites <= MAX_PREREQUISITES:
         raise ContextError(f"prerequisites must be between 0 and {MAX_PREREQUISITES}")
+    measure = _size if measure is None else measure
     document: dict[str, Any] = {
         "declarations": [],
         "prerequisites": {},
@@ -227,6 +233,22 @@ def assemble(
     if engine.graph is not None:
         document["graph"] = engine.graph.digest
     document["bytes"] = MAX_BUDGET  # reserves the widest count until the end
+    # Reserve every unfit identity before filling signatures, so a later omission
+    # cannot push previously admitted evidence over budget.
+    unique = list(dict.fromkeys(rows))
+    rejected = {
+        row: {
+            "name": engine.index.rows[row][4],
+            "signature_bytes": len(engine.evidence(row).signature.encode()),
+        }
+        for row in unique
+    }
+    document["unfit"] = list(rejected.values())
+    if measure(document) > budget:
+        raise ContextError(
+            f"budget {budget} cannot hold required response metadata "
+            f"({measure(document)} bytes); increase budget or request fewer hits"
+        )
     seen: set[int] = set()
     kept: list[tuple[int, dict[str, Any], str]] = []
     for row in rows:
@@ -246,18 +268,20 @@ def assemble(
             "source": {"commit": engine._commits.get(str(source)), "path": path, "line": line},
             "prerequisites": [],
         }
+        document["unfit"] = [value for key, value in rejected.items() if key != row]
         document["declarations"].append(entry)
-        if _size(document) > budget:
+        if measure(document) > budget:
             document["declarations"].pop()
-            document["unfit"].append({"name": name, "signature_bytes": len(ev.signature.encode())})
+            document["unfit"] = list(rejected.values())
             continue
+        del rejected[row]
         kept.append((row, entry, ev.doc))
     for _row, entry, doc in kept:
         if not doc:
             continue
         entry["doc"] = doc
-        if _size(document) > budget:
-            room = budget - (_size(document) - len(json.dumps(doc, ensure_ascii=False).encode()))
+        if measure(document) > budget:
+            room = budget - (measure(document) - len(json.dumps(doc, ensure_ascii=False).encode()))
             entry["doc"] = _shorter_doc(doc, room - 2)
             document["omitted"]["docs"] += 1
     names = {str(entry["name"]) for _row, entry, _doc in kept}
@@ -272,6 +296,9 @@ def assemble(
                 continue
             if other_name in table:
                 entry["prerequisites"].append(other_name)
+                if measure(document) > budget:
+                    entry["prerequisites"].pop()
+                    document["omitted"]["prerequisites"] += 1
                 continue
             item = engine._entry(other)
             if full or item["signature"] in signatures:
@@ -279,12 +306,19 @@ def assemble(
                 continue
             table[other_name] = {k: item[k] for k in ("kind", "signature", "module")}
             entry["prerequisites"].append(other_name)
-            if _size(document) > budget:
+            if measure(document) > budget:
                 del table[other_name]
                 entry["prerequisites"].pop()
                 document["omitted"]["prerequisites"] += 1
                 full = True
             else:
                 signatures.add(str(item["signature"]))
-    document["bytes"] = _size(document)
+    # Include the count field itself, and settle its decimal width exactly.
+    for _ in range(4):
+        size = measure(document)
+        if document["bytes"] == size:
+            break
+        document["bytes"] = size
+    if measure(document) > budget:
+        raise ContextError("response metadata exceeds budget")
     return document
