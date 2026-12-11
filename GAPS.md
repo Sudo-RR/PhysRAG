@@ -69,6 +69,19 @@ bge-small is **not** shown to be exhausted. Only concatenated text was tried; in
 - **BM25 over name words is a weak channel.** Alone, it finds 548 answers in its best 200, against 808 for dense. Added to the dense 200, it recovers 8 of the 124 candidate losses at its best 50, and 18 at its best 200. **Refuted as a main lever:** a name channel without query-to-name vocabulary mapping adds little recall. Concept queries' words aren't in the answers' names.
 - **Implication:** the 158 ordering losses (in the 200, not the top 10) are the larger and cheaper target. Re-ranking deeper (item 6) moves up; separate representations (item 4) and parent-child retrieval (item 8) are what could reach concept-query candidate losses.
 
+**Item 6, re-ranking depth: run 11 December 2026** (`experiments/context-engine/rerank_depth.log`). 300 tuning queries chosen by hash, V1, gte-reranker-modernbert-base at full precision:
+
+| Order | MRR@10 | Hit@1 | Hit@10 |
+| --- | ---: | ---: | ---: |
+| Lookup alone | 0.4917 | 116 | 209 |
+| Best 10 re-ranked (today's `--rerank`) | 0.5587 | 142 | 209 |
+| Best 50 re-ranked | 0.5640 | 140 | 222 |
+
+- **Re-ranking the best 10 is confirmed on tuning:** +0.067 (95% interval +0.032 to +0.101), with 73 queries improved and 35 worsened.
+- **Going to 50 adds 13 answers to the top 10** (+4.3 points of Hit@10), but no clear MRR gain over 10: +0.005 (−0.020 to +0.032), with 25 improved and 38 worsened.
+- **The cost:** scoring 50 takes a median 10.0 s per query (16.3 s at the 95th percentile) on this laptop's CPU, so about 2 s for 10. Both are far over the 200 ms p95 target.
+- **Implication:** the cross-encoder is the strongest lever measured, but on CPU it suits a batch or agent-side "re-rank on request" mode, not interactive lookup. A smaller or distilled cross-encoder, or re-ranking only concept queries, is the next question. Making `--rerank` the default would also need the held-out check and a latency decision from the maintainer.
+
 **Further diagnostics.** Tuning only, existing harnesses, no new dependencies:
 
 1. **A loss table by query form.** Split candidate and ordering losses by query file and by form (a name, a formal statement, prose). Tells which channel to add.
