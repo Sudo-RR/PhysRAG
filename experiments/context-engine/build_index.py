@@ -72,11 +72,17 @@ def keep(d: dict[str, Any], roots: list[str], exclude: list[str], seen: set[str]
         return "outside roots"
     if any(module == e or module.startswith(e + ".") for e in exclude):
         return "excluded"
-    if d.get("kind") == "instance" and name.rsplit(".", 1)[-1].startswith("inst"):
-        return "unnamed instance"
     if name in seen:
         return "duplicate"
     return ""
+
+
+class _Pool:
+    """Several indexes' digests and vectors, one after another, as one donor."""
+
+    def __init__(self, donors: list[DenseIndex]) -> None:
+        self.digests = np.concatenate([np.asarray(d.digests) for d in donors])
+        self.vectors = np.concatenate([np.asarray(d.vectors) for d in donors])
 
 
 def text_b(d: dict[str, Any]) -> str:
@@ -93,6 +99,13 @@ def main() -> None:
     parser.add_argument("models_dir", type=Path)
     parser.add_argument("out_dir", type=Path)
     parser.add_argument("--representation", choices=("a", "b"), default="b")
+    parser.add_argument(
+        "--donor",
+        type=Path,
+        action="append",
+        default=[],
+        help="another store or index whose vectors are reused where a text's digest matches",
+    )
     args = parser.parse_args()
     if args.out_dir.exists():
         raise SystemExit(f"{args.out_dir} exists")
@@ -138,7 +151,7 @@ def main() -> None:
         corpus.append({**entry, "declarations": len(rows) - first, "rows": [first, len(rows)]})
     read_seconds = time.perf_counter() - started
     model = MODELS[LOOKUP_MODEL]
-    embedder = embed.load(model, args.models_dir, max_tokens=512)
+    embedder = embed.load(model, args.models_dir, max_tokens=512, batch_size=32)
     lengths = [len(t) for t in texts]
     show(
         f"{len(rows):,} rows; text chars p50 {int(np.median(lengths))} p99 "
@@ -153,7 +166,9 @@ def main() -> None:
     np.save(partial / DIGESTS, digests, allow_pickle=False)
     _write_texts(texts, partial / TEXTS, partial / OFFSETS)
     _write_texts(evidence, partial / EVIDENCE, partial / EVIDENCE_OFFSETS)
-    reuse = _reuse_map(digests, v1)
+    donors = [v1] + [DenseIndex(live_index(path)) for path in args.donor]
+    pooled = _Pool(donors)
+    reuse = _reuse_map(digests, pooled)  # type: ignore[arg-type]
     last = [0.0]
 
     def progress(done: int, total: int) -> None:
@@ -161,7 +176,7 @@ def main() -> None:
             last[0] = time.perf_counter()
             show(f"embedded {done:,} of {total:,}")
 
-    seconds = _write_vectors(embedder, texts, partial / VECTORS, progress, reuse, v1.vectors)
+    seconds = _write_vectors(embedder, texts, partial / VECTORS, progress, reuse, pooled.vectors)
     core: dict[str, Any] = {
         "schema_version": SCHEMA_VERSION,
         "kind": "dense-index",
@@ -187,18 +202,19 @@ def main() -> None:
         "measurements": {
             "embedded": len(texts) - len(reuse),
             "reused": len(reuse),
-            "reused_from": v1.manifest["digest"],
+            "reused_from": [donor.manifest["digest"] for donor in donors],
             "embed_seconds": round(seconds, 1),
         },
     }
     (partial / MANIFEST).write_text(
         json.dumps(manifest, indent=2, sort_keys=True, ensure_ascii=False) + "\n", encoding="utf-8"
     )
-    name = args.out_dir / "v2"
+    stamp = time.strftime("%Y%m%dT%H%M%S000000Z", time.gmtime())
+    name = args.out_dir / stamp
     args.out_dir.mkdir(parents=True)
     partial.rename(name)
     (args.out_dir / "current.json").write_text(
-        json.dumps({"current": "v2", "previous": None, "schema_version": 1}) + "\n",
+        json.dumps({"current": stamp, "previous": None, "schema_version": 1}) + "\n",
         encoding="utf-8",
     )
     show(

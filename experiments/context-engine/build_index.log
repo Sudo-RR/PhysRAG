@@ -1,0 +1,5 @@
+physlib: {'private': 11351, 'kept': 30050, 'generated': 20224, 'kind other': 470, 'excluded': 389}; kinds kept {'structure': 299, 'theorem': 21712, 'instance': 1295, 'definition': 6702, 'class': 42}
+mathlib: {'generated': 176366, 'private': 92330, 'kept': 328661, 'kind other': 5067}; kinds kept {'definition': 44809, 'structure': 1714, 'theorem': 247317, 'instance': 32786, 'class': 2035}
+358,711 rows; text chars p50 255 p99 959; read in 116s
+digest sha256:d0ccf27ed617959dc0c7e5246e98e2d9382a522dda5c84365778b0ced00582de; embedded 19,039, reused 339,672 in 926s
+exit 0

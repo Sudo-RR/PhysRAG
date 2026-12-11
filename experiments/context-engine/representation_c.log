@@ -1,0 +1,7 @@
+150 queries, 6,597 pool rows, 6,272 with a Uses line; 153 reach the 512-token limit
+5,862 pool rows carry V1's text in the index
+150 queries: a {'mrr@10': 0.4755, 'hit@10': 100}; b {'mrr@10': 0.463, 'hit@10': 100}; c {'mrr@10': 0.4338, 'hit@10': 95}
+b against a: 18 improved, 24 worsened; MRR@10 change -0.0126 (95% interval -0.0511 to +0.0232)
+c against b: 20 improved, 28 worsened; MRR@10 change -0.0291 (95% interval -0.0677 to +0.0077)
+c against a: 20 improved, 30 worsened; MRR@10 change -0.0417 (95% interval -0.0854 to +0.0016)
+exit 0
