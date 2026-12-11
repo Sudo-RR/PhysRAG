@@ -52,13 +52,40 @@ Handover for the brief "PhysRAG V2 — Production Context Engine" (11 December 2
 - **MathlibQR on V2:** the coverage gain should show there; 10 of its 21 missing targets were instances.
 - **A full B rebuild:** not justified by the bounded test.
 
-## Next steps, in order
+## Roadmap (engineering review, 11 December 2026)
 
-1. **Add `context` to the MCP server and to the agent harness,** then run a small subscription-only comparison: grep and reads, against lookup, against lookup with packets. The packet's byte saving is the most promising lever for agent cost.
-2. **Return packets for a lookup's top hits** (`physrag lookup --context`), so one call gives ranked names and their statements.
-3. **Measure MathlibQR on V2.** If coverage helps there, try V2 minus generated twins, to keep the instances and drop the near-duplicates. That's a mask, not a rebuild.
-4. **Priority 4:** exact-name routing already exists. The cheapest next test is a lexical score (name-word overlap) only for queries that look like formal statements, where the graph ranking lost.
+From [docs/production-rag-audit.md](docs/production-rag-audit.md); project skills are in `.claude/skills/`. Diagnostics come first: each says *why* the pipeline loses answers before any new architecture.
 
+**Where V1 loses its 932 tuning queries:**
+- 124 answers (13.3%) aren't among the best 200 candidates;
+- 158 (17.0%) are among them, but not in the top 10.
+
+bge-small is **not** shown to be exhausted. Only concatenated text was tried; independent channels and representations were not.
+
+**Diagnostics.** Tuning only, existing harnesses, no new dependencies:
+
+1. **A loss table by query form.** Split candidate and ordering losses by query file and by form (a name, a formal statement, prose). Tells which channel to add.
+2. **Name channel recall.** BM25 over name parts (NumPy, about 360,000 rows): its recall@200 alone, then the union with dense. This differs from the rejected test, which fused ranks on 42 queries.
+3. **Type-head reachability.** For formal-statement misses, how often the answer's signature shares the query's head constants: Loogle-like symbolic search, computed from City's signatures.
+4. **Separate representations.** Name words, docstring and signature, each a separate vector, max-pooled per row, in the bounded pool harness (`representation_c.py`). This differs from B and C, which concatenated them.
+5. **Twin grouping.** Collapse `to_additive` and other generated twins to one result in V2, as a mask, to recover the −0.013 V2 cost.
+
+**Experiments, only if a diagnostic shows room:**
+
+6. **Re-ranking the best 50** instead of the best 10, the strongest measured lever (held out +0.042 at the best 10). Measure Hit@10 and p95 latency.
+7. **Union candidates** from dense and BM25, fused by reciprocal rank, then re-ranked.
+8. **Parent-child retrieval** for concept queries: a structure's members vote for the structure (LlamaIndex auto-merging).
+
+**Context and agent spending:**
+
+9. **Packets in MCP:** `context`, and packets on the best 5 hits, with a threat model update.
+10. **Agent comparison:** grep, lookup, and lookup with packets, subscription-only and with the maintainer's approval, on frozen tasks with conventional tools in every arm.
+
+**Not to repeat without a new hypothesis:**
+- embedding routers by hierarchy;
+- graph expansion beyond the best hits;
+- concatenated contextual text;
+- BM25 rank fusion with dictionaries written from tuning misses.
 
 ## Artifact locations
 
