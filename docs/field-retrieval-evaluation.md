@@ -109,7 +109,7 @@ The predeclared 24-query reranking subset (compare every method on these same qu
 | D | 24 | 0.4469 | 33.3% | 58.3% | 70.8% | 87.5% / 87.5% / 95.8% |
 | E | 24 | 0.5490 | 41.7% | 70.8% | 83.3% | 87.5% / 87.5% / 91.7% |
 
-E versus A MRR change -0.0045, paired 95% interval -0.1128 to +0.0997. This small subset cannot establish a full-query or agent benefit. Recovered query IDs and every per-query rank, candidate membership and miss are retained in the raw results.
+E versus A MRR change -0.0045, paired 95% interval -0.1128 to +0.0997. E versus C isolates cross-encoding of the same candidate pool: MRR change +0.0025, 95% interval -0.1049 to +0.1057. This small subset cannot establish a full-query or agent benefit. Recovered query IDs and every per-query rank, candidate membership and miss are retained in the raw results.
 
 ## Local resource cost
 
