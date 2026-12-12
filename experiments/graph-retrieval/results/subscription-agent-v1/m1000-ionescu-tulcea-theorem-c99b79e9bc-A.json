@@ -1,0 +1,101 @@
+{
+  "task": "m1000-ionescu-tulcea-theorem-c99b79e9bc",
+  "arm": "A",
+  "success": true,
+  "answer": [
+    "ProbabilityTheory.Kernel.traj",
+    "Mathlib.Probability.Kernel.IonescuTulcea.Traj"
+  ],
+  "tool_calls": 7,
+  "tool_response_bytes": 20173,
+  "source_files_inspected": [
+    "Mathlib/Probability/Kernel/IonescuTulcea/Traj.lean"
+  ],
+  "usage": {
+    "totalTokens": 48304,
+    "inputTokens": 47994,
+    "cachedInputTokens": 37248,
+    "cacheWriteInputTokens": 0,
+    "outputTokens": 310,
+    "reasoningOutputTokens": 0
+  },
+  "error": null,
+  "tool_trace": [
+    {
+      "name": "grep",
+      "input": {
+        "library": "mathlib",
+        "pattern": "Ionescu.Tulcea"
+      },
+      "bytes": 2035
+    },
+    {
+      "name": "read",
+      "input": {
+        "path": "Mathlib/Probability/Kernel/IonescuTulcea/Traj.lean",
+        "line": 1,
+        "count": 93
+      },
+      "bytes": 189
+    },
+    {
+      "name": "read",
+      "input": {
+        "path": "Mathlib/Probability/Kernel/IonescuTulcea/Traj.lean",
+        "line": 465,
+        "count": 80
+      },
+      "bytes": 4286
+    },
+    {
+      "name": "read",
+      "input": {
+        "path": "Mathlib/Probability/Kernel/IonescuTulcea/Traj.lean",
+        "line": 38,
+        "count": 75
+      },
+      "bytes": 3235
+    },
+    {
+      "name": "read",
+      "input": {
+        "path": "Mathlib/Probability/Kernel/IonescuTulcea/Traj.lean",
+        "line": 112,
+        "count": 22
+      },
+      "bytes": 971
+    },
+    {
+      "name": "grep",
+      "input": {
+        "library": "mathlib",
+        "pattern": "^namespace (ProbabilityTheory|Kernel|ProbabilityTheory\\.Kernel)"
+      },
+      "bytes": 8127
+    },
+    {
+      "name": "read",
+      "input": {
+        "path": "Mathlib/Probability/Kernel/IonescuTulcea/Traj.lean",
+        "line": 152,
+        "count": 24
+      },
+      "bytes": 1330
+    }
+  ],
+  "model": "gpt-6.2-sol",
+  "reasoning": "medium",
+  "session": {
+    "model": "gpt-6.2-sol",
+    "modelProvider": "openai",
+    "reasoningEffort": "medium",
+    "instructionSources": [],
+    "serviceTier": null
+  },
+  "thread_id": "01a26211-7c98-7090-9816-2d249eb0bd5f",
+  "final_text": "ANSWER ProbabilityTheory.Kernel.traj Mathlib.Probability.Kernel.IonescuTulcea.Traj",
+  "turn_status": "completed",
+  "wall_seconds": 13.312000000034459,
+  "telemetry_complete": true,
+  "read_source": true
+}

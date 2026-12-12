@@ -1,0 +1,45 @@
+{
+  "model": {
+    "id": "bge-large-en-v1.5",
+    "repository": "BAAI/bge-large-en-v1.5",
+    "revision": "d4aa6901d3a41ba39fb536a557fa166f842b0e09",
+    "licence": "MIT",
+    "files": {
+      "onnx/model.onnx": "sha256:69ed3f810d3b6d13f70dff9ca89966f39c0a0e877fb88211be7bcc070df2a2ce",
+      "tokenizer.json": "sha256:d241a60d5e8f04cc1b2b3e9ef7a4921b27bf526d9f6050ab90f9267a1f9e5c66"
+    },
+    "dimensions": 1024,
+    "pooling": "cls",
+    "query_prefix": "Represent this sentence for searching relevant passages: ",
+    "document_prefix": ""
+  },
+  "threads": 2,
+  "batch_size": 1,
+  "sample_rows": [
+    33272,
+    19060,
+    99257,
+    181604,
+    334407,
+    99689,
+    335538,
+    109523,
+    307476,
+    33611,
+    42177,
+    313792,
+    95361,
+    345113,
+    44363,
+    337237
+  ],
+  "load_seconds": 12.463385900016874,
+  "documents": 16,
+  "embed_seconds": 33.05047819996253,
+  "documents_per_second": 0.48410797275599304,
+  "norm_range": [
+    0.9999999403953552,
+    1.0
+  ],
+  "note": "Outcome-blind uniform row sample; feasibility only, no retrieval results inspected"
+}

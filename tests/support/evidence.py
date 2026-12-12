@@ -10,7 +10,10 @@ from pathlib import Path
 import numpy as np
 
 from physrag.dense.index import DenseIndex
+from physrag.graph.city import open_bundle
+from physrag.graph.store import Graph, build_graph, load_graph
 from physrag.lookup.context import EVIDENCE, EVIDENCE_OFFSETS
+from support.city import Library, declaration, write_bundle
 from support.lookup import World
 
 LONG_DOC = "First paragraph about the thing.\n\nSecond paragraph, " + "much longer " * 40
@@ -35,3 +38,28 @@ def with_evidence(world: World, root: Path) -> Path:
         manifest["files"][name] = "sha256:" + hashlib.sha256((path / name).read_bytes()).hexdigest()
     (path / "manifest.json").write_text(json.dumps(manifest), encoding="utf-8")
     return path
+
+
+def world_graph(world: World, root: Path, edges: list[tuple[str, str]]) -> Graph:
+    """A graph of the world's index rows at the index's revisions, with TYPE edges."""
+    index = DenseIndex(world.index)
+    commits = {str(c["source"]): str(c["commit"]) for c in index.manifest["corpus"]}
+    libraries = {
+        source: Library(source, commit, f"https://example.invalid/{source}")
+        for source, commit in commits.items()
+    }
+    source_of: dict[str, str] = {}
+    for source, path, _line, _kind, name in index.rows:
+        module = str(path).removesuffix(".lean").replace("/", ".")
+        libraries[str(source)].add(module, declaration(str(name), module))
+        source_of[str(name)] = str(source)
+    for start, end in edges:
+        libraries[source_of[start]].edge(start, end, "type")
+    out = root / f"graph-{len(edges)}"
+    build_graph(
+        open_bundle(write_bundle(out / "bundle", *libraries.values())),
+        out / "g",
+        roots={},
+        excludes={},
+    )
+    return load_graph(out / "g")

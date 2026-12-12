@@ -1,0 +1,29 @@
+........................................................................ [  7%]
+........................................................................ [ 14%]
+........................................................................ [ 21%]
+........................................................................ [ 28%]
+........................................................................ [ 35%]
+..........................................s............................. [ 42%]
+........................................................................ [ 50%]
+........................................................................ [ 57%]
+........................................................................ [ 64%]
+........................................................................ [ 71%]
+........................................................................ [ 78%]
+........................................................................ [ 85%]
+........................................................................ [ 93%]
+C:\Users\rithw\source\repos\PhysRAG\.venv\Lib\site-packages\coverage\control.py:981: CoverageWarning: No data was collected. (no-data-collected); see https://coverage.readthedocs.io/en/7.18.0/messages.html#warning-no-data-collected
+  self._warn("No data was collected.", slug="no-data-collected")
+C:\Users\rithw\source\repos\PhysRAG\.venv\Lib\site-packages\pytest_cov\plugin.py:366: CovReportWarning: Failed to generate report: No data to report.
+
+  warnings.warn(CovReportWarning(message), stacklevel=1)
+......................................................................
+WARNING: Failed to generate report: No data to report.
+
+
+ERROR: Coverage failure: total of 0 is less than fail-under=85
+                                                                         [100%]
+=============================== tests coverage ================================
+FAIL Required test coverage of 85.0% not reached. Total coverage: 0.00%
+=========================== short test summary info ===========================
+SKIPPED [1] tests\unit\test_dense_store.py:131: this system does not let the tests make symbolic links
+1005 passed, 1 skipped in 864.75s (0:14:24)

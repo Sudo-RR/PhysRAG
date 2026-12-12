@@ -1,0 +1,16 @@
+{
+  "comparison": "E versus C, same 24 sealed queries",
+  "mrr10": {
+    "change": 0.0024801587301587213,
+    "ci95": [
+      -0.10487847222222223,
+      0.10566220238095235
+    ],
+    "improved": 4,
+    "worsened": 6,
+    "units": 24,
+    "queries": 24,
+    "resamples": 2000,
+    "cluster": "query"
+  }
+}

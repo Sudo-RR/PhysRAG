@@ -91,6 +91,8 @@ flowchart LR
 | T27 | Hostile City graph bundle or substituted reader | Partly built |
 | T28 | Evidence packets carry hostile or misleading upstream text | Partly built |
 
+| T29 | Experimental agent accesses answers, unrelated retrieval, or metered inference | Partly built |
+
 ## Threats
 
 Status is one of:
@@ -481,7 +483,7 @@ Status is one of:
     - `physrag graph check --index` joins rows to nodes only when the index and the graph hold the same revision of each source, and by exact name only.
     - Walks have fixed limits on depth, nodes and, optionally, degree, and return the same nodes on every run.
     - Only `physrag quality --graph` ranks with a graph, and it refuses one that doesn't hold every source of the index at the index's revision. The ranking adds at most 200 candidates a library and lifts a row by at most 0.03, so crafted edges can reorder hits but can't remove any. An exact name is answered before any ranking.
-  - **Not built:** proof of who made the release. Its checksums come from the same workflow, so they show the files are whole, not that City made them. The CLI, MCP and HTTP lookups don't read a graph.
+  - **Not built:** proof of who made the release. Its checksums come from the same workflow, so they show the files are whole, not that City made them. Ordinary CLI, MCP and HTTP ranking does not read a graph; opt-in MCP context may use a revision-checked graph for evidence prerequisites.
 - **Status:** Partly built
 - **Evidence:** `tests/unit/test_graph.py::test_an_unreviewed_reader_is_never_run`, `tests/unit/test_graph.py::test_every_library_must_carry_the_same_reader`, `tests/unit/test_graph.py::test_malformed_bundles_are_refused`, `tests/unit/test_graph.py::test_shard_errors_found_by_the_reader_are_refused`, `tests/unit/test_graph.py::test_malformed_declarations_are_refused`, `tests/unit/test_graph.py::test_excluded_modules_leave_no_trace`, `tests/unit/test_graph.py::test_references_into_another_mathlib_stay_apart`, `tests/unit/test_graph.py::test_a_saved_graph_is_checked_before_use`, `tests/unit/test_graph.py::test_inconsistent_arrays_are_refused`, `tests/unit/test_graph.py::test_a_graph_of_other_revisions_is_not_joined`, `tests/unit/test_graph.py::test_walks_are_bounded_and_deterministic`, `tests/unit/test_graph_rank.py::test_reached_rows_outside_the_candidates_join_them`, `tests/unit/test_graph_rank.py::test_a_graph_of_other_revisions_is_refused`, `tests/unit/test_graph_rank.py::test_physrag_quality_refuses_a_graph_that_does_not_fit`
 
@@ -492,14 +494,41 @@ Status is one of:
 - **Control:**
   - **Built:**
     - Packets are one JSON document on standard output, with each upstream string in its own field, never mixed into PhysRAG's own text. PhysRAG doesn't act on their content.
-    - Each packet has a byte budget, 4,000 by default and 64,000 at most, and at most 20 prerequisites and 20 names a call. Over budget, prerequisites go first, then the docstring is cut at a paragraph and marked as cut. A signature is never shortened, so a packet whose signature alone is over budget is returned whole and reports its size.
+    - Each packet has a byte budget, 4,000 by default and 64,000 at most, and at most 20 prerequisites and 20 names a call. Over budget, prerequisites go first, then the docstring is cut at a paragraph and marked as cut. A signature is never shortened, so the legacy single-packet CLI returns an oversized required signature whole, with its size and `budget_exceeded`; the shared MCP tools return `unfit` or an explicit required-metadata error instead.
     - A packet names the commit of the index's corpus it came from. Prerequisites come only from a graph that holds every source of the index at the index's revision, joined by exact name, so they are never from another Mathlib.
     - An index without evidence, or with evidence offsets that don't cover the file in order, is refused; a damaged record is refused, not guessed at.
-    - Each evidence file's SHA-256 must match the index's manifest when it is opened, unless verification is turned off for the whole service.
-    - Over MCP, the tools are offered only with `--context`. Several declarations share one budget: complete signatures first, then docstrings, then prerequisites, each given once. A declaration whose signature can't fit is named in `unfit`, not shortened. Tool descriptions say the text is upstream data.
+    - Each evidence file's SHA-256 must match the index's manifest when the MCP context engine opens it, even when ordinary lookup verification is disabled.
+    - Over MCP, the tools are offered only with `--context`. Several declarations share one budget: complete signatures first, then docstrings, then prerequisites, each given once. A declaration whose signature can't fit is named in `unfit`, not shortened. The budget covers the entire JSON tool text, including hits, query, provenance and the byte count itself; transport framing is excluded. Tool descriptions say the text is upstream data.
   - **Not built:** `physrag serve` doesn't offer packets.
 - **Status:** Partly built
 - **Evidence:** `tests/unit/test_context.py::test_a_small_budget_drops_prerequisites_then_doc_but_never_the_signature`, `tests/unit/test_context.py::test_assemble_shares_one_budget_and_never_cuts_a_signature`, `tests/unit/test_mcp_context.py::test_a_changed_evidence_file_is_a_tool_error`, `tests/unit/test_mcp_context.py::test_lookup_context_returns_hits_with_their_evidence_under_one_budget`, `tests/unit/test_context.py::test_requests_out_of_range_and_damaged_evidence_are_refused`, `tests/unit/test_context.py::test_physrag_context_prints_packets_and_names_it_cannot_find`
+
+### T29: Experimental agent accesses answers, unrelated retrieval, or metered inference
+
+- **Boundary:** Local subscription benchmark only; no production interface changes.
+- **Threat:** An agent reads benchmark answers or earlier results, uses an unrestricted shell,
+  browser or connector, escapes pinned source roots, or falls back to paid API credentials.
+- **Control:** The Codex CLI runs a fresh ephemeral thread per task/arm in an empty temporary
+  directory with no environment access. The adapter disables built-in execution, browsing,
+  connectors, plugins, hooks, memory and skill discovery; only bounded dynamic benchmark tools
+  are supplied. The host checks every tool name and schema, and source reads permit only Lean
+  files in registered roots, excluding Tau Ceti. Source access is `git grep`/`git show` at frozen
+  commits, never upstream builds or scripts. Prompts contain the task only; answers and results
+  remain in the host controller. Inherited API keys/endpoint overrides are removed from the CLI
+  environment, ChatGPT login is required, and every attempt checks ordinary subscription usage
+  is allowed with no funded overflow credits. No credential is copied or passed to a model.
+- **Status:** Partly built. Experimental, pending independent human review. This is capability isolation
+  through the trusted local CLI and tool broker, not a claim that the CLI itself is sandboxed
+  from the host. Model pretraining contamination and shared server prompt caches remain possible.
+- **Evidence:** `tests/unit/test_subscription_experiment.py::test_read_boundary`, `tests/unit/test_subscription_experiment.py::test_additive_tools`, `tests/unit/test_subscription_experiment.py::test_no_paid_fallback`, `tests/unit/test_subscription_experiment.py::test_unexpected_tools_fail_closed`, `tests/unit/test_subscription_experiment.py::test_invalid_tool_arguments_return_error`; the saved smoke gate and raw-event audit in
+  `experiments/graph-retrieval/results/subscription-agent-v1/` verify the observed runs.
+
+The four-arm follow-up preserves the previous pilot, adds a pre-inference real reranker/evidence gate, and stops with a 30% allowance reserve. Its bounded response wrapper rejects oversized complete responses rather than slicing JSON or signatures. An offline audit in `experiments/final-retrieval/agent_analysis.py` checks each raw session's identities, final usage, tool text and context evidence against the checked index; results are in `experiments/final-retrieval/results/agent/audited-analysis.json`. Experimental free encoders are loaded only through the existing hash-verified CPU ONNX interface, with weights outside Git and no upstream code execution.
+
+The complete context response budget and mandatory MCP evidence verification are checked by
+`tests/unit/test_mcp_context.py::test_whole_response_including_unknown_names_and_hits_obeys_budget`,
+`tests/unit/test_mcp_context.py::test_mcp_evidence_checksums_are_mandatory_even_without_lookup_verify`
+and `tests/unit/test_mcp_context.py::test_mcp_graph_supplies_prerequisites_and_rejects_incompatible_revisions`.
 
 ## Keeping this current
 

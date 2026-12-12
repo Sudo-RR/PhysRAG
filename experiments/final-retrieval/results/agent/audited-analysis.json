@@ -1,0 +1,1032 @@
+{
+  "backend_gates": {
+    "count": 3,
+    "seconds": 37.813886500080116,
+    "rerank_seconds": 28.59007299982477,
+    "note": "Local CPU setup, excluded from per-task wall time; no model turns"
+  },
+  "audit_passed": true,
+  "checks": [
+    {
+      "task": "under-continuity-of-the-sum-of-a-series-of-functions-6f0004b649",
+      "arm": "A",
+      "packets": 0,
+      "signatures": 0,
+      "tool_errors": 0,
+      "raw_sha256": "e648be59442bdc9af5bd68267e0088cc9f979555a60e9a82befa7ac0109a694f"
+    },
+    {
+      "task": "under-continuity-of-the-sum-of-a-series-of-functions-6f0004b649",
+      "arm": "B",
+      "packets": 0,
+      "signatures": 0,
+      "tool_errors": 0,
+      "raw_sha256": "4fcc37b17c851986b201865b395ae3fae0dab5ee7ac27851bae91108d1cc8bb8"
+    },
+    {
+      "task": "under-continuity-of-the-sum-of-a-series-of-functions-6f0004b649",
+      "arm": "C",
+      "packets": 1,
+      "signatures": 1,
+      "tool_errors": 1,
+      "raw_sha256": "fa0557674959524aa27cf973e56cee92a8de23e468723a5892b5824d87a0e9af"
+    },
+    {
+      "task": "under-continuity-of-the-sum-of-a-series-of-functions-6f0004b649",
+      "arm": "D",
+      "packets": 1,
+      "signatures": 1,
+      "tool_errors": 1,
+      "raw_sha256": "2cac6dc0ee583ef7b3d37f303651c53d89c3a9311a50ed8ebf533b88f0481a1c"
+    },
+    {
+      "task": "m1000-szpilrajn-extension-theorem-8cf8f2a0a0",
+      "arm": "A",
+      "packets": 0,
+      "signatures": 0,
+      "tool_errors": 0,
+      "raw_sha256": "efe3503a6ac421b679dce2a9c4ff0fddde46140fbf09388ee9989c178a90a4df"
+    },
+    {
+      "task": "m1000-szpilrajn-extension-theorem-8cf8f2a0a0",
+      "arm": "B",
+      "packets": 0,
+      "signatures": 0,
+      "tool_errors": 0,
+      "raw_sha256": "230f3a3ca04a69cd6f66aa05b6767ea3af3d08985e923f424ef724595ed19c96"
+    },
+    {
+      "task": "m1000-szpilrajn-extension-theorem-8cf8f2a0a0",
+      "arm": "C",
+      "packets": 1,
+      "signatures": 8,
+      "tool_errors": 0,
+      "raw_sha256": "fa199d45eb2ef3daf2c7d7ea04fe024e05fd9c9aaac3ec72461b3b5ccdc7d201"
+    },
+    {
+      "task": "m1000-szpilrajn-extension-theorem-8cf8f2a0a0",
+      "arm": "D",
+      "packets": 1,
+      "signatures": 8,
+      "tool_errors": 0,
+      "raw_sha256": "48e6aa96b888c39674c2203d51d1522b473d1e6d0785df0bca1af3388f71cb92"
+    },
+    {
+      "task": "api-poincare-25923c7090",
+      "arm": "A",
+      "packets": 0,
+      "signatures": 0,
+      "tool_errors": 0,
+      "raw_sha256": "4af181b5962a1b2653df4a912e489c6696a90a51ef777b544a67fa8f843beaec"
+    },
+    {
+      "task": "api-poincare-25923c7090",
+      "arm": "B",
+      "packets": 0,
+      "signatures": 0,
+      "tool_errors": 2,
+      "raw_sha256": "13b7a871d965c7df9a6dfd41f2138810fb9173f09780df677ef22b15312f315a"
+    },
+    {
+      "task": "api-poincare-25923c7090",
+      "arm": "C",
+      "packets": 2,
+      "signatures": 11,
+      "tool_errors": 0,
+      "raw_sha256": "67ee5ce0ea135df11387ea67e17552f324ea411c1cf9e346b6c3dbcd3210ca01"
+    },
+    {
+      "task": "api-poincare-25923c7090",
+      "arm": "D",
+      "packets": 1,
+      "signatures": 1,
+      "tool_errors": 1,
+      "raw_sha256": "1fcfde0b73cda4c61998af09a0c5c9c75aa7f6c0d233de2b2ff085aa3d8d70cb"
+    },
+    {
+      "task": "over-gromov-hausdorff-space-afd33002c1",
+      "arm": "A",
+      "packets": 0,
+      "signatures": 0,
+      "tool_errors": 0,
+      "raw_sha256": "245b625a01020d169780c4834f66000251878d11ef7d0c4e540c04137aecea71"
+    },
+    {
+      "task": "over-gromov-hausdorff-space-afd33002c1",
+      "arm": "B",
+      "packets": 0,
+      "signatures": 0,
+      "tool_errors": 0,
+      "raw_sha256": "65dea2bb350191de31530686a3c5887db176d57e2837bbd1feff08c00ece1a33"
+    },
+    {
+      "task": "over-gromov-hausdorff-space-afd33002c1",
+      "arm": "C",
+      "packets": 1,
+      "signatures": 15,
+      "tool_errors": 0,
+      "raw_sha256": "a6f5e088c6190bcb562cdd73c83f917d6ba30e7897d4e3137bf0b1dbafc9db46"
+    },
+    {
+      "task": "over-gromov-hausdorff-space-afd33002c1",
+      "arm": "D",
+      "packets": 1,
+      "signatures": 11,
+      "tool_errors": 0,
+      "raw_sha256": "97e9c96d0c8670001ecde68b561734a7321b2ef8ce8e3c2c9775c62eef11e5d4"
+    },
+    {
+      "task": "m1000-continuous-mapping-theorem-80ffaa19fb",
+      "arm": "A",
+      "packets": 0,
+      "signatures": 0,
+      "tool_errors": 0,
+      "raw_sha256": "2c28dd7667ad4d7e68b1dc53eb538f4864ab88852f2c422db1b3cf30ae9bdad3"
+    },
+    {
+      "task": "m1000-continuous-mapping-theorem-80ffaa19fb",
+      "arm": "B",
+      "packets": 0,
+      "signatures": 0,
+      "tool_errors": 0,
+      "raw_sha256": "0b1fb32317f723851154e03ce6360cfcad484676568c4c59b4bc78f00ca6ec70"
+    },
+    {
+      "task": "m1000-continuous-mapping-theorem-80ffaa19fb",
+      "arm": "C",
+      "packets": 1,
+      "signatures": 1,
+      "tool_errors": 2,
+      "raw_sha256": "caa0f70834d88ae30846a75205859ca203f7bd57b1bff1977aa5cd44b4791780"
+    },
+    {
+      "task": "m1000-continuous-mapping-theorem-80ffaa19fb",
+      "arm": "D",
+      "packets": 2,
+      "signatures": 11,
+      "tool_errors": 1,
+      "raw_sha256": "daec0858def5cd732a4f5c34daaeea2039d29dbc0d76b437e131cad61be848d8"
+    },
+    {
+      "task": "api-galileangroup-781cffc877",
+      "arm": "A",
+      "packets": 0,
+      "signatures": 0,
+      "tool_errors": 0,
+      "raw_sha256": "e966fe0e7fd7f26029e0f9a577ecb8f4b2719002e2e0d8bdec623a100305e79b"
+    },
+    {
+      "task": "api-galileangroup-781cffc877",
+      "arm": "B",
+      "packets": 0,
+      "signatures": 0,
+      "tool_errors": 1,
+      "raw_sha256": "58ea42b3300a1a1a475f3f4f748b40ea4756c19524aafb1cb82ee17dbeb1be16"
+    },
+    {
+      "task": "api-galileangroup-781cffc877",
+      "arm": "C",
+      "packets": 1,
+      "signatures": 10,
+      "tool_errors": 0,
+      "raw_sha256": "a21e076d0e930616273aa1095ab77be8dcafc82e3e6c07ebe7dc3d29546416a9"
+    },
+    {
+      "task": "api-galileangroup-781cffc877",
+      "arm": "D",
+      "packets": 1,
+      "signatures": 9,
+      "tool_errors": 1,
+      "raw_sha256": "380be81e4dab9e38c9ba7ed4519e968b148d7895591a58b896b078c4aa4b1e88"
+    },
+    {
+      "task": "under-permutation-group-of-a-type-09842ddb18",
+      "arm": "A",
+      "packets": 0,
+      "signatures": 0,
+      "tool_errors": 0,
+      "raw_sha256": "bd5f5358158ef69335a9cbe90354024c77b8d3f91daeb088663a57d2ff301961"
+    },
+    {
+      "task": "under-permutation-group-of-a-type-09842ddb18",
+      "arm": "B",
+      "packets": 0,
+      "signatures": 0,
+      "tool_errors": 0,
+      "raw_sha256": "04a31c805c258cc19d947ed54ba05e74d3eff66db179caea7cb6967ebc54e6bd"
+    },
+    {
+      "task": "under-permutation-group-of-a-type-09842ddb18",
+      "arm": "C",
+      "packets": 2,
+      "signatures": 10,
+      "tool_errors": 0,
+      "raw_sha256": "e76f0f853649d3033f754fd67ff6c01858b8d8cce52fc8087d3ffbff2e75299e"
+    },
+    {
+      "task": "under-permutation-group-of-a-type-09842ddb18",
+      "arm": "D",
+      "packets": 4,
+      "signatures": 18,
+      "tool_errors": 0,
+      "raw_sha256": "ad960e57666af6596000f1830f8abdef0b80d90dbf8f2e932bd8eda6a516dc7b"
+    },
+    {
+      "task": "m100-cramer-s-rule-d6d824abba",
+      "arm": "A",
+      "packets": 0,
+      "signatures": 0,
+      "tool_errors": 0,
+      "raw_sha256": "b2574dd77cf15f7d3e893d83c32a01b45c5fc6bfd44f7eb78b762b1268f9882c"
+    },
+    {
+      "task": "m100-cramer-s-rule-d6d824abba",
+      "arm": "B",
+      "packets": 0,
+      "signatures": 0,
+      "tool_errors": 0,
+      "raw_sha256": "0874ede09e9e4b0c1ef7fe72c951a7a1fa724f4c06eba721c06623efb09ba70a"
+    },
+    {
+      "task": "m100-cramer-s-rule-d6d824abba",
+      "arm": "C",
+      "packets": 1,
+      "signatures": 15,
+      "tool_errors": 1,
+      "raw_sha256": "eea6983b8fbf275977f401f2990a382b54c859c15e1fcdbc562105fc21cc19a3"
+    },
+    {
+      "task": "m100-cramer-s-rule-d6d824abba",
+      "arm": "D",
+      "packets": 1,
+      "signatures": 14,
+      "tool_errors": 0,
+      "raw_sha256": "cb1992fd85ba38778c01b80502fba42014efa98e177f9a94095aff4ee09cd00e"
+    },
+    {
+      "task": "api-tensors-1b850617a9",
+      "arm": "A",
+      "packets": 0,
+      "signatures": 0,
+      "tool_errors": 0,
+      "raw_sha256": "591b0957c366a5ea92a11ec7bb9dcbc6bda1142ade7acb3c8dde1d13f0164b32"
+    },
+    {
+      "task": "api-tensors-1b850617a9",
+      "arm": "B",
+      "packets": 0,
+      "signatures": 0,
+      "tool_errors": 2,
+      "raw_sha256": "56fc89319123ab775236d827bf87ea576974f15f220852c6211136655a2fd952"
+    },
+    {
+      "task": "api-tensors-1b850617a9",
+      "arm": "C",
+      "packets": 0,
+      "signatures": 0,
+      "tool_errors": 2,
+      "raw_sha256": "8455be163046acca955d2390a34808b6209d71def5f3c4d0135f9356bb78620a"
+    },
+    {
+      "task": "api-tensors-1b850617a9",
+      "arm": "D",
+      "packets": 2,
+      "signatures": 9,
+      "tool_errors": 2,
+      "raw_sha256": "2695e850e82389c5e19c7197899931367fb037f8d6c68406e58fec6dc899d54c"
+    },
+    {
+      "task": "over-compactness-in-terms-of-filters-28486dc676",
+      "arm": "A",
+      "packets": 0,
+      "signatures": 0,
+      "tool_errors": 0,
+      "raw_sha256": "5fd92dfb49dd64b42db8f00bdb7d1ad04b360a73b94c6be6c9a1cccd65e8f435"
+    },
+    {
+      "task": "over-compactness-in-terms-of-filters-28486dc676",
+      "arm": "B",
+      "packets": 0,
+      "signatures": 0,
+      "tool_errors": 0,
+      "raw_sha256": "5b6312200fd3f24bb84d65f477a4d592eaba4ea534bf0445f1fa47e7d91d9fab"
+    },
+    {
+      "task": "over-compactness-in-terms-of-filters-28486dc676",
+      "arm": "C",
+      "packets": 1,
+      "signatures": 10,
+      "tool_errors": 1,
+      "raw_sha256": "24ea284c85175e1a65e7b0f02ac76094101dc4c3416cd3ca63ae5ae29b71ca11"
+    },
+    {
+      "task": "over-compactness-in-terms-of-filters-28486dc676",
+      "arm": "D",
+      "packets": 1,
+      "signatures": 8,
+      "tool_errors": 1,
+      "raw_sha256": "09da1ec9c68f4ef533a180696dd642a1846c100abdc0c0a05bfa267c59134665"
+    },
+    {
+      "task": "under-riemann-sums-93b4b37281",
+      "arm": "A",
+      "packets": 0,
+      "signatures": 0,
+      "tool_errors": 0,
+      "raw_sha256": "f6abad91c04feaecd14c5f06599ddbd838a7f47d45a216897f1032d130d858d9"
+    },
+    {
+      "task": "under-riemann-sums-93b4b37281",
+      "arm": "B",
+      "packets": 0,
+      "signatures": 0,
+      "tool_errors": 2,
+      "raw_sha256": "464dc0b9ddf16cdd3924b4b107c59b6faac23688833aae435a810ae290b1493b"
+    },
+    {
+      "task": "under-riemann-sums-93b4b37281",
+      "arm": "C",
+      "packets": 1,
+      "signatures": 15,
+      "tool_errors": 0,
+      "raw_sha256": "ccc9bf63b46a645c28e2304a36bb7dac34015f0a33fc705a37a8ec460398b6d6"
+    },
+    {
+      "task": "under-riemann-sums-93b4b37281",
+      "arm": "D",
+      "packets": 1,
+      "signatures": 9,
+      "tool_errors": 0,
+      "raw_sha256": "2fb52deab648ed08f77be5ac6779e41d3422957d6f7041cf70fcac4c2799ad64"
+    },
+    {
+      "task": "m1000-plancherel-theorem-05d7db06f7",
+      "arm": "A",
+      "packets": 0,
+      "signatures": 0,
+      "tool_errors": 0,
+      "raw_sha256": "40f4aa439e39fead5c2d5363c37af92d56c0b79b45ecd214018e1187500f7e08"
+    },
+    {
+      "task": "m1000-plancherel-theorem-05d7db06f7",
+      "arm": "B",
+      "packets": 0,
+      "signatures": 0,
+      "tool_errors": 1,
+      "raw_sha256": "8793f2f30c81b2e017a15117570221bb7bc4d4d9714e66cd2a3d6f3842780841"
+    },
+    {
+      "task": "m1000-plancherel-theorem-05d7db06f7",
+      "arm": "C",
+      "packets": 1,
+      "signatures": 13,
+      "tool_errors": 0,
+      "raw_sha256": "393beb78765ec2a15d6cfe2a74078ded6624da162a1deecac6a59ac71a02e986"
+    },
+    {
+      "task": "m1000-plancherel-theorem-05d7db06f7",
+      "arm": "D",
+      "packets": 1,
+      "signatures": 15,
+      "tool_errors": 1,
+      "raw_sha256": "e3a0dfe6cd207a5ce7c60e44bfd520fead256dee0757122e5c6129e023066211"
+    },
+    {
+      "task": "api-geometric-c9b59f75a9",
+      "arm": "A",
+      "packets": 0,
+      "signatures": 0,
+      "tool_errors": 0,
+      "raw_sha256": "d03cf82c1282f536a3500cdde5408efc92c2188d0029d97d578de1f5dcaea1fe"
+    },
+    {
+      "task": "api-geometric-c9b59f75a9",
+      "arm": "B",
+      "packets": 0,
+      "signatures": 0,
+      "tool_errors": 1,
+      "raw_sha256": "1e3dd1f2524c0aa32df7204abc08439c314356d0808be36c0075ca9fc324e383"
+    },
+    {
+      "task": "api-geometric-c9b59f75a9",
+      "arm": "C",
+      "packets": 1,
+      "signatures": 8,
+      "tool_errors": 0,
+      "raw_sha256": "7771a88f90fc57593d4c5b094ea24853ada3ffd3184f9a5c209d921b16f5095a"
+    },
+    {
+      "task": "api-geometric-c9b59f75a9",
+      "arm": "D",
+      "packets": 1,
+      "signatures": 15,
+      "tool_errors": 1,
+      "raw_sha256": "3c9df3d6e1aa69b91702ae24992a7ed8dc765a0e826807f6c71238e8459090f0"
+    },
+    {
+      "task": "over-riemann-lebesgue-lemma-d84fbaeb2f",
+      "arm": "A",
+      "packets": 0,
+      "signatures": 0,
+      "tool_errors": 0,
+      "raw_sha256": "ad366c7560864577a745a59045744a082fd5b72c36d097b1b5e472edd6e3b5a3"
+    },
+    {
+      "task": "over-riemann-lebesgue-lemma-d84fbaeb2f",
+      "arm": "B",
+      "packets": 0,
+      "signatures": 0,
+      "tool_errors": 0,
+      "raw_sha256": "cbb6f6ee1d98496397e743ea1debaa4d79660765368ef4fda389b814c55a8864"
+    },
+    {
+      "task": "over-riemann-lebesgue-lemma-d84fbaeb2f",
+      "arm": "C",
+      "packets": 1,
+      "signatures": 12,
+      "tool_errors": 0,
+      "raw_sha256": "1aa5d511b58ab80ac3cdd30d31d7f4b11949a66fd377206e57f3a58ddbad3e49"
+    },
+    {
+      "task": "over-riemann-lebesgue-lemma-d84fbaeb2f",
+      "arm": "D",
+      "packets": 1,
+      "signatures": 14,
+      "tool_errors": 1,
+      "raw_sha256": "3ac5b3b2985d7e32fc462a937f218b3a531f826695c2d18c03ffcdefba51dc5f"
+    },
+    {
+      "task": "m1000-chinese-remainder-theorem-57033a4ab6",
+      "arm": "A",
+      "packets": 0,
+      "signatures": 0,
+      "tool_errors": 0,
+      "raw_sha256": "5d53f4dc093a9bdc57f9ca4956d3988a0b3d83515e7d5ee9bd4185f698206cd6"
+    },
+    {
+      "task": "m1000-chinese-remainder-theorem-57033a4ab6",
+      "arm": "B",
+      "packets": 0,
+      "signatures": 0,
+      "tool_errors": 1,
+      "raw_sha256": "b0e4f32cd9ca27135d1d30882ff24578f2eaef888438c79b6ffdf10a7965bb7a"
+    },
+    {
+      "task": "m1000-chinese-remainder-theorem-57033a4ab6",
+      "arm": "C",
+      "packets": 1,
+      "signatures": 15,
+      "tool_errors": 1,
+      "raw_sha256": "1d8d2f70ec06c16b4f2bf14f8d52c4f82b791ad51f3f08ffeedd37da1dd6134f"
+    },
+    {
+      "task": "m1000-chinese-remainder-theorem-57033a4ab6",
+      "arm": "D",
+      "packets": 1,
+      "signatures": 15,
+      "tool_errors": 1,
+      "raw_sha256": "5adf159fc58ca86f63d3c57774030cda48392aa233a0455f823d52980ef891e1"
+    },
+    {
+      "task": "api-units-188b55f77f",
+      "arm": "A",
+      "packets": 0,
+      "signatures": 0,
+      "tool_errors": 0,
+      "raw_sha256": "b025b8ec5cb2c71f7bbfa93cd024394ac294b485c8da71f637a9d3cafc615fab"
+    },
+    {
+      "task": "api-units-188b55f77f",
+      "arm": "B",
+      "packets": 0,
+      "signatures": 0,
+      "tool_errors": 1,
+      "raw_sha256": "5c984824378311a2ea70244840167a642b9d9cf1507ffaf248f6e736d9506fbd"
+    },
+    {
+      "task": "api-units-188b55f77f",
+      "arm": "C",
+      "packets": 1,
+      "signatures": 11,
+      "tool_errors": 0,
+      "raw_sha256": "8d5150fdc05f683ed8f5143474c0f610359afcdd78d2ac6b0502557bc5c9ca64"
+    },
+    {
+      "task": "api-units-188b55f77f",
+      "arm": "D",
+      "packets": 2,
+      "signatures": 12,
+      "tool_errors": 1,
+      "raw_sha256": "f5a5c041b94e8e8a828072e5896f050cdf1fdd44993b8fc43d2e2e185ab3186b"
+    },
+    {
+      "task": "under-special-unitary-group-de9ec22874",
+      "arm": "A",
+      "packets": 0,
+      "signatures": 0,
+      "tool_errors": 0,
+      "raw_sha256": "cb1e2a2ac4b2652bcc215e82ba5884b999a7f0c59f97437750d797c4ec4ec581"
+    },
+    {
+      "task": "under-special-unitary-group-de9ec22874",
+      "arm": "B",
+      "packets": 0,
+      "signatures": 0,
+      "tool_errors": 0,
+      "raw_sha256": "3d448ce179570afd4963f8176996f5f4803660233a3fe1b469d97edb4eeb96b0"
+    },
+    {
+      "task": "under-special-unitary-group-de9ec22874",
+      "arm": "C",
+      "packets": 1,
+      "signatures": 11,
+      "tool_errors": 0,
+      "raw_sha256": "943100b348e180bef239743f9b86472424ebd85a45e807c54a000fb5483bc632"
+    },
+    {
+      "task": "under-special-unitary-group-de9ec22874",
+      "arm": "D",
+      "packets": 1,
+      "signatures": 15,
+      "tool_errors": 0,
+      "raw_sha256": "3ae68a5f2a554a248aa49835292a6d19194be41934750ba75c0008ef2c80804b"
+    },
+    {
+      "task": "m100-fundamental-theorem-of-integral-calculus-e629fa6598",
+      "arm": "B",
+      "packets": 0,
+      "signatures": 0,
+      "tool_errors": 1,
+      "raw_sha256": "f9076419e9749c91a3d94454f5364ebeae7e4d678d860c00f7be05832107789a"
+    },
+    {
+      "task": "m100-fundamental-theorem-of-integral-calculus-e629fa6598",
+      "arm": "C",
+      "packets": 2,
+      "signatures": 16,
+      "tool_errors": 2,
+      "raw_sha256": "fe88d75f0d8c1e70be9b6d0c17d52fcd668e500be3bfe7698f703e5397e08428"
+    }
+  ],
+  "paired_tasks": 17,
+  "matched": {
+    "A": {
+      "attempts": 17,
+      "accepted": 13,
+      "telemetry_complete": true,
+      "reported_tokens_sum": {
+        "inputTokens": 696270,
+        "cachedInputTokens": 434304,
+        "cacheWriteInputTokens": 0,
+        "outputTokens": 3851,
+        "reasoningOutputTokens": 465,
+        "totalTokens": 700121
+      },
+      "sum_is_lower_bound": false,
+      "tokens_per_accepted": 53855.46153846154,
+      "uncached_input_plus_output_per_accepted": 20447.46153846154,
+      "tool_calls": 71,
+      "response_bytes": 201668,
+      "wall_seconds": 212.8760000001639,
+      "source_file_inspections": 21
+    },
+    "B": {
+      "attempts": 17,
+      "accepted": 11,
+      "telemetry_complete": true,
+      "reported_tokens_sum": {
+        "inputTokens": 825426,
+        "cachedInputTokens": 529408,
+        "cacheWriteInputTokens": 0,
+        "outputTokens": 4340,
+        "reasoningOutputTokens": 661,
+        "totalTokens": 829766
+      },
+      "sum_is_lower_bound": false,
+      "tokens_per_accepted": 75433.27272727272,
+      "uncached_input_plus_output_per_accepted": 27305.272727272728,
+      "tool_calls": 85,
+      "response_bytes": 278967,
+      "wall_seconds": 233.73100000002887,
+      "source_file_inspections": 26
+    },
+    "C": {
+      "attempts": 17,
+      "accepted": 12,
+      "telemetry_complete": true,
+      "reported_tokens_sum": {
+        "inputTokens": 637109,
+        "cachedInputTokens": 382720,
+        "cacheWriteInputTokens": 0,
+        "outputTokens": 3271,
+        "reasoningOutputTokens": 348,
+        "totalTokens": 640380
+      },
+      "sum_is_lower_bound": false,
+      "tokens_per_accepted": 53365.0,
+      "uncached_input_plus_output_per_accepted": 21471.666666666668,
+      "tool_calls": 66,
+      "response_bytes": 260347,
+      "wall_seconds": 186.2489999998361,
+      "source_file_inspections": 11
+    },
+    "D": {
+      "attempts": 17,
+      "accepted": 13,
+      "telemetry_complete": true,
+      "reported_tokens_sum": {
+        "inputTokens": 722371,
+        "cachedInputTokens": 459392,
+        "cacheWriteInputTokens": 0,
+        "outputTokens": 3442,
+        "reasoningOutputTokens": 172,
+        "totalTokens": 725813
+      },
+      "sum_is_lower_bound": false,
+      "tokens_per_accepted": 55831.769230769234,
+      "uncached_input_plus_output_per_accepted": 20493.923076923078,
+      "tool_calls": 75,
+      "response_bytes": 299358,
+      "wall_seconds": 464.0429999999469,
+      "source_file_inspections": 12
+    }
+  },
+  "intervals": {
+    "B": {
+      "totalTokens": {
+        "savings_ci95": [
+          -1.0527866182640782,
+          0.017229383282236603
+        ],
+        "valid_resamples": 2000
+      },
+      "uncached_input_plus_output": {
+        "savings_ci95": [
+          -0.9087765510264892,
+          0.058659198878440434
+        ],
+        "valid_resamples": 2000
+      }
+    },
+    "C": {
+      "totalTokens": {
+        "savings_ci95": [
+          -0.6016724216332641,
+          0.3804234943663397
+        ],
+        "valid_resamples": 2000
+      },
+      "uncached_input_plus_output": {
+        "savings_ci95": [
+          -0.7512669159000563,
+          0.3363455331297274
+        ],
+        "valid_resamples": 2000
+      }
+    },
+    "D": {
+      "totalTokens": {
+        "savings_ci95": [
+          -0.37689830843067357,
+          0.19093270169254353
+        ],
+        "valid_resamples": 2000
+      },
+      "uncached_input_plus_output": {
+        "savings_ci95": [
+          -0.5725674235530172,
+          0.3315501243345386
+        ],
+        "valid_resamples": 2000
+      }
+    }
+  },
+  "all_main_attempts": {
+    "attempts": 70,
+    "accepted": 49,
+    "telemetry_complete": true,
+    "reported_tokens_sum": {
+      "inputTokens": 3025095,
+      "cachedInputTokens": 1902208,
+      "cacheWriteInputTokens": 0,
+      "outputTokens": 15874,
+      "reasoningOutputTokens": 1887,
+      "totalTokens": 3040969
+    },
+    "sum_is_lower_bound": false,
+    "tokens_per_accepted": 62060.5918367347,
+    "uncached_input_plus_output_per_accepted": 23240.020408163266,
+    "tool_calls": 314,
+    "response_bytes": 1089498,
+    "wall_seconds": 1135.9770000000717,
+    "source_file_inspections": 72
+  },
+  "unmatched_tail": {
+    "attempts": 2,
+    "accepted": 0,
+    "telemetry_complete": true,
+    "reported_tokens_sum": {
+      "inputTokens": 143919,
+      "cachedInputTokens": 96384,
+      "cacheWriteInputTokens": 0,
+      "outputTokens": 970,
+      "reasoningOutputTokens": 241,
+      "totalTokens": 144889
+    },
+    "sum_is_lower_bound": false,
+    "tokens_per_accepted": null,
+    "uncached_input_plus_output_per_accepted": null,
+    "tool_calls": 17,
+    "response_bytes": 49158,
+    "wall_seconds": 39.078000000095926,
+    "source_file_inspections": 2
+  },
+  "invalid_setup": {
+    "attempts": 12,
+    "accepted": 11,
+    "telemetry_complete": false,
+    "reported_tokens_sum": {
+      "inputTokens": 497481,
+      "cachedInputTokens": 339968,
+      "cacheWriteInputTokens": 0,
+      "outputTokens": 2515,
+      "reasoningOutputTokens": 41,
+      "totalTokens": 499996
+    },
+    "sum_is_lower_bound": true,
+    "tokens_per_accepted": null,
+    "uncached_input_plus_output_per_accepted": null,
+    "tool_calls": 58,
+    "response_bytes": 190974,
+    "wall_seconds": 151.77999999991152,
+    "source_file_inspections": 12
+  },
+  "whole_execution": {
+    "attempts": 82,
+    "accepted": 60,
+    "telemetry_complete": false,
+    "reported_tokens_sum": {
+      "inputTokens": 3522576,
+      "cachedInputTokens": 2242176,
+      "cacheWriteInputTokens": 0,
+      "outputTokens": 18389,
+      "reasoningOutputTokens": 1928,
+      "totalTokens": 3540965
+    },
+    "sum_is_lower_bound": true,
+    "tokens_per_accepted": null,
+    "uncached_input_plus_output_per_accepted": null,
+    "tool_calls": 372,
+    "response_bytes": 1280472,
+    "wall_seconds": 1287.7569999999832,
+    "source_file_inspections": 84
+  },
+  "categories": {
+    "concept": {
+      "A": {
+        "attempts": 7,
+        "accepted": 5,
+        "telemetry_complete": true,
+        "reported_tokens_sum": {
+          "inputTokens": 207134,
+          "cachedInputTokens": 105728,
+          "cacheWriteInputTokens": 0,
+          "outputTokens": 1169,
+          "reasoningOutputTokens": 83,
+          "totalTokens": 208303
+        },
+        "sum_is_lower_bound": false,
+        "tokens_per_accepted": 41660.6,
+        "uncached_input_plus_output_per_accepted": 20515.0,
+        "tool_calls": 23,
+        "response_bytes": 51392,
+        "wall_seconds": 74.31400000001304,
+        "source_file_inspections": 7
+      },
+      "B": {
+        "attempts": 7,
+        "accepted": 5,
+        "telemetry_complete": true,
+        "reported_tokens_sum": {
+          "inputTokens": 196554,
+          "cachedInputTokens": 90496,
+          "cacheWriteInputTokens": 0,
+          "outputTokens": 1249,
+          "reasoningOutputTokens": 241,
+          "totalTokens": 197803
+        },
+        "sum_is_lower_bound": false,
+        "tokens_per_accepted": 39560.6,
+        "uncached_input_plus_output_per_accepted": 21461.4,
+        "tool_calls": 24,
+        "response_bytes": 59311,
+        "wall_seconds": 77.5,
+        "source_file_inspections": 8
+      },
+      "C": {
+        "attempts": 7,
+        "accepted": 6,
+        "telemetry_complete": true,
+        "reported_tokens_sum": {
+          "inputTokens": 205242,
+          "cachedInputTokens": 117376,
+          "cacheWriteInputTokens": 0,
+          "outputTokens": 835,
+          "reasoningOutputTokens": 24,
+          "totalTokens": 206077
+        },
+        "sum_is_lower_bound": false,
+        "tokens_per_accepted": 34346.166666666664,
+        "uncached_input_plus_output_per_accepted": 14783.5,
+        "tool_calls": 19,
+        "response_bytes": 95324,
+        "wall_seconds": 62.42099999997299,
+        "source_file_inspections": 4
+      },
+      "D": {
+        "attempts": 7,
+        "accepted": 6,
+        "telemetry_complete": true,
+        "reported_tokens_sum": {
+          "inputTokens": 238202,
+          "cachedInputTokens": 136960,
+          "cacheWriteInputTokens": 0,
+          "outputTokens": 1105,
+          "reasoningOutputTokens": 57,
+          "totalTokens": 239307
+        },
+        "sum_is_lower_bound": false,
+        "tokens_per_accepted": 39884.5,
+        "uncached_input_plus_output_per_accepted": 17057.833333333332,
+        "tool_calls": 25,
+        "response_bytes": 81241,
+        "wall_seconds": 181.65599999995902,
+        "source_file_inspections": 5
+      }
+    },
+    "formal": {
+      "A": {
+        "attempts": 5,
+        "accepted": 4,
+        "telemetry_complete": true,
+        "reported_tokens_sum": {
+          "inputTokens": 171398,
+          "cachedInputTokens": 93184,
+          "cacheWriteInputTokens": 0,
+          "outputTokens": 951,
+          "reasoningOutputTokens": 17,
+          "totalTokens": 172349
+        },
+        "sum_is_lower_bound": false,
+        "tokens_per_accepted": 43087.25,
+        "uncached_input_plus_output_per_accepted": 19791.25,
+        "tool_calls": 22,
+        "response_bytes": 46258,
+        "wall_seconds": 58.203000000095926,
+        "source_file_inspections": 9
+      },
+      "B": {
+        "attempts": 5,
+        "accepted": 3,
+        "telemetry_complete": true,
+        "reported_tokens_sum": {
+          "inputTokens": 172913,
+          "cachedInputTokens": 111104,
+          "cacheWriteInputTokens": 0,
+          "outputTokens": 1065,
+          "reasoningOutputTokens": 272,
+          "totalTokens": 173978
+        },
+        "sum_is_lower_bound": false,
+        "tokens_per_accepted": 57992.666666666664,
+        "uncached_input_plus_output_per_accepted": 20958.0,
+        "tool_calls": 19,
+        "response_bytes": 46146,
+        "wall_seconds": 54.65399999998044,
+        "source_file_inspections": 8
+      },
+      "C": {
+        "attempts": 5,
+        "accepted": 3,
+        "telemetry_complete": true,
+        "reported_tokens_sum": {
+          "inputTokens": 143878,
+          "cachedInputTokens": 64256,
+          "cacheWriteInputTokens": 0,
+          "outputTokens": 791,
+          "reasoningOutputTokens": 108,
+          "totalTokens": 144669
+        },
+        "sum_is_lower_bound": false,
+        "tokens_per_accepted": 48223.0,
+        "uncached_input_plus_output_per_accepted": 26804.333333333332,
+        "tool_calls": 15,
+        "response_bytes": 64241,
+        "wall_seconds": 44.25,
+        "source_file_inspections": 3
+      },
+      "D": {
+        "attempts": 5,
+        "accepted": 4,
+        "telemetry_complete": true,
+        "reported_tokens_sum": {
+          "inputTokens": 178731,
+          "cachedInputTokens": 105600,
+          "cacheWriteInputTokens": 0,
+          "outputTokens": 745,
+          "reasoningOutputTokens": 28,
+          "totalTokens": 179476
+        },
+        "sum_is_lower_bound": false,
+        "tokens_per_accepted": 44869.0,
+        "uncached_input_plus_output_per_accepted": 18469.0,
+        "tool_calls": 16,
+        "response_bytes": 77306,
+        "wall_seconds": 146.90399999998044,
+        "source_file_inspections": 2
+      }
+    },
+    "physics": {
+      "A": {
+        "attempts": 5,
+        "accepted": 4,
+        "telemetry_complete": true,
+        "reported_tokens_sum": {
+          "inputTokens": 317738,
+          "cachedInputTokens": 235392,
+          "cacheWriteInputTokens": 0,
+          "outputTokens": 1731,
+          "reasoningOutputTokens": 365,
+          "totalTokens": 319469
+        },
+        "sum_is_lower_bound": false,
+        "tokens_per_accepted": 79867.25,
+        "uncached_input_plus_output_per_accepted": 21019.25,
+        "tool_calls": 26,
+        "response_bytes": 104018,
+        "wall_seconds": 80.35900000005495,
+        "source_file_inspections": 5
+      },
+      "B": {
+        "attempts": 5,
+        "accepted": 3,
+        "telemetry_complete": true,
+        "reported_tokens_sum": {
+          "inputTokens": 455959,
+          "cachedInputTokens": 327808,
+          "cacheWriteInputTokens": 0,
+          "outputTokens": 2026,
+          "reasoningOutputTokens": 148,
+          "totalTokens": 457985
+        },
+        "sum_is_lower_bound": false,
+        "tokens_per_accepted": 152661.66666666666,
+        "uncached_input_plus_output_per_accepted": 43392.333333333336,
+        "tool_calls": 42,
+        "response_bytes": 173510,
+        "wall_seconds": 101.57700000004843,
+        "source_file_inspections": 10
+      },
+      "C": {
+        "attempts": 5,
+        "accepted": 3,
+        "telemetry_complete": true,
+        "reported_tokens_sum": {
+          "inputTokens": 287989,
+          "cachedInputTokens": 201088,
+          "cacheWriteInputTokens": 0,
+          "outputTokens": 1645,
+          "reasoningOutputTokens": 216,
+          "totalTokens": 289634
+        },
+        "sum_is_lower_bound": false,
+        "tokens_per_accepted": 96544.66666666667,
+        "uncached_input_plus_output_per_accepted": 29515.333333333332,
+        "tool_calls": 32,
+        "response_bytes": 100782,
+        "wall_seconds": 79.5779999998631,
+        "source_file_inspections": 4
+      },
+      "D": {
+        "attempts": 5,
+        "accepted": 3,
+        "telemetry_complete": true,
+        "reported_tokens_sum": {
+          "inputTokens": 305438,
+          "cachedInputTokens": 216832,
+          "cacheWriteInputTokens": 0,
+          "outputTokens": 1592,
+          "reasoningOutputTokens": 87,
+          "totalTokens": 307030
+        },
+        "sum_is_lower_bound": false,
+        "tokens_per_accepted": 102343.33333333333,
+        "uncached_input_plus_output_per_accepted": 30066.0,
+        "tool_calls": 34,
+        "response_bytes": 140811,
+        "wall_seconds": 135.48300000000745,
+        "source_file_inspections": 5
+      }
+    }
+  }
+}

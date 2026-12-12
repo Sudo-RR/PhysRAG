@@ -1,12 +1,12 @@
 """Section 8: an architecture-independent harness for measuring what an agent spends to discover
-mathematics with three tool sets. NOT RUN for this report: running it calls a model, which is
-billed to whoever runs it. It makes no call by itself and holds no key.
+mathematics with three tool sets. It makes no model call by itself and holds no key.
+subscription_benchmark.py supplies a subscription-only CLI adapter; other adapters may be billed.
 
 The harness gives every arm the same tasks, instructions, success check and accounting; only
 the tools differ:
   A  grep: search the pinned source trees, and read a file's lines;
-  B  physrag: PhysRAG's lookup, and read a file's lines;
-  C  physrag+graph: the lookup re-ranked with the graph, and read a file's lines.
+  B  physrag: the conventional tools plus PhysRAG's lookup;
+  C  physrag+graph: the conventional tools plus lookup re-ranked with the graph.
 
 A task asks for the declaration that states a given fact, its statement checked by reading it,
 and the import that makes it available. An answer is a declaration name and a module. It is a
@@ -148,7 +148,10 @@ def arm_tools(arm: str, backend: Any) -> list[Tool]:
             lambda i: backend.graph_lookup(i["query"]),
         ),
     }[arm]
-    return [search, read]
+    if arm == "A":
+        return [search, read]
+    # Retrieval is an additional capability; every arm retains conventional tools.
+    return [*arm_tools("A", backend), search]
 
 
 def parse_answer(text: str | None) -> tuple[str, str] | None:
@@ -283,10 +286,12 @@ class Backend:
         )
         # git grep exits 1 when nothing matches; anything else above 0 is an error to stop on.
         if done.returncode not in (0, 1):
-            raise SystemExit(done.stderr.decode("utf-8", errors="replace").strip())
+            raise RuntimeError(done.stderr.decode("utf-8", errors="replace").strip())
         return done.stdout.decode("utf-8", errors="replace")
 
     def grep(self, pattern: str, library: str) -> str:
+        if library not in ("mathlib", "physlib"):
+            raise ValueError("unknown library")
         source = "mathlib" if library == "mathlib" else "physlib"
         paths = [
             p
@@ -297,12 +302,21 @@ class Backend:
         if source == "physlib":
             paths += list(self.EXCLUDED)
         out = self._git(
-            source, "grep", "-n", "-I", "-E", pattern, self.commits[source], "--", *paths
+            source, "grep", "-n", "-I", "-E", "-e", pattern, self.commits[source], "--", *paths
         )
         lines = [line.split(":", 1)[1] for line in out.splitlines()[:100] if ":" in line]
         return "\n".join(lines) + "\n"
 
     def read(self, path: str, line: int, count: int = 40) -> str:
+        # Only source files under registered roots can cross the benchmark boundary.
+        if (
+            not path.endswith(".lean")
+            or any(part in ("", ".", "..") for part in path.split("/"))
+            or "\\" in path
+            or ":" in path
+            or not path.startswith(("Mathlib/", "Physlib/", "PhyslibAlpha/", "QuantumInfo/"))
+        ):
+            return "error: source path outside allowed roots\n"
         if "TauCeti" in path.split("/"):
             return "error: excluded\n"
         source = "mathlib" if path.startswith("Mathlib/") else "physlib"
@@ -335,7 +349,7 @@ def scripted_adapter(task_library: Callable[[], str]) -> Callable[..., Mapping[s
     def adapter(
         _system: str, schemas: Sequence[Mapping[str, Any]], messages: list[dict[str, Any]]
     ) -> Mapping[str, Any]:
-        tool = schemas[0]["name"]
+        tool = "lookup" if any(s["name"] == "lookup" for s in schemas) else "grep"
         prompt = str(messages[0]["content"]).removeprefix("Find the declaration for: ")
         turn = (len(messages) - 1) // 2
         library = task_library()

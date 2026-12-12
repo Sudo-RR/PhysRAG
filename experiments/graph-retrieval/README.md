@@ -40,6 +40,14 @@ These are the scripts behind the figures of the graph retrieval experiment of 10
 
 ## Running them
 
+For the subsequent subscription-only real-agent run, see
+[subscription-agent-benchmark.md](../../docs/subscription-agent-benchmark.md).
+`subscription_benchmark.py --phase smoke` runs one task across A/B/C;
+`--phase remaining` requires that smoke gate to pass. `--resume` skips recorded attempts and
+never reruns them. `audit_subscription.py` reconciles all 30 records with raw events and verifies
+the frozen index files. `claude_subscription.py` probes the secondary CLI's authentication
+without making an inference call. The original scripts and dry-run records remain historical.
+
 Each script's docstring gives its arguments. Run them with `python -I` from an environment that has PhysRAG installed with the `dense` extra.
 
 **The inputs:**
@@ -53,6 +61,8 @@ Each script's docstring gives its arguments. Run them with `python -I` from an e
 - **`<MathlibQR.json>`:** `benchmark/MathlibQR.json` of [frenzymath/LeanSearch-v2](https://github.com/frenzymath/LeanSearch-v2) at commit `94f4888cbaf9` (Apache-2.0), SHA-256 `0ce093ebb9da90c046d10b4e50a901edd8237a5aef357df1a3e08f5f5c1a1294`.
 - **City's `join.json`:** the output of City's `tools/check_physrag_join.py --bundle <release>/bundle.json --index <index store>`.
 
-**The harness calls no model by itself.** To run [agent_harness.py](agent_harness.py) with an agent, write an adapter as its docstring describes, and run every arm with the same model and settings. That bills whoever owns the model's account; nobody ran it for this report.
+**The harness calls no model by itself.** Provider adapters may incur charges. The subsequent
+`subscription_benchmark.py` run uses only the installed subscription-authenticated Codex CLI;
+see its separate report and fail-closed allowance checks. No paid API adapter was run.
 
 On Windows, keep the paths short: Git refuses some paths in this folder when the checkout's own path is long. `git -c core.longpaths=true` works around it for one command.

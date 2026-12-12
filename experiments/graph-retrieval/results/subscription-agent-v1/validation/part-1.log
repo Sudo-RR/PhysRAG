@@ -1,0 +1,34 @@
+........................................................................ [ 28%]
+........................................................................ [ 56%]
+.....................................s.................................. [ 85%]
+...................................F.F                                   [100%]
+================================== FAILURES ===================================
+_____________________ test_summary_matches_every_section ______________________
+
+    def test_summary_matches_every_section() -> None:
+        summary = {row[1]: (row[2], row[3]) for row in SUMMARY_ROW.finditer(TEXT)}
+        detail: dict[str, tuple[str, str]] = {}
+        for threat, (title, body) in sections().items():
+            status = STATUS_LINE.search(body)
+>           assert status, f"{threat} has no status line using one of {STATUSES}"
+E           AssertionError: T28 has no status line using one of ('Built', 'Partly built', 'Planned', 'Open')
+E           assert None
+
+tests\unit\test_threat_model.py:38: AssertionError
+________________ test_built_controls_link_to_tests_that_exist _________________
+
+    def test_built_controls_link_to_tests_that_exist() -> None:
+        for threat, (_, body) in sections().items():
+            evidence = EVIDENCE_LINE.search(body)
+            assert evidence is not None
+            references = TEST_REFERENCE.findall(evidence[1])
+            status = STATUS_LINE.search(body)
+>           assert status is not None
+E           assert None is not None
+
+tests\unit\test_threat_model.py:55: AssertionError
+=========================== short test summary info ===========================
+SKIPPED [1] tests\unit\test_dense_store.py:131: this system does not let the tests make symbolic links
+FAILED tests/unit/test_threat_model.py::test_summary_matches_every_section - ...
+FAILED tests/unit/test_threat_model.py::test_built_controls_link_to_tests_that_exist
+2 failed, 251 passed, 1 skipped in 247.89s (0:04:07)

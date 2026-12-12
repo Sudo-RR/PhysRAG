@@ -1,0 +1,100 @@
+{
+  "task": "over-uniqueness-of-integral-curves-720d62232c",
+  "arm": "A",
+  "success": true,
+  "answer": [
+    "isMIntegralCurveOn_Ioo_eqOn_of_contMDiff_boundaryless",
+    "Mathlib.Geometry.Manifold.IntegralCurve.ExistUnique"
+  ],
+  "tool_calls": 7,
+  "tool_response_bytes": 14958,
+  "source_files_inspected": [
+    "Mathlib/Analysis/ODE/ExistUnique.lean",
+    "Mathlib/Geometry/Manifold/IntegralCurve/ExistUnique.lean"
+  ],
+  "usage": {
+    "totalTokens": 39135,
+    "inputTokens": 38743,
+    "cachedInputTokens": 22912,
+    "cacheWriteInputTokens": 0,
+    "outputTokens": 392,
+    "reasoningOutputTokens": 8
+  },
+  "error": null,
+  "tool_trace": [
+    {
+      "name": "grep",
+      "input": {
+        "library": "mathlib",
+        "pattern": "uniqueness of integral curves|[Ii]ntegral[Cc]urve.*(unique|eqOn)"
+      },
+      "bytes": 1445
+    },
+    {
+      "name": "read",
+      "input": {
+        "path": "Mathlib/Analysis/ODE/ExistUnique.lean",
+        "line": 1,
+        "count": 80
+      },
+      "bytes": 3688
+    },
+    {
+      "name": "read",
+      "input": {
+        "path": "Mathlib/Geometry/Manifold/IntegralCurve/ExistUnique.lean",
+        "line": 1,
+        "count": 45
+      },
+      "bytes": 1629
+    },
+    {
+      "name": "read",
+      "input": {
+        "path": "Mathlib/Geometry/Manifold/IntegralCurve/ExistUnique.lean",
+        "line": 217,
+        "count": 65
+      },
+      "bytes": 3413
+    },
+    {
+      "name": "grep",
+      "input": {
+        "library": "physlib",
+        "pattern": "uniqueness of integral curves|[Ii]ntegral[Cc]urve.*(unique|eqOn)"
+      },
+      "bytes": 1
+    },
+    {
+      "name": "read",
+      "input": {
+        "path": "Mathlib/Geometry/Manifold/IntegralCurve/ExistUnique.lean",
+        "line": 138,
+        "count": 66
+      },
+      "bytes": 4093
+    },
+    {
+      "name": "grep",
+      "input": {
+        "library": "mathlib",
+        "pattern": "[Uu]niqueness of (local |global )?integral curves|[Ii]ntegral curves are unique"
+      },
+      "bytes": 689
+    }
+  ],
+  "model": "gpt-6.2-sol",
+  "reasoning": "medium",
+  "session": {
+    "model": "gpt-6.2-sol",
+    "modelProvider": "openai",
+    "reasoningEffort": "medium",
+    "instructionSources": [],
+    "serviceTier": null
+  },
+  "thread_id": "01a2620e-6dbd-7ec2-94f8-83d789dc0d6d",
+  "final_text": "ANSWER isMIntegralCurveOn_Ioo_eqOn_of_contMDiff_boundaryless Mathlib.Geometry.Manifold.IntegralCurve.ExistUnique",
+  "turn_status": "completed",
+  "wall_seconds": 15.5,
+  "read_source": true
+}

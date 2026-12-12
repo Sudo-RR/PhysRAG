@@ -14,6 +14,7 @@ from typing import Any, Final
 
 from jsonschema import Draft202012Validator
 
+from physrag.graph.store import Graph
 from physrag.lookup.arguments import Arguments, ArgumentsInvalid
 from physrag.lookup.context import (
     DEFAULT_BUDGET,
@@ -37,7 +38,8 @@ _BUDGET: Final = {
         "type": "integer",
         "minimum": 1,
         "maximum": MAX_BUDGET,
-        "description": f"Bytes for the whole answer (default {DEFAULT_BUDGET}).",
+        "description": "UTF-8 bytes for the complete tool JSON text, including hits and metadata; "
+        f"excludes MCP transport framing (default {DEFAULT_BUDGET}).",
     },
     "prerequisites": {
         "type": "integer",
@@ -51,15 +53,16 @@ _BUDGET: Final = {
 class _Engines:
     """One context engine for the service's live index, opened again when it changes."""
 
-    def __init__(self, service: LookupService) -> None:
+    def __init__(self, service: LookupService, graph: Graph | None = None) -> None:
         self.service = service
+        self.graph = graph if graph is not None else service.graph
         self._engine: ContextEngine | None = None
 
     def get(self) -> ContextEngine:
         index = self.service.live_index()
         if self._engine is None or self._engine.index is not index:
             self._engine = None
-            self._engine = ContextEngine(index, verify=self.service.verify)
+            self._engine = ContextEngine(index, self.graph)  # evidence digests are always enforced
         return self._engine
 
 
@@ -74,9 +77,9 @@ def _dump(document: Mapping[str, Any]) -> str:
     return json.dumps(document, ensure_ascii=False, separators=(",", ":"))
 
 
-def context_tools(service: LookupService) -> list[Tool]:
+def context_tools(service: LookupService, graph: Graph | None = None) -> list[Tool]:
     """Both tools, sharing one context engine."""
-    engines = _Engines(service)
+    engines = _Engines(service, graph)
     names_schema: dict[str, Any] = {
         "type": "object",
         "properties": {
@@ -108,7 +111,13 @@ def context_tools(service: LookupService) -> list[Tool]:
                 rows.extend(found)
                 if not found:
                     unknown.append(name)
-            document = assemble(engine, rows, budget=budget, prerequisites=prerequisites)
+            document = assemble(
+                engine,
+                rows,
+                budget=budget,
+                prerequisites=prerequisites,
+                measure=lambda value: len(_dump({**value, "unknown": unknown}).encode("utf-8")),
+            )
         except (ContextError, *UNAVAILABLE) as error:
             raise ToolFailed(str(error)) from None
         document["unknown"] = unknown
@@ -143,19 +152,23 @@ def context_tools(service: LookupService) -> list[Tool]:
                         for row in engine.rows(str(hit["name"]))
                         if engine.index.rows[row][:3] == [hit["source"], hit["path"], hit["line"]]
                     )
-            document = assemble(engine, rows, budget=budget, prerequisites=prerequisites)
-        except (ArgumentsInvalid, ContextError, *UNAVAILABLE) as error:
-            raise ToolFailed(str(error)) from None
-        return _dump(
-            {
+            envelope = {
                 "query": answer["query"],
                 "reranker": answer["reranker"],
                 "hits": [
                     {k: h[k] for k in ("library", "rank", "kind", "name", "score")} for h in hits
                 ],
-                "context": document,
             }
-        )
+            document = assemble(
+                engine,
+                rows,
+                budget=budget,
+                prerequisites=prerequisites,
+                measure=lambda value: len(_dump({**envelope, "context": value}).encode("utf-8")),
+            )
+        except (ArgumentsInvalid, ContextError, *UNAVAILABLE) as error:
+            raise ToolFailed(str(error)) from None
+        return _dump({**envelope, "context": document})
 
     return [
         Tool(

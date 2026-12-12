@@ -1,0 +1,72 @@
+{
+  "task": "m1000-chinese-remainder-theorem-57033a4ab6",
+  "arm": "D",
+  "success": true,
+  "answer": [
+    "ZMod.chineseRemainder",
+    "Mathlib.Data.ZMod.Basic"
+  ],
+  "tool_calls": 2,
+  "tool_response_bytes": 16757,
+  "source_files_inspected": [],
+  "usage": {
+    "totalTokens": 22838,
+    "inputTokens": 22753,
+    "cachedInputTokens": 5504,
+    "cacheWriteInputTokens": 0,
+    "outputTokens": 85,
+    "reasoningOutputTokens": 0
+  },
+  "error": null,
+  "tool_trace": [
+    {
+      "name": "lookup_context",
+      "input": {
+        "query": "Chinese remainder theorem",
+        "maths": true,
+        "per_library": 10,
+        "budget": 15000
+      },
+      "bytes": 262
+    },
+    {
+      "name": "lookup_context",
+      "input": {
+        "query": "Chinese remainder theorem",
+        "maths": true,
+        "budget": 22000
+      },
+      "bytes": 16495
+    }
+  ],
+  "model": "gpt-6.2-sol",
+  "reasoning": "medium",
+  "session": {
+    "model": "gpt-6.2-sol",
+    "modelProvider": "openai",
+    "reasoningEffort": "medium",
+    "instructionSources": [],
+    "serviceTier": null
+  },
+  "thread_id": "01a26689-468d-7580-b9b2-992c3686b75d",
+  "final_text": "ANSWER ZMod.chineseRemainder Mathlib.Data.ZMod.Basic",
+  "turn_status": "completed",
+  "wall_seconds": 17.625,
+  "telemetry_complete": true,
+  "backend_events": [
+    {
+      "name": "lookup_context",
+      "input": {
+        "query": "Chinese remainder theorem",
+        "maths": true,
+        "budget": 22000
+      },
+      "bytes": 16495,
+      "seconds": 11.116643200046383,
+      "rerank_seconds": 10.992891699890606,
+      "error": false
+    }
+  ],
+  "failure_category": null,
+  "uncached_input_tokens": 17249
+}

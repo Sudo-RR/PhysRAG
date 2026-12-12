@@ -1,0 +1,29 @@
+{
+  "task": "m100-fundamental-theorem-of-integral-calculus-e629fa6598",
+  "arm": "D",
+  "limits": {
+    "limitId": "codex",
+    "limitName": null,
+    "normalModelSlug": null,
+    "primary": {
+      "usedPercent": 70,
+      "windowDurationMins": 300,
+      "resetsAt": 1797031555
+    },
+    "secondary": {
+      "usedPercent": 22,
+      "windowDurationMins": 10080,
+      "resetsAt": 1797529938
+    },
+    "credits": {
+      "hasCredits": false,
+      "unlimited": false,
+      "balance": "0"
+    },
+    "individualLimit": null,
+    "spendControlReached": false,
+    "planType": "plus",
+    "rateLimitReachedType": null
+  },
+  "reserve_percent": 30
+}

@@ -1,0 +1,140 @@
+{
+  "arms": {
+    "A": {
+      "attempts": 17,
+      "accepted": 13,
+      "usage": {
+        "totalTokens": 700121,
+        "inputTokens": 696270,
+        "cachedInputTokens": 434304,
+        "cacheWriteInputTokens": 0,
+        "outputTokens": 3851,
+        "reasoningOutputTokens": 465
+      },
+      "telemetry_complete": true,
+      "total_tokens_per_accepted": 53855.46153846154,
+      "uncached_input_tokens": 261966,
+      "tool_calls": 71,
+      "response_bytes": 201668,
+      "explicit_source_reads": 30,
+      "wall_seconds": 212.8760000001639,
+      "retrieval_seconds": 0,
+      "rerank_seconds": 0.0,
+      "failures": {
+        "unaccepted_answer": 4
+      }
+    },
+    "B": {
+      "attempts": 18,
+      "accepted": 11,
+      "usage": {
+        "totalTokens": 897733,
+        "inputTokens": 892849,
+        "cachedInputTokens": 577280,
+        "cacheWriteInputTokens": 0,
+        "outputTokens": 4884,
+        "reasoningOutputTokens": 789
+      },
+      "telemetry_complete": true,
+      "total_tokens_per_accepted": 81612.09090909091,
+      "uncached_input_tokens": 315569,
+      "tool_calls": 96,
+      "response_bytes": 302658,
+      "explicit_source_reads": 34,
+      "wall_seconds": 255.21500000008382,
+      "retrieval_seconds": 3.4258911998476833,
+      "rerank_seconds": 0.0,
+      "failures": {
+        "unaccepted_answer": 7
+      }
+    },
+    "C": {
+      "attempts": 18,
+      "accepted": 12,
+      "usage": {
+        "totalTokens": 717302,
+        "inputTokens": 713605,
+        "cachedInputTokens": 431232,
+        "cacheWriteInputTokens": 0,
+        "outputTokens": 3697,
+        "reasoningOutputTokens": 461
+      },
+      "telemetry_complete": true,
+      "total_tokens_per_accepted": 59775.166666666664,
+      "uncached_input_tokens": 282373,
+      "tool_calls": 72,
+      "response_bytes": 285814,
+      "explicit_source_reads": 15,
+      "wall_seconds": 203.84299999987707,
+      "retrieval_seconds": 11.764329300262034,
+      "rerank_seconds": 0.0,
+      "failures": {
+        "unaccepted_answer": 6
+      }
+    },
+    "D": {
+      "attempts": 17,
+      "accepted": 13,
+      "usage": {
+        "totalTokens": 725813,
+        "inputTokens": 722371,
+        "cachedInputTokens": 459392,
+        "cacheWriteInputTokens": 0,
+        "outputTokens": 3442,
+        "reasoningOutputTokens": 172
+      },
+      "telemetry_complete": true,
+      "total_tokens_per_accepted": 55831.769230769234,
+      "uncached_input_tokens": 262979,
+      "tool_calls": 75,
+      "response_bytes": 299358,
+      "explicit_source_reads": 18,
+      "wall_seconds": 464.0429999999469,
+      "retrieval_seconds": 274.380297700176,
+      "rerank_seconds": 264.17136589973234,
+      "failures": {
+        "unaccepted_answer": 4
+      }
+    }
+  },
+  "paired_task_blocks": 17,
+  "paired_intervals": {
+    "B": {
+      "paired_tasks": 17,
+      "savings_interval_95": [
+        -1.0527866182640782,
+        0.017229383282236603
+      ],
+      "success_rate_change_interval_95": [
+        -0.29411764705882354,
+        0.0
+      ],
+      "resamples": 2000
+    },
+    "C": {
+      "paired_tasks": 17,
+      "savings_interval_95": [
+        -0.6016724216332641,
+        0.3804234943663397
+      ],
+      "success_rate_change_interval_95": [
+        -0.23529411764705882,
+        0.11764705882352941
+      ],
+      "resamples": 2000
+    },
+    "D": {
+      "paired_tasks": 17,
+      "savings_interval_95": [
+        -0.37689830843067357,
+        0.19093270169254353
+      ],
+      "success_rate_change_interval_95": [
+        -0.17647058823529413,
+        0.17647058823529413
+      ],
+      "resamples": 2000
+    }
+  },
+  "confidence": "Continuity queries; new task sample disjoint from v1. Small samples cannot rank methods decisively."
+}

@@ -1,0 +1,36 @@
+{
+  "repository": "BAAI/bge-large-en-v1.5",
+  "revision": "d4aa6901d3a41ba39fb536a557fa166f842b0e09",
+  "license": "MIT",
+  "provider": "CPUExecutionProvider",
+  "pooling": "cls",
+  "dimensions": 1024,
+  "max_tokens": 512,
+  "query_prefix": "Represent this sentence for searching relevant passages: ",
+  "files": [
+    {
+      "path": "onnx/model.onnx",
+      "local_name": "model.onnx",
+      "bytes": 1336854281,
+      "sha256": "69ed3f810d3b6d13f70dff9ca89966f39c0a0e877fb88211be7bcc070df2a2ce"
+    },
+    {
+      "path": "tokenizer.json",
+      "local_name": "tokenizer.json",
+      "bytes": 711396,
+      "sha256": "d241a60d5e8f04cc1b2b3e9ef7a4921b27bf526d9f6050ab90f9267a1f9e5c66"
+    },
+    {
+      "path": "config.json",
+      "local_name": "config.json",
+      "bytes": 779,
+      "sha256": "446712fac367857b4b1302762fe1cd7bfa8b3c4b77b4dc5d77c4025407660896"
+    },
+    {
+      "path": "README.md",
+      "local_name": "README.md",
+      "bytes": 94607,
+      "sha256": "9ffeb4467f293416c1f7642e64ae0bd44778fa182ce1165196e8a0329a34fd80"
+    }
+  ]
+}

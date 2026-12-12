@@ -260,6 +260,12 @@ def _add_mcp(commands: argparse._SubParsersAction[argparse.ArgumentParser]) -> N
     )
     _add_service_options(mcp)
     mcp.add_argument(
+        "--context-graph",
+        type=Path,
+        help="optional checked graph for evidence prerequisites only; requires --context; "
+        "does not change lookup ranking",
+    )
+    mcp.add_argument(
         "--context",
         action="store_true",
         help="also offer the experimental context and lookup_context tools: evidence "
@@ -1331,10 +1337,19 @@ def mcp_command(
     from physrag.mcp.protocol import Server
 
     tools = [lookup_tool(service)]
+    if args.context_graph is not None and not args.context:
+        err.write("error: --context-graph requires --context\n")
+        return 2
     if args.context:
+        from physrag.graph.store import GraphError, load_graph
         from physrag.mcp.context import context_tools
 
-        tools.extend(context_tools(service))
+        try:
+            graph = None if args.context_graph is None else load_graph(args.context_graph)
+        except GraphError as error:
+            err.write(f"error: {error}\n")
+            return 1
+        tools.extend(context_tools(service, graph))
     Server(tools, name="physrag", version=__version__).serve(reader, writer)
     return 0
 

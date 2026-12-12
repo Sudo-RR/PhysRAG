@@ -1,0 +1,29 @@
+{
+  "ruff_check": "passed",
+  "ruff_format_check": "passed",
+  "mypy": "passed, 119 source/test files",
+  "doctor": "passed, Python 3.12.16; Git 2.47.1.windows.2",
+  "registry_validation": "passed, 2 sources",
+  "full_pytest": {
+    "passed": 1019,
+    "skipped": 1,
+    "seconds": 978.93,
+    "coverage_percent": 98.87,
+    "coverage_gate_percent": 85,
+    "skip_reason": "Windows host does not allow the test to create symbolic links"
+  },
+  "additional_experimental_metric_tests": {
+    "passed": 4,
+    "seconds": 1.49,
+    "coverage_disabled": "Separate focused run; production coverage gate enforced by full suite"
+  },
+  "focused_context_tests": {
+    "passed": 14,
+    "seconds": 28.27
+  },
+  "offline_agent_audit": "passed, all 70 main attempts, 17 complete paired blocks, 43 packets and 367 declaration signatures",
+  "sensitive_json_key_scan": "No nonempty email/accountId/accessToken/refreshToken/apiKey/idToken/authorization fields found in final-experiment raw results",
+  "note": "Full suite collected before the four new metric tests were added; those passed separately. Scripts that do not affect production code may receive subsequent lint/audit checks.",
+  "model_artifact_audit": "passed: 2346x1024 finite unit vectors, file checksum, rank/recall/candidate-budget and missing-target invariants",
+  "field_artifact_audit": "passed: sealed configs, 111723x384 finite/unit vectors, checksums, all 1878 incremental query records, 24 sealed rerank IDs, rank/recall/budget and missing-target invariants"
+}

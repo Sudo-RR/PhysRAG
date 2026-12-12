@@ -1,0 +1,38 @@
+[
+  {
+    "experiment": "docstring-embedding",
+    "pid": 9740,
+    "measured_at_utc": "2026-12-11T19:40:24.9434142Z",
+    "working_mb": 6.4140625,
+    "lifetime_peak_working_mb": 6.44921875,
+    "cpu_seconds": 0.046875,
+    "measurement": "Windows process working set; includes index and runtime; overlapping CPU jobs"
+  },
+  {
+    "experiment": "docstring-embedding",
+    "pid": 20904,
+    "measured_at_utc": "2026-12-11T19:40:24.9969410Z",
+    "working_mb": 847.2734375,
+    "lifetime_peak_working_mb": 847.2734375,
+    "cpu_seconds": 3276.875,
+    "measurement": "Windows process working set; includes index and runtime; overlapping CPU jobs"
+  },
+  {
+    "experiment": "large-embedding",
+    "pid": 19012,
+    "measured_at_utc": "2026-12-11T19:40:25.0032400Z",
+    "working_mb": 6.4140625,
+    "lifetime_peak_working_mb": 6.44921875,
+    "cpu_seconds": 0.03125,
+    "measurement": "Windows process working set; includes index and runtime; overlapping CPU jobs"
+  },
+  {
+    "experiment": "large-embedding",
+    "pid": 4728,
+    "measured_at_utc": "2026-12-11T19:40:25.0098560Z",
+    "working_mb": 2906.23046875,
+    "lifetime_peak_working_mb": 4115.078125,
+    "cpu_seconds": 1934.65625,
+    "measurement": "Windows process working set; includes index and runtime; overlapping CPU jobs"
+  }
+]

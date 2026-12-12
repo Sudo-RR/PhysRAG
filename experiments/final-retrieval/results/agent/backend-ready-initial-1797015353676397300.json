@@ -1,0 +1,8 @@
+{
+  "query": "finite dimensional vector spaces",
+  "reranker": "gte-reranker-modernbert-base",
+  "rerank_seconds": 8.581615599920042,
+  "seconds": 11.062582900049165,
+  "evidence_declarations": 1,
+  "graph": "sha256:6135e584a43d510cf73f2f25396e493db943d4e7ffc03fad771be6651203ea7b"
+}

@@ -1,0 +1,75 @@
+[
+  {
+    "part": 0,
+    "tests": 251,
+    "files": [
+      "tests/unit/test_dense_index.py",
+      "tests/unit/test_registry_loader.py",
+      "tests/unit/test_benchmark_rules.py",
+      "tests/unit/test_mcp_protocol.py",
+      "tests/unit/test_cli_dense.py",
+      "tests/unit/test_workflows.py",
+      "tests/unit/test_quality.py",
+      "tests/unit/test_subscription_experiment.py",
+      "tests/unit/test_documents.py",
+      "tests/unit/test_dense_models.py",
+      "tests/unit/test_lookup_hierarchy.py"
+    ],
+    "returncode": 0
+  },
+  {
+    "part": 1,
+    "tests": 254,
+    "files": [
+      "tests/unit/test_lake.py",
+      "tests/unit/test_dense_download.py",
+      "tests/unit/test_serve.py",
+      "tests/unit/test_baseline_a.py",
+      "tests/unit/test_query_sets.py",
+      "tests/unit/test_dense_store.py",
+      "tests/unit/test_benchmark_queries.py",
+      "tests/unit/test_dense_update.py",
+      "tests/unit/test_lookup_order.py",
+      "tests/unit/test_adrs.py",
+      "tests/unit/test_graph_rank.py",
+      "tests/unit/test_threat_model.py"
+    ],
+    "returncode": 1
+  },
+  {
+    "part": 2,
+    "tests": 251,
+    "files": [
+      "tests/unit/test_registry_checks.py",
+      "tests/unit/test_benchmark_tasks.py",
+      "tests/unit/test_git.py",
+      "tests/unit/test_lookup.py",
+      "tests/unit/test_mcp_lookup.py",
+      "tests/unit/test_cli_benchmark.py",
+      "tests/unit/test_doctor.py",
+      "tests/unit/test_quality_oracle.py",
+      "tests/unit/test_benchmark_labels.py",
+      "tests/unit/test_dense_records.py",
+      "tests/unit/test_lookup_evaluation.py"
+    ],
+    "returncode": 0
+  },
+  {
+    "part": 3,
+    "tests": 250,
+    "files": [
+      "tests/unit/test_lookup_overlay.py",
+      "tests/unit/test_dense_additive.py",
+      "tests/unit/test_resolver.py",
+      "tests/unit/test_graph.py",
+      "tests/unit/test_benchmark_reuse.py",
+      "tests/unit/test_tauceti_policy.py",
+      "tests/unit/test_dense_embed.py",
+      "tests/unit/test_cli.py",
+      "tests/unit/test_dense_rerank.py",
+      "tests/unit/test_dense_release.py",
+      "tests/unit/test_ledger.py"
+    ],
+    "returncode": 0
+  }
+]
