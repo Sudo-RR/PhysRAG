@@ -1,0 +1,102 @@
+name: Free agent trial
+
+# A small open model on a free runner looks for Lean declarations, with grep alone and with
+# grep plus text search, and every token is counted (experiments/free-agent). No paid service, no
+# key and no secret. Git fetches the three libraries at fixed commits; nothing in them is run.
+# The model and the program that runs it are pinned by digest. The model can only call the
+# trial's read-only tools, and its server listens on this machine alone.
+
+on:
+  push:
+    branches: [experiment/free-agent]
+    paths:
+      - .github/workflows/free-agent.yml
+      - experiments/free-agent/**
+      - experiments/frontier-search/**
+  workflow_dispatch:
+    inputs:
+      per_library:
+        description: "Tasks from each of the three libraries (1 to 14)"
+        type: number
+        default: 1
+
+permissions:
+  contents: read
+
+concurrency:
+  group: free-agent-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  trial:
+    name: Trial (${{ matrix.model }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - model: Qwen3.5-4B
+            url: https://huggingface.co/ggml-org/Qwen3.5-4B-GGUF/resolve/8d43d974efc48399cb58957ad49c8b26bf5a109c/Qwen3.5-4B-Q4_K_M.gguf
+            sha256: 217002fa8008ef4fc6d548353a3aebef055a96e6ff8e0e2c0953ef8254a89c14
+          - model: Qwen3.5-9B
+            url: https://huggingface.co/unsloth/Qwen3.5-9B-GGUF/resolve/3885219b6810b007914f3a7950a8d1b469d598a5/Qwen3.5-9B-Q4_K_M.gguf
+            sha256: 03b74727a860a56338e042c4420bb3f04b2fec5734175f4cb9fa853daf52b7e8
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          version: "0.13.12"
+      - name: Install locked dependencies
+        run: uv sync --locked --no-dev --extra dense
+      - name: Fetch the libraries at Frontier's pins
+        run: |
+          get() {
+            git init -q "$RUNNER_TEMP/sources/$1"
+            git -C "$RUNNER_TEMP/sources/$1" fetch -q --depth "$4" "$2" "$3"
+            git -C "$RUNNER_TEMP/sources/$1" -c core.symlinks=false checkout -q "$5"
+          }
+          mathlib=58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf
+          physlib=936d36f9f48a6fb8d99566377351d4b2b2ba2bef
+          get mathlib https://github.com/leanprover-community/mathlib4.git "$mathlib" 1 "$mathlib"
+          get physlib https://github.com/leanprover-community/physlib.git "$physlib" 1 "$physlib"
+          # This host may not serve a commit by its hash, so take the branch and check it out.
+          get frontier https://frontier.physlib.io/PhyslibFrontier HEAD 1000000 9e0e69f
+      - name: Fetch and check the model and its server
+        env:
+          MODEL_URL: ${{ matrix.url }}
+          MODEL_SHA256: ${{ matrix.sha256 }}
+          SERVER_URL: https://github.com/ggml-org/llama.cpp/releases/download/b13368/llama-b13368-bin-ubuntu-x64.tar.gz
+          SERVER_SHA256: 20bc773e5520fd593df1cd7f51d9845f4b7e565296fbda940db739727358ba83
+        run: |
+          mkdir "$RUNNER_TEMP/server"
+          curl -fsSL --proto-redir =https --retry 3 -o "$RUNNER_TEMP/server.tar.gz" "$SERVER_URL"
+          curl -fsSL --proto-redir =https --retry 3 -o "$RUNNER_TEMP/model.gguf" "$MODEL_URL"
+          echo "$SERVER_SHA256  $RUNNER_TEMP/server.tar.gz" | sha256sum -c
+          echo "$MODEL_SHA256  $RUNNER_TEMP/model.gguf" | sha256sum -c
+          tar -xzf "$RUNNER_TEMP/server.tar.gz" -C "$RUNNER_TEMP/server"
+      - name: Read the declarations
+        run: |
+          mkdir "$RUNNER_TEMP/work"
+          PYTHONPATH=src uv run --locked --no-dev --extra dense \
+            python experiments/frontier-search/records.py \
+            "$RUNNER_TEMP/sources" "$RUNNER_TEMP/work" mathlib physlib frontier
+      - name: Run the tasks
+        env:
+          PER_LIBRARY: ${{ inputs.per_library || 1 }}
+        run: |
+          server=$(find "$RUNNER_TEMP/server" -name llama-server -type f)
+          "$server" -m "$RUNNER_TEMP/model.gguf" --host 127.0.0.1 --port 8080 \
+            -c 65536 -np 1 --jinja > "$RUNNER_TEMP/server.log" 2>&1 &
+          curl -fsS --retry 60 --retry-delay 5 --retry-all-errors -o /dev/null \
+            http://127.0.0.1:8080/health || { tail -50 "$RUNNER_TEMP/server.log"; exit 1; }
+          set -o pipefail
+          PYTHONPATH=src uv run --locked --no-dev --extra dense \
+            python experiments/free-agent/trial.py "$RUNNER_TEMP/sources" "$RUNNER_TEMP/work" \
+            http://127.0.0.1:8080 "$PER_LIBRARY" | tee "$RUNNER_TEMP/result.md"
+          cat "$RUNNER_TEMP/result.md" >> "$GITHUB_STEP_SUMMARY"
+      - name: The server's timings
+        if: always()
+        run: grep -E "eval time|error" "$RUNNER_TEMP/server.log" | tail -60 || true
