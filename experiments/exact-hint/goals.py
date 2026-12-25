@@ -80,7 +80,8 @@ def main(writer: Path, project: Path, state: Path, shard: int, shards: int) -> N
     sandbox.find_declaration("make the index")
     listed = sandbox.run(
         "python3 -c \"import sqlite3; [print(s.split(' : ')[0]) for (s,) in "
-        "sqlite3.connect('.lake/packages/.declarations-1.sqlite').execute('select shown from found')]\""
+        "sqlite3.connect('.lake/packages/.declarations-1.sqlite')"
+        ".execute('select shown from found')]\""
     )
     known = {suffix for name in listed.output.split("\n") for suffix in suffixes(name)}
     chosen = steps(project / "PhyslibFrontier", known)
@@ -112,8 +113,6 @@ def main(writer: Path, project: Path, state: Path, shard: int, shards: int) -> N
         at = line + 1
         shows = variant(text, line, f"(trace_state; {original})")
         said, code, row["seconds"] = lean(f"Hint{number}a", shows)
-            f"Hint{number}a", variant(text, line, f"(trace_state; {original})")
-        )
         goals = [m for m in here(said, "information") if "⊢" in m]
         if code or not goals:
             row["dropped"] = [m["data"][:300] for m in said if m["severity"] == "error"][:2] or code
