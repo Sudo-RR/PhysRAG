@@ -78,6 +78,31 @@ Two things change: the search is the Writer's `find_declaration` itself, with it
 - **Also reported:** MRR@10 of each query the models write, and calls repeated word for word.
 - **No changes after the first result,** as before. If gpt-oss-20b does not fit on the runner, that is reported and its jobs are not replaced by another model's.
 
+### Result of the second benchmark
+
+[Run 51795871169](https://github.com/Sudo-RR/PhysRAG/actions/runs/51795871169), 25 December 2026: 534 of 534 task runs finished ([results-2.jsonl](results-2.jsonl)). **The rule passes for all three models.**
+
+| Model | Solved, grep | Solved, find | Tokens, grep | Tokens, find | Tokens saved | Change in solved, points |
+|---|---|---|---|---|---|---|
+| Qwen3.5-4B | 2 of 89 | 20 of 89 | 3,476,508 | 1,262,724 | 63.7% [47.5, 75.1] | +20.2 [+11.2, +29.2] |
+| Qwen3.5-9B | 3 | 23 | 2,660,869 | 1,487,817 | 44.1% [22.3, 61.0] | +22.5 [+14.6, +31.5] |
+| gpt-oss-20b | 6 | 37 | 1,596,675 | 815,441 | 48.9% [32.2, 62.6] | +34.8 [+24.7, +44.9] |
+
+| MRR@10 of each query the model wrote | grep | find |
+|---|---|---|
+| Qwen3.5-4B | 0.039 [0.020, 0.062] | 0.230 [0.162, 0.303] |
+| Qwen3.5-9B | 0.031 [0.013, 0.052] | 0.256 [0.183, 0.337] |
+| gpt-oss-20b | 0.003 [0.000, 0.008] | 0.265 [0.192, 0.345] |
+
+Checks made after seeing the result, so not part of the rule:
+
+- Counting only tokens the server had not cached, the saving is 48.9% [35.1, 60.1], 35.7% [14.9, 51.4] and 49.4% [35.9, 60.8].
+- Without the five tasks that cost grep most, it is 55.2% [36.9, 68.9], 32.8% [8.4, 53.7] and 41.6% [22.2, 57.2].
+- **For Mathlib alone the saving is shown only for the 4B model.** For the other two the intervals include zero: 30.1% [-14.3, 59.4] and 32.7% [-12.5, 62.5].
+- Where both arms solved the task, `find` also cost less, but that is 1, 3 and 5 tasks.
+- Most tasks still fail with `find`: 52 to 69 of 89.
+- These models grep badly: they often search for English phrases. In a sample of 40 different patterns per model, 15 to 20 matched nothing. The benchmark also shows only grep's first 100 lines, Mathlib's first. An agent that greps better would save less.
+
 ## What it cannot show
 
 - What Claude or Codex would save: a small model searches differently.
