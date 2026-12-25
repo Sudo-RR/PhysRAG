@@ -30,6 +30,15 @@ def words(text: str) -> str:
     return " ".join(_SEPARATORS.split(_CAMEL.sub(" ", text))).casefold().strip()
 
 
+def fuse(*lists: list[int]) -> list[int]:
+    """Reciprocal rank fusion."""
+    score: dict[int, float] = {}
+    for hits in lists:
+        for rank, row in enumerate(hits):
+            score[row] = score.get(row, 0) + 1 / (60 + rank)
+    return sorted(score, key=lambda row: -score[row])
+
+
 def order(salt: str, name: str) -> str:
     """A fixed pseudo-random order."""
     return hashlib.sha256(f"{salt}:{name}".encode()).hexdigest()

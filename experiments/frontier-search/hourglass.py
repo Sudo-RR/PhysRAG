@@ -1,6 +1,6 @@
 """Does following the declaration graph from a few good hits surface more useful building blocks?
 
-Usage: python hourglass.py WORK_DIR GRAPH_DIR [--final]
+Usage: python hourglass.py WORK_DIR GRAPH_DIR [--final] [--exact-links] [--lean-answers]
 (after lexical.py, embed.py and introduced.py)
 
 Wide: text and embedding candidates. Narrow: the best few of both. Wide again: what those few name
@@ -11,6 +11,9 @@ A query is the docstring of a Frontier declaration. It sees only Frontier declar
 main in an earlier commit, as results and as graph links. Its answers are the declarations its code
 refers to that existed then, without the common vocabulary (used by more than 25 Frontier
 declarations).
+
+With `--exact-links` Frontier's links are the ones Lean recorded (exact.py), not a reading of its
+source. With `--lean-answers` the answers are too.
 
 Settings are chosen on the tuning half. `--final` also scores the held-out half: once, on the graph
 of Frontier's own pins. The graph earns its place only if it beats `combined` there with a 95%
@@ -24,7 +27,7 @@ from pathlib import Path
 from typing import Any
 
 import numpy as np
-from common import load, order, save, say
+from common import fuse, load, order, save, say
 
 from physrag.graph.store import TYPE, load_graph
 
@@ -90,8 +93,11 @@ def expand(
     return scores
 
 
-def read_links(work: Path, graph_dir: Path, rows: list[Any], number: dict[str, int]) -> Links:
-    """City's edges for Mathlib and Physlib, by exact name, and Frontier's read from source."""
+def read_links(
+    work: Path, graph_dir: Path, rows: list[Any], number: dict[str, int], *, exact: bool
+) -> Links:
+    """City's edges for Mathlib and Physlib, by exact name. Frontier's are the ones Lean
+    recorded (exact.py) if `exact`, and read from its source if not."""
     graph = load_graph(graph_dir)
     for environment in graph.environments:
         if environment["role"] == "library":
@@ -104,15 +110,20 @@ def read_links(work: Path, graph_dir: Path, rows: list[Any], number: dict[str, i
     is_frontier = np.array([row[0] == "frontier" for row in rows])
     keep = (source >= 0) & (target >= 0) & (source != target)
     keep &= ~is_frontier[source] & ~is_frontier[target]
-    extra = []
-    for name, used in load(work / "targets.json")["uses"].items():
-        if name in number:
-            statement = rows[number[name]][6]
-            extra += [
-                (number[name], number[u], int(u.rsplit(".", 1)[-1] in statement))
-                for u in used
-                if u in number
-            ]
+    if exact:
+        extra = [
+            (number[name], number[u], typed)
+            for name, used in load(work / "uses-exact.json").items()
+            for u, typed in used.items()
+        ]
+    else:
+        extra = [
+            (number[name], number[u], int(u.rsplit(".", 1)[-1] in rows[number[name]][6]))
+            for name, used in load(work / "targets.json")["uses"].items()
+            if name in number
+            for u in used
+            if u in number
+        ]
     added = np.array(extra, dtype=np.int64).T
     edges = np.concatenate((np.stack((source[keep], target[keep], typed[keep])), added), axis=1)
     # The same pair can come from two environments: one edge, typed if either is.
@@ -121,14 +132,6 @@ def read_links(work: Path, graph_dir: Path, rows: list[Any], number: dict[str, i
     np.maximum.at(either, inverse, edges[2])
     say("links:", len(pairs), "of which from Frontier", len(extra))
     return Links(len(rows), pairs // len(rows), pairs % len(rows), either)
-
-
-def fuse(*lists: list[int]) -> list[int]:
-    score: dict[int, float] = {}
-    for hits in lists:
-        for rank, row in enumerate(hits):
-            score[row] = score.get(row, 0) + 1 / (60 + rank)
-    return sorted(score, key=lambda row: -score[row])
 
 
 def interval(differences: list[float]) -> str:
@@ -140,20 +143,21 @@ def interval(differences: list[float]) -> str:
     return f"{middle:+.3f} [{draws[50]:+.3f}, {draws[1949]:+.3f}], {better} better, {worse} worse"
 
 
-def main(work: Path, graph_dir: Path, *, final: bool) -> None:
+def main(work: Path, graph_dir: Path, *, final: bool, exact: bool, lean: bool) -> None:
     rows, queries = load(work / "corpus.json"), load(work / "queries.json")
     text, when = load(work / "lexical.json")["text+ops"], load(work / "introduced.json")
     number: dict[str, int] = {}
     for i, row in enumerate(rows):
         number.setdefault(row[1], i)
-    links = read_links(work, graph_dir, rows, number)
+    links = read_links(work, graph_dir, rows, number, exact=exact)
     arrived = np.array(
         [when.get(row[1], sys.maxsize) if row[0] == "frontier" else 0 for row in rows]
     )
     # How widely the libraries themselves use a declaration; Frontier's own use would leak.
     library = arrived == 0
     popular = np.array([int(library[links.into(i)].sum()) for i in range(len(rows))])
-    users = Counter(u for used in load(work / "targets.json")["uses"].values() for u in used)
+    uses = load(work / "uses-exact.json") if lean else load(work / "targets.json")["uses"]
+    users = Counter(u for used in uses.values() for u in used)
     vectors, asked = np.load(work / "vectors.npy"), np.load(work / "query-vectors.npy")
 
     found: dict[str, dict[str, float]] = {}
@@ -165,7 +169,11 @@ def main(work: Path, graph_dir: Path, *, final: bool) -> None:
         half = "held out" if int(order("hourglass-v1", q["self"])[:2], 16) % 2 else "tuning"
         now = when[q["self"]]
         allowed = arrived < now
-        answers = {number[a] for a in q["answers"] if allowed[number[a]] and users[a] <= MAX_USERS}
+        answers = {
+            number[a]
+            for a in (uses.get(q["self"], ()) if lean else q["answers"])
+            if allowed[number[a]] and users[a] <= MAX_USERS
+        }
         if not answers:
             continue
         halves[half].append(q["self"])
@@ -216,8 +224,16 @@ def main(work: Path, graph_dir: Path, *, final: bool) -> None:
         for arm in ("combined", "text", "control: 5 seeds, then the most used"):
             change = [found[chosen][name] - found[arm][name] for name in names]
             say(f"  against {arm} ({mean(arm, names):.3f}): {interval(change)}")
-    save(work / ("hourglass-final.json" if final else "hourglass.json"), report)
+    name = "hourglass-final" if final else f"hourglass{'-exact' * exact}{'-lean' * lean}"
+    save(work / f"{name}.json", report)
 
 
 if __name__ == "__main__":
-    main(Path(sys.argv[1]), Path(sys.argv[2]), final="--final" in sys.argv[3:])
+    options = sys.argv[3:]
+    main(
+        Path(sys.argv[1]),
+        Path(sys.argv[2]),
+        final="--final" in options,
+        exact="--exact-links" in options,
+        lean="--lean-answers" in options,
+    )

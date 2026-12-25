@@ -25,7 +25,7 @@ Answers in the top 10, of 42, all libraries searched together:
 
 `hourglass.py` asks a different question: not "find this declaration" but "show me what I could build this from". It takes the best few hits of text and embeddings together, then follows the declaration graph from them. Each query is a Frontier docstring and sees only what had reached Frontier's main in an earlier commit (`introduced.py`). Its answers are the declarations its code refers to, without those more than 25 Frontier declarations use. Every arm shows 20 declarations.
 
-**Following the graph finds more building blocks, by a narrow margin.** Mean share shown, on City's graph of Frontier's own pins:
+**On answers read from source, following the graph finds more building blocks, by a narrow margin. On what Lean itself records, the lead is within noise (next section).** Mean share shown, on City's graph of Frontier's own pins:
 
 | Arm | Tuning (131) | Held out (134) |
 |---|---|---|
@@ -42,6 +42,22 @@ Held out, the hourglass beats the combined list by +0.048, 95% interval [+0.0005
 - It still misses about 72% of the building blocks, and no agent used it.
 
 Log: `hourglass.log`.
+
+### Against what Lean records
+
+On 25 December City published the graph of Frontier itself, aligned with these Physlib and Mathlib commits. `exact.py` compares it with the reading of the source. Among declarations at most 25 Frontier declarations use, the reading found 8,995 of Lean's 19,774 links (45%), and 17% of its own links are not in Lean's.
+
+Tuning half only, as the held-out half is spent. Each cell is the best of the 32 settings minus the combined list, so it flatters the hourglass:
+
+| Frontier links | Answers read from source | Answers from Lean |
+|---|---|---|
+| Read from source | +0.034 [+0.002, +0.066] | +0.008 [-0.004, +0.021] |
+| From Lean | +0.019 [-0.011, +0.048] | +0.012 [-0.006, +0.033] |
+
+- **Exact links did not help here.** The setting chosen above (5 seeds, all relations, no rarity) even falls below the combined list, to 0.206 against 0.235.
+- **The held-out gain above is therefore weak evidence.** Its links and its answers came from the same reading of the source, and may share its errors.
+- **Lean's answers are not ideal either.** They include what tactics and elaboration add, such as `Mathlib.Tactic.Linarith.add_neg`, which nobody would look up.
+- Text and embeddings combined scores above text alone on both sets of answers (no interval computed).
 
 ## Method
 
@@ -74,6 +90,8 @@ python experiments/frontier-search/loogle.py WORK
 python experiments/frontier-search/report.py WORK
 python experiments/frontier-search/introduced.py WORK FRONTIER_CLONE
 python experiments/frontier-search/hourglass.py WORK GRAPH [--final]
+python experiments/frontier-search/exact.py WORK BUNDLE
+python experiments/frontier-search/hourglass.py WORK GRAPH [--exact-links] [--lean-answers]
 ```
 
 Logs: `lexical.log`, `loogle.log` and `report.log`. `embed.py` embedded 3,116 texts in 224 s and reused the frozen index `sha256:779ff9e4…` for the rest.
