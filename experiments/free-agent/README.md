@@ -1,6 +1,12 @@
 # Free agent benchmark
 
-**Question:** does declaration search save an agent tokens? Small open models on GitHub's free runners look for the same declarations three times, and every token is counted, failed tasks included. No subscription, API key or paid service is used.
+**Question:** does declaration search save an agent tokens? Small open models on GitHub's free runners look for the same declarations with and without it, and every token is counted, failed tasks included. No subscription, API key or paid service is used.
+
+## First trial, 24 December 2026
+
+One task per library, `grep` against `text` ([run](https://github.com/Sudo-RR/PhysRAG/actions/runs/51687363464)). Search used fewer tokens in all six pairs: 15,327 against 84,908 for the 4B model, 38,042 against 85,746 for the 9B. Each solved 1 of 3 with either. Three tasks prove nothing, and are left out below.
+
+## First benchmark, 25 December 2026: plan fixed before it ran
 
 | Arm | Tools |
 |---|---|
@@ -9,12 +15,6 @@
 | `combined` | the same, and `find` as text search fused with embeddings |
 
 `find` is described to the model in the same words in both arms, and returns 10 declarations with their statements from Mathlib, Physlib and PhyslibFrontier at Frontier's pins.
-
-## First trial, 24 December 2026
-
-One task per library, `grep` against `text` ([run](https://github.com/Sudo-RR/PhysRAG/actions/runs/51687363464)). Search used fewer tokens in all six pairs: 15,327 against 84,908 for the 4B model, 38,042 against 85,746 for the 9B. Each solved 1 of 3 with either. Three tasks prove nothing, and are left out below.
-
-## The benchmark: plan fixed before it ran
 
 - **Tasks:** 81, 27 per library: declarations Frontier's code uses, in a hash order fixed on 24 December, asked for by meaning. 39 come from [queries.tsv](../frontier-search/queries.tsv) and 42 from [tasks.tsv](tasks.tsv), written on 25 December before any arm saw them. A task succeeds only with the exact name and module.
 - **Models:** Qwen3.5 4B and 9B, 4-bit, thinking off, temperature 0, run by llama.cpp, pinned by digest. Each is analysed on its own.
@@ -28,7 +28,7 @@ One task per library, `grep` against `text` ([run](https://github.com/Sudo-RR/Ph
 gh run view RUN --log | python experiments/free-agent/analyse.py
 ```
 
-## Result, 25 December 2026
+### Result
 
 **Text search saves tokens by the rule above, and solves about five times as many tasks. Combined search does not pass: its saving is not shown for the 9B model.** All 486 runs completed ([run](https://github.com/Sudo-RR/PhysRAG/actions/runs/51698711875), data in [results.jsonl](results.jsonl)).
 
@@ -50,6 +50,33 @@ gh run view RUN --log | python experiments/free-agent/analyse.py
 
 Again from the data: `python experiments/free-agent/analyse.py < experiments/free-agent/results.jsonl`.
 The table reads the tasks in the log's order. In the file's order the resampling differs, and interval ends move by up to about 1 point; no verdict changes. The 9B `text` lower end is close to zero either way (0.8 or 0.6).
+
+## How high the Writer's search ranks the answer
+
+On [fresh.tsv](fresh.tsv): 89 declarations in no earlier test, asked for by meaning, name and type. The queries were committed before any search was scored on them. They were written from the names and statements, without seeing the docstrings, which the search indexes. Scored once ([mrr.log](mrr.log)):
+
+| Asked for by | MRR@10 | In the top 10 |
+|---|---|---|
+| Meaning | 0.218 [0.150, 0.293] | 44% |
+| Name without its namespace | 0.865 [0.803, 0.923] | 96% |
+| The same, by grep for the line that declares it | 0.820 [0.747, 0.886] | 92% |
+| Type, with other variable names | 0.513 [0.427, 0.604] | 72% |
+
+- **Meaning is weak, and weakest for Mathlib** (0.051, against 0.419 for Frontier).
+- **At least one of the three forms finds 87 of the 89.** So the tool now tells the agent to try another form after a miss, not other words.
+- **By name it is hardly better than a good grep.**
+- **What the models of the first benchmark wrote themselves**, on its 81 tasks: MRR@10 0.344 for each search and 0.035 for each grep, averaged within tasks. This is the search as first ported to the Writer, not the one that ran.
+- **Tried on the earlier tasks and dropped, as no gain was shown:** 16 other weightings, and Mathlib's abbreviations as extra words (at most +0.019 [0.000, +0.043]).
+
+## Second benchmark: the Writer's own search, plan fixed before it ran
+
+Two things change: the search is the Writer's `find_declaration` itself, with its description ([the file](writer-declarations.txt), byte for byte), and a stronger model is added.
+
+- **Tasks:** the 89 above, asked for by meaning. **Arms:** `grep`, and `find` (the same tools and the Writer's search).
+- **Models:** Qwen3.5 4B and 9B as before, and gpt-oss-20b, reasoning effort low. Limits as before.
+- **Primary measure and rule, for each model:** as before. A saving counts if the 95% interval for tokens saved is above zero and the interval for the change in tasks solved does not go below -10 points. "It saves tokens" without naming a model needs all three.
+- **Also reported:** MRR@10 of each query the models write, and calls repeated word for word.
+- **No changes after the first result,** as before. If gpt-oss-20b does not fit on the runner, that is reported and its jobs are not replaced by another model's.
 
 ## What it cannot show
 

@@ -1,0 +1,10 @@
+89 targets
+meaning: MRR@10 0.218 [0.150, 0.293], nDCG@10 0.269, in top 1/5/10: 15% 35% 44%
+name: MRR@10 0.865 [0.803, 0.923], nDCG@10 0.887, in top 1/5/10: 81% 94% 96%
+name, by grep: MRR@10 0.820 [0.747, 0.886], nDCG@10 0.845, in top 1/5/10: 75% 91% 92%
+type: MRR@10 0.513 [0.427, 0.604], nDCG@10 0.564, in top 1/5/10: 40% 66% 72%
+Mathlib (29): MRR@10 meaning 0.051, name 0.730, type 0.216
+Physlib (30): MRR@10 meaning 0.179, name 0.906, type 0.551
+Frontier (30): MRR@10 meaning 0.419, name 0.954, type 0.762
+found in the top 10 by at least one of the three: 87
+seconds a search: median 0.05, 95th percentile 0.18; characters shown: mean 2481

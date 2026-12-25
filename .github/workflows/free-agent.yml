@@ -1,11 +1,11 @@
 name: Free agent benchmark
 
-# Small open models on free runners look for Lean declarations with grep alone, with grep plus
-# text search, and with grep plus text search and embeddings. Every token is counted
+# Small open models on free runners look for Lean declarations with grep alone, and with grep plus
+# the Writer's declaration search. Every token is counted
 # (experiments/free-agent). No paid service, no key and no secret. Git fetches the three libraries
 # at fixed commits; nothing in them is run. The models and the program that runs them are pinned
 # by digest. A model can only call the benchmark's read-only tools, and its server listens on its
-# own machine alone. Embeddings come from the daily index in the Actions cache, read only.
+# own machine alone.
 
 on:
   push:
@@ -14,6 +14,7 @@ on:
       - .github/workflows/free-agent.yml
       - experiments/free-agent/*.py
       - experiments/free-agent/*.tsv
+      - experiments/free-agent/*.txt
   workflow_dispatch:
 
 permissions:
@@ -25,65 +26,8 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  prepare:
-    name: Declarations and embeddings
-    runs-on: ubuntu-latest
-    timeout-minutes: 180
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
-      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
-        with:
-          version: "0.13.12"
-      - name: Install locked dependencies
-        run: uv sync --locked --no-dev --extra dense
-      - name: Fetch the libraries at Frontier's pins
-        run: |
-          get() {
-            git init -q "$RUNNER_TEMP/sources/$1"
-            git -C "$RUNNER_TEMP/sources/$1" fetch -q --depth "$4" "$2" "$3"
-            git -C "$RUNNER_TEMP/sources/$1" -c core.symlinks=false checkout -q "$5"
-          }
-          mathlib=58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf
-          physlib=936d36f9f48a6fb8d99566377351d4b2b2ba2bef
-          get mathlib https://github.com/leanprover-community/mathlib4.git "$mathlib" 1 "$mathlib"
-          get physlib https://github.com/leanprover-community/physlib.git "$physlib" 1 "$physlib"
-          # This host may not serve a commit by its hash, so take the branch and check it out.
-          get frontier https://frontier.physlib.io/PhyslibFrontier HEAD 1000000 9e0e69f
-      - name: Embedding model from the cache
-        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
-        with:
-          path: ${{ runner.temp }}/physrag/models
-          key: models-${{ hashFiles('src/physrag/dense/models.py') }}
-      - name: Fetch and check the embedding model
-        run: >-
-          uv run --locked --no-dev --extra dense
-          physrag dense fetch --model bge-small-en-v1.5 --cache-dir "$RUNNER_TEMP/physrag"
-      - name: The daily index from the cache
-        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
-        with:
-          path: ${{ runner.temp }}/store
-          key: lookup-index-none
-          restore-keys: lookup-index-
-      - name: Read the declarations and embed the new ones
-        run: |
-          mkdir "$RUNNER_TEMP/work"
-          export PYTHONPATH=src
-          run() { uv run --locked --no-dev --extra dense python "$@"; }
-          run experiments/frontier-search/records.py \
-            "$RUNNER_TEMP/sources" "$RUNNER_TEMP/work" mathlib physlib frontier
-          run experiments/free-agent/prepare.py \
-            "$RUNNER_TEMP/work" "$RUNNER_TEMP/store" "$RUNNER_TEMP/physrag/models"
-      - name: Keep them for this run's other jobs
-        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
-        with:
-          path: ${{ runner.temp }}/work
-          key: free-agent-${{ github.run_id }}
-
   trial:
     name: ${{ matrix.model }} ${{ matrix.shard }}
-    needs: prepare
     runs-on: ubuntu-latest
     timeout-minutes: 345
     strategy:
@@ -91,8 +35,8 @@ jobs:
       # Leaves runners free for the daily rebuild and other repositories.
       max-parallel: 16
       matrix:
-        model: [Qwen3.5-4B, Qwen3.5-9B]
-        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20]
+        model: [Qwen3.5-4B, Qwen3.5-9B, gpt-oss-20b]
+        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14]
         include:
           - model: Qwen3.5-4B
             url: https://huggingface.co/ggml-org/Qwen3.5-4B-GGUF/resolve/8d43d974efc48399cb58957ad49c8b26bf5a109c/Qwen3.5-4B-Q4_K_M.gguf
@@ -100,6 +44,9 @@ jobs:
           - model: Qwen3.5-9B
             url: https://huggingface.co/unsloth/Qwen3.5-9B-GGUF/resolve/3885219b6810b007914f3a7950a8d1b469d598a5/Qwen3.5-9B-Q4_K_M.gguf
             sha256: 03b74727a860a56338e042c4420bb3f04b2fec5734175f4cb9fa853daf52b7e8
+          - model: gpt-oss-20b
+            url: https://huggingface.co/ggml-org/gpt-oss-20b-GGUF/resolve/41e8a94d15d62070b36cf4553a0250717ecf46b8/gpt-oss-20b-MXFP4.gguf
+            sha256: 27cd6c432c7672cb812a92f611cf3ba7bbc35928262bb1e1253ff4ee6ae35901
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -122,6 +69,9 @@ jobs:
           get physlib https://github.com/leanprover-community/physlib.git "$physlib" 1 "$physlib"
           # This host may not serve a commit by its hash, so take the branch and check it out.
           get frontier https://frontier.physlib.io/PhyslibFrontier HEAD 1000000 9e0e69f
+      - name: Make room for the largest model
+        if: matrix.model == 'gpt-oss-20b'
+        run: sudo rm -rf /usr/share/dotnet /usr/local/lib/android && df -h "$RUNNER_TEMP"
       - name: Fetch and check the model and its server
         env:
           MODEL_URL: ${{ matrix.url }}
@@ -135,21 +85,10 @@ jobs:
           echo "$SERVER_SHA256  $RUNNER_TEMP/server.tar.gz" | sha256sum -c
           echo "$MODEL_SHA256  $RUNNER_TEMP/model.gguf" | sha256sum -c
           tar -xzf "$RUNNER_TEMP/server.tar.gz" -C "$RUNNER_TEMP/server"
-      - name: Embedding model from the cache
-        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
-        with:
-          path: ${{ runner.temp }}/physrag/models
-          key: models-${{ hashFiles('src/physrag/dense/models.py') }}
-      - name: Fetch and check the embedding model
+      - name: Make the search index
         run: >-
-          uv run --locked --no-dev --extra dense
-          physrag dense fetch --model bge-small-en-v1.5 --cache-dir "$RUNNER_TEMP/physrag"
-      - name: Declarations and embeddings from the first job
-        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
-        with:
-          path: ${{ runner.temp }}/work
-          key: free-agent-${{ github.run_id }}
-          fail-on-cache-miss: true
+          PYTHONPATH=src uv run --locked --no-dev --extra dense python experiments/free-agent/trial.py
+          "$RUNNER_TEMP/sources" "$RUNNER_TEMP/work" - "" 0 1
       - name: Run the tasks
         env:
           MODEL: ${{ matrix.model }}
@@ -162,4 +101,4 @@ jobs:
             http://127.0.0.1:8080/health || { tail -50 "$RUNNER_TEMP/server.log"; exit 1; }
           PYTHONPATH=src uv run --locked --no-dev --extra dense \
             python experiments/free-agent/trial.py "$RUNNER_TEMP/sources" "$RUNNER_TEMP/work" \
-            "$RUNNER_TEMP/physrag/models" http://127.0.0.1:8080 "$MODEL" "$SHARD" 21
+            http://127.0.0.1:8080 "$MODEL" "$SHARD" 15

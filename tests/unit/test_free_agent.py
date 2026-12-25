@@ -96,26 +96,39 @@ def test_a_failed_request_keeps_the_tokens_spent(
     assert sent[1]["messages"][-1] == {"role": "tool", "tool_call_id": "1", "content": "saw a"}
 
 
-def test_every_shard_together_runs_each_new_task_once(trial: Any) -> None:
-    files = ("experiments/frontier-search/queries.tsv", "experiments/free-agent/tasks.tsv")
-    names = [
-        line.split("\t")[0]
-        for file in files
-        for line in (ROOT / file).read_text("utf8").splitlines()[1:]
-    ]
-    assert len(names) == len(set(names)) == 84
-    # Both files list 14 targets of each library in turn.
-    rows = [
-        [trial.LIBRARIES[i // 14 % 3], name, "", 1, "", "", "", "M"] for i, name in enumerate(names)
-    ]
-    tasks = [task.id for task in trial.choose(rows)]
-    assert set(names) - set(tasks) == {names[0], names[14], names[28]}
+def test_every_shard_together_runs_each_task_once(trial: Any) -> None:
+    lines = (ROOT / "experiments/free-agent/fresh.tsv").read_text("utf8").splitlines()[1:]
+    names = [line.split("\t")[0] for line in lines]
+    assert len(names) == len(set(names)) == 89
+    used = ("experiments/frontier-search/queries.tsv", "experiments/free-agent/tasks.tsv")
+    for file in used:  # none was in an earlier test
+        assert not set(names) & {
+            line.split("\t")[0] for line in (ROOT / file).read_text("utf8").splitlines()
+        }
+    tops = ["Mathlib"] * 29 + ["Physlib"] * 30 + ["PhyslibFrontier"] * 30
+    places = {name: (f"{top}/A/B.lean", 1) for name, top in zip(names, tops, strict=True)}
+    tasks = trial.choose(places)
+    ids = [task.id for task in tasks]
     workflow = (ROOT / ".github/workflows/free-agent.yml").read_text("utf8")
     listed = re.search(r"shard: \[([\d, ]+)\]", workflow)
     assert listed is not None
     shards = [int(shard) for shard in listed[1].split(",")]
     assert f'"$SHARD" {len(shards)}\n' in workflow
-    assert sorted(t for s in shards for t in tasks[s :: len(shards)]) == sorted(tasks)
+    assert sorted(t for s in shards for t in ids[s :: len(shards)]) == sorted(names)
+
+
+@pytest.mark.skipif(sys.platform == "win32", reason="links to folders need a privilege there")
+def test_the_search_is_the_writers_and_ranks_are_read_from_what_is_shown(
+    trial: Any, sources: Path, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.chdir(tmp_path)
+    (sources / "mathlib/Mathlib/B.lean").write_text("\ntheorem mirror : 1 = 1\n", "utf8")
+    find = trial.Finder(sources.resolve(), tmp_path / "work")
+    shown = find("mirror")
+    assert shown == "mirror : theorem mirror : 1 = 1\n  Mathlib/B.lean:2"
+    assert find.rank("mirror", shown) == 1
+    assert find.rank("mirror", "Mathlib/A.lean:1:x\nMathlib/B.lean:2:theorem mirror : 1 = 1") == 2
+    assert find.rank("mirror", "no matches") == 0
 
 
 def test_the_analysis_pairs_tasks_and_counts_failures(trial: Any) -> None:
@@ -131,16 +144,20 @@ def test_the_analysis_pairs_tasks_and_counts_failures(trial: Any) -> None:
         "job\tstep\t2026-12-25T01:00:00Z "
         + json.dumps(
             {"task": task, "model": "m", "arm": arm, "success": arm != "grep", "input": used}
-            | {"output": 0, "cached": 0, "calls": [], "problem": None}
+            | {"output": 0, "cached": 0, "problem": None}
+            | {"calls": [[arm, {}, rank], [arm, {}, 0]]}
         )
         for task in ("a", "b")
-        for arm, used in (("grep", 100), ("text", 50), ("combined", 25))
+        for arm, used, rank in (("grep", 100, 20), ("find", 50, 2))
     ]
     tasks = list(analyse.read([*lines, "noise", lines[0]])["m"].values())
     assert len(tasks) == 2
-    text = analyse.compare(tasks, "text", "grep")
+    text = analyse.compare(tasks, "find", "grep")
     assert "tokens saved 50.0% [50.0%, 50.0%]" in text
     assert "solved +100.0%" in text
+    assert "grep 0.000 [0.000, 0.000]" in analyse.retrieval(tasks)
+    assert "find 0.250 [0.250, 0.250]" in analyse.retrieval(tasks)
+    assert analyse.repeats([task["find"] for task in tasks]) == 2
 
 
 def test_every_download_is_pinned() -> None:

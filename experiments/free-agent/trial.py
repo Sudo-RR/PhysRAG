@@ -1,47 +1,55 @@
-"""Does declaration search save an agent tokens? A small open model on a free runner finds
-declarations with grep alone, with grep and text search, and with grep and text search combined
-with embeddings (the searches of ../frontier-search).
+"""Does the Writer's declaration search save an agent tokens? A small open model on a free runner
+finds declarations with grep alone, and with grep and find_declaration.
 
-Usage: python trial.py SOURCES_DIR WORK_DIR MODELS_DIR SERVER_URL MODEL SHARD SHARDS
-SOURCES_DIR holds the checkouts `mathlib`, `physlib` and `frontier` at the pins in the workflow;
-WORK_DIR has their records (records.py) and vectors (prepare.py). The server speaks the OpenAI
-chat API. One JSON line per task and arm goes to the output; analyse.py reads them.
+Usage: python trial.py SOURCES_DIR WORK_DIR SERVER_URL MODEL SHARD SHARDS
 
-The model can only call the tools below: they read the checkouts and the index, and run nothing.
+SOURCES_DIR holds the checkouts `mathlib`, `physlib` and `frontier` at the commits of the README.
+WORK_DIR is where the search keeps its index. The server speaks the OpenAI chat API; `-` only makes
+the index. One JSON line per task and arm goes to the output; analyse.py reads them.
 """
 
 import csv
 import json
+import os
+import re
 import shutil
+import sqlite3
 import subprocess
 import sys
 import time
+import types
 import urllib.error
 import urllib.request
 from collections.abc import Callable, Mapping, Sequence
+from importlib.machinery import SourceFileLoader
+from itertools import zip_longest
 from pathlib import Path
 from typing import Any
 
 HERE = Path(__file__).resolve().parent
 sys.path[:0] = [str(HERE.parent / "frontier-search"), str(HERE.parent / "graph-retrieval")]
 
-import numpy as np  # noqa: E402
 from agent_harness import Task, Tool, run_task  # noqa: E402
-from common import fuse, load, say  # noqa: E402
-from lexical import FOLDERS, build, search  # noqa: E402
+from common import say  # noqa: E402
+from lexical import FOLDERS  # noqa: E402
 
-from physrag.dense import embed  # noqa: E402
-from physrag.dense.models import pinned  # noqa: E402
-
-LIBRARIES = ("mathlib", "physlib", "frontier")
 CHECKOUTS = {folder.split("/")[1]: folder.split("/")[0] for folder in FOLDERS}
 TURNS = 15
 TASK_SECONDS = 1500
 ANSWER_TOKENS = 1024
-EMBEDDING = "bge-small-en-v1.5"
-ARMS = ("grep", "text", "combined")
-USED = 1
-"""Tasks of each library spent on the first trial."""
+ARMS = ("grep", "find")
+PACKAGES = re.compile(r"\.lake/packages/(?:mathlib|Physlib)/")
+FIND = (
+    "Search the declarations of Mathlib, Physlib and PhyslibFrontier by meaning, name or "
+    "type: the ten best, each with its full name, its statement and its file:line. The module "
+    "to import is the file's path from the library's name on, with dots. A lemma \"made by "
+    '`to_additive`" is shown with the multiplicative statement it comes from. The query is '
+    "one of these; if it misses, try another of them rather than other words for the same: "
+    "the statement as Lean writes it, such as `‖a • x‖ ≤ ‖a‖ * ‖x‖` (best for Mathlib, where "
+    "many lemmas have no docstring); a name in Mathlib's style, such as `norm_smul_le`; or a "
+    "few words, such as `norm of a scalar multiple`."
+)
+"""What the Writer's find_declaration tells the agent."""
 SYSTEM = (
     "You are looking for a declaration in the Lean libraries Mathlib, Physlib and "
     "PhyslibFrontier. Use the tools to find the single declaration described, check its "
@@ -78,39 +86,49 @@ def read(sources: Path, path: str, line: int, count: int = 40) -> str:
     return "\n".join(lines[start : start + max(1, min(count, 80))])
 
 
+def writer_search() -> Any:
+    """The Writer's own search, byte for byte: a copy of its declarations.py, kept as text so that
+    this repository's formatter leaves it alone."""
+    loader = SourceFileLoader("writer_declarations", str(HERE / "writer-declarations.txt"))
+    module = types.ModuleType(loader.name)
+    loader.exec_module(module)
+    return module
+
+
 class Finder:
-    """The ten best declarations, each with its statement and place."""
+    """That search, over the three checkouts laid out as in a Writer's project."""
 
-    def __init__(self, work: Path, models: Path) -> None:
-        self.rows = corpus(work)
-        self.database = work / "find.sqlite"
-        build(self.rows, self.database)
-        self.vectors = np.load(work / "vectors.npy").astype(np.float32)
-        if len(self.vectors) != len(self.rows):
-            raise ValueError("the vectors belong to other records")
-        self.embedder = embed.load(pinned()[EMBEDDING], models, max_tokens=512, threads=4)
+    def __init__(self, sources: Path, work: Path) -> None:
+        (work / ".lake/packages").mkdir(parents=True, exist_ok=True)
+        for link, folder in (
+            (".lake/packages/mathlib", "mathlib"),
+            (".lake/packages/Physlib", "physlib"),
+            ("PhyslibFrontier", "frontier/PhyslibFrontier"),
+        ):
+            if not (work / link).exists():
+                (work / link).symlink_to(sources / folder, target_is_directory=True)
+        os.chdir(work)  # where it runs in the Writer's sandbox
+        self.writer = writer_search()
+        self("make the index")
+        self.places: dict[str, tuple[str, int]] = {}
+        with sqlite3.connect(self.writer.INDEX) as db:
+            for (shown,) in db.execute("select shown from found"):
+                name, place = shown.split(" : ")[0], PACKAGES.sub("", shown.rsplit("\n  ", 1)[1])
+                path, line = place.rsplit(":", 1)
+                self.places.setdefault(name, (path, int(line)))
 
-    def __call__(self, arm: str, query: str) -> str:
-        hits, _ = search((str(self.database), "text+ops", query))
-        if arm == "combined":
-            similarity = self.vectors @ self.embedder.embed([query], query=True)[0]
-            best = np.argpartition(-similarity, 200)[:200]
-            hits = fuse(hits, best[np.argsort(-similarity[best])].tolist())
-        shown = (self.rows[i] for i in hits[:10])
-        lines = (f"{r[1]} : {r[6][:300]}\n  {r[2]}:{r[3]}" for r in shown)
-        return "\n".join(lines) or "no matches"
+    def __call__(self, query: str) -> str:
+        return PACKAGES.sub("", self.writer.search(query))
 
-
-def corpus(work: Path) -> list[list[Any]]:
-    """Every declaration a Writer can import: library, name, path, line, kind, doc, statement,
-    module, embedded text."""
-    return [
-        [library, name, path, line, kind, doc, statement, module, text]
-        for library in LIBRARIES
-        for path, line, kind, name, module, doc, statement, text in load(
-            work / f"records-{library}.json"
-        )
-    ]
+    def rank(self, name: str, output: str) -> int:
+        """Which result of a grep or a search shows the declaration, from 1; 0 if none does."""
+        path, line = self.places[name]
+        near = tuple(f"{path}:{n}:" for n in range(line, line + 6))
+        lines = output.split("\n")
+        if len(lines) > 1 and lines[1].startswith("  "):
+            names = [shown.split(" : ")[0] for shown in lines[::2]]
+            return names.index(name) + 1 if name in names else 0
+        return next((i for i, shown in enumerate(lines, 1) if shown.startswith(near)), 0)
 
 
 def tool(name: str, description: str, needed: Mapping[str, str], **optional: str) -> dict[str, Any]:
@@ -119,7 +137,7 @@ def tool(name: str, description: str, needed: Mapping[str, str], **optional: str
     return {"name": name, "description": description, "input_schema": schema}
 
 
-def tools(arm: str, sources: Path, find: Callable[[str, str], str]) -> list[Tool]:
+def tools(arm: str, sources: Path, find: Callable[[str], str]) -> list[Tool]:
     searching: list[Tool] = [
         (
             tool(
@@ -141,16 +159,7 @@ def tools(arm: str, sources: Path, find: Callable[[str, str], str]) -> list[Tool
         ),
     ]
     if arm != "grep":
-        described = (
-            "Search the declarations of all three libraries by meaning, name or type; the ten "
-            "best, each with its statement and path:line."
-        )
-        searching.append(
-            (
-                tool("find", described, {"query": "string"}),
-                lambda i: find(arm, i["query"]),
-            )
-        )
+        searching.append((tool("find", FIND, {"query": "string"}), lambda i: find(i["query"])))
     return searching
 
 
@@ -196,7 +205,7 @@ class LocalModel:
             "temperature": 0,
             "seed": 1,
             "max_tokens": ANSWER_TOKENS,
-            "chat_template_kwargs": {"enable_thinking": False},
+            "chat_template_kwargs": {"enable_thinking": False, "reasoning_effort": "low"},
         }
         request = urllib.request.Request(  # noqa: S310 - this machine only, checked above
             f"{self.server}/v1/chat/completions",
@@ -245,41 +254,45 @@ def arguments(text: str) -> dict[str, Any]:
     return value if isinstance(value, dict) else {}
 
 
-def choose(rows: Sequence[Sequence[Any]]) -> list[Task]:
-    """Each library's tasks in the files' fixed hash order, without the first trial's, then one
-    library after another so that every shard has a mix."""
-    where = {row[1]: row for row in rows}
-    chosen: dict[str, list[Task]] = {library: [] for library in LIBRARIES}
-    for file in (HERE.parent / "frontier-search/queries.tsv", HERE / "tasks.tsv"):
-        lines = file.read_text("utf8").splitlines()[1:]
-        for name, meaning, *_ in csv.reader(lines, delimiter="\t", quoting=csv.QUOTE_NONE):
-            library, module = where[name][0], where[name][7]
-            prompt = f"Find the declaration for: {meaning}"
-            chosen[library].append(Task(name, prompt, library, frozenset({name}), {name: module}))
-    turns = zip(*(chosen[library][USED:] for library in LIBRARIES), strict=True)
-    return [task for turn in turns for task in turn]
+def choose(places: Mapping[str, tuple[str, int]]) -> list[Task]:
+    """fresh.tsv's tasks, one library after another so that every shard has a mix."""
+    chosen: dict[str, list[Task]] = {library: [] for library in CHECKOUTS}
+    lines = (HERE / "fresh.tsv").read_text("utf8").splitlines()[1:]
+    for name, meaning, _ in csv.reader(lines, delimiter="\t", quoting=csv.QUOTE_NONE):
+        module = places[name][0].removesuffix(".lean").replace("/", ".")
+        library = module.split(".")[0]
+        prompt = f"Find the declaration for: {meaning}"
+        chosen[library].append(Task(name, prompt, library, frozenset({name}), {name: module}))
+    return [task for turn in zip_longest(*chosen.values()) for task in turn if task]
 
 
-def main(
-    sources: Path, work: Path, models: Path, server: str, name: str, shard: int, shards: int
-) -> None:
-    find, model = Finder(work, models), LocalModel(server)
-    for number, task in list(enumerate(choose(find.rows)))[shard::shards]:
-        # Each arm goes first, second and last equally often.
-        for turn in range(len(ARMS)):
-            arm = ARMS[(number // shards + shard + turn) % len(ARMS)]
+def main(sources: Path, work: Path, server: str, name: str, shard: int, shards: int) -> None:
+    sources = sources.resolve()
+    find = Finder(sources, work)
+    if server == "-":  # make the index before the model takes the memory
+        say("declarations", len(find.places), "| tasks", len(choose(find.places)))
+        return
+    model = LocalModel(server)
+    for number, task in list(enumerate(choose(find.places)))[shard::shards]:
+        # The arms take turns going first.
+        for arm in ARMS if (number // shards + shard) % 2 else ARMS[::-1]:
             model.start()
             began = time.monotonic()
             calls: list[Any] = []
-            offered = [
-                (
-                    schema,
-                    lambda i, run=run, tool=schema["name"], calls=calls: (
-                        calls.append([tool, i]) or run(i)
-                    ),
-                )
-                for schema, run in tools(arm, sources, find)
-            ]
+
+            def logged(
+                schema: dict[str, Any], run: Any, task: Task = task, calls: list[Any] = calls
+            ) -> Any:
+                def call(given: Any) -> str:
+                    calls.append([schema["name"], given, None])
+                    output = str(run(given))
+                    if schema["name"] != "read":
+                        calls[-1][2] = find.rank(task.id, output)
+                    return output
+
+                return call
+
+            offered = [(schema, logged(schema, run)) for schema, run in tools(arm, sources, find)]
             record = run_task(model, task, arm, offered, max_turns=TURNS)
             spent = {
                 k: sum(u.get(k, 0) for u in record.usage) for k in ("input", "cached", "output")
@@ -302,4 +315,4 @@ def main(
 
 
 if __name__ == "__main__":
-    main(*map(Path, sys.argv[1:4]), *sys.argv[4:6], *map(int, sys.argv[6:8]))
+    main(*map(Path, sys.argv[1:3]), *sys.argv[3:5], *map(int, sys.argv[5:7]))
