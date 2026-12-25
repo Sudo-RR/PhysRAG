@@ -90,10 +90,57 @@ def test_a_failed_request_keeps_the_tokens_spent(
     task = trial.Task("a", "find a", "mathlib", frozenset({"a"}), {"a": "Mathlib.A"})
     schema = trial.tool("grep", "search", {"pattern": "string"})
     record = trial.run_task(model, task, "grep", [(schema, lambda i: f"saw {i['pattern']}")])
+    assert [sum(u.get(k, 0) for u in record.usage) for k in ("input", "output")] == [100, 7]
     assert not record.success
     assert model.problem == "too long"
-    assert trial.summarise([record])["grep"]["usage"] == {"input": 100, "cached": 0, "output": 7}
     assert sent[1]["messages"][-1] == {"role": "tool", "tool_call_id": "1", "content": "saw a"}
+
+
+def test_every_shard_together_runs_each_new_task_once(trial: Any) -> None:
+    files = ("experiments/frontier-search/queries.tsv", "experiments/free-agent/tasks.tsv")
+    names = [
+        line.split("\t")[0]
+        for file in files
+        for line in (ROOT / file).read_text("utf8").splitlines()[1:]
+    ]
+    assert len(names) == len(set(names)) == 84
+    # Both files list 14 targets of each library in turn.
+    rows = [
+        [trial.LIBRARIES[i // 14 % 3], name, "", 1, "", "", "", "M"] for i, name in enumerate(names)
+    ]
+    tasks = [task.id for task in trial.choose(rows)]
+    assert set(names) - set(tasks) == {names[0], names[14], names[28]}
+    workflow = (ROOT / ".github/workflows/free-agent.yml").read_text("utf8")
+    listed = re.search(r"shard: \[([\d, ]+)\]", workflow)
+    assert listed is not None
+    shards = [int(shard) for shard in listed[1].split(",")]
+    assert f'"$SHARD" {len(shards)}\n' in workflow
+    assert sorted(t for s in shards for t in tasks[s :: len(shards)]) == sorted(tasks)
+
+
+def test_the_analysis_pairs_tasks_and_counts_failures(trial: Any) -> None:
+    del trial  # puts nothing on the path: the analysis stands alone
+    spec = importlib.util.spec_from_file_location(
+        "analyse", ROOT / "experiments/free-agent/analyse.py"
+    )
+    assert spec is not None
+    assert spec.loader is not None
+    analyse = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(analyse)
+    lines = [
+        "job\tstep\t2026-12-25T01:00:00Z "
+        + json.dumps(
+            {"task": task, "model": "m", "arm": arm, "success": arm != "grep", "input": used}
+            | {"output": 0, "cached": 0, "calls": [], "problem": None}
+        )
+        for task in ("a", "b")
+        for arm, used in (("grep", 100), ("text", 50), ("combined", 25))
+    ]
+    tasks = list(analyse.read([*lines, "noise", lines[0]])["m"].values())
+    assert len(tasks) == 2
+    text = analyse.compare(tasks, "text", "grep")
+    assert "tokens saved 50.0% [50.0%, 50.0%]" in text
+    assert "solved +100.0%" in text
 
 
 def test_every_download_is_pinned() -> None:

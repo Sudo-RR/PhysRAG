@@ -1,0 +1,43 @@
+# target	meaning
+add_smul	a sum of two scalars acting on a vector distributes over the action
+Real.cos	cosine function on the real numbers
+lie_eq_self_of_isAtom_of_nonabelian	a minimal nonabelian ideal of a Lie algebra equals its bracket with itself
+LinearMap.mulLeft	left multiplication by an algebra element as a linear map
+le_of_lt	strictly less implies less or equal
+zero_le_one	zero is at most one in an ordered structure
+MeasureTheory.integrable_congr	if two functions are equal almost everywhere, one is integrable exactly when the other is
+norm_smul_le	the norm of a scalar times a vector is at most the product of the norms
+Module.Basis.singleton	the one-element basis of a ring as a module over itself
+TensorProduct.tmul_smul	a scalar on the right factor of a tensor product can be pulled out
+Matrix.trace_smul	trace of a scalar multiple of a matrix
+pow_three	the cube of an element written as a product
+MeasureTheory.Lp.coeFn_compMeasurePreserving	composing an Lp function with a measure preserving map agrees almost everywhere with ordinary composition
+LinearMap.toContinuousLinearMap	every linear map on a finite-dimensional space is continuous, as an equivalence
+IsSymmetric	a bilinear function on a rational vector space that is symmetric in its arguments
+Space.basis_apply	components of the standard basis vectors of space
+Lorentz.Vector.causallyFollows	an event lies in the causal future of another event
+Electromagnetism.ElectromagneticPotential.IsPlaneWave	an electromagnetic potential describes a plane wave travelling in a given direction
+minkowskiMatrix.as_block	the Minkowski metric written as a block matrix
+CanonicalEnsemble.congr	transport a canonical ensemble along a measurable equivalence of microstates
+Lorentz.SL2C.toLorentzGroup_eq_trace	entries of the Lorentz transformation of an SL(2,C) matrix as a trace with Pauli matrices
+Space.deriv_const	spatial derivative of a constant function is zero
+Electromagnetism.ElectromagneticPotential.time_deriv_magneticFieldMatrix	Faraday's law: the time derivative of the magnetic field matrix from spatial derivatives of the electric field
+Lorentz.Vector.minkowskiProduct_toCoord_minkowskiMatrix	the Minkowski product of two vectors as a sum over coordinates with the diagonal of the metric
+Lorentz.Vector.minkowskiProduct_add_self	expand the Minkowski square of a sum of two vectors
+Electromagnetism.ElectromagneticPotential.ofGradient_apply	components of the pure gauge potential made from the gradient of a scalar function
+SpaceTime.toTimeAndSpace	split a spacetime point into its time and its position, as a continuous linear equivalence
+Lorentz.SL2C.toSelfAdjointMap_basis	how SL(2,C) acts on the Pauli basis of self-adjoint matrices, through its Lorentz matrix
+Space.laplacianVec_apply	a component of the Laplacian of a vector field is the Laplacian of that component
+QuantumMechanics.schrodingerRepresentationFieldCLM	the operator q·Q + p·P on Schwartz functions in the Schrödinger representation
+Electromagnetism.ElectromagneticPotential.planeWaveExpansion_add	the plane wave expansion of a sum of photon wave functions is the sum of the expansions
+lorentzAlgebra.lie_pauliLubanski	the Pauli-Lubanski vector is covariant under the Lorentz Lie algebra
+Fermion.Dirac.neg_mk	the negative of a Dirac fermion in terms of its Weyl components
+Matrix.kroneckerSum_neg	Kronecker sum of two negated matrices
+Lorentz.ISL2C.translationPhase_mul_of_smul_eq	the translation phase is multiplicative for transformations that fix the momentum
+FermionRepresentation.representationMatrix_directSum_castAdd_castAdd	the representation matrix of a direct sum of two sets of fermions, between fermions of the first set
+Lorentz.ISL2C.momentumAction_smul_mem_massShell_iff	the cover of the Poincaré group maps the mass shell to itself
+QuantumMechanics.hasDerivAt_weylOperatorSchwartzCLM_apply	time derivative of the Weyl operators acting on a Schwartz function
+FirstOrder.Language.causal.mem_futureLightCone_iff	characterise the future light cone by the causal order alone
+Electromagnetism.PlaneMirror.StandingWaveXNodalPlaneEnergyDensityEq	energy density of a standing wave on its nodal planes, in quantities with units
+Lorentz.SL2C.toLorentzGroup_rotationAxis_mem_rotations	the image in the Lorentz group of a rotation about a coordinate axis is a spatial rotation
+Fermion.Dirac.diracOperator_apply	the Dirac operator at a point as a sum of gamma matrices times derivatives
