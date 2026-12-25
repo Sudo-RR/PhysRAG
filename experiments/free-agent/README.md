@@ -28,6 +28,29 @@ One task per library, `grep` against `text` ([run](https://github.com/Sudo-RR/Ph
 gh run view RUN --log | python experiments/free-agent/analyse.py
 ```
 
+## Result, 25 December 2026
+
+**Text search saves tokens by the rule above, and solves about five times as many tasks. Combined search does not pass: its saving is not shown for the 9B model.** All 486 runs completed ([run](https://github.com/Sudo-RR/PhysRAG/actions/runs/51698711875), data in [results.jsonl](results.jsonl)).
+
+| Model, arm | Solved of 81 | Tokens | Per solved task | Tokens saved against `grep` | Change in solved, points |
+|---|---|---|---|---|---|
+| 4B `grep` | 4 | 2,187,716 | 546,929 | | |
+| 4B `text` | 26 | 1,243,493 | 47,827 | 43.2% [18.9, 61.1] | +27.2 [+17.3, +37.0] |
+| 4B `combined` | 25 | 1,279,417 | 51,177 | 41.5% [17.3, 61.0] | +25.9 [+16.0, +37.0] |
+| 9B `grep` | 5 | 1,813,904 | 362,781 | | |
+| 9B `text` | 25 | 1,250,858 | 50,034 | 31.0% [0.8, 55.7] | +24.7 [+14.8, +34.6] |
+| 9B `combined` | 27 | 1,332,775 | 49,362 | 26.5% [-3.9, 51.7] | +27.2 [+16.0, +38.3] |
+
+- **`combined` against `text`:** no difference shown. Tokens saved -2.9% [-56.3, 31.6] for the 4B and -6.5% [-55.4, 26.4] for the 9B.
+- **Per task:** `text` used fewer tokens than `grep` on 63 of 81 tasks (4B) and 62 of 81 (9B). The three costliest tasks of an arm take 15 to 32% of its tokens, which is why the intervals are wide.
+- **Where both solved the task:** only 4 tasks per model, too few to say anything.
+- **Timed out:** 1 or 2 runs per arm. The tokens of the request that timed out are not counted.
+- **These models are poor at grep:** they solved 4 and 5 of 81 with it. In the [Codex study](../../docs/context-agent-evaluation.md), on other tasks, grep alone solved 13 of 17 and no saving was shown. The saving for such a model may be smaller or none.
+- **The wording may favour search:** many tasks paraphrase a docstring, and `find` indexes docstrings. Grep can read them too.
+
+Again from the data: `python experiments/free-agent/analyse.py < experiments/free-agent/results.jsonl`.
+The table reads the tasks in the log's order. In the file's order the resampling differs, and interval ends move by up to about 1 point; no verdict changes. The 9B `text` lower end is close to zero either way (0.8 or 0.6).
+
 ## What it cannot show
 
 - What Claude or Codex would save: a small model searches differently.
