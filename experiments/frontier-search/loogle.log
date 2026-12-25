@@ -1,0 +1,14 @@
+smul_inv_smul₀ | rank 2 of 3 | 
+MeasurableSet.univ | rank 1 of 1 | 
+Pi.single | rank None of None | Cannot search: No constants or name fragments in search pattern.
+LieEquiv.coe_toLieHom | rank 5 of 10 | 
+Circle.exp_neg | rank 1 of 1 | 
+slope_def_field | rank 1 of 1 | 
+MeasureTheory.eval_integral | rank None of 432 | 
+CStarRing.norm_mem_unitary_mul | rank 1 of 2 | 
+Seminorm.iSup_apply | rank 2 of 7 | 
+UniformSpace.Completion.continuous_extension | rank 1 of 1 | 
+Fintype.sum_eq_single | rank 1 of 1 | 
+mul_div_assoc' | rank 4 of 8 | 
+Matrix.toEuclideanLin | rank 1 of 6 | 
+AddMemClass.coe_add | rank 1 of 2 | 
