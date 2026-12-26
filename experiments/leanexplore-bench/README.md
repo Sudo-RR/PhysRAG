@@ -63,7 +63,7 @@ this line of work stops. The time to re-rank is reported, since the search must 
 ### Result of the second round, 26 December 2026: passed
 
 [Run 51990939279](https://github.com/Sudo-RR/PhysRAG/actions/runs/51990939279), the same index; every query's hits are
-in [run2.jsonl](run2.jsonl). `python bench.py report development.jsonl run2.jsonl <published runs>` prints the tables.
+in [run2.jsonl](run2.jsonl). `python bench.py report development.jsonl rerank run2.jsonl <published runs>` prints the tables.
 
 | Arm | Score | 95% | Against `rerank` | First hit right | In first 10 |
 |---|---|---|---|---|---|
@@ -82,3 +82,29 @@ in [run2.jsonl](run2.jsonl). `python bench.py report development.jsonl run2.json
 - The gain was measured on the queries that suggested the change. It is not confirmed on the test split.
 
 The lookup has it as `--combined`, which re-ranks 20 ([docs/lookup.md](../../docs/lookup.md#combined-search)).
+
+## Third round: plain-English descriptions
+
+Status: plan written on 2026-12-26, before this round was scored.
+
+**Why.** On the same 640 queries, `combined rerank50` misses the first 10 for 189. In 160 of those the answer never
+reaches the 50 candidates. When under 20% of a query's words are in the answer's text, it finds 23% in 10 and Lean
+Finder 88%. Only 29% of Mathlib's rows have a doc comment, while LeanSearch and LeanExplore search a description of
+each declaration, written by a language model.
+
+**Descriptions.** LeanSearch v2's, for Mathlib v4.28.0-rc1
+([Apache-2.0](https://huggingface.co/datasets/FrenzyMath/lsv2-mathlib-v4.28.0-rc1-jsonl) at `c5f07cc71d42`, by SHA-256):
+the short name and the description. They are joined to the index by full name; a row without one keeps its place in the
+other searches. They are embedded by the lookup's own model, bge-small-en-v1.5. None is committed.
+
+- `combined rerank50`: the second round's arm, run again. **The baseline.**
+- `described rerank50`: a third ranking, by the descriptions' vectors, joins the other two (first 50 of each, the same
+  fusion, first 50 kept), and the reranker reads the description and then the usual text. **The arm being tested.**
+- `described rerank50, code read`: the same 50, but the reranker reads the usual text only.
+- `described`: those 50, not re-ranked. `descriptions alone`: the new ranking by itself.
+- `unboosted rerank50`: the baseline without the namespace boost. A separate question, with no part in the pass mark.
+
+**Pass mark.** `described rerank50` beats the baseline by at least 5 points, with a 95% interval above zero.
+
+**Known in advance.** The model that wrote three of the four buckets saw LeanExplore's descriptions, which may favour
+any description. The real questions don't have that bias, so their score is reported beside the total.
