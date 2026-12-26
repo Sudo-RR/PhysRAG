@@ -1,0 +1,36 @@
+
+meaning: 42 queries, all libraries searched together
+  text        top1  7 top5 17 top10 22 top20 23 top200 28 MRR@10 0.256 | top 10 by library {'mathlib': 2, 'physlib': 8, 'frontier': 12}
+  text+ops    top1  7 top5 16 top10 21 top20 26 top200 28 MRR@10 0.243 | top 10 by library {'mathlib': 2, 'physlib': 7, 'frontier': 12}
+  embeddings  top1 10 top5 18 top10 24 top20 24 top200 30 MRR@10 0.317 | top 10 by library {'mathlib': 2, 'physlib': 8, 'frontier': 14}
+  combined    top1  7 top5 21 top10 24 top20 25 top200 29 MRR@10 0.297 | top 10 by library {'mathlib': 2, 'physlib': 8, 'frontier': 14}
+
+name: 42 queries, all libraries searched together
+  text        top1 13 top5 24 top10 28 top20 29 top200 40 MRR@10 0.414 | top 10 by library {'mathlib': 7, 'physlib': 12, 'frontier': 9}
+  text+ops    top1 15 top5 26 top10 28 top20 33 top200 39 MRR@10 0.456 | top 10 by library {'mathlib': 8, 'physlib': 11, 'frontier': 9}
+  embeddings  top1 10 top5 23 top10 31 top20 31 top200 38 MRR@10 0.400 | top 10 by library {'mathlib': 10, 'physlib': 11, 'frontier': 10}
+  combined    top1 15 top5 25 top10 30 top20 35 top200 40 MRR@10 0.469 | top 10 by library {'mathlib': 8, 'physlib': 11, 'frontier': 11}
+
+type: 42 queries, all libraries searched together
+  text        top1  3 top5 10 top10 13 top20 17 top200 20 MRR@10 0.151 | top 10 by library {'mathlib': 2, 'physlib': 4, 'frontier': 7}
+  text+ops    top1 18 top5 33 top10 35 top20 38 top200 40 MRR@10 0.581 | top 10 by library {'mathlib': 11, 'physlib': 13, 'frontier': 11}
+  embeddings  top1 13 top5 24 top10 24 top20 24 top200 31 MRR@10 0.425 | top 10 by library {'mathlib': 8, 'physlib': 8, 'frontier': 8}
+  combined    top1 15 top5 31 top10 34 top20 34 top200 40 MRR@10 0.533 | top 10 by library {'mathlib': 12, 'physlib': 11, 'frontier': 11}
+
+found in the top 10 by at least one of the three forms
+  text        33 of 42
+  text+ops    41 of 42
+  embeddings  37 of 42
+  combined    40 of 42
+
+docstring: share of the declarations used that are in the top 20
+  text        0.203
+  text+ops    0.190
+  embeddings  0.191
+  combined    0.207
+
+paired changes: MRR@10 over the hand-written queries | docstring recall
+  text+ops against text: +0.153 [+0.100, +0.215], 39 better, 15 worse | -0.013 [-0.021, -0.006], 19 better, 40 worse
+  embeddings against text+ops: -0.046 [-0.115, +0.028], 37 better, 35 worse | +0.002 [-0.013, +0.016], 64 better, 57 worse
+  combined against text+ops: +0.007 [-0.036, +0.053], 34 better, 18 worse | +0.017 [+0.008, +0.027], 57 better, 26 worse
+  combined against embeddings: +0.052 [-0.001, +0.104], 34 better, 25 worse | +0.016 [+0.004, +0.026], 60 better, 29 worse

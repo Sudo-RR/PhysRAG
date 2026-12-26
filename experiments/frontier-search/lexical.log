@@ -1,0 +1,4 @@
+index built in 9 s, 36 MB
+grep: found 37 of 42, characters shown: median 802, mean 4206, cut 5
+text+ops, one at a time: p50 44 ms, p95 182 ms
+text+ops, characters for 10 hits: median 2005, most 4318

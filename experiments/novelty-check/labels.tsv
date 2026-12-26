@@ -1,0 +1,24 @@
+ticket	label	files
+linearised-gravity	covered	PhyslibAlpha/Relativity/General/Metrics/Linearized/
+distance-measures-in-flrw-cosmology	started	Physlib/Cosmology/FLRW/Distances
+classical-integrable-systems	started	PhyslibAlpha/ClassicalMechanics/LiouvilleIntegrable/ PhyslibAlpha/ClassicalMechanics/CentralForce/LiouvilleIntegrable
+classical-ising-model	started	PhyslibAlpha/CondensedMatter/IsingModel/
+band-theory	started	PhyslibAlpha/CondensedMatter/Bloch/ PhyslibAlpha/CondensedMatter/Crystal/Brillouin Physlib/CondensedMatter/TightBindingChain/ Physlib/CondensedMatter/BandTheory/
+thermal-states	started	PhyslibAlpha/CondensedMatter/QuasiLocal/Gibbs
+representations-of-the-poincare-group	started	PhyslibAlpha/Relativity/Poincare/
+lenses-and-mirrors	started	Physlib/Optics/Interface/Fresnel
+ccr-car-and-weyl-algebras	started	Physlib/QuantumMechanics/Operators/Commutation PhyslibAlpha/Mathematics/LadderSystem/ PhyslibAlpha/QuantumMechanics/HarmonicOscillator/LadderSystem Physlib/QuantumMechanics/HarmonicOscillator/LadderOperators
+quasi-free-states	started	PhyslibAlpha/QFT/Wick/
+classical-field-theory-as-the-limit-of-quantum-field-the	new	
+deep-embedding-of-axiomatic-system-of-special-relativity	new	
+formalize-the-proof-for-2-to-2-scattering-crossing-symme	new	
+lamb-shift	new	
+one-loop-integrals-feynman-parametrisation-and-dimension	new	
+quantum-error-correction	new	
+singularity-theorems-of-general-relativity	new	
+symanzik-polynomials-and-feynman-graphs	new	
+slow-roll-predictions-of-quadratic-inflation	new	
+flat-rotation-curves-in-the-deep-mond-limit	new	PhyslibFrontier/Cosmology/ModifiedNewtonianDynamics/
+goldstone-s-theorem-for-a-classical-potential	new	PhyslibFrontier/ClassicalMechanics/GoldstoneModes PhyslibFrontier/ClassicalMechanics/MassMatrix PhyslibFrontier/ClassicalMechanics/LinearSigmaModel PhyslibFrontier/ClassicalMechanics/Unbroken PhyslibFrontier/ClassicalMechanics/InfinitesimalSymmetry PhyslibFrontier/ClassicalMechanics/SymmetryGenerator
+how-does-spontaneous-symmetry-breaking-of-the-higgs-fiel	new	PhyslibFrontier/Particles/StandardModel/
+the-one-loop-running-coupling-and-asymptotic-freedom	new	PhyslibFrontier/Particles/OneLoopRunning/

@@ -343,6 +343,39 @@ What they show:
 - **Topic names are hardest.** Only 89 of the curriculum's 392 topic names, such as "bases" and "kernel of a linear map", find their declaration first.
 - **The Physlib set is the easiest,** probably because its passages describe their declarations in words close to the docstrings the index embeds.
 
+## Combined search
+
+`--combined` gives the lookup's best answers. It searches each library by keyword as well as by meaning, joins the two, and reorders the best 20 with the reranker of [Re-ranking](#re-ranking). `physrag lookup`, `physrag mcp`, `physrag serve` and `physrag quality` take it. It is off by default and can't be given with `--rerank`.
+
+```bash
+uv run physrag dense fetch --model gte-reranker-modernbert-base
+uv run physrag mcp --combined --index runs/lookup
+```
+
+- **How it works.** The keyword search is BM25 (SQLite's FTS5) over the texts the index holds, split into words and symbols, with a name counting three times. The best 50 of each search are joined by reciprocal rank fusion. A hit's score is still its cosine similarity. An exact name is answered as before.
+- **Cost.** Up to 20 model runs a library, twice `--rerank`'s, at about 0.16 seconds each on a GitHub runner. The keyword index is made in memory whenever an index is opened, so prefer `mcp` or `serve`, which keep it, to repeated `physrag lookup` commands.
+
+**Main result, 26 December 2026.** [LeanExplore Bench](https://arxiv.org/abs/2612.00494), a public benchmark of Lean search engines, on its 640 development queries about Mathlib. The score is out of 100 (MRR@10, the mean of four kinds of query).
+
+| System | Score |
+| --- | ---: |
+| Lean Finder | 84.2 |
+| LeanSearch | 73.7 |
+| Octo Search | 68.8 |
+| PhysRAG, combined, 50 re-ranked | **52.7** |
+| PhysRAG, combined, 20 re-ranked: `--combined` | **50.8** |
+| LeanExplore | 50.6 |
+| PhysRAG, `--rerank` | 45.2 |
+| PhysRAG, default | 36.2 |
+| BM25 | 31.7 |
+
+- **50 re-ranked** was the arm tested, against a mark set beforehand: +7.5 over `--rerank` (95% interval 5.3 to 9.7). **20 re-ranked** was worked out afterwards from the same hits.
+- **Not confirmed on the test split.** The change was chosen after a first look at these same queries.
+- PhysRAG's own hits weren't graded for extra right answers, as the hosted engines' were, so its scores are lower bounds.
+- Physlib isn't in the benchmark, and `--combined` hasn't been measured on PhysRAG's own query sets.
+
+The plan, every hit and the limits are in [experiments/leanexplore-bench](../experiments/leanexplore-bench/README.md).
+
 ## Re-ranking
 
 `--rerank` reorders each library's 10 best hits with a cross-encoder: a model that reads the query and a declaration's text together and scores how well they match. `physrag lookup`, `physrag mcp`, `physrag serve` and `physrag quality` take it. It is off by default: it is slower, and it needs a 599 MB model.

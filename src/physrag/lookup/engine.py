@@ -7,7 +7,9 @@ A query is answered in one of two ways:
 - **words**: otherwise, each library's best hits by the index's model, with a small boost
   for a declaration whose name is the namespace of other close hits
   (:func:`namespace_first`). If a reranker is given, it then reorders each library's best
-  :data:`RERANK_DEPTH` hits (:func:`reranked`).
+  :data:`RERANK_DEPTH` hits (:func:`reranked`). If keyword indexes are given too, each
+  library's best hits by keyword join its best by meaning first, and the reranker reorders
+  the best :data:`COMBINED_RERANK_DEPTH`.
 
 Groups come in the lookup order. Every library is searched whatever the others hold, so no
 score cutoff is needed to decide that a library has "no" answer. A library with no rows in
@@ -26,6 +28,7 @@ from typing import Any, Final, Literal, Protocol
 from physrag.benchmark.common import excluded, root_module
 from physrag.dense.embed import Vectors
 from physrag.dense.index import DenseIndex, Hit
+from physrag.lookup.keyword import DEPTH, KeywordIndex, fuse
 from physrag.lookup.order import MAX_PER_LIBRARY, Library, LibraryRoot, LookupOrder
 from physrag.registry.models import Source
 
@@ -44,6 +47,10 @@ RERANK_DEPTH: Final = 10
 """How many of each library's best hits, after the namespace boost, a reranker reorders.
 Chosen over 5 on the known-answer queries on 8 December 2026: it found more answers first
 and in the top 5."""
+COMBINED_RERANK_DEPTH: Final = 20
+"""How many of each library's best hits a reranker reorders in a combined search. On
+LeanExplore Bench's development queries 20 scored 50.8 and 50 scored 52.7, for 2.5 times the
+model runs (26 December 2026, experiments/leanexplore-bench)."""
 
 type Mode = Literal["exact", "words"]
 type Span = tuple[int, int]
@@ -185,12 +192,14 @@ class Lookup:
         rerank: Rerank | None = None,
         prior: Mapping[int, float] | None = None,
         expand: Expand | None = None,
+        keyword: Mapping[str, KeywordIndex] | None = None,
     ) -> Answer:
         """Answer the query. ``embed`` turns it into a query vector, and is called only for
         a search in words, as is ``rerank``. ``per_library`` defaults to the order's.
         ``prior`` adds to the ranking score of the rows it names, as :func:`namespace_first`
         says; an exact name is answered without it. ``expand`` may add candidates and lifts
-        to each library's ranking, from the library's first rows in this order."""
+        to each library's ranking, from the library's first rows in this order. ``keyword``,
+        an index for each library, joins a search by keyword to the search by meaning."""
         query = text.strip()
         if not query:
             raise QueryInvalid("the query is empty")
@@ -215,7 +224,10 @@ class Lookup:
                 "again with this version"
             )
         vector = embed(query)
-        depth = k if rerank is None else max(k, RERANK_DEPTH)
+        rerank_depth = RERANK_DEPTH if keyword is None else COMBINED_RERANK_DEPTH
+        depth = k if rerank is None else max(k, rerank_depth)
+        if keyword is not None:
+            depth = DEPTH
 
         def name(row: int) -> str:
             return str(self.index.rows[row][4])
@@ -238,10 +250,16 @@ class Lookup:
                         merged[row] = merged.get(row, 0.0) + value
                     lifts = merged
             hits = namespace_first(candidates, name, depth, lifts)
+            if keyword is not None:
+                scores = {hit.row: hit.score for hit in hits}
+                hits = [
+                    Found(row, scores.get(row, float(self.index.vectors[row] @ vector[0])))
+                    for row in fuse([hit.row for hit in hits], keyword[library.id].best(query))
+                ]
             if rerank is not None:
-                head = hits[:RERANK_DEPTH]
+                head = hits[:rerank_depth]
                 texts = [self.index.text(found.row) for found in head]
-                hits = reranked(head, rerank.scores(query, texts)) + hits[RERANK_DEPTH:]
+                hits = reranked(head, rerank.scores(query, texts)) + hits[rerank_depth:]
             return hits[:k]
 
         groups = tuple(self._group(library, best(library)) for library in libraries)

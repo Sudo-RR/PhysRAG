@@ -321,11 +321,18 @@ def _add_quality(commands: argparse._SubParsersAction[argparse.ArgumentParser]) 
 
 
 def _add_rerank(parser: argparse.ArgumentParser) -> None:
-    parser.add_argument(
+    group = parser.add_mutually_exclusive_group()
+    group.add_argument(
         "--rerank",
         action="store_true",
         help=f"reorder each library's best hits with the {RERANK_MODEL} reranker: slower, "
         "and needs the model fetched and an index that holds its texts",
+    )
+    group.add_argument(
+        "--combined",
+        action="store_true",
+        help="join a keyword search to the search by meaning, then reorder more of each "
+        "library's best hits than --rerank does: the best answers and the slowest",
     )
 
 
@@ -1273,6 +1280,7 @@ def lookup_command(args: argparse.Namespace, out: TextIO) -> int:
         as_json=args.json,
         out=out,
         rerank=args.rerank,
+        combined=args.combined,
     )
 
 
@@ -1317,6 +1325,7 @@ def _start_service(args: argparse.Namespace, err: TextIO, command: str) -> Looku
             threads=args.threads,
             cache_dir=args.cache_dir,
             rerank=args.rerank,
+            combined=args.combined,
             overlay=None if overlay_path is None else load_overlay(overlay_path),
             graph=graph,
         )

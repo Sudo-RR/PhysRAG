@@ -7,7 +7,7 @@ switched to is used from the next query on, and the old one is let go.
 
 from __future__ import annotations
 
-from collections.abc import Sequence
+from collections.abc import Mapping, Sequence
 from pathlib import Path
 from typing import TYPE_CHECKING, Any
 
@@ -17,6 +17,7 @@ from physrag.dense.index import DenseIndex, DenseIndexError
 from physrag.dense.models import ModelError
 from physrag.dense.store import StoreError, live_index
 from physrag.lookup.engine import Lookup, LookupFailed, answer_json, index_json
+from physrag.lookup.keyword import KeywordIndex, keyword_indexes
 from physrag.lookup.order import LookupOrder
 from physrag.lookup.overlay import Overlay, OverlayError, overlay_prior, overlay_summary
 from physrag.registry.models import Source
@@ -47,26 +48,33 @@ class LookupService:
         threads: int | None,
         cache_dir: Path,
         rerank: bool = False,
+        combined: bool = False,
         overlay: Overlay | None = None,
         graph: Graph | None = None,
     ) -> None:
         """Open the index now, so a server with no usable index stops at once. With
         ``rerank``, the pinned reranker reorders each library's best hits, and the index
-        must hold its texts. With ``overlay``, its prior lifts the Mathlib that Physlib uses,
-        and every index opened must hold Physlib at the overlay's revision. With ``graph``,
-        the graph lifts what each query's best Mathlib hits are about, and every index opened
-        must hold each source at the graph's revision. Raises one of :data:`UNAVAILABLE`."""
+        must hold its texts. ``combined`` does so too, after joining a keyword search of those
+        texts, whose index is made in memory whenever an index is opened. With ``overlay``,
+        its prior lifts the Mathlib that Physlib uses, and every index opened must hold
+        Physlib at the overlay's revision. With ``graph``, the graph lifts what each query's
+        best Mathlib hits are about, and every index opened must hold each source at the
+        graph's revision. Raises one of :data:`UNAVAILABLE`."""
         self.index_dir = index_dir
         self.order = order
         self.sources = sources
         self.verify = verify
         self.threads = threads
         self.cache_dir = cache_dir
-        self.reranker = LazyReranker(threads=threads, cache_dir=cache_dir) if rerank else None
+        self.reranker = (
+            LazyReranker(threads=threads, cache_dir=cache_dir) if rerank or combined else None
+        )
+        self.combined = combined
         self.overlay = overlay
         self.graph = graph
         self._prior: dict[int, float] | None = None
         self._expand: GraphRanking | None = None
+        self._keyword: Mapping[str, KeywordIndex] | None = None
         self._path: Path | None = None
         self._embedder: Embedder | None = None
         self._index, self._lookup = self._open()
@@ -84,10 +92,11 @@ class LookupService:
             lookup = Lookup(index, self.order, self.sources)
             prior = None if self.overlay is None else overlay_prior(self.overlay, lookup)
             expand = None if self.graph is None else self._ranking(self.graph, index, lookup)
+            keyword = keyword_indexes(lookup) if self.combined else None
             # Replacing the old index lets its memory maps go, so a later update can
             # delete its files, even on Windows.
             self._index, self._lookup, self._prior = index, lookup, prior
-            self._expand = expand
+            self._expand, self._keyword = expand, keyword
             self._path = path
         return self._index, self._lookup
 
@@ -127,6 +136,7 @@ class LookupService:
             rerank=self.reranker,
             prior=self._prior,
             expand=self._expand,
+            keyword=self._keyword,
         )
         return answer_json(answer, index)
 

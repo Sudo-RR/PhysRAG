@@ -1,0 +1,43 @@
+# target	meaning	guessed name	type	grep (regex, case-sensitive)	loogle (Mathlib only)
+smul_inv_smul₀	scaling by a nonzero scalar and then its inverse gives back the vector	smul_inv_smul_of_ne_zero	a ≠ 0 → a • a⁻¹ • x = x	a • a⁻¹ • x = x	_ • _⁻¹ • _ = _
+MeasurableSet.univ	the whole space is a measurable set	measurableSet_univ	MeasurableSet (Set.univ : Set α)	MeasurableSet \(?(Set\.)?univ	MeasurableSet Set.univ
+Pi.single	function that takes a given value at one index and is zero elsewhere	Function.single	(i : ι) → M i → ∀ j, M j	def (Pi\.)?single	(i : ?ι) → ?M i → (j : ?ι) → ?M j
+LieEquiv.coe_toLieHom	coercing a Lie algebra equivalence to a homomorphism gives the same function	LieEquiv.toLieHom_apply	⇑(e : L₁ →ₗ⁅R⁆ L₂) = e for e : L₁ ≃ₗ⁅R⁆ L₂	(theorem|lemma).*toLieHom	LieEquiv.toLieHom, DFunLike.coe
+Circle.exp_neg	the unit complex number exp(-i x) is the inverse of exp(i x)	Circle.exp_neg_eq_inv	Circle.exp (-x) = (Circle.exp x)⁻¹	exp \(-x\) = \(.*exp x\)⁻¹	Circle.exp (-_) = _
+slope_def_field	slope of a function between two points as a difference quotient	slope_eq_div	slope f a b = (f b - f a) / (b - a)	slope f a b =	slope _ _ _ = _ / _
+MeasureTheory.eval_integral	a component of the integral of a vector-valued function is the integral of the component	integral_apply	(∫ x, f x ∂μ) i = ∫ x, f x i ∂μ	\(∫ .*\) i = ∫	(∫ x, _ ∂_) _ = ∫ x, _ ∂_
+CStarRing.norm_mem_unitary_mul	multiplying by a unitary element on the left preserves the norm	norm_unitary_mul	U ∈ unitary E → ‖U * A‖ = ‖A‖	‖.* \* .*‖ = ‖.*unitary|unitary.*‖ = ‖	_ ∈ unitary _ → ‖_ * _‖ = ‖_‖
+Seminorm.iSup_apply	value of a pointwise supremum of a bounded family of seminorms	Seminorm.coe_iSup_apply	BddAbove (Set.range p) → (⨆ i, p i) x = ⨆ i, p i x	\(⨆ i, p i\) x	BddAbove (Set.range _), Seminorm, iSup
+UniformSpace.Completion.continuous_extension	the extension of a map to the completion is continuous	Completion.extension_continuous	Continuous (UniformSpace.Completion.extension f)	Continuous \(Completion\.extension	Continuous (UniformSpace.Completion.extension _)
+Fintype.sum_eq_single	a finite sum with only one nonzero term equals that term	Finset.sum_eq_single_of_ne	(∀ x ≠ a, f x = 0) → ∑ x, f x = f a	sum_eq_single	(∀ x, x ≠ _ → _ = 0) → ∑ x, _ = _
+mul_div_assoc'	associativity of multiplication and division moving the product into the numerator	mul_div_assoc_symm	a * (b / c) = a * b / c	a \* \(b / c\) = a \* b / c	_ * (_ / _) = _ * _ / _
+Matrix.toEuclideanLin	linear map between Euclidean spaces given by a matrix	Matrix.toEuclideanLinearMap	Matrix m n 𝕜 ≃ₗ[𝕜] EuclideanSpace 𝕜 n →ₗ[𝕜] EuclideanSpace 𝕜 m	Matrix.*EuclideanSpace.*→ₗ	Matrix _ _ _ ≃ₗ[_] EuclideanSpace _ _ →ₗ[_] EuclideanSpace _ _
+AddMemClass.coe_add	coercion from an additive subobject to the ambient type commutes with addition	Submodule.coe_add	(↑(x + y) : M) = ↑x + ↑y	coe_add 	AddMemClass, HAdd.hAdd, Subtype.val
+Fermion.LeftHandedWeyl.rep_apply_basis	how SL(2,C) acts on the basis left-handed Weyl spinors	LeftHandedWeyl.rep_basis	rep M (basis i) = ∑ j, M.1 j i • basis j	rep M \(basis	
+minkowskiMatrix.as_diagonal	Minkowski metric written as a diagonal matrix	minkowskiMatrix.eq_diagonal	minkowskiMatrix = Matrix.diagonal (Sum.elim 1 (-1))	minkowskiMatrix.*diagonal	
+KroneckerDelta.kroneckerDelta	Kronecker delta	kroneckerDelta	α → α → ℕ	[kK]ronecker ?[dD]elta	
+LorentzGroup.toVector_rotation	a rotation leaves the rest-frame time direction fixed	LorentzGroup.rotation_toVector	LorentzGroup.toVector Λ.1 = Lorentz.Vector.basis (Sum.inl 0)	toVector.*basis \(Sum\.inl 0\)	
+lorentzAlgebra.basis_boost	which basis element of the Lorentz algebra is the boost generator	lorentzAlgebra.basis_eq_boost	basis (0, i) = boost i	basis .*= boost	
+lorentzAlgebra.basis_rotation	basis elements of the Lorentz algebra that generate rotations	lorentzAlgebra.basis_eq_rotation	basis (1, i) = rotation i	basis .*= rotation	
+PauliMatrix.vectorMatrix_commutator	commutator of two Pauli vectors in terms of the cross product	pauliMatrix_commutator_cross	vectorMatrix a * vectorMatrix b - vectorMatrix b * vectorMatrix a = (2 * Complex.I) • vectorMatrix (a ⨯₃ b)	[Pp]auli.*commut|commut.*[Pp]auli	
+LorentzGroup.subtype_mul_inv	a Lorentz matrix times its matrix inverse is the identity	LorentzGroup.coe_mul_inv	(Subtype.val Λ) * (Subtype.val Λ)⁻¹ = 1	Λ.*\* .*Λ.*⁻¹ = 1	
+Lorentz.SL2C.toRestrictedLorentzGroup_surjective	every restricted Lorentz transformation comes from an element of SL(2,C)	SL2C.toLorentzGroup_surjective	Function.Surjective toRestrictedLorentzGroup	Surjective .*Lorentz	
+Fermion.DualRightHandedWeyl.basis	standard basis of dual right-handed Weyl fermions	DualRightHandedWeyl.stdBasis	Basis (Fin 2) ℂ DualRightHandedWeyl	Basis .*DualRightHandedWeyl	
+Electromagnetism.ThreeDimension.faradayLaw	curl of the electric field is minus the time derivative of the magnetic field	curl_electricField_eq	(∇ ⨯ E t) x = - ∂ₜ (fun t => B t x) t	[fF]araday	
+Space.smul_apply	components of a scalar multiple of a point in space	Space.smul_coord	(c • p) i = c * (p i) for p : Space d	\(c • .*\) i = c \*	
+Lorentz.Vector.coordCLM	continuous linear map taking a Lorentz vector to its component	Lorentz.Vector.componentCLM	Vector d →L[ℝ] ℝ	Vector d →L\[ℝ\] ℝ	
+lorentzAlgebra.space_comps	space-space block of a Lorentz algebra element is antisymmetric	lorentzAlgebra.space_antisymm	Λ.1 (Sum.inr i) (Sum.inr j) = - Λ.1 (Sum.inr j) (Sum.inr i)	Sum\.inr i\).*= -.*Sum\.inr j	
+U1LieAlgebra	Lie algebra of the group U(1)	LieAlgebra.u1	Type with LieRing and LieAlgebra ℝ for u(1)	(def|abbrev|structure) .*[uU]1	
+Electromagnetism.ElectromagneticPotential.magneticFluxThrough	magnetic flux through a small parallelogram spanned by two vectors	magneticFlux	ElectromagneticPotential d → Space d → Space d → Time → Space d → ℝ	magneticFlux	
+Lorentz.Vector.nullRotation_zero	null rotation with parameter zero is the identity	nullRotation_zero	nullRotation c hE 0 = 1	nullRotation.* 0 = 1	
+Lorentz.Vector.spatialPart_smul	spatial part of a scalar multiple of a four-vector	Lorentz.Vector.smul_spatialPart	(c • v).spatialPart = c • v.spatialPart	spatialPart = c • 	
+lorentzAlgebra.val_pauliLubanski_lorentzGroup_smul_of_isProper	Pauli-Lubanski vector transforms as a four-vector under proper Lorentz transformations	pauliLubanski_smul	(pauliLubanski (Λ • p) μ).1 = ∑ ν, Λ.1 μ ν • (Λ.1 * (pauliLubanski p ν).1 * (Λ⁻¹).1)	pauliLubanski \(Λ • p\)	
+QuantumMechanics.PolynomialCARAlgebra	algebra of polynomials in Majorana fields satisfying the canonical anticommutation relations	CARAlgebra	(V : Type*) → [NormedAddCommGroup V] → [InnerProductSpace ℝ V] → Type _	CARAlgebra	
+Fermion.LeftHandedWeyl.rep_cayleyKlein_I_zero_apply_basis_one	rotating the spin-down spinor by pi about the z axis gives a phase of -i	rep_cayleyKlein_basis_one	rep (cayleyKlein I 0 _) (basis 1) = (-I) • basis 1	cayleyKlein I 0.*basis 1	
+Lorentz.ISL2C.toSL2C_apply	projection from the Poincaré cover to SL(2,C)	ISL2C.toSL2C_eq_lorentz	toSL2C g = g.lorentz	toSL2C g = 	
+Lorentz.Vector.helicityPhase_eq_one_iff_exists_nullRotation	which little group elements of a massless particle act trivially on helicity	helicityPhase_eq_one_iff	helicityPhase c hE A = 1 ↔ ∃ z : ℂ, nullRotation c hE z = A	helicityPhase .*= 1 ↔	
+Lorentz.Vector.spinOneRepresentation	spin one representation of the little group of a massive particle	spinOneRep	Representation ℂ (little group of restMomentum) (EuclideanSpace ℂ (Fin 3))	[sS]pinOne	
+Space.curl_comp_eval_zero	curl of a vector field that depends only on the first coordinate	Space.curl_of_coord_zero	(∇ ⨯ fun x => g (x 0)) x = WithLp.toLp 2 ![0, -deriv (fun s => g s 2) (x 0), deriv (fun s => g s 1) (x 0)]	(lemma|theorem) curl	
+PatiSalam.oneGeneration	one generation of fermions in the Pati-Salam model as a representation of the gauge algebra	PatiSalam.fermionRepresentation	FermionRepresentation GaugeAlgebra 16	FermionRepresentation GaugeAlgebra	
+Lorentz.Vector.setLIntegral_image_spatialPart_smul_onShellMomentum	Lorentz invariance of the measure d³p / 2E on the mass shell	lorentzInvariant_measure_massShell	∫⁻ p in (fun x => (Λ • onShellMomentum q x).spatialPart) '' t, ENNReal.ofReal (1 / (2 * √(‖p‖ ^ 2 + ⟪q, q⟫ₘ))) = ∫⁻ p in t, ENNReal.ofReal (1 / (2 * √(‖p‖ ^ 2 + ⟪q, q⟫ₘ)))	[iI]nvariant measure|measure .*invariant	
+Fermion.LeftHandedWeyl.rep_nullRotation_apply_sub_self	null rotation shifts a left-handed Weyl spinor along the spin-down direction	rep_nullRotation_apply	rep (nullRotation c hE z) ψ - ψ = (z * ψ.1 0) • basis 1	rep \(nullRotation	

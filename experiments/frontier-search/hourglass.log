@@ -1,0 +1,49 @@
+graph: mathlib 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf
+graph: physlib 936d36f9f48a6fb8d99566377351d4b2b2ba2bef
+links: 3438712 of which from Frontier 19232
+queries: 131 tuning, 134 held out
+share of the building blocks among 20 shown, tuning half:
+  0.269  all, 5 seeds, rarity 0.0 (3012 characters)
+  0.263  names, 5 seeds, rarity 0.5, fused (3247 characters)
+  0.261  together, 5 seeds, rarity 0.5 (3271 characters)
+  0.261  names, 10 seeds, rarity 0.5, fused (3100 characters)
+  0.260  together, 5 seeds, rarity 0.0 (2601 characters)
+  0.259  together, 10 seeds, rarity 0.5 (3640 characters)
+  0.259  names, 5 seeds, rarity 0.0, fused (3153 characters)
+  0.259  all, 5 seeds, rarity 0.5 (3553 characters)
+  0.258  all, 10 seeds, rarity 0.0 (3396 characters)
+  0.258  names, 10 seeds, rarity 0.5 (3099 characters)
+  0.257  together, 10 seeds, rarity 0.0 (3112 characters)
+  0.256  names, 5 seeds, rarity 0.5 (2978 characters)
+  0.256  together, 5 seeds, rarity 0.0, fused (3419 characters)
+  0.254  names, 10 seeds, rarity 0.0 (3006 characters)
+  0.252  names, 10 seeds, rarity 0.0, fused (2973 characters)
+  0.252  names, 5 seeds, rarity 0.0 (2942 characters)
+  0.248  all, 10 seeds, rarity 0.5 (3740 characters)
+  0.235  combined (4267 characters)
+  0.224  all, 5 seeds, rarity 0.0, fused (3596 characters)
+  0.220  about, 5 seeds, rarity 0.0 (4436 characters)
+  0.220  about, 5 seeds, rarity 0.5 (4452 characters)
+  0.219  embeddings (4164 characters)
+  0.218  text (4177 characters)
+  0.216  together, 5 seeds, rarity 0.5, fused (3652 characters)
+  0.215  all, 5 seeds, rarity 0.5, fused (3814 characters)
+  0.213  about, 10 seeds, rarity 0.0 (4436 characters)
+  0.213  about, 10 seeds, rarity 0.5 (4436 characters)
+  0.202  together, 10 seeds, rarity 0.0, fused (3443 characters)
+  0.198  about, 5 seeds, rarity 0.0, fused (4468 characters)
+  0.198  about, 5 seeds, rarity 0.5, fused (4468 characters)
+  0.173  together, 10 seeds, rarity 0.5, fused (3665 characters)
+  0.170  all, 10 seeds, rarity 0.0, fused (3785 characters)
+  0.165  about, 10 seeds, rarity 0.5, fused (4598 characters)
+  0.163  control: 5 seeds, then the most used (2365 characters)
+  0.158  about, 10 seeds, rarity 0.0, fused (4587 characters)
+  0.156  all, 10 seeds, rarity 0.5, fused (3971 characters)
+tuning: `all, 5 seeds, rarity 0.0` 0.269
+  against combined (0.235): +0.034 [+0.002, +0.066], 34 better, 17 worse
+  against text (0.218): +0.051 [+0.016, +0.084], 36 better, 12 worse
+  against control: 5 seeds, then the most used (0.163): +0.106 [+0.075, +0.138], 44 better, 0 worse
+held out: `all, 5 seeds, rarity 0.0` 0.279
+  against combined (0.231): +0.048 [+0.000, +0.096], 33 better, 15 worse
+  against text (0.223): +0.056 [+0.014, +0.098], 36 better, 13 worse
+  against control: 5 seeds, then the most used (0.142): +0.137 [+0.096, +0.185], 52 better, 2 worse

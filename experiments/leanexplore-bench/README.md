@@ -1,0 +1,84 @@
+# How well does PhysRAG's lookup do on LeanExplore Bench?
+
+Status: plan written on 2026-12-26, before any query was scored.
+
+**Benchmark.** [LeanExplore Bench](https://arxiv.org/abs/2612.00494) (Asher and Pellegrino, 2026; data
+[CC BY 4.0](https://huggingface.co/datasets/project-numina/lean-explore-bench) at `b57a1b2d03d9`). Only its 640
+**development** queries are used, 160 in each of four buckets. The test split is not run.
+
+**System.** The lookup in `src/physrag/lookup` over the daily rebuild's index, as it stands. The Mathlib group's hits
+are scored. Nothing is tuned.
+- `standard`: `physrag lookup`.
+- `rerank`: the same first 10, reordered by the pinned reranker, as `physrag lookup --rerank` does.
+
+**Measure.** The benchmark's own: MRR@10 in each bucket, and the plain mean of the four as the score. An answer graded 2
+or 3 is a hit. A failed query, or an answer the index lacks, is a miss. Success@1, @10 and @50 are also given. Intervals
+are 95%, from 10,000 resamples of the queries in each bucket.
+
+**Comparison.** The authors' published runs, scored by the same code on the same 640 queries.
+
+**Limits, known in advance.**
+- Correct answers were labelled from other engines' results. PhysRAG's own weren't graded, so its scores are lower bounds.
+- The index follows Mathlib daily, so an answer renamed since July 2026 is a miss. The number missing is reported.
+- Physlib and PhyslibFrontier are not covered, and neither is the Writer's `find_declaration`.
+- Lumen was designed on these 640 queries, so its score here is flattering.
+
+## Result, 26 December 2026
+
+[Run 51989886876](https://github.com/Sudo-RR/PhysRAG/actions/runs/51989886876); index `sha256:5ac14a3f0fb8`, Mathlib `e54eebe85d97`. 618 of the 640 queries have an answer in it.
+The next round ran both arms again on the same index: 639 of 640 answers were the same, and so were both scores.
+
+| System | Score | 95% | Formal | Names and keywords | Natural language | Real questions | First hit right | In first 10 |
+|---|---|---|---|---|---|---|---|---|
+| Lumen (designed on these queries) | 92.6 | 90.8 to 94.3 | 94.0 | 94.4 | 98.0 | 84.0 | 90.3% | 96.6% |
+| Lean Finder | 84.2 | 81.8 to 86.6 | 89.3 | 86.2 | 91.9 | 69.4 | 78.6% | 93.0% |
+| LeanSearch | 73.7 | 70.9 to 76.4 | 77.2 | 72.0 | 82.1 | 63.4 | 62.5% | 91.4% |
+| Octo Search | 68.8 | 65.9 to 71.6 | 66.7 | 71.9 | 80.9 | 55.8 | 57.8% | 89.2% |
+| LeanExplore | 50.6 | 47.6 to 53.5 | 28.6 | 71.4 | 61.7 | 40.5 | 38.0% | 71.9% |
+| **PhysRAG, rerank** | **45.2** | 41.7 to 48.7 | 48.3 | 53.0 | 47.2 | 32.3 | 38.9% | 55.6% |
+| **PhysRAG, standard** | **36.2** | 33.0 to 39.4 | 39.4 | 46.0 | 34.4 | 25.1 | 27.3% | 55.6% |
+| BM25 | 31.7 | 28.9 to 34.8 | 49.8 | 40.6 | 20.4 | 16.1 | 23.1% | 51.7% |
+
+- The reranker adds 9.0 points (6.8 to 11.3). It can't add answers, only reorder the first 10.
+- PhysRAG's right answer is in its first 50 for 71.4% of queries, so finding candidates is a limit as well as ordering them.
+- The published runs keep only 10 hits a query, so they have no figure at 50.
+- PhysRAG's results and BM25's weren't graded for extra answers, unlike the other engines'. Both are lower bounds.
+
+## Second round: keyword search added, and 50 re-ranked
+
+Status: plan written on 2026-12-26, before this round was scored. It was chosen after seeing the first result, on the same
+640 queries, so a gain here still has to be confirmed on the test split.
+
+- `keyword`: BM25 over the index's text of each Mathlib declaration, split into words and symbols as the benchmark's own
+  BM25 does, a name counting three times.
+- `combined`: the first 50 of `standard` and of `keyword`, joined by reciprocal rank fusion (constant 60), first 50 kept.
+- `combined rerank50`: those 50, in the reranker's order. **This is the arm being tested.**
+- `rerank50`: the first 50 of `standard`, in the reranker's order. It shows which change did the work.
+
+An exact name is answered as before in every arm. No setting is tuned.
+
+**Pass mark.** `combined rerank50` beats `rerank` (45.2) by at least 5 points, with a 95% interval above zero. Otherwise
+this line of work stops. The time to re-rank is reported, since the search must run on a laptop.
+
+### Result of the second round, 26 December 2026: passed
+
+[Run 51990939279](https://github.com/Sudo-RR/PhysRAG/actions/runs/51990939279), the same index; every query's hits are
+in [run2.jsonl](run2.jsonl). `python bench.py report development.jsonl run2.jsonl <published runs>` prints the tables.
+
+| Arm | Score | 95% | Against `rerank` | First hit right | In first 10 |
+|---|---|---|---|---|---|
+| **`combined rerank50`** | **52.7** | 49.3 to 56.0 | **+7.5** (5.3 to 9.7) | 43.4% | 70.5% |
+| `rerank50` | 50.4 | 46.9 to 53.7 | +5.1 (3.3 to 7.1) | 41.9% | 66.2% |
+| `rerank` | 45.2 | 41.7 to 48.7 | | 38.9% | 55.6% |
+| `combined` | 38.7 | 35.5 to 42.0 | -6.5 (-8.9 to -4.1) | 29.4% | 59.5% |
+| `standard` | 36.2 | 33.0 to 39.4 | -9.0 (-11.2 to -6.8) | 27.3% | 55.6% |
+| `keyword` | 32.0 | 29.2 to 34.9 | -13.2 (-16.2 to -10.2) | 22.0% | 52.5% |
+
+- Most of the gain is from re-ranking more. Keyword search adds 2.3 to that (1.0 to 3.7).
+- Against LeanExplore's published run (50.6) the difference is +2.1 (-1.6 to 5.9): no clear difference.
+- **Time:** 0.16 s for each re-ranked declaration on a GitHub runner, so about 8 s for 50, for Mathlib alone.
+- **Fewer re-ranked,** worked out afterwards from the same hits, so exploratory: 10 give 47.6, 20 give 50.8, 30 give 51.8.
+- The answer is in the combined 50 for 75.0% of queries, which is as far as re-ranking them could go.
+- The gain was measured on the queries that suggested the change. It is not confirmed on the test split.
+
+The lookup has it as `--combined`, which re-ranks 20 ([docs/lookup.md](../../docs/lookup.md#combined-search)).

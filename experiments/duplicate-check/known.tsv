@@ -1,0 +1,12 @@
+# new	existing	ref	source
+Lorentz.Vector.exists_eq_smul_of_minkowskiProduct_eq_zero	Lorentz.Vector.minkowskiProduct_eq_zero_iff_of_lightLike	14643f9	clean-up 559
+Lorentz.Vector.minkowskiProduct_add_left	ContinuousLinearMap.map_add₂	14643f9	clean-up 439
+Lorentz.Vector.minkowskiProduct_sub_left	ContinuousLinearMap.map_sub₂	14643f9	clean-up 439
+Lorentz.Vector.minkowskiProduct_smul_left	ContinuousLinearMap.map_smul₂	14643f9	clean-up 439
+Lorentz.Vector.ofTimeSpace	Lorentz.Vector.ofTemporalComponent	14643f9	clean-up 137
+Matrix.trace_reindex	Matrix.trace_map	04d2780	clean-up 555
+Matrix.exp_submatrix_equiv_self	lorentzAlgebra.Matrix.exp_reindex	d3463eb	clean-up 555
+Lorentz.Vector.timeComponent_smul_eq_minkowskiProduct_inv_smul_basis	LorentzGroup.smul_timeComponent_eq_toVector_minkowskiProduct	72507a5	clean-up 450
+Complex.hasDerivAt_exp_ofReal_mul	hasDerivAt_exp_smul_const	refs/changes/40/140/2	review of 140
+LorentzGroup.isOrthochronous_iff_smul_basis_timeComponent_nonneg	LorentzGroup.isOrthochronous_iff_toVector_timeComponet_nonneg	refs/changes/95/95/2	review of 95
+finrank_homogeneousPolynomialRepresentation	MvPolynomial.finrank_homogeneousSubmodule_fin_two	refs/changes/11/311/2	review of 311
