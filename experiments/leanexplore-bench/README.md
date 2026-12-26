@@ -22,3 +22,25 @@ are 95%, from 10,000 resamples of the queries in each bucket.
 - The index follows Mathlib daily, so an answer renamed since July 2026 is a miss. The number missing is reported.
 - Physlib and PhyslibFrontier are not covered, and neither is the Writer's `find_declaration`.
 - Lumen was designed on these 640 queries, so its score here is flattering.
+
+## Result, 26 December 2026
+
+[Run 51989886876](https://github.com/Sudo-RR/PhysRAG/actions/runs/51989886876); every query's hits are in
+[run.jsonl](run.jsonl). Index `sha256:5ac14a3f0fb8`, Mathlib `e54eebe85d97`. 618 of the 640 queries have an answer in it.
+`python bench.py report development.jsonl run.jsonl <published runs>` prints the tables.
+
+| System | Score | 95% | Formal | Names and keywords | Natural language | Real questions | First hit right | In first 10 |
+|---|---|---|---|---|---|---|---|---|
+| Lumen (designed on these queries) | 92.6 | 90.8 to 94.3 | 94.0 | 94.4 | 98.0 | 84.0 | 90.3% | 96.6% |
+| Lean Finder | 84.2 | 81.8 to 86.6 | 89.3 | 86.2 | 91.9 | 69.4 | 78.6% | 93.0% |
+| LeanSearch | 73.7 | 70.9 to 76.4 | 77.2 | 72.0 | 82.1 | 63.4 | 62.5% | 91.4% |
+| Octo Search | 68.8 | 65.9 to 71.6 | 66.7 | 71.9 | 80.9 | 55.8 | 57.8% | 89.2% |
+| LeanExplore | 50.6 | 47.6 to 53.5 | 28.6 | 71.4 | 61.7 | 40.5 | 38.0% | 71.9% |
+| **PhysRAG, rerank** | **45.2** | 41.7 to 48.7 | 48.3 | 53.0 | 47.2 | 32.3 | 38.9% | 55.6% |
+| **PhysRAG, standard** | **36.2** | 33.0 to 39.4 | 39.4 | 46.0 | 34.4 | 25.1 | 27.3% | 55.6% |
+| BM25 | 31.7 | 28.9 to 34.8 | 49.8 | 40.6 | 20.4 | 16.1 | 23.1% | 51.7% |
+
+- The reranker adds 9.0 points (6.8 to 11.3). It can't add answers, only reorder the first 10.
+- PhysRAG's right answer is in its first 50 for 71.4% of queries, so finding candidates is a limit as well as ordering them.
+- The published runs keep only 10 hits a query, so they have no figure at 50.
+- PhysRAG's results and BM25's weren't graded for extra answers, unlike the other engines'. Both are lower bounds.
