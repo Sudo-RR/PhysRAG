@@ -25,7 +25,7 @@ jobs:
     timeout-minutes: 90
     strategy:
       matrix:
-        shard: [0, 1, 2, 3, 4, 5, 6, 7]
+        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -59,7 +59,7 @@ jobs:
         run: >-
           uv run --locked --no-dev --extra dense python experiments/leanexplore-bench/bench.py run
           "$RUNNER_TEMP/store" "$RUNNER_TEMP/physrag" . "$RUNNER_TEMP/development.jsonl"
-          "$RUNNER_TEMP/part-$SHARD.jsonl" "$SHARD" 8
+          "$RUNNER_TEMP/part-$SHARD.jsonl" "$SHARD" 16
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: part-${{ matrix.shard }}

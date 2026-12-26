@@ -44,3 +44,19 @@ are 95%, from 10,000 resamples of the queries in each bucket.
 - PhysRAG's right answer is in its first 50 for 71.4% of queries, so finding candidates is a limit as well as ordering them.
 - The published runs keep only 10 hits a query, so they have no figure at 50.
 - PhysRAG's results and BM25's weren't graded for extra answers, unlike the other engines'. Both are lower bounds.
+
+## Second round: keyword search added, and 50 re-ranked
+
+Status: plan written on 2026-12-26, before this round was scored. It was chosen after seeing the first result, on the same
+640 queries, so a gain here still has to be confirmed on the test split.
+
+- `keyword`: BM25 over the index's text of each Mathlib declaration, split into words and symbols as the benchmark's own
+  BM25 does, a name counting three times.
+- `combined`: the first 50 of `standard` and of `keyword`, joined by reciprocal rank fusion (constant 60), first 50 kept.
+- `combined rerank50`: those 50, in the reranker's order. **This is the arm being tested.**
+- `rerank50`: the first 50 of `standard`, in the reranker's order. It shows which change did the work.
+
+An exact name is answered as before in every arm. No setting is tuned.
+
+**Pass mark.** `combined rerank50` beats `rerank` (45.2) by at least 5 points, with a 95% interval above zero. Otherwise
+this line of work stops. The time to re-rank is reported, since the search must run on a laptop.
