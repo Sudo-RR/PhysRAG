@@ -60,3 +60,23 @@ An exact name is answered as before in every arm. No setting is tuned.
 
 **Pass mark.** `combined rerank50` beats `rerank` (45.2) by at least 5 points, with a 95% interval above zero. Otherwise
 this line of work stops. The time to re-rank is reported, since the search must run on a laptop.
+
+### Result of the second round, 26 December 2026: passed
+
+[Run 51990939279](https://github.com/Sudo-RR/PhysRAG/actions/runs/51990939279), the same index; hits in [run2.jsonl](run2.jsonl).
+
+| Arm | Score | 95% | Against `rerank` | First hit right | In first 10 |
+|---|---|---|---|---|---|
+| **`combined rerank50`** | **52.7** | 49.3 to 56.0 | **+7.5** (5.3 to 9.7) | 43.4% | 70.5% |
+| `rerank50` | 50.4 | 46.9 to 53.7 | +5.1 (3.3 to 7.1) | 41.9% | 66.2% |
+| `rerank` | 45.2 | 41.7 to 48.7 | | 38.9% | 55.6% |
+| `combined` | 38.7 | 35.5 to 42.0 | -6.5 (-8.9 to -4.1) | 29.4% | 59.5% |
+| `standard` | 36.2 | 33.0 to 39.4 | -9.0 (-11.2 to -6.8) | 27.3% | 55.6% |
+| `keyword` | 32.0 | 29.2 to 34.9 | -13.2 (-16.2 to -10.2) | 22.0% | 52.5% |
+
+- Most of the gain is from re-ranking more. Keyword search adds 2.3 to that (1.0 to 3.7).
+- Against LeanExplore's published run (50.6) the difference is +2.1 (-1.6 to 5.9): no clear difference.
+- **Time:** 0.16 s for each re-ranked declaration on a GitHub runner, so about 8 s for 50, for Mathlib alone.
+- **Fewer re-ranked,** worked out afterwards from the same hits, so exploratory: 10 give 47.6, 20 give 50.8, 30 give 51.8.
+- The answer is in the combined 50 for 75.0% of queries, which is as far as re-ranking them could go.
+- The gain was measured on the queries that suggested the change. It is not confirmed on the test split.
