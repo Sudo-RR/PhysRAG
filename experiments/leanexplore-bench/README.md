@@ -108,3 +108,32 @@ other searches. They are embedded by the lookup's own model, bge-small-en-v1.5. 
 
 **Known in advance.** The model that wrote three of the four buckets saw LeanExplore's descriptions, which may favour
 any description. The real questions don't have that bias, so their score is reported beside the total.
+
+### Result of the third round, 26 December 2026: passed
+
+[Run 51997284980](https://github.com/Sudo-RR/PhysRAG/actions/runs/51997284980), index `5ac14a3f0fb8`; every query's hits
+are in [run3.jsonl](run3.jsonl). 201,126 of 252,347 Mathlib rows have a description. The baseline's hits equal the second
+round's for all 640 queries. `python bench.py report development.jsonl "combined rerank50" run3.jsonl <published runs>`
+prints the tables.
+
+| Arm | Score | 95% | Against the baseline | First hit right | In first 10 | In 50 |
+|---|---|---|---|---|---|---|
+| **`described rerank50`** | **65.6** | 62.4 to 68.7 | **+12.9** (9.9 to 15.8) | 58.3% | 79.1% | 84.7% |
+| `described rerank50, code read` | 54.9 | 51.6 to 58.1 | +2.2 (1.0 to 3.6) | 44.2% | 75.6% | 84.7% |
+| `unboosted rerank50` | 52.8 | 49.4 to 56.1 | +0.1 (-0.0 to 0.3) | 43.6% | 70.3% | 75.2% |
+| `combined rerank50`, the baseline | 52.7 | 49.3 to 56.0 | | 43.4% | 70.5% | 75.0% |
+| `described`, not re-ranked | 42.4 | 39.1 to 45.6 | -10.3 (-13.1 to -7.6) | 32.3% | 65.8% | 84.7% |
+| `descriptions alone` | 38.6 | 35.4 to 41.8 | -14.1 (-17.9 to -10.3) | 31.4% | 53.8% | 66.1% |
+
+- **By bucket,** `described rerank50` against the baseline: formal +1.5 (-3.1 to 6.1), names and keywords +16.7 (10.5 to
+  23.2), natural language +22.1 (15.8 to 28.7), real questions +11.1 (5.4 to 17.0), which reach 46.4.
+- **Where the gain comes from:** most of it needs the reranker to read the description. The third search alone, with the
+  reranker still reading code, gives +2.2.
+- **Against the hosted engines:** 15.0 above LeanExplore (11.6 to 18.4), no clear difference from Octo Search (-3.3, -6.6
+  to 0.3), 8.1 below LeanSearch (4.8 to 11.4) and 18.6 below Lean Finder (15.4 to 21.9). On real questions Octo Search is
+  still 9.4 ahead (3.4 to 15.5).
+- **Fewer re-ranked,** worked out afterwards from the saved orders: 10 gives 56.9, 20 gives 62.9, 30 gives 64.6.
+- **A possible loss:** queries that are a single name fell by 8.6 (0.0 to 18.8; 32 queries).
+- The namespace boost makes no difference once 50 are re-ranked.
+- These are the queries that suggested the change, and the descriptions cover Mathlib only. It is not confirmed on the
+  test split or for Physlib, and the lookup does not have it.
