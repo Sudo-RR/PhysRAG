@@ -1,0 +1,771 @@
+[
+ {
+  "ticket": "linearised-gravity",
+  "against": "library",
+  "label": "covered",
+  "wanted": [
+   "PhyslibAlpha/Relativity/General/Metrics/Linearized/"
+  ],
+  "words": 0.4035902510543491,
+  "meaning": 0.7764384746551514,
+  "both": 1.1914287591863517,
+  "rank words": 1,
+  "top words": [
+   "PhyslibAlpha/Relativity/General/Metrics/Linearized/EinsteinCurv.lean",
+   "PhyslibAlpha/Relativity/General/Metrics/Linearized/RicciCurv.lean",
+   "PhyslibAlpha/Relativity/General/Metrics/Linearized/EinsteinVacuum.lean"
+  ],
+  "rank meaning": 1,
+  "top meaning": [
+   "PhyslibAlpha/Relativity/General/Metrics/Linearized/EinsteinCurv.lean",
+   "PhyslibAlpha/Relativity/General/Metrics/Linearized/RicciCurv.lean",
+   "PhyslibAlpha/Relativity/General/Metrics/Linearized/Basic.lean"
+  ],
+  "rank both": 1,
+  "top both": [
+   "PhyslibAlpha/Relativity/General/Metrics/Linearized/EinsteinCurv.lean",
+   "PhyslibAlpha/Relativity/General/Metrics/Linearized/RicciCurv.lean",
+   "PhyslibAlpha/Relativity/General/Metrics/Linearized/EinsteinVacuum.lean"
+  ]
+ },
+ {
+  "ticket": "distance-measures-in-flrw-cosmology",
+  "against": "library",
+  "label": "started",
+  "wanted": [
+   "Physlib/Cosmology/FLRW/Distances"
+  ],
+  "words": 0.33724659243243615,
+  "meaning": 0.7568473219871521,
+  "both": 0.6435174735593348,
+  "rank words": 1,
+  "top words": [
+   "Physlib/Cosmology/FLRW/Distances.lean",
+   "Physlib/Cosmology/Basic.lean",
+   "Physlib/Cosmology/FLRW/DensityParameters.lean"
+  ],
+  "rank meaning": 2,
+  "top meaning": [
+   "PhyslibAlpha/Cosmology/FLRW/Basic.lean",
+   "Physlib/Cosmology/FLRW/Distances.lean",
+   "Physlib/Cosmology/FLRW/Basic.lean"
+  ],
+  "rank both": 1,
+  "top both": [
+   "Physlib/Cosmology/FLRW/Distances.lean",
+   "PhyslibAlpha/Cosmology/FLRW/Basic.lean",
+   "Physlib/Cosmology/Basic.lean"
+  ]
+ },
+ {
+  "ticket": "classical-integrable-systems",
+  "against": "library",
+  "label": "started",
+  "wanted": [
+   "PhyslibAlpha/ClassicalMechanics/LiouvilleIntegrable/",
+   "PhyslibAlpha/ClassicalMechanics/CentralForce/LiouvilleIntegrable"
+  ],
+  "words": 0.33261636864888794,
+  "meaning": 0.7693564295768738,
+  "both": 0.8075733580023612,
+  "rank words": 1,
+  "top words": [
+   "PhyslibAlpha/ClassicalMechanics/LiouvilleIntegrable/Basic.lean",
+   "PhyslibAlpha/ClassicalMechanics/CentralForce/LiouvilleIntegrable.lean",
+   "Physlib/ClassicalMechanics/Basic.lean"
+  ],
+  "rank meaning": 1,
+  "top meaning": [
+   "PhyslibAlpha/ClassicalMechanics/LiouvilleIntegrable/Basic.lean",
+   "PhyslibAlpha/ClassicalMechanics/CentralForce/LiouvilleIntegrable.lean",
+   "Physlib/ClassicalMechanics/Basic.lean"
+  ],
+  "rank both": 1,
+  "top both": [
+   "PhyslibAlpha/ClassicalMechanics/LiouvilleIntegrable/Basic.lean",
+   "PhyslibAlpha/ClassicalMechanics/CentralForce/LiouvilleIntegrable.lean",
+   "Physlib/ClassicalMechanics/Basic.lean"
+  ]
+ },
+ {
+  "ticket": "classical-ising-model",
+  "against": "library",
+  "label": "started",
+  "wanted": [
+   "PhyslibAlpha/CondensedMatter/IsingModel/"
+  ],
+  "words": 0.2073979275499621,
+  "meaning": 0.7725181579589844,
+  "both": 0.358587882971136,
+  "rank words": 2,
+  "top words": [
+   "PhyslibAlpha/CondensedMatter/QuasiLocal/Interaction.lean",
+   "PhyslibAlpha/CondensedMatter/IsingModel/Basic.lean",
+   "PhyslibAlpha/CondensedMatter/IsingModel/Examples.lean"
+  ],
+  "rank meaning": 1,
+  "top meaning": [
+   "PhyslibAlpha/CondensedMatter/IsingModel/Examples.lean",
+   "PhyslibAlpha/CondensedMatter/IsingModel/Basic.lean",
+   "Physlib/StatisticalMechanics/CanonicalEnsemble/Finite.lean"
+  ],
+  "rank both": 1,
+  "top both": [
+   "PhyslibAlpha/CondensedMatter/IsingModel/Examples.lean",
+   "PhyslibAlpha/CondensedMatter/IsingModel/Basic.lean",
+   "PhyslibAlpha/CondensedMatter/QuasiLocal/Gibbs.lean"
+  ]
+ },
+ {
+  "ticket": "band-theory",
+  "against": "library",
+  "label": "started",
+  "wanted": [
+   "PhyslibAlpha/CondensedMatter/Bloch/",
+   "PhyslibAlpha/CondensedMatter/Crystal/Brillouin",
+   "Physlib/CondensedMatter/TightBindingChain/",
+   "Physlib/CondensedMatter/BandTheory/"
+  ],
+  "words": 0.23957338085760116,
+  "meaning": 0.7489235401153564,
+  "both": 0.1418293113989004,
+  "rank words": 2,
+  "top words": [
+   "Physlib/CondensedMatter/Topology/Basic.lean",
+   "PhyslibAlpha/CondensedMatter/Crystal/Brillouin.lean",
+   "PhyslibAlpha/ProbabilisticTheory/Representation/Bands.lean"
+  ],
+  "rank meaning": 1,
+  "top meaning": [
+   "Physlib/CondensedMatter/BandTheory/Basic.lean",
+   "PhyslibAlpha/CondensedMatter/Bloch/SiteRepresentation.lean",
+   "PhyslibAlpha/CondensedMatter/Bloch/Hypercubic.lean"
+  ],
+  "rank both": 1,
+  "top both": [
+   "Physlib/CondensedMatter/BandTheory/Basic.lean",
+   "PhyslibAlpha/CondensedMatter/Bloch/Hypercubic.lean",
+   "Physlib/CondensedMatter/Basic.lean"
+  ]
+ },
+ {
+  "ticket": "thermal-states",
+  "against": "library",
+  "label": "started",
+  "wanted": [
+   "PhyslibAlpha/CondensedMatter/QuasiLocal/Gibbs"
+  ],
+  "words": 0.1572418157617006,
+  "meaning": 0.7340348362922668,
+  "both": -0.4007395697063582,
+  "rank words": 2,
+  "top words": [
+   "PhyslibAlpha/ProbabilisticTheory/StarAlgebra/Invariant.lean",
+   "PhyslibAlpha/CondensedMatter/QuasiLocal/Gibbs.lean",
+   "PhyslibAlpha/KineticTheory/Maxwellian/Basic.lean"
+  ],
+  "rank meaning": 1,
+  "top meaning": [
+   "PhyslibAlpha/CondensedMatter/QuasiLocal/Gibbs.lean",
+   "PhyslibAlpha/ProbabilisticTheory/StarAlgebra/Invariant.lean",
+   "Physlib/StatisticalMechanics/CanonicalEnsemble/Basic.lean"
+  ],
+  "rank both": 2,
+  "top both": [
+   "PhyslibAlpha/ProbabilisticTheory/StarAlgebra/Invariant.lean",
+   "PhyslibAlpha/CondensedMatter/QuasiLocal/Gibbs.lean",
+   "PhyslibAlpha/CondensedMatter/QuasiLocal/LimitState.lean"
+  ]
+ },
+ {
+  "ticket": "representations-of-the-poincare-group",
+  "against": "library",
+  "label": "started",
+  "wanted": [
+   "PhyslibAlpha/Relativity/Poincare/"
+  ],
+  "words": 0.16137359342496158,
+  "meaning": 0.7719703912734985,
+  "both": 0.1686351186295657,
+  "rank words": 11,
+  "top words": [
+   "PhyslibAlpha/ClassicalFieldTheory/KleinGordon/Covariance/Operators.lean",
+   "Physlib/Relativity/LorentzGroup/Orthochronous/Basic.lean",
+   "PhyslibAlpha/ClassicalFieldTheory/KleinGordon/ClosedForm/MassDeformation.lean"
+  ],
+  "rank meaning": 38,
+  "top meaning": [
+   "PhyslibAlpha/ClassicalFieldTheory/GaugeTheory/LocalFieldAlgebra/Realization/Lorentz.lean",
+   "PhyslibAlpha/ProbabilisticTheory/Representation/Floquet.lean",
+   "PhyslibAlpha/ProbabilisticTheory/CStarAlgebra/GNSSpectral.lean"
+  ],
+  "rank both": 8,
+  "top both": [
+   "PhyslibAlpha/ClassicalFieldTheory/GaugeTheory/LocalFieldAlgebra/Realization/Lorentz.lean",
+   "PhyslibAlpha/ClassicalFieldTheory/KleinGordon/Covariance/Operators.lean",
+   "Physlib/Relativity/LorentzGroup/Restricted/UnitaryRepresentation.lean"
+  ]
+ },
+ {
+  "ticket": "lenses-and-mirrors",
+  "against": "library",
+  "label": "started",
+  "wanted": [
+   "Physlib/Optics/Interface/Fresnel"
+  ],
+  "words": 0.19381809970427172,
+  "meaning": 0.7063379287719727,
+  "both": -0.6599032239656817,
+  "rank words": 317,
+  "top words": [
+   "PhyslibAlpha/ProbabilisticTheory/JordanOrderUnit/StructureAlgebra.lean",
+   "PhyslibAlpha/ProbabilisticTheory/Algebra/Derivation.lean",
+   "PhyslibAlpha/Mathematics/ForMathlib/RingTheory/TensorProduct/Derivation.lean"
+  ],
+  "rank meaning": 1,
+  "top meaning": [
+   "Physlib/Optics/Interface/Fresnel.lean",
+   "Physlib/Optics/Basic.lean",
+   "Physlib/Optics/Polarization/Jones.lean"
+  ],
+  "rank both": 17,
+  "top both": [
+   "Physlib/Electromagnetism/Vacuum/HarmonicWave.lean",
+   "Physlib/Optics/Basic.lean",
+   "PhyslibAlpha/Particles/QED/Evaluation.lean"
+  ]
+ },
+ {
+  "ticket": "ccr-car-and-weyl-algebras",
+  "against": "library",
+  "label": "started",
+  "wanted": [
+   "Physlib/QuantumMechanics/Operators/Commutation",
+   "PhyslibAlpha/Mathematics/LadderSystem/",
+   "PhyslibAlpha/QuantumMechanics/HarmonicOscillator/LadderSystem",
+   "Physlib/QuantumMechanics/HarmonicOscillator/LadderOperators"
+  ],
+  "words": 0.14108245788976942,
+  "meaning": 0.7344448566436768,
+  "both": -0.45865167464229945,
+  "rank words": 8,
+  "top words": [
+   "Physlib/ClassicalMechanics/HamiltonianMechanics/PoissonBracket.lean",
+   "Physlib/QuantumMechanics/Operators/OneDimension/Commutation.lean",
+   "Physlib/ClassicalMechanics/Pendulum/SlidingPendulum.lean"
+  ],
+  "rank meaning": 2,
+  "top meaning": [
+   "Physlib/QuantumMechanics/Operators/SpaceD/AngularMomentum/DimThree.lean",
+   "PhyslibAlpha/Mathematics/LadderSystem/Basic.lean",
+   "PhyslibAlpha/ProbabilisticTheory/StarAlgebra/CovarianceForm.lean"
+  ],
+  "rank both": 3,
+  "top both": [
+   "PhyslibAlpha/ProbabilisticTheory/StarAlgebra/GNS.lean",
+   "Physlib/QuantumMechanics/Operators/SpaceD/AngularMomentum/DimThree.lean",
+   "Physlib/QuantumMechanics/Operators/Commutation.lean"
+  ]
+ },
+ {
+  "ticket": "quasi-free-states",
+  "against": "library",
+  "label": "started",
+  "wanted": [
+   "PhyslibAlpha/QFT/Wick/"
+  ],
+  "words": 0.183350798152617,
+  "meaning": 0.7474114894866943,
+  "both": -0.102502141299808,
+  "rank words": 10,
+  "top words": [
+   "Physlib/QFT/PerturbationTheory/WickAlgebra/TimeContraction.lean",
+   "Physlib/QuantumMechanics/HilbertSpaces/OneDimension/Gaussians.lean",
+   "PhyslibAlpha/ProbabilisticTheory/QuasiLocal/State.lean"
+  ],
+  "rank meaning": 107,
+  "top meaning": [
+   "PhyslibAlpha/ProbabilisticTheory/QuasiLocal/State.lean",
+   "PhyslibAlpha/CondensedMatter/QuasiLocal/InvariantLimit.lean",
+   "Physlib/ProbabilisticTheory/LocalNet/QuasilocalOrder.lean"
+  ],
+  "rank both": 30,
+  "top both": [
+   "PhyslibAlpha/ProbabilisticTheory/QuasiLocal/State.lean",
+   "PhyslibAlpha/CondensedMatter/QuasiLocal/InvariantLimit.lean",
+   "PhyslibAlpha/ProbabilisticTheory/QuasiLocal/Limit.lean"
+  ]
+ },
+ {
+  "ticket": "classical-field-theory-as-the-limit-of-quantum-field-the",
+  "against": "library",
+  "label": "new",
+  "wanted": [],
+  "words": 0.19526277616862217,
+  "meaning": 0.7382622957229614,
+  "both": -0.18878593752750217,
+  "rank words": null,
+  "top words": [
+   "Physlib/QuantumMechanics/HilbertSpaces/OneDimension/Basic.lean",
+   "Physlib/QuantumMechanics/InfiniteSquareWell/Basic.lean",
+   "QuantumInfo/States/Mixed/MState.lean"
+  ],
+  "rank meaning": null,
+  "top meaning": [
+   "PhyslibAlpha/ClassicalFieldTheory/Local/FirstVariation.lean",
+   "PhyslibAlpha/ClassicalFieldTheory/Local/EulerLagrangeEquation.lean",
+   "PhyslibAlpha/ClassicalFieldTheory/Local/Action.lean"
+  ],
+  "rank both": null,
+  "top both": [
+   "PhyslibAlpha/CondensedMatter/QuasiLocal/LimitState.lean",
+   "PhyslibAlpha/CondensedMatter/QuasiLocal/InvariantLimit.lean",
+   "PhyslibAlpha/ProbabilisticTheory/QuasiLocal/Limit.lean"
+  ]
+ },
+ {
+  "ticket": "deep-embedding-of-axiomatic-system-of-special-relativity",
+  "against": "library",
+  "label": "new",
+  "wanted": [],
+  "words": 0.18448547417254021,
+  "meaning": 0.7367245554924011,
+  "both": -0.2538141012256115,
+  "rank words": null,
+  "top words": [
+   "QuantumInfo/ForMathlib/HermitianMat/Order.lean",
+   "PhyslibAlpha/ProbabilisticTheory/JordanOrderUnit/CStarAlgebra/Special.lean",
+   "PhyslibAlpha/ClassicalFieldTheory/GaugeTheory/GlobalGaugeGroup/SO.lean"
+  ],
+  "rank meaning": null,
+  "top meaning": [
+   "Physlib/Relativity/Causality/LightLike.lean",
+   "PhyslibAlpha/Relativity/Causality/LightCone.lean",
+   "Physlib/Relativity/Causality/TimeLike.lean"
+  ],
+  "rank both": null,
+  "top both": [
+   "PhyslibAlpha/Relativity/Causality/LightCone.lean",
+   "Physlib/Relativity/SL2C/SelfAdjoint.lean",
+   "PhyslibAlpha/ProbabilisticTheory/JordanOrderUnit/CStarAlgebra/Special.lean"
+  ]
+ },
+ {
+  "ticket": "formalize-the-proof-for-2-to-2-scattering-crossing-symme",
+  "against": "library",
+  "label": "new",
+  "wanted": [],
+  "words": 0.2214056705133387,
+  "meaning": 0.6956220269203186,
+  "both": -0.7070502151364931,
+  "rank words": null,
+  "top words": [
+   "Physlib/ClassicalMechanics/Scattering/RigidSphere.lean",
+   "Physlib/QFT/QED/AnomalyCancellation/LowDim/One.lean",
+   "Physlib/QuantumMechanics/PoschlTeller/Scattering.lean"
+  ],
+  "rank meaning": null,
+  "top meaning": [
+   "PhyslibAlpha/Particles/QED/FieldStrength.lean",
+   "Physlib/Particles/SuperSymmetry/MSSMNu/AnomalyCancellation/LineY3B3.lean",
+   "PhyslibAlpha/QFT/Euclidean/DiracTwoDimension/GammaMatrices.lean"
+  ],
+  "rank both": null,
+  "top both": [
+   "PhyslibAlpha/QFT/Wick/Relabel.lean",
+   "Physlib/QFT/QED/AnomalyCancellation/LowDim/Two.lean",
+   "Physlib/QFT/QED/AnomalyCancellation/Even/LineInCubic.lean"
+  ]
+ },
+ {
+  "ticket": "lamb-shift",
+  "against": "library",
+  "label": "new",
+  "wanted": [],
+  "words": 0.1274670529226221,
+  "meaning": 0.6448611617088318,
+  "both": -1.818467980656147,
+  "rank words": null,
+  "top words": [
+   "Physlib/Mathematics/ForMathlib/Fin/Involutions.lean",
+   "Physlib/Relativity/Tensors/ComplexTensor/Lemmas.lean",
+   "Physlib/CondensedMatter/Crystal/Symmetry/Decomposition.lean"
+  ],
+  "rank meaning": null,
+  "top meaning": [
+   "PhyslibAlpha/Relativity/Tensors/Reindexing.lean",
+   "PhyslibAlpha/Relativity/LorentzMix.lean",
+   "PhyslibAlpha/ClassicalFieldTheory/GaugeTheory/MatterField/LorentzCovariantDeriv.lean"
+  ],
+  "rank both": null,
+  "top both": [
+   "PhyslibAlpha/Relativity/Tensors/Reindexing.lean",
+   "PhyslibAlpha/ClassicalFieldTheory/GaugeTheory/GaugeBoson/LocalGaugeFieldAlgebra/JetDeriv.lean",
+   "PhyslibAlpha/Relativity/General/Metrics/Linearized/GaugeTransform.lean"
+  ]
+ },
+ {
+  "ticket": "one-loop-integrals-feynman-parametrisation-and-dimension",
+  "against": "library",
+  "label": "new",
+  "wanted": [],
+  "words": 0.15411898135425822,
+  "meaning": 0.7151240110397339,
+  "both": -0.6887755069209276,
+  "rank words": null,
+  "top words": [
+   "Physlib/Units/Integral.lean",
+   "Physlib/QFT/PerturbationTheory/FeynmanDiagrams/Basic.lean",
+   "Physlib/Mathematics/InnerProductSpace/Calculus.lean"
+  ],
+  "rank meaning": null,
+  "top meaning": [
+   "PhyslibAlpha/Particles/QED/Evaluation.lean",
+   "PhyslibAlpha/ClassicalFieldTheory/KleinGordon/ClosedForm/MasslessLine.lean",
+   "PhyslibAlpha/ClassicalFieldTheory/KleinGordon/GreenOperators.lean"
+  ],
+  "rank both": null,
+  "top both": [
+   "Physlib/SpaceAndTime/Space/Integrals/Laplacian.lean",
+   "Physlib/Mathematics/SpecialFunctions/EllipticIntegral.lean",
+   "Physlib/QuantumMechanics/Operators/SpaceD/Position.lean"
+  ]
+ },
+ {
+  "ticket": "quantum-error-correction",
+  "against": "library",
+  "label": "new",
+  "wanted": [],
+  "words": 0.11678114896843556,
+  "meaning": 0.6842221021652222,
+  "both": -1.2868984132170662,
+  "rank words": null,
+  "top words": [
+   "PhyslibAlpha/ClassicalMechanics/NortonDome/PeanoExistence.lean",
+   "Physlib/SpaceAndTime/Space/Basic.lean",
+   "QuantumInfo/Capacity/Capacity_doc.lean"
+  ],
+  "rank meaning": null,
+  "top meaning": [
+   "QuantumInfo/ForMathlib/HayataGroup/TraceInequality/LownerHeinzCore.lean",
+   "Physlib/QFT/QED/AnomalyCancellation/VectorLike.lean",
+   "Physlib/QFT/QED/AnomalyCancellation/Even/Parameterization.lean"
+  ],
+  "rank both": null,
+  "top both": [
+   "Physlib/Meta/Informal/SemiFormal.lean",
+   "QuantumInfo/ForMathlib/SionMinimax.lean",
+   "PhyslibAlpha/ProbabilisticTheory/OrderUnit/Interpolation.lean"
+  ]
+ },
+ {
+  "ticket": "singularity-theorems-of-general-relativity",
+  "against": "library",
+  "label": "new",
+  "wanted": [],
+  "words": 0.15451536291702384,
+  "meaning": 0.7105391621589661,
+  "both": -0.7540479797923054,
+  "rank words": null,
+  "top words": [
+   "PhyslibAlpha/Relativity/Causality/LightCone.lean",
+   "Physlib/Relativity/SL2C/Basic.lean",
+   "PhyslibAlpha/Relativity/Poincare/Causality.lean"
+  ],
+  "rank meaning": null,
+  "top meaning": [
+   "PhyslibAlpha/Relativity/General/Metrics/Conformal/NullVector.lean",
+   "PhyslibAlpha/ClassicalFieldTheory/GreenOperator/Uniqueness.lean",
+   "PhyslibAlpha/Relativity/Causality/LightCone.lean"
+  ],
+  "rank both": null,
+  "top both": [
+   "PhyslibAlpha/Relativity/Causality/LightCone.lean",
+   "PhyslibAlpha/Relativity/General/Metrics/Conformal/NullVector.lean",
+   "PhyslibAlpha/ClassicalFieldTheory/GreenOperator/SmoothFields.lean"
+  ]
+ },
+ {
+  "ticket": "symanzik-polynomials-and-feynman-graphs",
+  "against": "library",
+  "label": "new",
+  "wanted": [],
+  "words": 0.24499961956470176,
+  "meaning": 0.7025594115257263,
+  "both": -0.5126306005175512,
+  "rank words": null,
+  "top words": [
+   "Physlib/QFT/PerturbationTheory/FeynmanDiagrams/Basic.lean",
+   "Physlib/SpaceAndTime/Space/Derivatives/MultiIndex.lean",
+   "PhyslibAlpha/QFT/Wick/Graph.lean"
+  ],
+  "rank meaning": null,
+  "top meaning": [
+   "Physlib/QFT/PerturbationTheory/FeynmanDiagrams/Basic.lean",
+   "PhyslibAlpha/Mathematics/MvPolynomialTranslation.lean",
+   "Physlib/QFT/Euclidean/GlimmJaffe/Axioms.lean"
+  ],
+  "rank both": null,
+  "top both": [
+   "Physlib/QFT/PerturbationTheory/FeynmanDiagrams/Basic.lean",
+   "PhyslibAlpha/QFT/Wick/Interaction.lean",
+   "PhyslibAlpha/Mathematics/MvPolynomialTranslation.lean"
+  ]
+ },
+ {
+  "ticket": "slow-roll-predictions-of-quadratic-inflation",
+  "against": "library",
+  "label": "new",
+  "wanted": [],
+  "words": 0.21221703330909325,
+  "meaning": 0.7225095629692078,
+  "both": -0.3514028647592375,
+  "rank words": null,
+  "top words": [
+   "PhyslibAlpha/ProbabilisticTheory/State/Preparation.lean",
+   "PhyslibAlpha/ProbabilisticTheory/State/PureMeasurement.lean",
+   "Physlib/Units/ParametricUnits.lean"
+  ],
+  "rank meaning": null,
+  "top meaning": [
+   "PhyslibAlpha/Cosmology/FLRW/FriedmannEquations.lean",
+   "PhyslibAlpha/Relativity/General/Metrics/Toroidal/KretschmannValue.lean",
+   "Physlib/Relativity/Tensors/LeviCivita/Contractions.lean"
+  ],
+  "rank both": null,
+  "top both": [
+   "PhyslibAlpha/Relativity/General/Metrics/Conformal/Ricci.lean",
+   "PhyslibAlpha/Cosmology/FLRW/LinearGrowth.lean",
+   "PhyslibAlpha/Relativity/General/Metrics/Toroidal/KretschmannValue.lean"
+  ]
+ },
+ {
+  "ticket": "flat-rotation-curves-in-the-deep-mond-limit",
+  "against": "library",
+  "label": "new",
+  "wanted": [],
+  "words": 0.14256000711028663,
+  "meaning": 0.7299256324768066,
+  "both": -0.5186928142305266,
+  "rank words": null,
+  "top words": [
+   "PhyslibAlpha/ClassicalMechanics/OrbitalMechanics/Hohmann/Dynamics/Dynamics.lean",
+   "PhyslibAlpha/ClassicalMechanics/OrbitalMechanics/Hohmann/Dynamics/Circular.lean",
+   "PhyslibAlpha/ClassicalMechanics/OrbitalMechanics/LagrangeEquilateral.lean"
+  ],
+  "rank meaning": null,
+  "top meaning": [
+   "PhyslibAlpha/ClassicalFieldTheory/KleinGordon/ClosedForm/MasslessLine.lean",
+   "Physlib/ClassicalMechanics/HarmonicOscillator/Solution/SpecialPoints.lean",
+   "PhyslibAlpha/ClassicalFieldTheory/KleinGordon/GreenOperators.lean"
+  ],
+  "rank both": null,
+  "top both": [
+   "PhyslibAlpha/ClassicalMechanics/OrbitalMechanics/NewtonianGravity.lean",
+   "PhyslibAlpha/ClassicalMechanics/OrbitalMechanics/Hohmann/Dynamics/Dynamics.lean",
+   "Physlib/ClassicalMechanics/DampedHarmonicOscillator/Solution.lean"
+  ]
+ },
+ {
+  "ticket": "goldstone-s-theorem-for-a-classical-potential",
+  "against": "library",
+  "label": "new",
+  "wanted": [],
+  "words": 0.19366024063694667,
+  "meaning": 0.7470086812973022,
+  "both": -0.06761380759918578,
+  "rank words": null,
+  "top words": [
+   "Physlib/Units/WithDim/Mass.lean",
+   "Physlib/QFT/QED/AnomalyCancellation/LowDim/One.lean",
+   "Physlib/Mathematics/ForMathlib/Hermitian.lean"
+  ],
+  "rank meaning": null,
+  "top meaning": [
+   "PhyslibAlpha/ClassicalMechanics/NewtonianPotential/InvNormKernel.lean",
+   "PhyslibAlpha/ClassicalMechanics/NewtonianPotential/NewtonPotential.lean",
+   "PhyslibAlpha/Particles/BeyondTheStandardModel/TwoHDM/Invariants.lean"
+  ],
+  "rank both": null,
+  "top both": [
+   "PhyslibAlpha/Mathematics/RepresentationTheory/Sl2/Casimir.lean",
+   "PhyslibAlpha/ClassicalMechanics/CoupledSpringPotential.lean",
+   "PhyslibAlpha/ClassicalFieldTheory/GaugeTheory/LocalFieldAlgebra/Realization/Lorentz.lean"
+  ]
+ },
+ {
+  "ticket": "how-does-spontaneous-symmetry-breaking-of-the-higgs-fiel",
+  "against": "library",
+  "label": "new",
+  "wanted": [],
+  "words": 0.22054541275073977,
+  "meaning": 0.7256826758384705,
+  "both": -0.2722159708315764,
+  "rank words": null,
+  "top words": [
+   "PhyslibAlpha/ProbabilisticTheory/JordanOrderUnit/StructureAlgebra.lean",
+   "PhyslibAlpha/ProbabilisticTheory/Algebra/Derivation.lean",
+   "Physlib/Particles/StandardModel/HiggsBoson/EffectivePotential.lean"
+  ],
+  "rank meaning": null,
+  "top meaning": [
+   "PhyslibAlpha/ClassicalFieldTheory/GaugeTheory/GaugeBoson/LocalGaugeFieldAlgebra/JetDeriv.lean",
+   "PhyslibAlpha/Particles/BeyondTheStandardModel/TwoHDM/EffectivePotential.lean",
+   "Physlib/Particles/StandardModel/HiggsBoson/Basic.lean"
+  ],
+  "rank both": null,
+  "top both": [
+   "Physlib/Particles/StandardModel/HiggsBoson/Basic.lean",
+   "PhyslibAlpha/ClassicalFieldTheory/GaugeTheory/GaugeBoson/LocalGaugeFieldAlgebra/JetDeriv.lean",
+   "Physlib/Particles/StandardModel/HiggsBoson/EffectivePotential.lean"
+  ]
+ },
+ {
+  "ticket": "the-one-loop-running-coupling-and-asymptotic-freedom",
+  "against": "library",
+  "label": "new",
+  "wanted": [],
+  "words": 0.12319931136673054,
+  "meaning": 0.7218648195266724,
+  "both": -0.7127531026404417,
+  "rank words": null,
+  "top words": [
+   "Physlib/Particles/StandardModel/Fermions/QuarkDoublet.lean",
+   "Physlib/QFT/PerturbationTheory/FieldSpecification/Basic.lean",
+   "PhyslibAlpha/Particles/QED/CurrentCoupling.lean"
+  ],
+  "rank meaning": null,
+  "top meaning": [
+   "Physlib/Particles/SuperSymmetry/MSSMNu/AnomalyCancellation/LineY3B3.lean",
+   "PhyslibAlpha/LatticeQFT/WilsonLoop.lean",
+   "PhyslibAlpha/QFT/ConformalFieldTheory/TwistedFermion/CasimirEnergy.lean"
+  ],
+  "rank both": null,
+  "top both": [
+   "PhyslibAlpha/LatticeQFT/WilsonLoop.lean",
+   "Physlib/QFT/QED/AnomalyCancellation/LowDim/Three.lean",
+   "Physlib/QFT/QED/AnomalyCancellation/LowDim/One.lean"
+  ]
+ },
+ {
+  "ticket": "flat-rotation-curves-in-the-deep-mond-limit",
+  "against": "with Frontier",
+  "label": "covered",
+  "wanted": [
+   "PhyslibFrontier/Cosmology/ModifiedNewtonianDynamics/"
+  ],
+  "words": 0.5495464787727364,
+  "meaning": 0.7904236316680908,
+  "both": 1.9723793367528888,
+  "rank words": 1,
+  "top words": [
+   "PhyslibFrontier/Cosmology/ModifiedNewtonianDynamics/CircularOrbit.lean",
+   "PhyslibFrontier/Cosmology/ModifiedNewtonianDynamics/Basic.lean",
+   "PhyslibFrontier/Cosmology/ModifiedNewtonianDynamics/SimpleInterpolatingFunction.lean"
+  ],
+  "rank meaning": 1,
+  "top meaning": [
+   "PhyslibFrontier/Cosmology/ModifiedNewtonianDynamics/Basic.lean",
+   "PhyslibFrontier/Cosmology/ModifiedNewtonianDynamics/SimpleInterpolatingFunction.lean",
+   "PhyslibFrontier/Cosmology/ModifiedNewtonianDynamics/CircularOrbit.lean"
+  ],
+  "rank both": 1,
+  "top both": [
+   "PhyslibFrontier/Cosmology/ModifiedNewtonianDynamics/Basic.lean",
+   "PhyslibFrontier/Cosmology/ModifiedNewtonianDynamics/CircularOrbit.lean",
+   "PhyslibFrontier/Cosmology/ModifiedNewtonianDynamics/SimpleInterpolatingFunction.lean"
+  ]
+ },
+ {
+  "ticket": "goldstone-s-theorem-for-a-classical-potential",
+  "against": "with Frontier",
+  "label": "covered",
+  "wanted": [
+   "PhyslibFrontier/ClassicalMechanics/GoldstoneModes",
+   "PhyslibFrontier/ClassicalMechanics/MassMatrix",
+   "PhyslibFrontier/ClassicalMechanics/LinearSigmaModel",
+   "PhyslibFrontier/ClassicalMechanics/Unbroken",
+   "PhyslibFrontier/ClassicalMechanics/InfinitesimalSymmetry",
+   "PhyslibFrontier/ClassicalMechanics/SymmetryGenerator"
+  ],
+  "words": 0.5843773985056225,
+  "meaning": 0.7865381240844727,
+  "both": 2.053446560889816,
+  "rank words": 1,
+  "top words": [
+   "PhyslibFrontier/ClassicalMechanics/SymmetryGenerator/GoldstoneTheorem.lean",
+   "PhyslibFrontier/ClassicalMechanics/UnbrokenSubgroup/GoldstoneTheorem.lean",
+   "PhyslibFrontier/ClassicalMechanics/GoldstoneModes/Massless.lean"
+  ],
+  "rank meaning": 1,
+  "top meaning": [
+   "PhyslibFrontier/ClassicalMechanics/SymmetryGenerator/GoldstoneTheorem.lean",
+   "PhyslibFrontier/ClassicalMechanics/InfinitesimalSymmetry/GoldstoneTheorem.lean",
+   "PhyslibFrontier/ClassicalMechanics/GoldstoneModes/Basic.lean"
+  ],
+  "rank both": 1,
+  "top both": [
+   "PhyslibFrontier/ClassicalMechanics/SymmetryGenerator/GoldstoneTheorem.lean",
+   "PhyslibFrontier/ClassicalMechanics/InfinitesimalSymmetry/GoldstoneTheorem.lean",
+   "PhyslibFrontier/ClassicalMechanics/GoldstoneModes/Basic.lean"
+  ]
+ },
+ {
+  "ticket": "how-does-spontaneous-symmetry-breaking-of-the-higgs-fiel",
+  "against": "with Frontier",
+  "label": "covered",
+  "wanted": [
+   "PhyslibFrontier/Particles/StandardModel/"
+  ],
+  "words": 0.3146474043937235,
+  "meaning": 0.7630958557128906,
+  "both": 0.6452601460856742,
+  "rank words": 1,
+  "top words": [
+   "PhyslibFrontier/Particles/StandardModel/ElectroweakCouplings/WBosonMass.lean",
+   "PhyslibFrontier/Particles/StandardModel/ElectroweakCouplings/ZBosonMass.lean",
+   "PhyslibFrontier/Particles/StandardModel/ElectroweakGaugeBosons/Basic.lean"
+  ],
+  "rank meaning": 1,
+  "top meaning": [
+   "PhyslibFrontier/Particles/StandardModel/ElectroweakCouplings/ZBosonMass.lean",
+   "PhyslibFrontier/Particles/StandardModel/ElectroweakCouplings/WBosonMass.lean",
+   "PhyslibFrontier/Particles/StandardModel/ElectroweakGaugeBosons/ZBoson.lean"
+  ],
+  "rank both": 1,
+  "top both": [
+   "PhyslibFrontier/Particles/StandardModel/ElectroweakCouplings/ZBosonMass.lean",
+   "PhyslibFrontier/Particles/StandardModel/ElectroweakCouplings/WBosonMass.lean",
+   "PhyslibFrontier/Particles/StandardModel/ElectroweakGaugeBosons/ZBoson.lean"
+  ]
+ },
+ {
+  "ticket": "the-one-loop-running-coupling-and-asymptotic-freedom",
+  "against": "with Frontier",
+  "label": "covered",
+  "wanted": [
+   "PhyslibFrontier/Particles/OneLoopRunning/"
+  ],
+  "words": 0.49265220076114313,
+  "meaning": 0.7921283841133118,
+  "both": 1.772287957192669,
+  "rank words": 1,
+  "top words": [
+   "PhyslibFrontier/Particles/OneLoopRunning/IsAsymptoticallyFree.lean",
+   "PhyslibFrontier/Particles/QuantumChromodynamics/OneLoopRunning.lean",
+   "PhyslibFrontier/Particles/OneLoopRunning/IsSolutionOn.lean"
+  ],
+  "rank meaning": 1,
+  "top meaning": [
+   "PhyslibFrontier/Particles/OneLoopRunning/IsAsymptoticallyFree.lean",
+   "PhyslibFrontier/Particles/OneLoopRunning/InverseSquaredCoupling.lean",
+   "PhyslibFrontier/Particles/OneLoopRunning/IsSolutionOn.lean"
+  ],
+  "rank both": 1,
+  "top both": [
+   "PhyslibFrontier/Particles/OneLoopRunning/IsAsymptoticallyFree.lean",
+   "PhyslibFrontier/Particles/QuantumChromodynamics/OneLoopRunning.lean",
+   "PhyslibFrontier/Particles/OneLoopRunning/IsSolutionOn.lean"
+  ]
+ }
+]
