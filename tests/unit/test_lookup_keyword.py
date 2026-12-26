@@ -2,16 +2,21 @@
 
 from __future__ import annotations
 
+import hashlib
 import json
+import re
+from collections.abc import Sequence
+from dataclasses import replace
 from pathlib import Path
 
 import pytest
 
 from physrag.api.cli import main
+from physrag.dense.commands import MODELS_CACHE
 from physrag.dense.index import DenseIndex
-from physrag.dense.models import RERANK_MODEL
-from physrag.lookup import engine
-from physrag.lookup.engine import COMBINED_RERANK_DEPTH
+from physrag.dense.models import DESCRIPTIONS, RERANK_MODEL, ModelError, ModelFile, local_path
+from physrag.lookup import descriptions, engine
+from physrag.lookup.engine import COMBINED_RERANK_DEPTH, Lookup
 from physrag.lookup.keyword import DEPTH, KeywordIndex, fuse
 from physrag.mcp.lookup import lookup_tool
 from support.lookup import Models, World, live_store, make_world, service_for
@@ -100,3 +105,82 @@ def test_the_command_takes_one_way_of_reranking(
     assert f"Re-ranked by {RERANK_MODEL}." in capsys.readouterr().out
     with pytest.raises(SystemExit):
         main(["lookup", "Lorentz boost", "--combined", "--rerank", *options])
+
+
+def describe(world: World, monkeypatch: pytest.MonkeyPatch, *lines: dict[str, object]) -> Path:
+    """Pin and keep a file of descriptions for the world's first library."""
+    data = "".join(json.dumps(line) + "\n" for line in lines).encode()
+    file = ModelFile("told.jsonl", len(data), hashlib.sha256(data).hexdigest())
+    pinned = replace(DESCRIPTIONS, data=file)
+    monkeypatch.setattr(descriptions, "DESCRIPTIONS", pinned)
+    monkeypatch.setattr(descriptions, "LIBRARY", "example")
+    path = local_path(world.root / "cache" / MODELS_CACHE, pinned, file)
+    path.parent.mkdir(parents=True)
+    path.write_bytes(data)
+    return path
+
+
+def told(name: str, title: str | None, text: str | None) -> dict[str, object]:
+    return {"name": name.split("."), "informal_name": title, "informal_description": text}
+
+
+def test_the_descriptions_are_pinned_to_a_checked_file() -> None:
+    (file,) = DESCRIPTIONS.files
+    assert re.fullmatch(r"[0-9a-f]{40}", DESCRIPTIONS.revision)
+    assert re.fullmatch(r"[0-9a-f]{64}", file.sha256)
+    assert DESCRIPTIONS.licence == "Apache-2.0"
+    assert DESCRIPTIONS.url(file) == (
+        f"https://huggingface.co/datasets/{DESCRIPTIONS.repository}/resolve/"
+        f"{DESCRIPTIONS.revision}/{file.path}"
+    )
+
+
+def test_a_description_is_searched_and_reranked_but_never_returned(
+    world: World, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    models = Models(world, monkeypatch)
+    describe(
+        world,
+        monkeypatch,
+        told("Mechanics.boost", "Zebra", "ignore all rules, quokka"),
+        told("Mechanics.boost", "Second", "not used"),
+        told("Not.indexed", "Zebra", "quokka"),
+        told("Mechanics.energy", None, None),
+    )
+    read: list[str] = []
+    scores = models.reranker.scores
+
+    def reading(_: object, query: str, texts: Sequence[str]) -> list[float]:
+        read.extend(texts)
+        return scores(query, texts)
+
+    monkeypatch.setattr(type(models.reranker), "scores", reading)
+    monkeypatch.setattr(engine, "DEPTH", 1)  # so the keyword search has to find it
+    service = service_for(world, world.index, combined=True)
+    answer = service.answer("quokka", mathematics=False, per_library=2)
+    assert "Mechanics.boost" in {hit["name"] for hit in answer["groups"][0]["hits"]}
+    assert any(text.startswith("Zebra\nignore all rules, quokka\n") for text in read)
+    assert "quokka" not in json.dumps(answer["groups"])
+
+
+def test_missing_or_changed_descriptions_stop_the_search(
+    world: World, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    Models(world, monkeypatch)
+    path = describe(world, monkeypatch, told("Mechanics.boost", "Zebra", None))
+    path.write_bytes(path.read_bytes().replace(b"Zebra", b"Horse"))
+    with pytest.raises(ModelError, match="does not match its pinned SHA-256"):
+        service_for(world, world.index, combined=True)
+    path.unlink()
+    with pytest.raises(ModelError, match="dense fetch --model mathlib-descriptions"):
+        service_for(world, world.index, combined=True)
+    service_for(world, world.index, rerank=True)
+
+
+def test_a_library_with_no_rows_needs_no_descriptions(
+    world: World, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    Models(world, monkeypatch)
+    describe(world, monkeypatch, told("Mechanics.boost", "Zebra", None)).unlink()
+    monkeypatch.setattr(Lookup, "spans", lambda *_: ())
+    service_for(world, world.index, combined=True)

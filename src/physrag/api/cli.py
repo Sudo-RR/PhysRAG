@@ -30,6 +30,7 @@ from physrag.benchmark.tasks import (
 from physrag.dense.models import (
     DEFAULT_BATCH,
     DEFAULT_MAX_TOKENS,
+    DESCRIPTIONS,
     LOOKUP_MODEL,
     MODELS,
     RERANK_MODEL,
@@ -332,7 +333,8 @@ def _add_rerank(parser: argparse.ArgumentParser) -> None:
         "--combined",
         action="store_true",
         help="join a keyword search to the search by meaning, then reorder more of each "
-        "library's best hits than --rerank does: the best answers and the slowest",
+        "library's best hits than --rerank does: the best answers and the slowest; for Mathlib "
+        f"it also needs {DESCRIPTIONS.id} fetched",
     )
 
 
@@ -581,7 +583,8 @@ def _add_dense(commands: argparse._SubParsersAction[argparse.ArgumentParser]) ->
         action="append",
         required=True,
         choices=sorted(pinned()),
-        help=f"model (repeatable); {RERANK_MODEL} is the reranker of --rerank",
+        help=f"model (repeatable); {RERANK_MODEL} is the reranker of --rerank, "
+        f"and --combined also needs {DESCRIPTIONS.id}",
     )
     index = dense_commands.add_parser(
         "index", help="embed every declaration under the sources' roots, at pinned commits"

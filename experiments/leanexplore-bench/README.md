@@ -63,7 +63,7 @@ this line of work stops. The time to re-rank is reported, since the search must 
 ### Result of the second round, 26 December 2026: passed
 
 [Run 51990939279](https://github.com/Sudo-RR/PhysRAG/actions/runs/51990939279), the same index; every query's hits are
-in [run2.jsonl](run2.jsonl). `python bench.py report development.jsonl run2.jsonl <published runs>` prints the tables.
+in [run2.jsonl](run2.jsonl). `python bench.py report development.jsonl rerank run2.jsonl <published runs>` prints the tables.
 
 | Arm | Score | 95% | Against `rerank` | First hit right | In first 10 |
 |---|---|---|---|---|---|
@@ -82,3 +82,88 @@ in [run2.jsonl](run2.jsonl). `python bench.py report development.jsonl run2.json
 - The gain was measured on the queries that suggested the change. It is not confirmed on the test split.
 
 The lookup has it as `--combined`, which re-ranks 20 ([docs/lookup.md](../../docs/lookup.md#combined-search)).
+
+## Third round: plain-English descriptions
+
+Status: plan written on 2026-12-26, before this round was scored.
+
+**Why.** On the same 640 queries, `combined rerank50` misses the first 10 for 189. In 160 of those the answer never
+reaches the 50 candidates. When under 20% of a query's words are in the answer's text, it finds 23% in 10 and Lean
+Finder 88%. Only 29% of Mathlib's rows have a doc comment, while LeanSearch and LeanExplore search a description of
+each declaration, written by a language model.
+
+**Descriptions.** LeanSearch v2's, for Mathlib v4.28.0-rc1
+([Apache-2.0](https://huggingface.co/datasets/FrenzyMath/lsv2-mathlib-v4.28.0-rc1-jsonl) at `c5f07cc71d42`, by SHA-256):
+the short name and the description. They are joined to the index by full name; a row without one keeps its place in the
+other searches. They are embedded by the lookup's own model, bge-small-en-v1.5. None is committed.
+
+- `combined rerank50`: the second round's arm, run again. **The baseline.**
+- `described rerank50`: a third ranking, by the descriptions' vectors, joins the other two (first 50 of each, the same
+  fusion, first 50 kept), and the reranker reads the description and then the usual text. **The arm being tested.**
+- `described rerank50, code read`: the same 50, but the reranker reads the usual text only.
+- `described`: those 50, not re-ranked. `descriptions alone`: the new ranking by itself.
+- `unboosted rerank50`: the baseline without the namespace boost. A separate question, with no part in the pass mark.
+
+**Pass mark.** `described rerank50` beats the baseline by at least 5 points, with a 95% interval above zero.
+
+**Known in advance.** The model that wrote three of the four buckets saw LeanExplore's descriptions, which may favour
+any description. The real questions don't have that bias, so their score is reported beside the total.
+
+### Result of the third round, 26 December 2026: passed
+
+[Run 51997284980](https://github.com/Sudo-RR/PhysRAG/actions/runs/51997284980), index `5ac14a3f0fb8`; every query's hits
+are in [run3.jsonl](run3.jsonl). 201,126 of 252,347 Mathlib rows have a description. The baseline's hits equal the second
+round's for all 640 queries. `python bench.py report development.jsonl "combined rerank50" run3.jsonl <published runs>`
+prints the tables.
+
+| Arm | Score | 95% | Against the baseline | First hit right | In first 10 | In 50 |
+|---|---|---|---|---|---|---|
+| **`described rerank50`** | **65.6** | 62.4 to 68.7 | **+12.9** (9.9 to 15.8) | 58.3% | 79.1% | 84.7% |
+| `described rerank50, code read` | 54.9 | 51.6 to 58.1 | +2.2 (1.0 to 3.6) | 44.2% | 75.6% | 84.7% |
+| `unboosted rerank50` | 52.8 | 49.4 to 56.1 | +0.1 (-0.0 to 0.3) | 43.6% | 70.3% | 75.2% |
+| `combined rerank50`, the baseline | 52.7 | 49.3 to 56.0 | | 43.4% | 70.5% | 75.0% |
+| `described`, not re-ranked | 42.4 | 39.1 to 45.6 | -10.3 (-13.1 to -7.6) | 32.3% | 65.8% | 84.7% |
+| `descriptions alone` | 38.6 | 35.4 to 41.8 | -14.1 (-17.9 to -10.3) | 31.4% | 53.8% | 66.1% |
+
+- **By bucket,** `described rerank50` against the baseline: formal +1.5 (-3.1 to 6.1), names and keywords +16.7 (10.5 to
+  23.2), natural language +22.1 (15.8 to 28.7), real questions +11.1 (5.4 to 17.0), which reach 46.4.
+- **Where the gain comes from:** most of it needs the reranker to read the description. The third search alone, with the
+  reranker still reading code, gives +2.2.
+- **Against the hosted engines:** 15.0 above LeanExplore (11.6 to 18.4), no clear difference from Octo Search (-3.3, -6.6
+  to 0.3), 8.1 below LeanSearch (4.8 to 11.4) and 18.6 below Lean Finder (15.4 to 21.9). On real questions Octo Search is
+  still 9.4 ahead (3.4 to 15.5).
+- **Fewer re-ranked,** worked out afterwards from the saved orders: 10 gives 56.9, 20 gives 62.9, 30 gives 64.6.
+- **A possible loss:** queries that are a single name fell by 8.6 (0.0 to 18.8; 32 queries).
+- The namespace boost makes no difference once 50 are re-ranked.
+- These are the queries that suggested the change, and the descriptions cover Mathlib only. It is not confirmed on the
+  test split or for Physlib, and the lookup does not have it (the fourth round changes that).
+
+## Fourth round: descriptions without vectors
+
+Status: plan written on 2026-12-26, before this round was scored.
+
+**Why.** Embedding the descriptions takes a laptop over an hour, and PhysRAG publishes no files. Most of the third
+round's gain needed the reranker to read them, so a keyword search may be enough to find the answers.
+
+**Arms,** each with the best 20 re-ranked, as `--combined` does, and the reranker reading the description and the text:
+
+- `read only`: the searches of `--combined`, unchanged.
+- `one keyword index`: the keyword search's texts gain the descriptions.
+- `two keyword indexes`: a keyword search of the descriptions alone is a third ranking.
+
+**Rule.** The third round's arm at 20 re-ranked gives 62.9. The best of these arms is built into `--combined` if it is
+no more than 2 points below that; otherwise the vectors are. The arms are chosen on the queries that they are scored on.
+
+### Result of the fourth round, 26 December 2026
+
+[Run 52001628827](https://github.com/Sudo-RR/PhysRAG/actions/runs/52001628827), the same index; every query's hits are in
+[run4.jsonl](run4.jsonl). **By the rule, `one keyword index` is built into `--combined`, and no vectors are needed.**
+
+| Arm, 20 re-ranked | Score | 95% | Against the vectors | In first 10 |
+|---|---|---|---|---|
+| **`one keyword index`** | **64.7** | 61.4 to 67.9 | +1.8 (0.0 to 3.6) | 76.6% |
+| The third round's, with vectors | 62.9 | 59.5 to 66.1 | | 74.7% |
+| `two keyword indexes` | 62.8 | 59.5 to 66.2 | -0.1 (-1.7 to 1.6) | 73.3% |
+| `read only` | 55.0 | 51.5 to 58.5 | -7.9 (-10.2 to -5.6) | 66.1% |
+
+`one keyword index` by bucket: formal 60.3, names and keywords 76.2, natural language 75.9, real questions 46.1.

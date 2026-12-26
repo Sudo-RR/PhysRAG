@@ -13,6 +13,7 @@ from physrag.dense import commands as dense_commands
 from physrag.dense import embed, rerank
 from physrag.dense.commands import LazyReranker
 from physrag.dense.models import (
+    DESCRIPTIONS,
     MODELS,
     RERANK_MODEL,
     RERANKERS,
@@ -47,7 +48,7 @@ def test_the_reranker_is_pinned_to_checked_files() -> None:
         assert model.url(file) == (
             f"https://huggingface.co/{model.repository}/resolve/{model.revision}/{file.path}"
         )
-    assert pinned() == {**MODELS, **RERANKERS}
+    assert pinned() == {**MODELS, **RERANKERS, DESCRIPTIONS.id: DESCRIPTIONS}
     assert not set(MODELS) & set(RERANKERS)
 
 

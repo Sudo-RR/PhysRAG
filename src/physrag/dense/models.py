@@ -1,5 +1,5 @@
 """Models PhysRAG may load, pinned to files checked by SHA-256: embedding models, and the
-reranker that ``--rerank`` uses.
+reranker that ``--rerank`` uses. The descriptions that ``--combined`` reads are pinned here too.
 
 A model is admitted only as files listed here: an ONNX graph and a ``tokenizer.json``,
 each at a fixed revision of its repository, with its size and SHA-256. Nothing from the
@@ -185,12 +185,45 @@ RERANKERS: Final[Mapping[str, RerankerModel]] = {
     )
 }
 
-type PinnedModel = EmbeddingModel | RerankerModel
+
+@dataclass(frozen=True, slots=True)
+class DescriptionSet:
+    """A published file of plain-English descriptions: data, not a model, fetched and checked
+    the same way."""
+
+    id: str
+    repository: str
+    revision: str
+    licence: str
+    data: ModelFile
+
+    @property
+    def files(self) -> tuple[ModelFile]:
+        return (self.data,)
+
+    def url(self, file: ModelFile) -> str:
+        return f"{HUB}/datasets/{self.repository}/resolve/{self.revision}/{file.path}"
+
+
+DESCRIPTIONS: Final = DescriptionSet(
+    id="mathlib-descriptions",
+    repository="FrenzyMath/lsv2-mathlib-v4.28.0-rc1-jsonl",
+    revision="c5f07cc71d42fa6a54ed16e2e5d3eb6b657367a0",
+    licence="Apache-2.0",
+    data=ModelFile(
+        "lsv2-mathlib-v4.28.0-rc1.jsonl",
+        332_091_886,
+        "457ab5db0288307d8910215d73c3917149164edb4e3e4bdc1e5daab6f895f634",
+    ),
+)
+
+type PinnedModel = EmbeddingModel | RerankerModel | DescriptionSet
 
 
 def pinned() -> dict[str, PinnedModel]:
-    """Every model ``physrag dense fetch`` can fetch, embedding or re-ranking, by ID."""
-    return {**MODELS, **RERANKERS}
+    """Everything ``physrag dense fetch`` can fetch, by ID: embedding models, rerankers and
+    the descriptions."""
+    return {**MODELS, **RERANKERS, DESCRIPTIONS.id: DESCRIPTIONS}
 
 
 def local_path(models_dir: Path, model: PinnedModel, file: ModelFile) -> Path:

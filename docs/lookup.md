@@ -345,14 +345,15 @@ What they show:
 
 ## Combined search
 
-`--combined` gives the lookup's best answers. It searches each library by keyword as well as by meaning, joins the two, and reorders the best 20 with the reranker of [Re-ranking](#re-ranking). `physrag lookup`, `physrag mcp`, `physrag serve` and `physrag quality` take it. It is off by default and can't be given with `--rerank`.
+`--combined` gives the lookup's best answers. It searches each library by keyword as well as by meaning, with a plain-English description of most of Mathlib's declarations, joins the two, and reorders the best 20 with the reranker of [Re-ranking](#re-ranking). `physrag lookup`, `physrag mcp`, `physrag serve` and `physrag quality` take it. It is off by default and can't be given with `--rerank`.
 
 ```bash
-uv run physrag dense fetch --model gte-reranker-modernbert-base
+uv run physrag dense fetch --model gte-reranker-modernbert-base --model mathlib-descriptions
 uv run physrag mcp --combined --index runs/lookup
 ```
 
 - **How it works.** The keyword search is BM25 (SQLite's FTS5) over the texts the index holds, split into words and symbols, with a name counting three times. The best 50 of each search are joined by reciprocal rank fusion. A hit's score is still its cosine similarity. An exact name is answered as before.
+- **Descriptions.** Most of Mathlib has no doc comment. [LeanSearch v2's authors](https://huggingface.co/datasets/FrenzyMath/lsv2-mathlib-v4.28.0-rc1-jsonl) published a description of each declaration (Apache-2.0), written by a language model. The keyword search and the reranker read them before a declaration's text. They are joined by full name and cover about 80% of Mathlib's rows. They were written for Mathlib v4.28.0-rc1, so one can be out of date. They are never returned, and Physlib has none: its own doc comments are read as before. An index with no Mathlib rows doesn't need them.
 - **Cost.** Up to 20 model runs a library, twice `--rerank`'s, at about 0.16 seconds each on a GitHub runner. The keyword index is made in memory whenever an index is opened, so prefer `mcp` or `serve`, which keep it, to repeated `physrag lookup` commands.
 
 **Main result, 26 December 2026.** [LeanExplore Bench](https://arxiv.org/abs/2612.00494), a public benchmark of Lean search engines, on its 640 development queries about Mathlib. The score is out of 100 (MRR@10, the mean of four kinds of query).
@@ -362,17 +363,19 @@ uv run physrag mcp --combined --index runs/lookup
 | Lean Finder | 84.2 |
 | LeanSearch | 73.7 |
 | Octo Search | 68.8 |
-| PhysRAG, combined, 50 re-ranked | **52.7** |
-| PhysRAG, combined, 20 re-ranked: `--combined` | **50.8** |
+| PhysRAG, `--combined` | **64.7** |
+| PhysRAG, `--combined` without descriptions, 50 re-ranked | 52.7 |
+| PhysRAG, `--combined` without descriptions | 50.8 |
 | LeanExplore | 50.6 |
 | PhysRAG, `--rerank` | 45.2 |
 | PhysRAG, default | 36.2 |
 | BM25 | 31.7 |
 
-- **50 re-ranked** was the arm tested, against a mark set beforehand: +7.5 over `--rerank` (95% interval 5.3 to 9.7). **20 re-ranked** was worked out afterwards from the same hits.
-- **Not confirmed on the test split.** The change was chosen after a first look at these same queries.
+- **The descriptions** passed a mark set beforehand: +12.9 with 50 re-ranked and the descriptions searched by meaning (95% interval 9.9 to 15.8). Searching them by keyword instead scored as well with 20 re-ranked, 64.7, and needs no vectors.
+- **Not confirmed on the test split.** The changes were chosen on these same queries.
+- **On other queries,** 267 about Mathlib, Physlib and PhyslibFrontier that chose none of this, it scores 66.4, and 64.9 without descriptions. The Writer's `find_declaration`, a keyword search with no model, scores 56.4 ([comparison](../experiments/writer-comparison/README.md)).
 - PhysRAG's own hits weren't graded for extra right answers, as the hosted engines' were, so its scores are lower bounds.
-- Physlib isn't in the benchmark, and `--combined` hasn't been measured on PhysRAG's own query sets.
+- Physlib isn't in the benchmark, and `--combined` hasn't been measured on PhysRAG's frozen query sets.
 
 The plan, every hit and the limits are in [experiments/leanexplore-bench](../experiments/leanexplore-bench/README.md).
 

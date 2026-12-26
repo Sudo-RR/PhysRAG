@@ -1,7 +1,7 @@
 """PhysRAG's lookup on LeanExplore Bench's development queries (README.md).
 
 usage: python bench.py run <index store> <cache dir> <repo root> <development.jsonl> <out.jsonl> <shard> <shards>
-       python bench.py report <development.jsonl> <run.jsonl>...
+       python bench.py report <development.jsonl> <baseline arm> <run.jsonl>...
 
 The queries are untrusted data: they are parsed as JSON, and their strings are only embedded and compared.
 """  # noqa: E501
@@ -153,7 +153,7 @@ def interval(buckets: list[list[float]]) -> str:
     return f"{100 * means[RESAMPLES // 40]:.1f} to {100 * means[-RESAMPLES // 40]:.1f}"
 
 
-def report(queries: str, *runs: str) -> None:
+def report(queries: str, baseline: str, *runs: str) -> None:
     asked = load(queries)
     names = sorted({q["bucket"] for q in asked})
     systems: dict[str, dict[str, list[str]]] = {}
@@ -193,14 +193,14 @@ def report(queries: str, *runs: str) -> None:
         )
         say(f"| {system} | {100 * mean(map(mean, rr)):.1f} | {interval(rr)} | {cells} | {within} |")
         say("   ", {form: round(100 * mean(v), 1) for form, v in sorted(forms.items())})
-    ours = reciprocal["PhysRAG rerank"]
+    ours = reciprocal[f"PhysRAG {baseline}"]
     for system, rr in reciprocal.items():
         if rr is not ours:
             gap = [
                 [b - a for a, b in zip(x, y, strict=True)] for x, y in zip(ours, rr, strict=True)
             ]
             say(
-                f"{system} minus PhysRAG rerank: {100 * mean(map(mean, gap)):+.1f} "
+                f"{system} minus PhysRAG {baseline}: {100 * mean(map(mean, gap)):+.1f} "
                 f"({interval(gap)})"
             )
 
