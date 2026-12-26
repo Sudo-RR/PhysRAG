@@ -137,3 +137,19 @@ prints the tables.
 - The namespace boost makes no difference once 50 are re-ranked.
 - These are the queries that suggested the change, and the descriptions cover Mathlib only. It is not confirmed on the
   test split or for Physlib, and the lookup does not have it.
+
+## Fourth round: descriptions without vectors
+
+Status: plan written on 2026-12-26, before this round was scored.
+
+**Why.** Embedding the descriptions takes a laptop over an hour, and PhysRAG publishes no files. Most of the third
+round's gain needed the reranker to read them, so a keyword search may be enough to find the answers.
+
+**Arms,** each with the best 20 re-ranked, as `--combined` does, and the reranker reading the description and the text:
+
+- `read only`: the searches of `--combined`, unchanged.
+- `one keyword index`: the keyword search's texts gain the descriptions.
+- `two keyword indexes`: a keyword search of the descriptions alone is a third ranking.
+
+**Rule.** The third round's arm at 20 re-ranked gives 62.9. The best of these arms is built into `--combined` if it is
+no more than 2 points below that; otherwise the vectors are. The arms are chosen on the queries that they are scored on.

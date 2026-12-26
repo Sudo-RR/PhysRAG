@@ -1,7 +1,7 @@
 name: Descriptions test
 
 # Do LeanSearch's plain-English descriptions of Mathlib help the lookup (experiments/leanexplore-bench,
-# third round)? No secret, no paid service. The index is the daily rebuild's, read from the cache and never
+# fourth round)? No secret, no paid service. The index is the daily rebuild's, read from the cache and never
 # written. The queries and descriptions are pinned by commit and digest, the models by src/physrag/dense/models.py.
 
 on:
@@ -25,53 +25,8 @@ env:
   QUERIES_SHA256: 9c346904e949893191ec423491f4db5c8ce559e5c0d9cdff85be50acd9abdad8
 
 jobs:
-  embed:
-    name: Embed ${{ matrix.shard }}
-    runs-on: ubuntu-latest
-    timeout-minutes: 90
-    strategy:
-      matrix:
-        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
-      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
-        with:
-          version: "0.13.12"
-      - name: Install locked dependencies
-        run: uv sync --locked --no-dev --extra dense
-      - name: The second round's index from the cache
-        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
-        with:
-          path: ${{ runner.temp }}/store
-          key: lookup-index-51937985140
-          fail-on-cache-miss: true
-      - name: Fetch and check the descriptions and queries
-        run: |
-          curl -fsSL --proto-redir =https --retry 3 -o "$RUNNER_TEMP/corpus.jsonl" "$CORPUS"
-          curl -fsSL --proto-redir =https --retry 3 -o "$RUNNER_TEMP/development.jsonl" "$QUERIES"
-          echo "$CORPUS_SHA256  $RUNNER_TEMP/corpus.jsonl" | sha256sum -c
-          echo "$QUERIES_SHA256  $RUNNER_TEMP/development.jsonl" | sha256sum -c
-      - name: Fetch and check the models
-        run: >-
-          uv run --locked --no-dev --extra dense physrag dense fetch --model bge-small-en-v1.5
-          --cache-dir "$RUNNER_TEMP/physrag"
-      - name: Embed the descriptions
-        env:
-          SHARD: ${{ matrix.shard }}
-        run: >-
-          uv run --locked --no-dev --extra dense python experiments/leanexplore-bench/descriptions.py embed
-          "$RUNNER_TEMP/store" "$RUNNER_TEMP/physrag" . "$RUNNER_TEMP/corpus.jsonl"
-          "$RUNNER_TEMP/vectors-$SHARD.npz" "$SHARD" 16
-      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        with:
-          name: vectors-${{ matrix.shard }}
-          path: ${{ runner.temp }}/vectors-${{ matrix.shard }}.npz
-          retention-days: 7
   run:
     name: Queries ${{ matrix.shard }}
-    needs: embed
     runs-on: ubuntu-latest
     timeout-minutes: 120
     strategy:
@@ -103,17 +58,12 @@ jobs:
           uv run --locked --no-dev --extra dense physrag dense fetch --model bge-small-en-v1.5
           --model gte-reranker-modernbert-base
           --cache-dir "$RUNNER_TEMP/physrag"
-      - name: Fetch the vectors
-        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
-        with:
-          pattern: vectors-*
-          path: ${{ runner.temp }}/vectors
       - name: Run the lookup
         env:
           SHARD: ${{ matrix.shard }}
         run: >-
-          uv run --locked --no-dev --extra dense python experiments/leanexplore-bench/descriptions.py run
-          "$RUNNER_TEMP/store" "$RUNNER_TEMP/physrag" . "$RUNNER_TEMP/corpus.jsonl" "$RUNNER_TEMP/vectors"
+          uv run --locked --no-dev --extra dense python experiments/leanexplore-bench/descriptions.py words
+          "$RUNNER_TEMP/store" "$RUNNER_TEMP/physrag" . "$RUNNER_TEMP/corpus.jsonl"
           "$RUNNER_TEMP/development.jsonl" "$RUNNER_TEMP/part-$SHARD.jsonl" "$SHARD" 16
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:

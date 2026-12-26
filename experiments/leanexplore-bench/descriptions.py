@@ -1,6 +1,7 @@
-"""Does a plain-English description of each Mathlib declaration help the lookup? (README.md, third round)
+"""Does a plain-English description of each Mathlib declaration help the lookup? (README.md, third and fourth rounds)
 
 usage: python descriptions.py embed <store> <cache dir> <repo root> <corpus.jsonl> <out.npz> <shard> <shards>
+       python descriptions.py words <store> <cache dir> <repo root> <corpus.jsonl> <development.jsonl> <out.jsonl> <shard> <shards>
        python descriptions.py run <store> <cache dir> <repo root> <corpus.jsonl> <vectors dir> <development.jsonl> <out.jsonl> <shard> <shards>
 
 The descriptions are untrusted data: they are parsed as JSON, and only embedded, scored and compared.
@@ -168,5 +169,65 @@ def run(
             file.write(json.dumps(row, ensure_ascii=False) + "\n")
 
 
+def words_only(
+    store: str,
+    cache: str,
+    repo: str,
+    corpus: str,
+    queries: str,
+    out: str,
+    shard: str,
+    shards: str,
+) -> None:
+    """The fourth round: descriptions searched by keyword, so none is embedded."""
+    lookup = open_lookup(store, repo)
+    index = lookup.index
+    rows, described = descriptions(lookup, corpus)
+    say("index", index.manifest["digest"], "Mathlib rows", len(rows), "described", len(described))
+    name = {r: str(index.rows[r][4]) for r in rows}
+    both = {
+        r: f"{described[r]}\n{index.text(r)}" if r in described else index.text(r) for r in rows
+    }
+    code = KeywordIndex((r, name[r], index.text(r)) for r in rows)
+    joined = KeywordIndex((r, name[r], both[r]) for r in rows)
+    english = KeywordIndex((r, name[r], described[r]) for r in described)
+    embedder = embedder_for(lookup, cache)
+    reranker = LazyReranker(threads=None, cache_dir=Path(cache))
+    asked = [json.loads(line) for line in Path(queries).read_text(encoding="utf-8").splitlines()]
+    with Path(out).open("w", encoding="utf-8") as file:
+        for query in asked[int(shard) :: int(shards)]:
+            text = query["query"].strip()
+            answer = lookup.find(
+                text,
+                mathematics=True,
+                per_library=DEPTH,
+                embed=lambda q: embedder.embed([q], query=True),
+            )
+            meaning = [h.row for g in answer.groups if g.library.id == "mathlib" for h in g.hits]
+            pools = dict.fromkeys(
+                ("read only", "one keyword index", "two keyword indexes"), meaning
+            )
+            of: dict[int, float] = {}
+            if answer.mode == "words":
+                pools = {
+                    "read only": fuse(meaning, code.best(text)),
+                    "one keyword index": fuse(meaning, joined.best(text)),
+                    "two keyword indexes": fuse(meaning, code.best(text), english.best(text)),
+                }
+                pairs = list(dict.fromkeys(r for pool in pools.values() for r in pool[:20]))
+                of = dict(zip(pairs, reranker.scores(text, [both[r] for r in pairs]), strict=True))
+            arms = {
+                arm: sorted(pool[:20], key=lambda r: of.get(r, 0.0), reverse=True) + pool[20:]
+                for arm, pool in pools.items()
+            }
+            row = {
+                "id": query["id"],
+                "mode": answer.mode,
+                "pairs": len(of),
+                "arms": {arm: [name[r] for r in found] for arm, found in arms.items()},
+            }
+            file.write(json.dumps(row, ensure_ascii=False) + "\n")
+
+
 if __name__ == "__main__":
-    {"embed": embed, "run": run}[sys.argv[1]](*sys.argv[2:])
+    {"embed": embed, "run": run, "words": words_only}[sys.argv[1]](*sys.argv[2:])
