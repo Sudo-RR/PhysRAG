@@ -1,0 +1,90 @@
+# target	meaning	type
+Matrix.fromBlocks_conjTranspose	conjugate transpose of a block matrix	(fromBlocks P Q R S)ᴴ = fromBlocks Pᴴ Rᴴ Qᴴ Sᴴ
+MvPolynomial.mem_homogeneousSubmodule	a polynomial in several variables lies in the submodule of degree n exactly when it is homogeneous of degree n	q ∈ homogeneousSubmodule τ S d ↔ q.IsHomogeneous d
+Nat.cast_nonneg	a natural number viewed in an ordered semiring is at least zero	0 ≤ (k : R)
+Representation.trivial_apply	the trivial representation leaves every vector fixed	trivial R H W h w = w
+Filter.map	push a filter forward along a function	(α → β) → Filter α → Filter β
+Module.Basis.mk	build a basis from a linearly independent family that spans	LinearIndependent R v → ⊤ ≤ span R (range v) → Basis ι R M
+ContinuousLinearMap.coe_coe	a continuous linear map seen as a linear map is the same function	⇑(g : E →ₛₗ[σ] F) = g
+Circle.coe_pow	power of a point on the unit circle, seen as a complex number	↑(w ^ k) = (w : ℂ) ^ k
+Complex.exp_conj	exponential of the complex conjugate	exp (conj z) = conj (exp z)
+Finset.Ioi	the finite set of all elements strictly above a given one	α → Finset α
+ENNReal.ofReal_mul	converting a product of reals to extended nonnegative reals	ENNReal.ofReal (a * b) = ENNReal.ofReal a * ENNReal.ofReal b
+div_lt_iff₀	move a positive denominator to the other side of a strict inequality	0 < z → (x / z < y ↔ x < y * z)
+neg_div	a minus sign comes out of the numerator of a fraction	-x / y = -(x / y)
+Topology.IsEmbedding	a map that is a homeomorphism onto its image	(X → Y) → Prop
+measurableSet_ball	open balls in a metric space are measurable	MeasurableSet (ball a r)
+Matrix.linftyOpNormedRing	normed ring structure on square matrices from the maximum row sum norm	NormedRing (Matrix m m R)
+fderiv_const_mul	derivative of a constant times a function	fderiv K (fun z => c * f z) z₀ = c • fderiv K f z₀
+Complex.I_im	imaginary part of the imaginary unit	I.im = 1
+DenseRange	the image of a function is dense	(α → X) → Prop
+LinearMap.extendOfIsometry_eq	an isometry defined on a dense subspace, extended to the whole space, agrees with the original on the subspace	g.extendOfIsometry hd hn (e y) = g y
+mul_left_inj	cancel a common factor on the right in a group	y * x = z * x ↔ y = z
+Real.fourier_eq'	the Fourier transform written as an integral with the complex exponential	𝓕 g k = ∫ x, Complex.exp (↑(-2 * π * ⟪x, k⟫) * Complex.I) • g x
+sub_add_sub_cancel	differences telescope: a minus b plus b minus c	x - y + (y - z) = x - z
+Matrix.fromBlocks_inj	two block matrices are equal exactly when their blocks are	fromBlocks P Q R S = fromBlocks P' Q' R' S' ↔ P = P' ∧ Q = Q' ∧ R = R' ∧ S = S'
+mul_pow	power of a product of commuting elements	(x * y) ^ k = x ^ k * y ^ k
+Representation.subrepresentation	restrict a representation to an invariant subspace	(U : Submodule R W) → (∀ h, U ≤ U.comap (ρ h)) → Representation R H U
+Equiv.Perm.inv_def	the inverse of a permutation is the inverse equivalence	σ⁻¹ = σ.symm
+LinearMap.compl₂_apply	value of a bilinear map precomposed with a linear map in its second argument	b.compl₂ l x y = b x (l y)
+SchwartzMap.norm_le_seminorm	a Schwartz function is bounded pointwise by its zeroth seminorm	‖g x‖ ≤ (SchwartzMap.seminorm K 0 0) g
+Electromagnetism.ElectromagneticPotential.toFieldStrength_equivariant	the field strength tensor transforms covariantly under Lorentz transformations	(L • P).toFieldStrength y = L • P.toFieldStrength (L⁻¹ • y)
+LorentzGroup.isOrthochronous_iff_toVector_timeComponet_nonneg	a Lorentz transformation preserves the direction of time exactly when the image of the time axis has nonnegative time component	IsOrthochronous L ↔ 0 ≤ (toVector L).timeComponent
+Electromagnetism.ElectromagneticPotential.harmonicWaveX	a monochromatic electromagnetic wave travelling along the x axis	FreeSpace → ℝ → (Fin d → ℝ) → (Fin d → ℝ) → ElectromagneticPotential d.succ
+Lorentz.Vector.smul_eq_mulVec	a Lorentz transformation acts on a vector by matrix multiplication	L • v = ⟨L.1 *ᵥ v.val⟩
+Electromagnetism.ElectromagneticPotential.magneticFieldMatrix_diag_eq_zero	the diagonal entries of the magnetic field matrix vanish	P.magneticFieldMatrix c s y (j, j) = 0
+Lorentz.Vector.causallyFollows_zero_sub	if one event is in the causal future of another, their difference is in the causal future of the origin	causallyFollows a b → causallyFollows 0 (b - a)
+lorentzAlgebra.exp_mem_lorentzGroup	exponentiating an element of the Lorentz Lie algebra gives a Lorentz transformation	NormedSpace.exp X.1 ∈ LorentzGroup 3
+lorentzAlgebra.rotation_val	the matrix underlying a rotation element of the Lorentz algebra	(rotation j).1 = rotationGenerator j
+PauliMatrix.vectorMatrix_sq	the square of a real vector dotted into the Pauli matrices is its length squared times the identity	vectorMatrix v * vectorMatrix v = (∑ j, v j ^ 2 : ℝ) • 1
+LorentzGroup.transpose_mem_rotations	the transpose of a Lorentz matrix is a rotation exactly when the matrix is	transpose L ∈ Rotations d ↔ L ∈ Rotations d
+Fermion.LeftHandedWeyl.rep_apply	SL(2,C) acts on left-handed Weyl spinors by matrix multiplication	rep A χ = ⟨A.1 *ᵥ χ.1⟩
+LorentzGroup.mem_rotations_iff	a Lorentz transformation is a spatial rotation when its time-time entry is one and its determinant is one	L ∈ Rotations d ↔ L.1 (Sum.inl 0) (Sum.inl 0) = 1 ∧ IsProper L
+QuantumMechanics.positionCLM_apply	the position operator multiplies a wave function by a coordinate	𝐱 j φ y = y j * φ y
+Electromagnetism.ElectromagneticPotential.toFieldStrength_eval_add	components of the field strength are additive in the potential	(P + Q).toFieldStrength y component = P.toFieldStrength y component + Q.toFieldStrength y component
+Space.curl_differentiable_time	the curl of a time-dependent vector field is differentiable in time	Differentiable ℝ (fun s => (∇ ⨯ g s) y)
+PauliMatrix.σ1_σ2_commutator	commutator of the first two Pauli matrices	σ1 * σ2 - σ2 * σ1 = (2 * I) • σ3
+Fermion.Dirac.gamma	gamma matrices acting on Dirac spinors	Fin 1 ⊕ Fin 3 → Module.End ℂ Dirac
+PauliMatrix.pauliBasis'	the Pauli matrices as a real basis of the two by two hermitian matrices	Basis (Fin 1 ⊕ Fin 3) ℝ (selfAdjoint (Matrix (Fin 2) (Fin 2) ℂ))
+LorentzGroup.toVector_eq_basis_iff_timeComponent_eq_one	a Lorentz transformation fixes the time axis exactly when its time-time entry is one	toVector L = basis (Sum.inl 0) ↔ L.1 (Sum.inl 0) (Sum.inl 0) = 1
+Lorentz.Vector.sqrt_mul_sqrt_le_minkowskiProduct_of_causallyFollows	reversed Cauchy-Schwarz inequality for future-directed causal vectors	√⟪a, a⟫ₘ * √⟪b, b⟫ₘ ≤ ⟪a, b⟫ₘ
+SpaceTime.deriv_commute	partial derivatives on spacetime commute for twice differentiable functions	∂_ α (∂_ β g) = ∂_ β (∂_ α g)
+lorentzAlgebra.exp_mem_restricted_lorentzGroup	the exponential of the Lorentz algebra lands in the proper orthochronous Lorentz group	(⟨NormedSpace.exp X.1, _⟩ : LorentzGroup 3) ∈ LorentzGroup.restricted 3
+Space.deriv	partial derivative of a function on space along a coordinate direction	Fin d → (Space d → E) → Space d → E
+QuantumMechanics.positionCLM_inner	the position operator is symmetric with respect to the inner product on Schwartz functions	⟪𝐱 j φ, χ⟫_ℂ = ⟪φ, 𝐱 j χ⟫_ℂ
+Lorentz.Vector.spatialPart_basis_sum_inl	the unit time vector has zero spatial part	spatialPart (basis (Sum.inl 0)) j = 0
+Electromagnetism.LorentzCurrentDensity.currentDensity_zero	the spatial current of the zero four-current is zero	currentDensity c (0 : LorentzCurrentDensity d) = 0
+StandardModel.HiggsField.toHiggsVec	view a Higgs field as a function from spacetime to two-component complex vectors	HiggsField → SpaceTime → HiggsVec
+PauliMatrix.σ3_σ1_commutator	commutator of the third and first Pauli matrices	σ3 * σ1 - σ1 * σ3 = (2 * I) • σ2
+Lorentz.Vector.spatialPart_apply_eq_toCoord	a component of the spatial part of a four-vector is the matching coordinate	spatialPart w j = w (Sum.inr j)
+LTMCTUnitChoices.dimScale_pos	the factor for changing between two systems of units is positive	0 < dimScale v w D
+TwoToTwoKinematics.ofIncomingOutgoing_momentum_three	in two-to-two scattering built from incoming and outgoing momenta, the last momentum is minus the second outgoing one	(ofIncomingOutgoing a b c d h).momentum 3 = -d
+Lorentz.Vector.orbit_neg_masslessMomentum	the restricted Lorentz orbit of a negative energy lightlike momentum is the reflected light cone	MulAction.orbit (LorentzGroup.restricted 3) (-masslessMomentum c E 2) = -(massShell c 0)
+QuantumMechanics.WeylSystem.inner_apply_apply	inner product of two vectors after applying two Weyl operators, moved onto one side with a phase	inner ℂ (U a φ) (U b χ) = exp (I * ω a b / 2) * inner ℂ φ (U (b - a) χ)
+LinearMap.BilinForm.mem_orthogonal_span_pair	a vector is orthogonal to the span of two vectors when it is orthogonal to both	w ∈ B.orthogonal (span K {a, b}) ↔ B a w = 0 ∧ B b w = 0
+Lorentz.Vector.causallyFollows_of_mem_futureLightConeBoundary	points on the surface of the future light cone are in the causal future	b ∈ futureLightConeBoundary a → causallyFollows a b
+Fermion.Dirac.gamma_chiralBasis_equivFun_symm	gamma matrices acting on a Dirac spinor given by its coordinates in the chiral basis	gamma ν (chiralBasis.equivFun.symm u) = chiralBasis.equivFun.symm (gammaCoordCLM ν u)
+lorentzAlgebra.I_smul_leftHandedWeylRepresentation_pauliLubanski_masslessMomentum_mulVec_basis_one	the Pauli-Lubanski vector of a massless left-handed particle acting on the surviving spin state is proportional to the momentum	(I • leftHandedWeylRepresentation (pauliLubanski (masslessMomentum c E 2) ν)) *ᵥ basis 1
+lorentzAlgebra.pauliLubanskiSquare_diracRepresentation	the square of the Pauli-Lubanski vector on Dirac spinors shows spin one half	pauliLubanskiSquare diracRepresentation k = ((3 / 4 : ℝ) * ⟪k, k⟫ₘ) • 1
+Lorentz.ISL2C.norm_inducedUnitaryRepresentation	the induced representation of the Poincaré group preserves the norm	‖inducedUnitaryRepresentation ℏ L hL D hD hD' ν h φ‖ = ‖φ‖
+CanonicalEnsemble.toFiniteTarget_timeEvolution	time evolution of the quantum system made from a finite canonical ensemble is a diagonal matrix of phases	E.toFiniteTarget.timeEvolution s = Matrix.toEuclideanCLM (diagonal phases)
+Lorentz.ISL2C.coeFn_inducedUnitaryRepresentationHelicity_ofSL2C_rotationAxis_two	a rotation about the z axis acts on massless one-particle wave functions by a helicity phase and a rotated momentum	inducedUnitaryRepresentationHelicity ℏ c hE m (ofSL2C (rotationAxis 2 φ)) g =ᵐ[ν] fun k => Complex.exp (m / 2 * φ * I) • g _
+Matrix.trace_kroneckerSum_mul_mul	trace of a product of three Kronecker sums of traceless matrices	(kroneckerSum X₁ Y₁ * kroneckerSum X₂ Y₂ * kroneckerSum X₃ Y₃).trace
+FermionRepresentation.tensorProduct	tensor product of the fermion representations of two gauge algebras	FermionRepresentation L n → FermionRepresentation L' m → FermionRepresentation (L × L') (n * m)
+Lorentz.Vector.mem_futureLightConeBoundary_iff	a point is on the future light cone when its separation is lightlike and future directed	b ∈ futureLightConeBoundary a ↔ ⟪b - a, b - a⟫ₘ = 0 ∧ 0 ≤ (b - a).timeComponent
+Lorentz.Vector.exists_norm_eq_one_and_spatialPart_eq_smul	every four-vector's spatial part is its length times a unit direction	∃ u : EuclideanSpace ℝ (Fin (d + 1)), ‖u‖ = 1 ∧ w.spatialPart = ‖w.spatialPart‖ • u
+Electromagnetism.ElectromagneticPotential.poyntingVector_eq_crossProduct	energy flux of the electromagnetic field as the cross product of the electric and magnetic fields	P.poyntingVector 𝓕 s y j = 1 / 𝓕.μ₀ * crossProduct (P.electricField 𝓕.c s y) (P.magneticField 𝓕.c s y) j
+Lorentz.Vector.timeComponent_ofTemporalComponent_add_ofSpatialComponent	the time component of a four-vector assembled from a time and a spatial vector is the time	(ofTemporalComponent s + ofSpatialComponent y).timeComponent = s
+lorentzAlgebra.eq_leftHandedWeylRepresentation_of_trace_eq_zero	a traceless two by two matrix that generates a Lorentz algebra element on hermitian matrices is its left-handed Weyl representation	N.trace = 0 → (∀ w, N * toHermitianMatrix w + toHermitianMatrix w * Nᴴ = _) → N = leftHandedWeylRepresentation Y
+SpaceTime.map_mem_futureLightConeBoundary_iff	a map that preserves causal structure maps future light cones to future light cones	f b ∈ futureLightConeBoundary (f a) ↔ b ∈ futureLightConeBoundary a
+StandardModel.HiggsField.norm_covariantDerivative_const	size of the covariant derivative of a constant Higgs field in a gauge background	‖covariantDerivative G ν (const v) y‖ = ‖gaugeAlgebraRepresentation (G y ν) v‖
+PauliMatrix.sum_minkowskiMatrix_smul_pauliMatrix	lowering the index of a vector and contracting with the Pauli matrices gives the other set of Pauli matrices	∑ ν, (minkowskiMatrix ν ν * w ν) • σ ν = ∑ ν, w ν • (pauliSelfAdjoint' ν).1
+Lorentz.SL2C.mul_mul_inv_mem_comap_stabilizer	conjugating a little group element gives an element of the little group of the transformed momentum	N * M * N⁻¹ ∈ (stabilizer (LorentzGroup.restricted 3) (N • k)).comap toRestrictedLorentzGroup
+QuantumMechanics.PolynomialCARAlgebra.liftAlgHom_mk	the homomorphism out of the polynomial CAR algebra evaluated on the class of a free algebra element	liftAlgHom F (mk q) = FreeAlgebra.lift ℂ (fun y => F y) q
+Lorentz.ISL2C.coe_standardBoost	explicit matrix of the boost that takes the rest momentum to a given momentum on the mass shell	(standardBoost c hm k).1 = (√⟪k + restMomentum c m, k + restMomentum c m⟫ₘ)⁻¹ • ∑ ν, _
+Lorentz.Vector.measurableSet_massShell	the mass shell is a measurable set	MeasurableSet (massShell c M)
+Lorentz.SL2C.coe_rotationAxis_eq_smul_one_sub_smul_pauliMatrix	half-angle formula for an SU(2) rotation about a coordinate axis	(rotationAxis j φ).1 = (Real.cos (φ / 2) : ℂ) • 1 - ((Real.sin (φ / 2) : ℂ) * I) • pauliMatrix (Sum.inr j)
+Lorentz.Vector.helicityPhase_eq_one_iff	little group elements of a massless particle with trivial helicity phase are the unipotent lower triangular matrices	helicityPhase c hE M = 1 ↔ ∃ w : ℂ, M.1.1 = !![1, 0; w, 1]
+Lorentz.ISL2C.StandardLorentzTransformation.aestronglyMeasurable_of_measurable_coe	a choice of little group elements over the orbit is almost everywhere strongly measurable if its matrix is measurable	Measurable (fun k => ((S k : SL(2, ℂ)) : Matrix (Fin 2) (Fin 2) ℂ)) → AEStronglyMeasurable S ν
+Electromagnetism.ElectromagneticPotential.deriv_harmonicWave	spacetime derivative of a plane harmonic wave multiplies its amplitude	∂_ ν (harmonicWave ℏ q b e) = harmonicWave ℏ q (-(Complex.I / ℏ) * _ * b) e
+Lorentz.Vector.causallyFollows_lorentzGroup_smul	time-orientation preserving Lorentz transformations preserve causal order	causallyFollows a b → causallyFollows (L • a) (L • b)
