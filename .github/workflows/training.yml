@@ -17,8 +17,8 @@ concurrency:
   cancel-in-progress: true
 
 env:
-  PAIRS: 1024
-  STRIDE: 40
+  PAIRS: 50000
+  STRIDE: 1
   BENCH: https://huggingface.co/datasets/project-numina/lean-explore-bench/resolve/b57a1b2d03d9f1b6737fe1893299ac6b2d5c1962/queries
   DEVELOPMENT_SHA256: 9c346904e949893191ec423491f4db5c8ce559e5c0d9cdff85be50acd9abdad8
   TEST_SHA256: ce5484ebafca5fa8ed3796b20987904a63b7ed590be172bcd4561549d145b875
