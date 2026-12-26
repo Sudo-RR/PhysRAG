@@ -5,11 +5,7 @@ name: Descriptions test
 # written. The queries and descriptions are pinned by commit and digest, the models by src/physrag/dense/models.py.
 
 on:
-  push:
-    branches: [experiment/descriptions]
-    paths:
-      - .github/workflows/descriptions.yml
-      - experiments/leanexplore-bench/descriptions.py
+  workflow_dispatch:
 
 permissions:
   contents: read

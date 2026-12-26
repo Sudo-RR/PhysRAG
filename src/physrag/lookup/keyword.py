@@ -63,12 +63,18 @@ class KeywordIndex:
         return [int(row) for (row,) in found]
 
 
-def keyword_indexes(lookup: Lookup) -> Mapping[str, KeywordIndex]:
-    """A keyword index of each library's declarations, by library ID."""
+def described(row: int, text: str, descriptions: Mapping[int, str]) -> str:
+    """The row's text, after its description if it has one."""
+    told = descriptions.get(row)
+    return text if told is None else f"{told}\n{text}"
+
+
+def keyword_indexes(lookup: Lookup, descriptions: Mapping[int, str]) -> Mapping[str, KeywordIndex]:
+    """A keyword index of each library's declarations and their descriptions, by library ID."""
     index = lookup.index
     return {
         library.id: KeywordIndex(
-            (row, str(index.rows[row][4]), index.text(row))
+            (row, str(index.rows[row][4]), described(row, index.text(row), descriptions))
             for low, high in lookup.spans(library.id)
             for row in range(low, high)
         )

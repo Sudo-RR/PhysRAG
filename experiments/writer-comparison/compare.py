@@ -173,7 +173,7 @@ def run(
     lookup = Lookup(index, order, registry.sources)
     embedder = query_embedder(index, index_model(index), threads=None, cache_dir=Path(cache))
     reranker = LazyReranker(threads=None, cache_dir=Path(cache).resolve())
-    keyword = keyword_indexes(lookup)
+    keyword = keyword_indexes(lookup, {})
     name = [str(row[4]) for row in index.rows]
     rows = [r for low, high in lookup.spans("mathlib") for r in range(low, high)]
 

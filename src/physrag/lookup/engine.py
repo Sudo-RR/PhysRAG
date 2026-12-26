@@ -28,7 +28,7 @@ from typing import Any, Final, Literal, Protocol
 from physrag.benchmark.common import excluded, root_module
 from physrag.dense.embed import Vectors
 from physrag.dense.index import DenseIndex, Hit
-from physrag.lookup.keyword import DEPTH, KeywordIndex, fuse
+from physrag.lookup.keyword import DEPTH, KeywordIndex, described, fuse
 from physrag.lookup.order import MAX_PER_LIBRARY, Library, LibraryRoot, LookupOrder
 from physrag.registry.models import Source
 
@@ -193,13 +193,15 @@ class Lookup:
         prior: Mapping[int, float] | None = None,
         expand: Expand | None = None,
         keyword: Mapping[str, KeywordIndex] | None = None,
+        descriptions: Mapping[int, str] | None = None,
     ) -> Answer:
         """Answer the query. ``embed`` turns it into a query vector, and is called only for
         a search in words, as is ``rerank``. ``per_library`` defaults to the order's.
         ``prior`` adds to the ranking score of the rows it names, as :func:`namespace_first`
         says; an exact name is answered without it. ``expand`` may add candidates and lifts
         to each library's ranking, from the library's first rows in this order. ``keyword``,
-        an index for each library, joins a search by keyword to the search by meaning."""
+        an index for each library, joins a search by keyword to the search by meaning.
+        ``descriptions``, by row, are read by the reranker before the row's text."""
         query = text.strip()
         if not query:
             raise QueryInvalid("the query is empty")
@@ -258,7 +260,10 @@ class Lookup:
                 ]
             if rerank is not None:
                 head = hits[:rerank_depth]
-                texts = [self.index.text(found.row) for found in head]
+                texts = [
+                    described(found.row, self.index.text(found.row), descriptions or {})
+                    for found in head
+                ]
                 hits = reranked(head, rerank.scores(query, texts)) + hits[rerank_depth:]
             return hits[:k]
 

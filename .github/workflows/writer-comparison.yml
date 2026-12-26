@@ -5,12 +5,7 @@ name: Writer comparison
 # is one standard-library file, pinned by commit and digest.
 
 on:
-  push:
-    branches: [experiment/descriptions]
-    paths:
-      - .github/workflows/writer-comparison.yml
-      - experiments/writer-comparison/compare.py
-      - experiments/writer-comparison/fresh.tsv
+  workflow_dispatch:
 
 permissions:
   contents: read

@@ -12,11 +12,12 @@ from pathlib import Path
 from typing import TextIO
 
 from physrag.benchmark.common import clean
-from physrag.dense.commands import LazyReranker, index_model, query_embedder
+from physrag.dense.commands import MODELS_CACHE, LazyReranker, index_model, query_embedder
 from physrag.dense.embed import Vectors
 from physrag.dense.index import DenseIndex, DenseIndexError
 from physrag.dense.models import ModelError
 from physrag.dense.store import StoreError, live_index
+from physrag.lookup.descriptions import load_descriptions
 from physrag.lookup.engine import Answer, Lookup, LookupFailed, answer_json
 from physrag.lookup.keyword import keyword_indexes
 from physrag.lookup.order import LookupOrder
@@ -80,6 +81,7 @@ def run_lookup(
             embedder = query_embedder(index, model, threads=threads, cache_dir=cache_dir)
             return embedder.embed([query], query=True)
 
+        descriptions = load_descriptions(lookup, cache_dir / MODELS_CACHE) if combined else {}
         answer = lookup.find(
             text,
             mathematics=mathematics,
@@ -88,7 +90,8 @@ def run_lookup(
             rerank=LazyReranker(threads=threads, cache_dir=cache_dir)
             if rerank or combined
             else None,
-            keyword=keyword_indexes(lookup) if combined else None,
+            keyword=keyword_indexes(lookup, descriptions) if combined else None,
+            descriptions=descriptions,
         )
     except (DenseIndexError, ModelError, LookupFailed, StoreError) as error:
         out.write(f"error: {error}\n")

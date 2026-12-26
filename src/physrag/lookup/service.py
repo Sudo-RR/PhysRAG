@@ -11,11 +11,12 @@ from collections.abc import Mapping, Sequence
 from pathlib import Path
 from typing import TYPE_CHECKING, Any
 
-from physrag.dense.commands import LazyReranker, index_model, query_embedder
+from physrag.dense.commands import MODELS_CACHE, LazyReranker, index_model, query_embedder
 from physrag.dense.embed import Embedder, Vectors
 from physrag.dense.index import DenseIndex, DenseIndexError
 from physrag.dense.models import ModelError
 from physrag.dense.store import StoreError, live_index
+from physrag.lookup.descriptions import load_descriptions
 from physrag.lookup.engine import Lookup, LookupFailed, answer_json, index_json
 from physrag.lookup.keyword import KeywordIndex, keyword_indexes
 from physrag.lookup.order import LookupOrder
@@ -55,7 +56,8 @@ class LookupService:
         """Open the index now, so a server with no usable index stops at once. With
         ``rerank``, the pinned reranker reorders each library's best hits, and the index
         must hold its texts. ``combined`` does so too, after joining a keyword search of those
-        texts, whose index is made in memory whenever an index is opened. With ``overlay``,
+        texts and of Mathlib's descriptions, whose index is made in memory whenever an index is
+        opened. With ``overlay``,
         its prior lifts the Mathlib that Physlib uses, and every index opened must hold
         Physlib at the overlay's revision. With ``graph``, the graph lifts what each query's
         best Mathlib hits are about, and every index opened must hold each source at the
@@ -75,6 +77,7 @@ class LookupService:
         self._prior: dict[int, float] | None = None
         self._expand: GraphRanking | None = None
         self._keyword: Mapping[str, KeywordIndex] | None = None
+        self._descriptions: Mapping[int, str] = {}
         self._path: Path | None = None
         self._embedder: Embedder | None = None
         self._index, self._lookup = self._open()
@@ -92,11 +95,16 @@ class LookupService:
             lookup = Lookup(index, self.order, self.sources)
             prior = None if self.overlay is None else overlay_prior(self.overlay, lookup)
             expand = None if self.graph is None else self._ranking(self.graph, index, lookup)
-            keyword = keyword_indexes(lookup) if self.combined else None
+            descriptions: Mapping[int, str] = {}
+            keyword = None
+            if self.combined:
+                descriptions = load_descriptions(lookup, self.cache_dir / MODELS_CACHE)
+                keyword = keyword_indexes(lookup, descriptions)
             # Replacing the old index lets its memory maps go, so a later update can
             # delete its files, even on Windows.
             self._index, self._lookup, self._prior = index, lookup, prior
             self._expand, self._keyword = expand, keyword
+            self._descriptions = descriptions
             self._path = path
         return self._index, self._lookup
 
@@ -137,6 +145,7 @@ class LookupService:
             prior=self._prior,
             expand=self._expand,
             keyword=self._keyword,
+            descriptions=self._descriptions,
         )
         return answer_json(answer, index)
 

@@ -136,7 +136,7 @@ prints the tables.
 - **A possible loss:** queries that are a single name fell by 8.6 (0.0 to 18.8; 32 queries).
 - The namespace boost makes no difference once 50 are re-ranked.
 - These are the queries that suggested the change, and the descriptions cover Mathlib only. It is not confirmed on the
-  test split or for Physlib, and the lookup does not have it.
+  test split or for Physlib, and the lookup does not have it (the fourth round changes that).
 
 ## Fourth round: descriptions without vectors
 
@@ -153,3 +153,17 @@ round's gain needed the reranker to read them, so a keyword search may be enough
 
 **Rule.** The third round's arm at 20 re-ranked gives 62.9. The best of these arms is built into `--combined` if it is
 no more than 2 points below that; otherwise the vectors are. The arms are chosen on the queries that they are scored on.
+
+### Result of the fourth round, 26 December 2026
+
+[Run 52001628827](https://github.com/Sudo-RR/PhysRAG/actions/runs/52001628827), the same index; every query's hits are in
+[run4.jsonl](run4.jsonl). **By the rule, `one keyword index` is built into `--combined`, and no vectors are needed.**
+
+| Arm, 20 re-ranked | Score | 95% | Against the vectors | In first 10 |
+|---|---|---|---|---|
+| **`one keyword index`** | **64.7** | 61.4 to 67.9 | +1.8 (0.0 to 3.6) | 76.6% |
+| The third round's, with vectors | 62.9 | 59.5 to 66.1 | | 74.7% |
+| `two keyword indexes` | 62.8 | 59.5 to 66.2 | -0.1 (-1.7 to 1.6) | 73.3% |
+| `read only` | 55.0 | 51.5 to 58.5 | -7.9 (-10.2 to -5.6) | 66.1% |
+
+`one keyword index` by bucket: formal 60.3, names and keywords 76.2, natural language 75.9, real questions 46.1.
