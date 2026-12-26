@@ -185,7 +185,7 @@ answer is in the first 10 for 76.6% of queries, against 89% to 93% for Octo Sear
   queries only those names are read. LeanExplore's descriptions, which the query writer saw, aren't used.
 
 **Training.** Each query must pick its own text out of the 64 in its batch, where groups of up to 8 share a module (InfoNCE,
-temperature 0.02). One pass, AdamW, rate 2e-5, on one free runner. Nothing is tuned.
+temperature 0.02). One pass, AdamW, rate 2e-5, no dropout on attention, on one free runner. Nothing is tuned.
 
 **Arms.** All of Mathlib's texts are embedded again, in at most 256 tokens. An exact name is answered as before.
 - `shipped`: `--combined` with descriptions, as the fourth round built it. **The baseline.**

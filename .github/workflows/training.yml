@@ -1,7 +1,7 @@
 name: Training pilot
 
 # Does training bge-small on Lean queries help the lookup (experiments/leanexplore-bench, fifth round)? No secret, no
-# paid service, and nothing is published: the trained model is a workflow artifact, kept for 7 days. The index is the
+# paid service, and nothing is released: the trained model is a workflow artifact, kept for 7 days. The index is the
 # daily rebuild's, read from the cache and never written. Every download is pinned by revision and digest.
 
 on:

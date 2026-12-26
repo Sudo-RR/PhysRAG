@@ -35,6 +35,7 @@ BASE = MODELS["bge-small-en-v1.5"]
 SEED = 20261226
 QUERY_TOKENS, TEXT_TOKENS = 128, 256
 BATCH, SAME_MODULE = 64, 8
+TOGETHER = 16  # texts of like length run together, so little is spent on padding
 RATE, WARMUP, TEMPERATURE = 2e-5, 0.1, 0.02
 HELD_OUT = 1000
 RERANKED = 20
@@ -167,7 +168,11 @@ def train(source: str, weights: str, out: str, minutes: str) -> None:
     held, rows = rows[:HELD_OUT], rows[HELD_OUT:]
     plan = batches(rows, random.Random(SEED))  # noqa: S311
     model = AutoModel.from_pretrained(
-        weights, local_files_only=True, use_safetensors=True, attn_implementation="eager"
+        weights,
+        local_files_only=True,
+        use_safetensors=True,
+        attn_implementation="sdpa",
+        attention_probs_dropout_prob=0.0,  # with it, every attention matrix is kept in memory
     )
     tokenizer_bytes = (Path(weights) / "tokenizer.json").read_bytes()
     tokenizer = Tokenizer.from_str(tokenizer_bytes.decode())
@@ -175,11 +180,15 @@ def train(source: str, weights: str, out: str, minutes: str) -> None:
 
     def encode(texts: list[str], limit: int) -> Any:
         tokenizer.enable_truncation(limit)
-        found = tokenizer.encode_batch(texts)
-        ids = torch.tensor([e.ids for e in found])
-        mask = torch.tensor([e.attention_mask for e in found])
-        first = model(input_ids=ids, attention_mask=mask).last_hidden_state[:, 0]
-        return torch.nn.functional.normalize(first, dim=-1)
+        order = sorted(range(len(texts)), key=lambda at: len(texts[at]))
+        parts = []
+        for start in range(0, len(order), TOGETHER):
+            found = tokenizer.encode_batch([texts[at] for at in order[start : start + TOGETHER]])
+            ids = torch.tensor([e.ids for e in found])
+            mask = torch.tensor([e.attention_mask for e in found])
+            parts.append(model(input_ids=ids, attention_mask=mask).last_hidden_state[:, 0])
+        back = torch.tensor(order).argsort()
+        return torch.nn.functional.normalize(torch.cat(parts)[back], dim=-1)
 
     def both(batch: list[dict[str, Any]]) -> tuple[Any, Any]:
         queries = encode([BASE.query_prefix + row["query"] for row in batch], QUERY_TOKENS)
@@ -223,7 +232,7 @@ def train(source: str, weights: str, out: str, minutes: str) -> None:
         if not math.isfinite(losses[-1]):
             raise SystemExit("the loss is not finite")
         elapsed = time.perf_counter() - started
-        if step % 25 == 0 or step == steps:
+        if step % 25 == 0 or step in (5, steps):
             recent = sum(losses[-25:]) / len(losses[-25:])
             say(f"step {step}/{steps} loss {recent:.3f} pairs/s {step * BATCH / elapsed:.1f}")
         if elapsed > 60 * float(minutes):
