@@ -83,9 +83,9 @@ jobs:
           uv venv --python 3.12 "$RUNNER_TEMP/training"
           uv pip install --python "$RUNNER_TEMP/training/bin/python" --require-hashes --only-binary :all: \
             --torch-backend cpu -r experiments/leanexplore-bench/training-requirements.txt
+          uv pip install --python "$RUNNER_TEMP/training/bin/python" --no-deps .
       - name: Train
         env:
-          PYTHONPATH: src
           HF_HUB_OFFLINE: "1"
         run: >-
           "$RUNNER_TEMP/training/bin/python" "$SCRIPT" train "$RUNNER_TEMP/pairs.jsonl" "$RUNNER_TEMP/weights"
