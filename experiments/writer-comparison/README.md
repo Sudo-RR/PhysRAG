@@ -28,3 +28,36 @@ Status: plan written on 2026-12-26, before either tool was scored on the other's
 in no choice PhysRAG made. An agent (Claude) wrote `fresh` from names and statements, before any search was scored on it.
 Queries are given to both tools as written, while an agent would rephrase after a miss. No agent runs, so nothing here
 measures the tokens of a Writer session.
+
+## Result, 26 December 2026
+
+[Run 52003149349](https://github.com/Sudo-RR/PhysRAG/actions/runs/52003149349); every query's hits are in
+[run.jsonl](run.jsonl). `python compare.py report development.jsonl run.jsonl` prints the tables.
+
+**`physrag combined + descriptions` is better than `find` on both sets. PhysRAG's default search is worse on `fresh`.**
+
+| Arm | `fresh` | Minus `find` | Bench | Minus `find` | Seconds a search, median |
+|---|---|---|---|---|---|
+| `find` | 56.4 | | 36.9 | | 0.06 |
+| `find + descriptions` | 55.7 | -0.7 (-2.7 to 1.2) | 49.2 | +12.3 (9.5 to 15.2) | 0.08 |
+| `physrag` | 48.7 | -7.7 (-11.7 to -3.7) | 36.1 | -0.8 (-3.7 to 2.3) | 0.05 |
+| `physrag combined` | 64.9 | +8.5 (4.6 to 12.3) | 50.9 | +14.0 (11.0 to 17.0) | 3.0 for one library |
+| `physrag combined + descriptions` | **66.4** | **+10.0** (6.0 to 13.9) | **64.8** | **+27.9** (24.6 to 31.4) | 4.5 for one library |
+
+`fresh`, `physrag combined + descriptions` against `find`, worked out after seeing the result:
+
+| Asked for by | `find` | PhysRAG | Difference |
+|---|---|---|---|
+| Meaning | 26.5 | 50.5 | +24.0 (15.7 to 33.0) |
+| Type | 53.6 | 62.7 | +9.1 (1.4 to 16.5) |
+| Name | 89.1 | 86.1 | -3.1 (-7.4 to 0.7) |
+
+- **By library:** Mathlib +9.7 (2.9 to 16.8), Physlib +11.7 (4.1 to 19.2), Frontier +8.6 (2.3 to 15.3).
+- **An agent that tries all three forms** finds the target in ten with either: 87 of 89 with `find`, 89 with PhysRAG.
+- **`find + descriptions`** gains on the bench. On `fresh` its Mathlib meaning score rises (6.0 to 17.9) and its Mathlib
+  type score falls (21.6 to 8.9).
+- **Characters returned, median:** `find` 2,145 for ten hits with statements; PhysRAG's JSON 6,574 for up to five hits a
+  library without statements.
+- **As the Writer sees it,** all libraries mixed, `find` scores 53.0 on `fresh` and 36.8 on the bench.
+- Seconds are of a GitHub runner, and PhysRAG re-ranks each library it searches, so a real search takes several times as
+  long as the figure for one library.
