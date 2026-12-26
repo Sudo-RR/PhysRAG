@@ -167,3 +167,36 @@ no more than 2 points below that; otherwise the vectors are. The arms are chosen
 | `read only` | 55.0 | 51.5 to 58.5 | -7.9 (-10.2 to -5.6) | 66.1% |
 
 `one keyword index` by bucket: formal 60.3, names and keywords 76.2, natural language 75.9, real questions 46.1.
+
+## Fifth round: training the search model on Lean queries
+
+Status: plan written on 2026-12-26, before this round was scored. A pilot.
+
+**Why.** bge-small-en-v1.5 (33 million parameters) has never been trained for Lean. In the shipped `--combined`, a right
+answer is in the first 10 for 76.6% of queries, against 89% to 93% for Octo Search, LeanSearch and Lean Finder.
+
+**Training pairs.** 50,000 Mathlib declarations, each with one query, drawn at random from the 105,193 usable.
+- The queries are made from [Math2Vec](https://huggingface.co/datasets/uw-math-ai/Math2Vec-embedding-dataset)
+  (Apache-2.0, at `91f4a6b09d9e`) by a program, without a language model: about 35% a rephrased statement, 15% its
+  conclusion, 15% words of the name, 15% keywords and 20% a Lean statement without its name, or its goal.
+- The text is what `--combined` gives its reranker: LeanSearch's description, then the index's text. For 30% the
+  description is left out, as Physlib's declarations have none.
+- **Kept out:** every declaration that is an answer, of any grade, to a development or test query (2,841). Of the test
+  queries only those names are read. LeanExplore's descriptions, which the query writer saw, aren't used.
+
+**Training.** Each query must pick its own text out of the 64 in its batch, where groups of up to 8 share a module (InfoNCE,
+temperature 0.02). One pass, AdamW, rate 2e-5, on one free runner. Nothing is tuned.
+
+**Arms.** All of Mathlib's texts are embedded again, in at most 256 tokens. An exact name is answered as before.
+- `shipped`: `--combined` with descriptions, as the fourth round built it. **The baseline.**
+- `untrained`: the search by meaning uses vectors of the texts with descriptions, by the model as published. **The control:**
+  it shows what the new texts give without training.
+- `trained`: the same, with the trained model. **The arm being tested.**
+- `untrained alone` and `trained alone`: those vectors, without keywords or reranker.
+
+**Pass mark.** `trained` beats `shipped` by at least 3 points with a 95% interval above zero, and beats `untrained` with a
+95% interval above zero. If it fails, but `trained alone` beats `untrained alone` by at least 5 points, a longer
+training may still be worth it. Otherwise this line of work stops.
+
+**Known in advance.** Declarations close to a benchmark answer, such as its additive twin, can still be trained on. Few
+queries here look like the real questions. These are the queries that suggested the change.
