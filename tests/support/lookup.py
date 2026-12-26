@@ -110,7 +110,9 @@ def live_store(world: World, root: Path) -> IndexStore:
     return store
 
 
-def service_for(world: World, index_dir: Path, *, rerank: bool = False) -> LookupService:
+def service_for(
+    world: World, index_dir: Path, *, rerank: bool = False, combined: bool = False
+) -> LookupService:
     registry = load_registry(world.config)
     order = load_order(world.order, registry)
     return LookupService(
@@ -121,4 +123,5 @@ def service_for(world: World, index_dir: Path, *, rerank: bool = False) -> Looku
         threads=None,
         cache_dir=world.root / "cache",
         rerank=rerank,
+        combined=combined,
     )

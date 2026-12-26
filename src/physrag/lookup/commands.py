@@ -18,6 +18,7 @@ from physrag.dense.index import DenseIndex, DenseIndexError
 from physrag.dense.models import ModelError
 from physrag.dense.store import StoreError, live_index
 from physrag.lookup.engine import Answer, Lookup, LookupFailed, answer_json
+from physrag.lookup.keyword import keyword_indexes
 from physrag.lookup.order import LookupOrder
 from physrag.registry.models import Source
 
@@ -65,6 +66,7 @@ def run_lookup(
     as_json: bool,
     out: TextIO,
     rerank: bool = False,
+    combined: bool = False,
 ) -> int:
     """Look the text up in the index and print the answer. The models are loaded only for a
     search in words. With ``rerank``, the pinned reranker reorders each library's best
@@ -83,7 +85,10 @@ def run_lookup(
             mathematics=mathematics,
             per_library=per_library,
             embed=embed,
-            rerank=LazyReranker(threads=threads, cache_dir=cache_dir) if rerank else None,
+            rerank=LazyReranker(threads=threads, cache_dir=cache_dir)
+            if rerank or combined
+            else None,
+            keyword=keyword_indexes(lookup) if combined else None,
         )
     except (DenseIndexError, ModelError, LookupFailed, StoreError) as error:
         out.write(f"error: {error}\n")

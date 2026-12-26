@@ -5,11 +5,7 @@ name: LeanExplore Bench
 # The queries are pinned by commit and digest, the models by the digests in src/physrag/dense/models.py.
 
 on:
-  push:
-    branches: [experiment/hourglass]
-    paths:
-      - .github/workflows/leanexplore-bench.yml
-      - experiments/leanexplore-bench/bench.py
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -39,8 +35,8 @@ jobs:
         uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: ${{ runner.temp }}/store
-          # Every job must read the same index.
-          key: lookup-index-51937985140
+          key: lookup-index-${{ github.run_id }}
+          restore-keys: lookup-index-
           fail-on-cache-miss: true
       - name: Fetch and check the models
         run: >-

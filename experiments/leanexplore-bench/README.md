@@ -25,9 +25,8 @@ are 95%, from 10,000 resamples of the queries in each bucket.
 
 ## Result, 26 December 2026
 
-[Run 51989886876](https://github.com/Sudo-RR/PhysRAG/actions/runs/51989886876); every query's hits are in
-[run.jsonl](run.jsonl). Index `sha256:5ac14a3f0fb8`, Mathlib `e54eebe85d97`. 618 of the 640 queries have an answer in it.
-`python bench.py report development.jsonl run.jsonl <published runs>` prints the tables.
+[Run 51989886876](https://github.com/Sudo-RR/PhysRAG/actions/runs/51989886876); index `sha256:5ac14a3f0fb8`, Mathlib `e54eebe85d97`. 618 of the 640 queries have an answer in it.
+The next round ran both arms again on the same index: 639 of 640 answers were the same, and so were both scores.
 
 | System | Score | 95% | Formal | Names and keywords | Natural language | Real questions | First hit right | In first 10 |
 |---|---|---|---|---|---|---|---|---|
@@ -63,7 +62,8 @@ this line of work stops. The time to re-rank is reported, since the search must 
 
 ### Result of the second round, 26 December 2026: passed
 
-[Run 51990939279](https://github.com/Sudo-RR/PhysRAG/actions/runs/51990939279), the same index; hits in [run2.jsonl](run2.jsonl).
+[Run 51990939279](https://github.com/Sudo-RR/PhysRAG/actions/runs/51990939279), the same index; every query's hits are
+in [run2.jsonl](run2.jsonl). `python bench.py report development.jsonl run2.jsonl <published runs>` prints the tables.
 
 | Arm | Score | 95% | Against `rerank` | First hit right | In first 10 |
 |---|---|---|---|---|---|
@@ -80,3 +80,5 @@ this line of work stops. The time to re-rank is reported, since the search must 
 - **Fewer re-ranked,** worked out afterwards from the same hits, so exploratory: 10 give 47.6, 20 give 50.8, 30 give 51.8.
 - The answer is in the combined 50 for 75.0% of queries, which is as far as re-ranking them could go.
 - The gain was measured on the queries that suggested the change. It is not confirmed on the test split.
+
+The lookup has it as `--combined`, which re-ranks 20 ([docs/lookup.md](../../docs/lookup.md#combined-search)).
