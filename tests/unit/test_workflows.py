@@ -81,6 +81,15 @@ def test_scheduled_workflows_run_only_on_their_schedule_or_by_hand(path: Path) -
     assert all(0 < job["timeout-minutes"] <= 360 for job in workflow["jobs"].values())
 
 
+@pytest.mark.parametrize("path", WORKFLOWS, ids=lambda path: path.name)
+def test_downloads_are_checked_against_a_digest(path: Path) -> None:
+    for step in steps(load(path)):
+        # A line with no address of this machine isn't a call to a server the job started.
+        lines = step.get("run", "").replace("\\\n", " ").splitlines()
+        if any("curl " in line and "http://127.0.0.1" not in line for line in lines):
+            assert "sha256sum -c" in step["run"], step.get("name")
+
+
 def test_the_rebuild_is_scheduled() -> None:
     assert [path.name for path in SCHEDULED] == ["rebuild.yml"]
 
