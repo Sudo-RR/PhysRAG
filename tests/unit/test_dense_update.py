@@ -262,7 +262,7 @@ def test_an_index_from_an_older_extraction_is_rebuilt_from_copies(
     path.write_text(json.dumps(manifest), encoding="utf-8")
     result = run(corpus, store, clock=clock)
     assert (result.status, result.embedded, result.reused) == ("updated", 0, 5)
-    assert manifest_of(result.index)["extraction"]["version"] == 2
+    assert manifest_of(result.index)["extraction"]["version"] == 3
 
 
 def test_a_sampled_live_index_is_replaced_by_a_whole_one(

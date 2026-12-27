@@ -70,14 +70,15 @@ def test_the_tool_describes_the_order_it_searches(tool: Tool) -> None:
 
 @pytest.mark.usefixtures("models")
 def test_upstream_doc_comments_never_reach_the_agent(tool: Tool) -> None:
-    # A hit names a declaration and its place. The doc comments in the indexed source, which
-    # could carry instructions, stay out of the answer.
+    # A hit gives a declaration, its statement and its place. The doc comments in the
+    # indexed source, which could carry instructions, stay out of the answer.
     text = tool.call({"query": "Poisson bracket", "per_library": 5})
     hits = [hit for group in json.loads(text)["groups"] for hit in group["hits"]]
     assert {"Mechanics.poissonBracket", "Mechanics.inner", "Mechanics.boost"} <= {
         hit["name"] for hit in hits
     }
     fields = {"rank", "library", "source", "commit", "path", "line", "kind", "name", "score"}
+    fields |= {"statement", "additive_of"}
     assert all(set(hit) == fields for hit in hits)
     for comment in ("of two observables", "on a Hilbert space", "A Lorentz boost"):
         assert comment not in text

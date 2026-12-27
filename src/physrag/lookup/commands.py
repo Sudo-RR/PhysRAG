@@ -18,7 +18,7 @@ from physrag.dense.index import DenseIndex, DenseIndexError
 from physrag.dense.models import ModelError
 from physrag.dense.store import StoreError, live_index
 from physrag.lookup.descriptions import load_descriptions
-from physrag.lookup.engine import Answer, Lookup, LookupFailed, answer_json
+from physrag.lookup.engine import Answer, Lookup, LookupFailed, answer_json, statement
 from physrag.lookup.keyword import keyword_indexes
 from physrag.lookup.order import LookupOrder
 from physrag.registry.models import Source
@@ -51,6 +51,8 @@ def _render(answer: Answer, index: DenseIndex, out: TextIO) -> None:
             out.write(
                 f"{rank:>4}  {score}{kind} {clean(str(name))}  {clean(str(path), 300)}:{line}\n"
             )
+            if (shown := statement(index, hit.row)) is not None:
+                out.write(f"      {shown}\n")
 
 
 def run_lookup(

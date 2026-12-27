@@ -347,3 +347,21 @@ script. These are the development queries that suggested the change.
 - **4B is too slow to ship on a processor:** about 3.4 minutes for 30 results in one library on a GitHub runner. The runners
   differed widely in speed.
 - The run was looked at twice while 4B was unfinished. Nothing was changed or stopped because of it.
+
+## Ninth round: whole statements
+
+Status: plan written on 2026-12-28, before this round was scored.
+
+**Why.** Search results now give each declaration's statement. In the index these rounds use, the brackets don't match in
+6,145 of 278,391 statements, mostly because extraction stopped at the `:=` of a named argument, as in `f (n := 1)`.
+Extraction 3 mends that and takes comments out. The search and the reranker read the same text, so what they find can change.
+
+**Arms.** `physrag lookup --combined` as shipped, 30 reranked, on two indexes of the same commits of Physlib and Mathlib.
+- `cut statements`: the index of the earlier rounds. It must repeat round seven's 66.0. **The baseline.**
+- `whole statements`: the same commits, extracted again. Only changed texts are embedded again.
+
+**Rule.** The change is for correct results, not a better score, so it stays unless it does harm: a 95% interval wholly below
+zero, or a loss of more than 1 point.
+
+**Also measured.** How many statements are still cut, and the size of an answer with 5 hits a library, with statements and
+without. `python statements.py measure` prints the first.
