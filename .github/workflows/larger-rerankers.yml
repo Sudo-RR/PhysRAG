@@ -1,0 +1,165 @@
+name: Larger rerankers
+
+# Do larger rerankers order the lookup's hits better (experiments/leanexplore-bench, eighth round)? Published models, not
+# trained here. No secret, no paid service, nothing is released: the 8-bit copies are workflow artifacts, kept for 1 day.
+# Every download is pinned by revision and digest.
+
+on:
+  push:
+    branches: [experiment/train-embedder]
+    paths: [.github/workflows/larger-rerankers.yml]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: larger-rerankers-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  BENCH: https://huggingface.co/datasets/project-numina/lean-explore-bench/resolve/b57a1b2d03d9f1b6737fe1893299ac6b2d5c1962/queries
+  DEVELOPMENT_SHA256: 9c346904e949893191ec423491f4db5c8ce559e5c0d9cdff85be50acd9abdad8
+  PYTHONUNBUFFERED: "1"
+  LLAMA: https://github.com/ggml-org/llama.cpp/releases/download/b13735/llama-b13735-bin-ubuntu-x64.tar.gz
+  LLAMA_SHA256: 225f8bc8050b5a897390e2d686dff5c61603c1f830351d2c2563855ad09f9dd5
+  LLAMA_SOURCE: https://github.com/ggml-org/llama.cpp/archive/fd36a77cf9f29abaabf0ab43dbd0667110077e15.tar.gz
+  LLAMA_SOURCE_SHA256: cac336733e96583746d5fb6b2a284c392d2272103f7d412924ea507ffbbd2bbf
+
+jobs:
+  model:
+    name: Model ${{ matrix.size }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      matrix:
+        size: ["0.6B", "4B"]
+    env:
+      SIZE: ${{ matrix.size }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          version: "0.13.12"
+      - name: Fetch and check the runtime
+        run: |
+          curl -fsSL --proto-redir =https --retry 3 -o "$RUNNER_TEMP/llama.tar.gz" "$LLAMA"
+          echo "$LLAMA_SHA256  $RUNNER_TEMP/llama.tar.gz" | sha256sum -c
+          mkdir "$RUNNER_TEMP/llama"
+          tar -xzf "$RUNNER_TEMP/llama.tar.gz" -C "$RUNNER_TEMP/llama" --strip-components 1
+      - name: Fetch and check the weights and the converter
+        run: |
+          mkdir "$RUNNER_TEMP/weights" "$RUNNER_TEMP/source"
+          grep -F "Qwen3-Reranker-$SIZE/" experiments/leanexplore-bench/larger-models.txt | while read -r digest url; do
+            curl -fsSL --proto-redir =https --retry 3 -o "$RUNNER_TEMP/weights/${url##*/}" "$url"
+            echo "$digest  $RUNNER_TEMP/weights/${url##*/}" | sha256sum -c
+          done
+          curl -fsSL --proto-redir =https --retry 3 -o "$RUNNER_TEMP/source.tar.gz" "$LLAMA_SOURCE"
+          echo "$LLAMA_SOURCE_SHA256  $RUNNER_TEMP/source.tar.gz" | sha256sum -c
+          tar -xzf "$RUNNER_TEMP/source.tar.gz" -C "$RUNNER_TEMP/source" --strip-components 1
+      - name: Install the training environment
+        run: |
+          uv venv --python 3.12 "$RUNNER_TEMP/training"
+          uv pip install --python "$RUNNER_TEMP/training/bin/python" --require-hashes --only-binary :all: \
+            --torch-backend cpu -r experiments/leanexplore-bench/training-requirements.txt
+          uv pip install --python "$RUNNER_TEMP/training/bin/python" --require-hashes --only-binary :all: \
+            -r experiments/leanexplore-bench/larger-requirements.txt
+      - name: Turn the weights into 8 bits
+        run: |
+          set -o pipefail
+          mkdir "$RUNNER_TEMP/model"
+          "$RUNNER_TEMP/training/bin/python" "$RUNNER_TEMP/source/convert_hf_to_gguf.py" "$RUNNER_TEMP/weights" \
+            --outtype q8_0 --outfile "$RUNNER_TEMP/model/model.gguf" 2>&1 | tail -n 3 | cut -c 1-300
+          cp "$RUNNER_TEMP/weights/tokenizer.json" "$RUNNER_TEMP/model/"
+          ls -l "$RUNNER_TEMP/model"
+          df -h "$RUNNER_TEMP"
+      - name: Compare with the published weights
+        env:
+          HF_HUB_OFFLINE: "1"
+        run: |
+          "$RUNNER_TEMP/llama/llama-server" -m "$RUNNER_TEMP/model/model.gguf" -c 2048 -np 1 -t 4 --host 127.0.0.1 --port 8911 \
+            --no-webui > "$RUNNER_TEMP/server.log" 2>&1 &
+          SERVER=$!
+          curl -fs --retry 60 --retry-delay 2 --retry-all-errors http://127.0.0.1:8911/health > /dev/null
+          "$RUNNER_TEMP/training/bin/python" experiments/leanexplore-bench/larger.py check \
+            http://127.0.0.1:8911 "$RUNNER_TEMP/weights" "$SERVER"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: model-${{ matrix.size }}
+          path: ${{ runner.temp }}/model
+          compression-level: 0
+          retention-days: 1
+
+  score:
+    name: Queries ${{ matrix.size }} ${{ matrix.shard }}
+    needs: model
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    strategy:
+      fail-fast: false
+      matrix:
+        size: ["4B"]
+        shards: [16]
+        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]
+        include:
+          - {size: "0.6B", shards: 4, shard: 0}
+          - {size: "0.6B", shards: 4, shard: 1}
+          - {size: "0.6B", shards: 4, shard: 2}
+          - {size: "0.6B", shards: 4, shard: 3}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          version: "0.13.12"
+      - name: Install locked dependencies
+        run: uv sync --locked --no-dev --extra dense
+      - name: The index from the cache
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ${{ runner.temp }}/store
+          key: lookup-index-51937985140
+          fail-on-cache-miss: true
+      - name: Fetch and check the models and descriptions
+        run: >-
+          uv run --locked --no-dev --extra dense physrag dense fetch --model bge-small-en-v1.5
+          --model gte-reranker-modernbert-base --model mathlib-descriptions
+          --cache-dir "$RUNNER_TEMP/physrag"
+      - name: Fetch and check the queries
+        run: |
+          curl -fsSL --proto-redir =https --retry 3 -o "$RUNNER_TEMP/development.jsonl" "$BENCH/development.jsonl"
+          echo "$DEVELOPMENT_SHA256  $RUNNER_TEMP/development.jsonl" | sha256sum -c
+      - name: Fetch and check the runtime
+        run: |
+          curl -fsSL --proto-redir =https --retry 3 -o "$RUNNER_TEMP/llama.tar.gz" "$LLAMA"
+          echo "$LLAMA_SHA256  $RUNNER_TEMP/llama.tar.gz" | sha256sum -c
+          mkdir "$RUNNER_TEMP/llama"
+          tar -xzf "$RUNNER_TEMP/llama.tar.gz" -C "$RUNNER_TEMP/llama" --strip-components 1
+      - name: Fetch the 8-bit model
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: model-${{ matrix.size }}
+          path: ${{ runner.temp }}/model
+      - name: Put the first 30 in the new order
+        env:
+          SIZE: ${{ matrix.size }}
+          SHARD: ${{ matrix.shard }}
+          SHARDS: ${{ matrix.shards }}
+        run: |
+          "$RUNNER_TEMP/llama/llama-server" -m "$RUNNER_TEMP/model/model.gguf" -c 2048 -np 1 -t 4 --host 127.0.0.1 --port 8911 \
+            --no-webui > "$RUNNER_TEMP/server.log" 2>&1 &
+          SERVER=$!
+          curl -fs --retry 60 --retry-delay 2 --retry-all-errors http://127.0.0.1:8911/health > /dev/null
+          uv run --locked --no-dev --extra dense python experiments/leanexplore-bench/larger.py score \
+            http://127.0.0.1:8911 "$RUNNER_TEMP/model/tokenizer.json" "$RUNNER_TEMP/store" "$RUNNER_TEMP/physrag" . \
+            experiments/leanexplore-bench/run5.jsonl "$RUNNER_TEMP/development.jsonl" \
+            "$RUNNER_TEMP/part-$SIZE-$SHARD.jsonl" "$SHARD" "$SHARDS" "shipped, $SIZE"
+          kill "$SERVER"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: part-${{ matrix.size }}-${{ matrix.shard }}
+          path: ${{ runner.temp }}/part-${{ matrix.size }}-${{ matrix.shard }}.jsonl
+          retention-days: 7

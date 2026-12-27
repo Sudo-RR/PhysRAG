@@ -298,3 +298,29 @@ smallest within 0.5 points of the best is proposed. Otherwise 20 stays. The cost
   This wasn't part of the rule.
 - **Time:** 0.22 s a result on a GitHub runner, so 10 more take about 2.2 s for each library.
 - With the trained search, no depth has a clear effect on the score.
+
+## Eighth round: larger rerankers
+
+Status: plan written on 2026-12-27, before this round was scored.
+
+**Why.** LeanSearch scores 73.7 with 8-billion-parameter models that weren't trained on Lean, against 66.0 here with a reranker
+of 150 million. Training that reranker made it worse. Is its size the limit?
+
+**Arms.** The same first 30 of `shipped` for every arm, so only the order changes.
+- `shipped at 30`, from [run7.jsonl](run7.jsonl): gte-reranker-modernbert-base, 150 million parameters. **The baseline.**
+- `shipped, 0.6B`: Qwen3-Reranker-0.6B (Apache-2.0), not trained further.
+- `shipped, 4B`: Qwen3-Reranker-4B (Apache-2.0), not trained further.
+
+**How they run.** Qwen's published weights, turned into 8 bits by llama.cpp `b13735`, which also runs them, so 4B fits a free
+runner. Before scoring, six pairs are checked against the published weights: no score may differ by more than 0.1. A pair's
+score is how sure the model is of "yes" against "no", with its authors' prompt. The instruction in it names Lean and Mathlib;
+it was written once and not tuned. A text longer than 512 tokens is cut.
+
+**Rule.**
+- `shipped, 0.6B` is worth proposing if it beats the baseline by at least 3 points, with a 95% interval above zero.
+- `shipped, 4B` is too slow to ship. If it passes the same mark and 0.6B doesn't, size is a limit, and a graphics card, a
+  shared server or a smaller model taught by it are the ways on. If neither passes, larger rerankers aren't the way on.
+- The cost, in seconds a result, is reported for both.
+
+**Known in advance.** The most any order of those 30 can score is 81.4. One small model was tried on one query to test the
+script. These are the development queries that suggested the change.
