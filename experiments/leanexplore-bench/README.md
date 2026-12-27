@@ -324,3 +324,26 @@ it was written once and not tuned. A text longer than 512 tokens is cut.
 
 **Known in advance.** The most any order of those 30 can score is 81.4. One small model was tried on one query to test the
 script. These are the development queries that suggested the change.
+
+### Result of the eighth round, 27 December 2026: 4B passes the mark, 0.6B fails
+
+[Run 52154745931](https://github.com/Sudo-RR/PhysRAG/actions/runs/52154745931); every query's hits and scores are in
+[run8-0.6B.jsonl](run8-0.6B.jsonl) and [run8-4B.jsonl](run8-4B.jsonl). On the six check pairs the 8-bit scores were within
+0.001 (0.6B) and 0.018 (4B) of the published weights'.
+
+| Arm | Score | 95% | Against `shipped at 30` | First hit right | In first 10 | Seconds a result |
+|---|---|---|---|---|---|---|
+| **`shipped, 4B`** | **69.9** | 66.8 to 72.9 | **+3.8** (1.5 to 6.1) | 61.9% | 81.2% | 6.8 |
+| `shipped at 30`, the baseline | 66.0 | 62.8 to 69.2 | | 59.1% | 78.9% | 0.2 |
+| `shipped, 0.6B` | 63.8 | 60.7 to 66.9 | -2.3 (-4.6 to 0.1) | 53.9% | 80.6% | 0.9 |
+
+| Gain over `shipped at 30` | Formal | Names and keywords | Natural language | Real questions |
+|---|---|---|---|---|
+| `shipped, 4B` | +7.9 (2.8 to 13.0) | -3.8 (-8.3 to 0.7) | +3.4 (-0.5 to 7.3) | +7.9 (3.2 to 12.6) |
+| `shipped, 0.6B` | -0.0 (-5.0 to 5.1) | -5.6 (-10.7 to -0.6) | -1.5 (-5.7 to 2.6) | -1.9 (-6.7 to 2.6) |
+
+- **By the rule,** 0.6B isn't proposed, and size is a limit: 4B passes the mark where 0.6B doesn't.
+- **Size alone isn't enough:** 0.6B has 4 times the baseline's parameters and orders these results no better.
+- **4B is too slow to ship on a processor:** about 3.4 minutes for 30 results in one library on a GitHub runner. The runners
+  differed widely in speed.
+- The run was looked at twice while 4B was unfinished. Nothing was changed or stopped because of it.
