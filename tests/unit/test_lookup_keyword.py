@@ -75,7 +75,7 @@ def test_a_combined_search_finds_and_reorders_keyword_hits(
     models.rerankers.clear()
     exact = json.loads(lookup_tool(service).call({"query": "Mechanics.boost"}))
     assert (exact["mode"], exact["reranker"]) == ("exact", None)
-    assert COMBINED_RERANK_DEPTH == 20
+    assert COMBINED_RERANK_DEPTH == 30
 
 
 def test_a_hit_only_the_keyword_search_finds_has_its_similarity(

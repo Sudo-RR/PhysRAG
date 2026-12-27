@@ -81,7 +81,7 @@ in [run2.jsonl](run2.jsonl). `python bench.py report development.jsonl rerank ru
 - The answer is in the combined 50 for 75.0% of queries, which is as far as re-ranking them could go.
 - The gain was measured on the queries that suggested the change. It is not confirmed on the test split.
 
-The lookup has it as `--combined`, which re-ranks 20 ([docs/lookup.md](../../docs/lookup.md#combined-search)).
+The lookup has it as `--combined`, which re-ranks 30 since 27 December 2026 ([docs/lookup.md](../../docs/lookup.md#combined-search)).
 
 ## Third round: plain-English descriptions
 
@@ -145,7 +145,7 @@ Status: plan written on 2026-12-26, before this round was scored.
 **Why.** Embedding the descriptions takes a laptop over an hour, and PhysRAG publishes no files. Most of the third
 round's gain needed the reranker to read them, so a keyword search may be enough to find the answers.
 
-**Arms,** each with the best 20 re-ranked, as `--combined` does, and the reranker reading the description and the text:
+**Arms,** each with the best 20 re-ranked, as `--combined` then did, and the reranker reading the description and the text:
 
 - `read only`: the searches of `--combined`, unchanged.
 - `one keyword index`: the keyword search's texts gain the descriptions.

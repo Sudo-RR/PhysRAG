@@ -47,10 +47,10 @@ RERANK_DEPTH: Final = 10
 """How many of each library's best hits, after the namespace boost, a reranker reorders.
 Chosen over 5 on the known-answer queries on 8 December 2026: it found more answers first
 and in the top 5."""
-COMBINED_RERANK_DEPTH: Final = 20
+COMBINED_RERANK_DEPTH: Final = 30
 """How many of each library's best hits a reranker reorders in a combined search. On
-LeanExplore Bench's development queries 20 scored 50.8 and 50 scored 52.7, for 2.5 times the
-model runs (26 December 2026, experiments/leanexplore-bench)."""
+LeanExplore Bench's development queries 20 scored 64.7, 30 scored 66.0 and 50 scored 65.9
+(27 December 2026, docs/lookup.md)."""
 
 type Mode = Literal["exact", "words"]
 type Span = tuple[int, int]

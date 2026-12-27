@@ -345,7 +345,7 @@ What they show:
 
 ## Combined search
 
-`--combined` gives the lookup's best answers. It searches each library by keyword as well as by meaning, with a plain-English description of most of Mathlib's declarations, joins the two, and reorders the best 20 with the reranker of [Re-ranking](#re-ranking). `physrag lookup`, `physrag mcp`, `physrag serve` and `physrag quality` take it. It is off by default and can't be given with `--rerank`.
+`--combined` gives the lookup's best answers. It searches each library by keyword as well as by meaning, with a plain-English description of most of Mathlib's declarations, joins the two, and reorders the best 30 with the reranker of [Re-ranking](#re-ranking). `physrag lookup`, `physrag mcp`, `physrag serve` and `physrag quality` take it. It is off by default and can't be given with `--rerank`.
 
 ```bash
 uv run physrag dense fetch --model gte-reranker-modernbert-base --model mathlib-descriptions
@@ -354,26 +354,27 @@ uv run physrag mcp --combined --index runs/lookup
 
 - **How it works.** The keyword search is BM25 (SQLite's FTS5) over the texts the index holds, split into words and symbols, with a name counting three times. The best 50 of each search are joined by reciprocal rank fusion. A hit's score is still its cosine similarity. An exact name is answered as before.
 - **Descriptions.** Most of Mathlib has no doc comment. [LeanSearch v2's authors](https://huggingface.co/datasets/FrenzyMath/lsv2-mathlib-v4.28.0-rc1-jsonl) published a description of each declaration (Apache-2.0), written by a language model. The keyword search and the reranker read them before a declaration's text. They are joined by full name and cover about 80% of Mathlib's rows. They were written for Mathlib v4.28.0-rc1, so one can be out of date. They are never returned, and Physlib has none: its own doc comments are read as before. An index with no Mathlib rows doesn't need them.
-- **Cost.** Up to 20 model runs a library, twice `--rerank`'s, at about 0.16 seconds each on a GitHub runner. The keyword index is made in memory whenever an index is opened, so prefer `mcp` or `serve`, which keep it, to repeated `physrag lookup` commands.
+- **Cost.** Up to 30 model runs a library, three times `--rerank`'s, at about 0.2 seconds each on a GitHub runner, and slower on a laptop. The keyword index is made in memory whenever an index is opened, so prefer `mcp` or `serve`, which keep it, to repeated `physrag lookup` commands.
 
-**Main result, 26 December 2026.** [LeanExplore Bench](https://arxiv.org/abs/2612.00494), a public benchmark of Lean search engines, on its 640 development queries about Mathlib. The score is out of 100 (MRR@10, the mean of four kinds of query).
+**Main result, 27 December 2026.** [LeanExplore Bench](https://arxiv.org/abs/2612.00494), a public benchmark of Lean search engines, on its 640 development queries about Mathlib. The score is out of 100 (MRR@10, the mean of four kinds of query).
 
 | System | Score |
 | --- | ---: |
 | Lean Finder | 84.2 |
 | LeanSearch | 73.7 |
 | Octo Search | 68.8 |
-| PhysRAG, `--combined` | **64.7** |
+| PhysRAG, `--combined` | **66.0** |
 | PhysRAG, `--combined` without descriptions, 50 re-ranked | 52.7 |
-| PhysRAG, `--combined` without descriptions | 50.8 |
+| PhysRAG, `--combined` without descriptions | 51.8 |
 | LeanExplore | 50.6 |
 | PhysRAG, `--rerank` | 45.2 |
 | PhysRAG, default | 36.2 |
 | BM25 | 31.7 |
 
 - **The descriptions** passed a mark set beforehand: +12.9 with 50 re-ranked and the descriptions searched by meaning (95% interval 9.9 to 15.8). Searching them by keyword instead scored as well with 20 re-ranked, 64.7, and needs no vectors.
+- **30 are re-ranked** by a rule set beforehand: 20 scored 64.7, 30 scored 66.0 (+1.4, 95% interval 0.3 to 2.6), 40 scored 66.0 and 50 scored 65.9. A right answer is in the first 10 for 78.9% of queries, against 76.6% with 20 ([plan and result](https://github.com/Sudo-RR/PhysRAG/blob/9c0bf26/experiments/leanexplore-bench/README.md#seventh-round-reranking-more-than-20)).
 - **Not confirmed on the test split.** The changes were chosen on these same queries.
-- **On other queries,** 267 about Mathlib, Physlib and PhyslibFrontier that chose none of this, it scores 66.4, and 64.9 without descriptions. The Writer's `find_declaration`, a keyword search with no model, scores 56.4 ([comparison](../experiments/writer-comparison/README.md)).
+- **On other queries,** 267 about Mathlib, Physlib and PhyslibFrontier that chose none of this, it scored 66.4 with 20 re-ranked, and 64.9 without descriptions. The Writer's `find_declaration`, a keyword search with no model, scores 56.4 ([comparison](../experiments/writer-comparison/README.md)).
 - PhysRAG's own hits weren't graded for extra right answers, as the hosted engines' were, so its scores are lower bounds.
 - Physlib isn't in the benchmark, and `--combined` hasn't been measured on PhysRAG's frozen query sets.
 
