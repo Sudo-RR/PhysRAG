@@ -200,3 +200,49 @@ training may still be worth it. Otherwise this line of work stops.
 
 **Known in advance.** Declarations close to a benchmark answer, such as its additive twin, can still be trained on. Few
 queries here look like the real questions. These are the queries that suggested the change.
+
+### Result of the fifth round, 27 December 2026: missed the pass mark
+
+[Run 52025056347](https://github.com/Sudo-RR/PhysRAG/actions/runs/52025056347), the same index; every query's hits are in
+[run5.jsonl](run5.jsonl). Training took 2 h 50 min for 50,000 pairs, in one job.
+
+| Arm | Score | 95% | Against `shipped` | First hit right | In first 10 | In 50 |
+|---|---|---|---|---|---|---|
+| **`trained`** | **66.4** | 63.3 to 69.5 | **+1.8** (0.2 to 3.4) | 59.5% | 78.6% | 83.9% |
+| `untrained` | 64.9 | 61.7 to 68.0 | +0.2 (-1.7 to 2.2) | 58.0% | 77.3% | 84.5% |
+| `shipped`, the baseline | 64.7 | 61.4 to 67.9 | | 58.0% | 76.6% | 83.4% |
+| `trained alone` | 50.8 | 47.5 to 54.0 | -13.9 (-16.8 to -11.0) | 42.0% | 67.8% | 79.4% |
+| `untrained alone` | 43.4 | 40.2 to 46.6 | -21.2 (-24.3 to -18.3) | 35.3% | 59.7% | 75.5% |
+
+- **Both parts of the mark were missed:** the gain is under 3 points, and against `untrained` it is +1.5 (-0.0 to 3.1).
+- **The search itself improved:** `trained alone` beats `untrained alone` by 7.4 (4.5 to 10.3), above the 5 points set for
+  thinking a longer training worth it. Most of that is on formal queries, +19.9 (13.8 to 26.1).
+- **Little of it reaches the final order.** The first 20, which the reranker orders, hold an answer for 79.5% of queries,
+  against 77.7% in `shipped`.
+- **By bucket,** `trained` against `shipped`: natural language +5.3 (2.2 to 9.0), names and keywords +3.5 (0.5 to 6.9), real
+  questions +0.4 (-2.5 to 3.6), formal -2.2 (-5.4 to 0.9).
+
+## Sixth round: training the reranker
+
+Status: plan written on 2026-12-27, before this round was scored. A pilot.
+
+**Why.** In `trained`, an answer is in the 20 that the reranker orders for 79.5% of queries, but first for 59.5%. The reranker
+(gte-reranker-modernbert-base, 150 million parameters) has never been trained for Lean.
+
+**Training groups.** Each is a query, its own declaration and 5 wrong ones, with the texts that the reranker reads.
+- The queries are made as in the fifth round, from usable declarations that the search model was not trained on. The same
+  benchmark answers are left out as answers to train on; they can still appear among the wrong ones.
+- The wrong ones are drawn at random from the first 20 of `trained`'s search, the ones the reranker must tell apart.
+  Some will be right answers that nobody labelled, so the target gives them a little weight (label smoothing 0.1).
+- For 30% of groups every description is left out.
+
+**Training.** The last 8 of 22 layers and the head, to fit one free job; AdamW, rate 2e-5, 8 groups a step, one pass. The number
+of groups is what fits in 5 hours at the speed of a small run. Nothing is tuned.
+
+**Arms.** The same first 20 as in run5.jsonl, put in the trained reranker's order: `trained, new reranker`, **the arm being
+tested**, and `shipped, new reranker`.
+
+**Pass mark.** `trained, new reranker` beats `trained` (66.4) by at least 3 points, with a 95% interval above zero.
+
+**Known in advance.** The most any order of those 20 can score is 79.5, or 77.7 for `shipped`. These are the queries that
+suggested the change.

@@ -18,6 +18,7 @@ import re
 import sys
 import time
 from collections import defaultdict
+from collections.abc import Sequence
 from pathlib import Path
 from typing import Any
 
@@ -94,15 +95,11 @@ def ask(entry: dict[str, Any], draw: random.Random) -> str:
     return formal
 
 
-def pairs(
-    store: str, cache: str, repo: str, views: str, count: str, out: str, *benches: str
-) -> None:
-    lookup = open_lookup(store, repo)
-    index = lookup.index
-    told = load_descriptions(lookup, Path(cache) / MODELS_CACHE)
-    row_of = {
-        str(index.rows[r][4]): r for low, high in lookup.spans("mathlib") for r in range(low, high)
-    }
+def usable_entries(
+    names: set[str], views: str, benches: Sequence[str]
+) -> tuple[list[dict[str, Any]], int, random.Random]:
+    """The entries that may be trained on, shuffled; how many were left out as answers of the
+    benchmark; and the generator that shuffled them."""
     # Of the test queries only the answers' names are read, to keep those declarations out.
     barred = {
         answer["name"]
@@ -116,10 +113,23 @@ def pairs(
             entry = json.loads(line)
             if entry["concept_id"] in barred:
                 left_out += 1
-            elif entry["concept_id"] in row_of and entry["views"].get("nl_informal"):
+            elif entry["concept_id"] in names and entry["views"].get("nl_informal"):
                 usable.append(entry)
     draw = random.Random(SEED)  # noqa: S311
     draw.shuffle(usable)
+    return usable, left_out, draw
+
+
+def pairs(
+    store: str, cache: str, repo: str, views: str, count: str, out: str, *benches: str
+) -> None:
+    lookup = open_lookup(store, repo)
+    index = lookup.index
+    told = load_descriptions(lookup, Path(cache) / MODELS_CACHE)
+    row_of = {
+        str(index.rows[r][4]): r for low, high in lookup.spans("mathlib") for r in range(low, high)
+    }
+    usable, left_out, draw = usable_entries(set(row_of), views, benches)
     chosen = usable[: int(count) + HELD_OUT]
     same = 0
     with Path(out).open("w", encoding="utf-8") as file:
@@ -135,7 +145,7 @@ def pairs(
                 "module": entry["metadata"]["module_name"],
             }
             file.write(json.dumps(pair, ensure_ascii=False) + "\n")
-    say("barred names", len(barred), "left out", left_out, "usable", len(usable))
+    say("left out", left_out, "usable", len(usable))
     say("written", len(chosen), "whose own description is the index's word for word", same)
 
 
