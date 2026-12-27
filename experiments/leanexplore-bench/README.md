@@ -280,3 +280,21 @@ At 20 they must repeat the fifth round's 64.7 and 66.4.
 smallest within 0.5 points of the best is proposed. Otherwise 20 stays. The cost, in seconds a result, is reported with it.
 
 **Known in advance.** Three depths are compared with 20, without a correction for that. These are the development queries.
+
+### Result of the seventh round, 27 December 2026: 30 is worth proposing
+
+[Run 52137975375](https://github.com/Sudo-RR/PhysRAG/actions/runs/52137975375); every query's hits are in
+[run7.jsonl](run7.jsonl). At 20, both arms repeat the fifth round's order for all 640 queries.
+
+| Reranked | `shipped` | Against 20 | In first 10 | `trained` | Against 20 | In first 10 |
+|---|---|---|---|---|---|---|
+| 20 | 64.7 | | 76.6% | 66.4 | | 78.6% |
+| **30** | **66.0** | **+1.4** (0.3 to 2.6) | 78.9% | 66.9 | +0.4 (-0.3 to 1.3) | 79.8% |
+| 40 | 66.0 | +1.3 (0.2 to 2.6) | 79.4% | 66.7 | +0.3 (-0.6 to 1.2) | 80.6% |
+| 50 | 65.9 | +1.2 (-0.0 to 2.5) | 79.7% | 66.6 | +0.2 (-0.8 to 1.2) | 81.1% |
+
+- **By the rule, 30 is proposed for `shipped`.** 40 and 50 add nothing to the score: 50 against 30 is -0.2 (-0.8 to 0.5).
+- An answer is in the first 10 more often at every step: for `shipped`, +2.3 (0.9 to 3.8) at 30 and +3.1 (1.4 to 5.0) at 50.
+  This wasn't part of the rule.
+- **Time:** 0.22 s a result on a GitHub runner, so 10 more take about 2.2 s for each library.
+- With the trained search, no depth has a clear effect on the score.
