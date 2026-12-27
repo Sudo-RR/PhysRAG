@@ -236,8 +236,8 @@ Status: plan written on 2026-12-27, before this round was scored. A pilot.
   Some will be right answers that nobody labelled, so the target gives them a little weight (label smoothing 0.1).
 - For 30% of groups every description is left out.
 
-**Training.** The last 8 of 22 layers and the head, to fit one free job; AdamW, rate 2e-5, 8 groups a step, one pass. The number
-of groups is what fits in 5 hours at the speed of a small run. Nothing is tuned.
+**Training.** The last 8 of 22 layers and the head, to fit one free job; AdamW, rate 2e-5, 8 groups a step, one pass. There
+are 6,400 groups, which leaves some room under 5 hours at the speed of a small run (0.41 a second). Nothing is tuned.
 
 **Arms.** The same first 20 as in run5.jsonl, put in the trained reranker's order: `trained, new reranker`, **the arm being
 tested**, and `shipped, new reranker`.

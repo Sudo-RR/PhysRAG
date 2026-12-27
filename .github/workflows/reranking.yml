@@ -17,7 +17,7 @@ concurrency:
   cancel-in-progress: true
 
 env:
-  COUNT: 360
+  COUNT: 6600
   FIFTH_ROUND: "52025056347"
   BENCH: https://huggingface.co/datasets/project-numina/lean-explore-bench/resolve/b57a1b2d03d9f1b6737fe1893299ac6b2d5c1962/queries
   DEVELOPMENT_SHA256: 9c346904e949893191ec423491f4db5c8ce559e5c0d9cdff85be50acd9abdad8
