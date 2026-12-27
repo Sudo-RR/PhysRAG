@@ -246,3 +246,37 @@ tested**, and `shipped, new reranker`.
 
 **Known in advance.** The most any order of those 20 can score is 79.5, or 77.7 for `shipped`. These are the queries that
 suggested the change.
+
+### Result of the sixth round, 27 December 2026: failed, the trained reranker is worse
+
+[Run 52107930305](https://github.com/Sudo-RR/PhysRAG/actions/runs/52107930305); every query's hits are in
+[run6.jsonl](run6.jsonl). All 6,400 groups were trained on, in 3 h 15 min.
+
+| Arm | Score | 95% | Against `trained` | First hit right | In first 10 |
+|---|---|---|---|---|---|
+| **`trained, new reranker`** | **63.6** | 60.4 to 66.7 | **-2.8** (-4.6 to -1.1) | 56.2% | 77.7% |
+| `trained`, the baseline | 66.4 | 63.3 to 69.5 | | 59.5% | 78.6% |
+| `shipped, new reranker` | 62.3 | 59.0 to 65.5 | -4.1 (-6.5 to -1.9) | 55.2% | 75.8% |
+
+- **The loss is on real questions:** -8.0 (-11.8 to -4.5), 7 queries better and 35 worse. The other buckets have no clear
+  change: names and keywords -3.1 (-6.4 to 0.1), natural language -0.9 (-3.8 to 2.0), formal +0.7 (-3.4 to 4.9).
+- **It did learn its training task:** on 200 held-out groups the MRR rose from 81.1 to 86.0. Those queries are made by the
+  same program as the training ones, so they didn't show the loss. The likely cause is that none of them is like a real
+  question; this run doesn't prove it.
+- The two rerankers ordered the same 20 results for every query, so only the order differs.
+- The shipped reranker stays. More training on these queries isn't worth trying.
+
+## Seventh round: reranking more than 20
+
+Status: plan written on 2026-12-27, before this round was scored.
+
+**Why.** In the earlier rounds, reranking 50 scored 1.9 and 2.7 points more than 20. Neither the shipped descriptions with one
+keyword index nor the trained search has been measured beyond 20.
+
+**Arms.** `shipped` and `trained` from run5.jsonl, with the first 20, 30, 40 or 50 put in the shipped reranker's order.
+At 20 they must repeat the fifth round's 64.7 and 66.4.
+
+**Rule.** For `shipped`, a deeper setting is worth proposing if it beats 20 with a 95% interval above zero. Of those, the
+smallest within 0.5 points of the best is proposed. Otherwise 20 stays. The cost, in seconds a result, is reported with it.
+
+**Known in advance.** Three depths are compared with 20, without a correction for that. These are the development queries.

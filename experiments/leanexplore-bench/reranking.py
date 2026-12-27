@@ -1,8 +1,10 @@
 """Does training the reranker on Lean queries help the lookup? (README.md, sixth round)
+And does reranking more than 20 help? (seventh round: depths, with the shipped reranker)
 
 usage: python reranking.py mine <store> <cache dir> <repo root> <views.jsonl> <search.onnx> <vectors dir> <count> <out.jsonl> <shard> <shards> <bench.jsonl>...
        python reranking.py train <groups dir> <weights dir> <out.onnx> <minutes>
        python reranking.py score <store> <cache dir> <repo root> <reranker.onnx> <run5.jsonl> <development.jsonl> <out.jsonl> <shard> <shards>
+       python reranking.py depths <store> <cache dir> <repo root> <run5.jsonl> <development.jsonl> <out.jsonl> <shard> <shards>
 
 Only `train` needs training-requirements.txt. The data is untrusted, as in training.py.
 """  # noqa: E501
@@ -23,7 +25,7 @@ from tokenizers import Tokenizer
 from training import HELD_OUT as SEARCH_HELD_OUT
 from training import RERANKED, SEED, ask, embedder, usable_entries
 
-from physrag.dense.commands import MODELS_CACHE
+from physrag.dense.commands import MODELS_CACHE, LazyReranker
 from physrag.dense.embed import cpu_session
 from physrag.dense.models import RERANK_MODEL, RERANKERS, local_path, read_verified
 from physrag.dense.rerank import Reranker
@@ -38,6 +40,7 @@ TRAINED_LAYERS = 8
 STEP = 8
 RATE, WARMUP, SMOOTHING = 2e-5, 0.1, 0.1
 HELD_OUT = 200
+DEPTHS = (20, 30, 40, 50)
 
 
 def mine(
@@ -254,5 +257,48 @@ def score(
             file.write(json.dumps(row, ensure_ascii=False) + "\n")
 
 
+def depths(
+    store: str,
+    cache: str,
+    repo: str,
+    before: str,
+    queries: str,
+    out: str,
+    shard: str,
+    shards: str,
+) -> None:
+    """Only the order of the first 20 was changed in run5.jsonl, so its first k are the fused k."""
+    lookup = open_lookup(store, repo)
+    index = lookup.index
+    told = load_descriptions(lookup, Path(cache) / MODELS_CACHE)
+    row_of: dict[str, int] = {}
+    for low, high in lookup.spans("mathlib"):
+        for r in range(low, high):
+            row_of.setdefault(str(index.rows[r][4]), r)
+    reranker = LazyReranker(threads=None, cache_dir=Path(cache))
+    asked = {
+        q["id"]: q["query"].strip()
+        for q in map(json.loads, Path(queries).read_text(encoding="utf-8").splitlines())
+    }
+    earlier = [json.loads(line) for line in Path(before).read_text(encoding="utf-8").splitlines()]
+    with Path(out).open("w", encoding="utf-8") as file:
+        for row in earlier[int(shard) :: int(shards)]:
+            pools = {arm: row["arms"][arm] for arm in ("shipped", "trained")}
+            of: dict[str, float] = {}
+            started = time.perf_counter()
+            if row["mode"] == "words":  # an exact name is answered as it is
+                names = list(dict.fromkeys(n for p in pools.values() for n in p[: DEPTHS[-1]]))
+                texts = [described(row_of[n], index.text(row_of[n]), told) for n in names]
+                of = dict(zip(names, reranker.scores(asked[row["id"]], texts), strict=True))
+            row |= {"pairs": len(of), "seconds": round(time.perf_counter() - started, 2)}
+            row["arms"] = {
+                f"{arm} at {k}": sorted(pool[:k], key=lambda n: of.get(n, 0.0), reverse=True)
+                + pool[k:]
+                for arm, pool in pools.items()
+                for k in DEPTHS
+            }
+            file.write(json.dumps(row, ensure_ascii=False) + "\n")
+
+
 if __name__ == "__main__":
-    {"mine": mine, "train": train, "score": score}[sys.argv[1]](*sys.argv[2:])
+    {"mine": mine, "train": train, "score": score, "depths": depths}[sys.argv[1]](*sys.argv[2:])
