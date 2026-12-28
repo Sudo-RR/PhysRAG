@@ -65,16 +65,19 @@ jobs:
           path: ${{ runner.temp }}/index
           retention-days: 7
 
-  pilot:
-    name: Pilot ${{ matrix.model }}
+  trial:
+    name: ${{ matrix.model }} ${{ matrix.shard }}
     needs: index
     runs-on: ubuntu-latest
-    timeout-minutes: 120
+    timeout-minutes: 345
     strategy:
       fail-fast: false
+      # Leaves runners free for the daily rebuild and other repositories.
+      max-parallel: 18
       matrix:
         model: [Qwen3.5-4B, Qwen3.5-9B, gpt-oss-20b]
-        include: &pinned
+        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29]
+        include:
           - model: Qwen3.5-4B
             url: https://huggingface.co/ggml-org/Qwen3.5-4B-GGUF/resolve/8d43d974efc48399cb58957ad49c8b26bf5a109c/Qwen3.5-4B-Q4_K_M.gguf
             sha256: 217002fa8008ef4fc6d548353a3aebef055a96e6ff8e0e2c0953ef8254a89c14
@@ -88,8 +91,7 @@ jobs:
       - *checkout
       - *uv
       - *install
-      - &libraries
-        name: Fetch the libraries at Frontier's pins
+      - name: Fetch the libraries at Frontier's pins
         run: |
           get() {
             git init -q "$RUNNER_TEMP/sources/$1"
@@ -102,12 +104,10 @@ jobs:
           get physlib https://github.com/leanprover-community/physlib.git "$physlib" 1 "$physlib"
           # This host may not serve a commit by its hash, so take the branch and check it out.
           get frontier https://frontier.physlib.io/PhyslibFrontier HEAD 1000000 9e0e69f
-      - &room
-        name: Make room for the largest model
+      - name: Make room for the largest model
         if: matrix.model == 'gpt-oss-20b'
         run: sudo rm -rf /usr/share/dotnet /usr/local/lib/android && df -h "$RUNNER_TEMP"
-      - &model
-        name: Fetch and check the model and its server
+      - name: Fetch and check the model and its server
         env:
           MODEL_URL: ${{ matrix.url }}
           MODEL_SHA256: ${{ matrix.sha256 }}
@@ -120,57 +120,16 @@ jobs:
           echo "$SERVER_SHA256  $RUNNER_TEMP/server.tar.gz" | sha256sum -c
           echo "$MODEL_SHA256  $RUNNER_TEMP/model.gguf" | sha256sum -c
           tar -xzf "$RUNNER_TEMP/server.tar.gz" -C "$RUNNER_TEMP/server"
-      - &physrag
-        name: Fetch PhysRAG's index
+      - name: Fetch PhysRAG's index
         uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           name: agent-index
           path: ${{ runner.temp }}/index
       - *models
-      - &writer
-        name: Make the Writer's search index
+      - name: Make the Writer's search index
         run: >-
           PYTHONPATH=src uv run --locked --no-dev --extra dense python experiments/free-agent/trial.py
           "$RUNNER_TEMP/sources" "$RUNNER_TEMP/work" - "" 0 1 "$RUNNER_TEMP/index" "$RUNNER_TEMP/physrag"
-      - name: Run one old task in every arm
-        env:
-          MODEL: ${{ matrix.model }}
-        run: |
-          server=$(find "$RUNNER_TEMP/server" -name llama-server -type f)
-          "$server" -m "$RUNNER_TEMP/model.gguf" --host 127.0.0.1 --port 8080 \
-            -c 65536 -np 1 --jinja > "$RUNNER_TEMP/server.log" 2>&1 &
-          curl -fsS --retry 60 --retry-delay 5 --retry-all-errors -o /dev/null \
-            http://127.0.0.1:8080/health || { tail -50 "$RUNNER_TEMP/server.log"; exit 1; }
-          PYTHONPATH=src uv run --locked --no-dev --extra dense \
-            python experiments/free-agent/trial.py "$RUNNER_TEMP/sources" "$RUNNER_TEMP/work" \
-            http://127.0.0.1:8080 "$MODEL" 0 42 \
-            "$RUNNER_TEMP/index" "$RUNNER_TEMP/physrag" tasks.tsv | tee "$RUNNER_TEMP/pilot.log"
-          free -m
-          test "$(grep -c '"problem": null' "$RUNNER_TEMP/pilot.log")" -eq 4
-
-  trial:
-    name: ${{ matrix.model }} ${{ matrix.shard }}
-    needs: pilot
-    runs-on: ubuntu-latest
-    timeout-minutes: 345
-    strategy:
-      fail-fast: false
-      # Leaves runners free for the daily rebuild and other repositories.
-      max-parallel: 18
-      matrix:
-        model: [Qwen3.5-4B, Qwen3.5-9B, gpt-oss-20b]
-        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14]
-        include: *pinned
-    steps:
-      - *checkout
-      - *uv
-      - *install
-      - *libraries
-      - *room
-      - *model
-      - *physrag
-      - *models
-      - *writer
       - name: Run the tasks
         env:
           MODEL: ${{ matrix.model }}
@@ -183,5 +142,5 @@ jobs:
             http://127.0.0.1:8080/health || { tail -50 "$RUNNER_TEMP/server.log"; exit 1; }
           PYTHONPATH=src uv run --locked --no-dev --extra dense \
             python experiments/free-agent/trial.py "$RUNNER_TEMP/sources" "$RUNNER_TEMP/work" \
-            http://127.0.0.1:8080 "$MODEL" "$SHARD" 15 \
+            http://127.0.0.1:8080 "$MODEL" "$SHARD" 30 \
             "$RUNNER_TEMP/index" "$RUNNER_TEMP/physrag"

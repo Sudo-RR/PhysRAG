@@ -126,8 +126,14 @@ over the Writer's own simpler search?
   passes, the shipped answer is too long, and that is what to change.
 - **Also reported:** tasks solved against `find`, with intervals; tokens not cached; the rank of the answer in each query's hits;
   seconds; and each library by itself.
-- **No changes after the first result,** as before. A pilot first runs one task of an earlier benchmark in every arm, to see that
-  the largest model and PhysRAG fit on one runner. It isn't scored.
+- **No changes after the first result,** as before. A pilot first ran one task of an earlier benchmark in every arm, to see that
+  each model and PhysRAG fit on one runner. It isn't scored.
+
+**The pilot** ([run 52300333028](https://github.com/Sudo-RR/PhysRAG/actions/runs/52300333028)): all three models fit. Its check asked
+every arm to finish in time, which was wrong, since running out of time is a result: grep did on the 9B model, and `physrag short`
+on the 4B, which had asked for 50 hits a library. The check stopped the run before any scored task. Two changes to the running of
+the test followed: the pilot was taken out, and the tasks were split over 30 jobs a model instead of 15, so that four arms
+at the full 25 minutes a task fit in a job. The arms, tasks, limits, rules and PhysRAG itself are as planned.
 
 **Known in advance.** `fresh.tsv` was used before, to score `find` and an earlier `--combined` that had no Frontier descriptions
 either. PhysRAG ranked its answers higher there (50.5 against 26.5 by meaning), so better ranks are expected; whether they save
