@@ -400,7 +400,7 @@ the texts with descriptions (`untrained`: the published model). About 170 for ea
 - The second set puts those 30 in their final order, from the same features and the reranker's score.
 
 **Training questions.** PhysRAG's own tuning queries for Mathlib (567 before the test split's answers are taken out) and 4,000
-made by the fifth round's program from declarations that it didn't use. The two kinds weigh the same. A question is left out if
+made by the fifth round's program from declarations that it didn't use, less those over the lookup's 1,000 characters. The two kinds weigh the same. A question is left out if
 any answer to it is an answer, of any grade, to a development or test query. Of the test queries only those names are read. The
 benchmark's own queries are not trained on, though its rules would allow the development ones.
 

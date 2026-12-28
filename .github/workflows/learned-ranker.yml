@@ -2,7 +2,7 @@ name: Learned ranker
 
 # Does a small learned ranker over a wider list help the lookup (experiments/leanexplore-bench, tenth round)? No secret, no
 # paid service, and nothing is released: the trees are a workflow artifact. The vectors are the fifth round's artifacts.
-# Every download is pinned by revision and digest.
+# Every download is pinned by revision and digest. A made question that is too long for the lookup is left out.
 
 on:
   push:

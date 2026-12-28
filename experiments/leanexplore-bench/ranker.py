@@ -30,7 +30,7 @@ from training import SEED, ask, usable_entries
 from physrag.dense.commands import MODELS_CACHE, LazyReranker
 from physrag.dense.records import statement_of
 from physrag.lookup.descriptions import load_descriptions
-from physrag.lookup.engine import namespace_first
+from physrag.lookup.engine import MAX_QUERY_CHARS, namespace_first
 from physrag.lookup.keyword import DEPTH, NAME_WEIGHT, KeywordIndex, described, fuse
 from physrag.lookup.quality import load_known_answers
 from physrag.lookup.sets import held_out
@@ -87,7 +87,7 @@ def made_questions(
 ) -> list[dict[str, Any]]:
     entries, _, _ = usable_entries(names, views, benches)
     start = SEARCH_PAIRS + SEARCH_HELD_OUT  # those before were used in the fifth round
-    return [
+    made = [
         {
             "id": entry["concept_id"],
             "source": "made",
@@ -96,6 +96,7 @@ def made_questions(
         }
         for entry in entries[start : start + count]
     ]
+    return [question for question in made if len(question["query"]) <= MAX_QUERY_CHARS]
 
 
 def bench_questions(path: str) -> list[dict[str, Any]]:
@@ -156,6 +157,12 @@ def collect(
     about, blocks, started = [], [], time.perf_counter()
     for question in asked[int(shard) :: int(shards)]:
         query = question["query"]
+        if len(query) > MAX_QUERY_CHARS:  # the lookup refuses it, so it is a miss
+            about.append(
+                question
+                | {"mode": "refused", "held": False, "rows": [], "names": [], "shipped": []}
+            )
+            continue
         vector = embedder.embed([query], query=True)
         answer = lookup.find(
             query, mathematics=True, per_library=DEPTH, embed=lambda _, v=vector: v
