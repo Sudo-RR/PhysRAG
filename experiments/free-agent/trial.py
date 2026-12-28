@@ -1,11 +1,12 @@
-"""Does the Writer's declaration search save an agent tokens? A small open model on a free runner
-finds declarations with grep alone, and with grep and find_declaration.
+"""Does declaration search save an agent tokens? A small open model on a free runner finds
+declarations with grep alone, with the Writer's find_declaration, and with PhysRAG's lookup.
 
-Usage: python trial.py SOURCES_DIR WORK_DIR SERVER_URL MODEL SHARD SHARDS
+Usage: python trial.py SOURCES_DIR WORK_DIR SERVER_URL MODEL SHARD SHARDS INDEX CACHE_DIR [TASKS]
 
 SOURCES_DIR holds the checkouts `mathlib`, `physlib` and `frontier` at the commits of the README.
 WORK_DIR is where the search keeps its index. The server speaks the OpenAI chat API; `-` only makes
-the index. One JSON line per task and arm goes to the output; analyse.py reads them.
+the index. INDEX is PhysRAG's, made by ../writer-comparison/compare.py. TASKS is fresh.tsv unless
+given; the pilot uses tasks.tsv. One JSON line per task and arm goes to the output, for analyse.py.
 """
 
 import csv
@@ -37,7 +38,7 @@ CHECKOUTS = {folder.split("/")[1]: folder.split("/")[0] for folder in FOLDERS}
 TURNS = 15
 TASK_SECONDS = 1500
 ANSWER_TOKENS = 1024
-ARMS = ("grep", "find")
+ARMS = ("grep", "find", "physrag", "physrag short")
 PACKAGES = re.compile(r"\.lake/packages/(?:mathlib|Physlib)/")
 FIND = (
     "Search the declarations of Mathlib, Physlib and PhyslibFrontier by meaning, name or "
@@ -122,6 +123,10 @@ class Finder:
 
     def rank(self, name: str, output: str) -> int:
         """Which result of a grep or a search shows the declaration, from 1; 0 if none does."""
+        if output.startswith('{"schema_version"'):
+            groups = json.loads(output)["groups"]
+            names = [hit["name"] for group in groups for hit in group["hits"]]
+            return names.index(name) + 1 if name in names else 0
         path, line = self.places[name]
         near = tuple(f"{path}:{n}:" for n in range(line, line + 6))
         lines = output.split("\n")
@@ -131,13 +136,83 @@ class Finder:
         return next((i for i, shown in enumerate(lines, 1) if shown.startswith(near)), 0)
 
 
+class PhysRAG:
+    """The lookup as `physrag mcp --combined` serves it, or with its answer cut short."""
+
+    def __init__(self, index: Path, cache: Path) -> None:
+        sys.path.append(str(HERE.parent / "writer-comparison"))
+        from compare import registry_and_order
+
+        from physrag.lookup.service import LookupService
+        from physrag.mcp.lookup import lookup_tool
+
+        registry, order = registry_and_order(str(HERE.parents[1]))
+        self.tool = lookup_tool(
+            LookupService(
+                index,
+                order,
+                registry.sources,
+                verify=True,
+                threads=None,
+                cache_dir=cache,
+                combined=True,
+            )
+        )
+        self.known: dict[str, str] = {}
+        # Loads the models before the clock starts, and stops the job if anything is missing.
+        if '"statement":"' not in self.full({"query": "sum of two squares"}):
+            raise ValueError("the index gives no statements")
+
+    def full(self, given: Any) -> str:
+        asked = json.dumps(given, sort_keys=True)
+        if asked not in self.known:  # the two arms often ask the same
+            self.known[asked] = self.tool.call(given)
+        return self.known[asked]
+
+    def tools(self, arm: str) -> list[Tool]:
+        schema = {
+            "name": self.tool.name,
+            "description": self.tool.description,
+            "input_schema": self.tool.input_schema,
+        }
+        if arm == "physrag":
+            return [(schema, self.full)]
+        description = self.tool.description
+        for long, brief in SHORTER.items():
+            if long not in description:
+                raise ValueError(f"the lookup's description has changed: {long}")
+            description = description.replace(long, brief)
+        return [({**schema, "description": description}, lambda i: short(self.full(i)))]
+
+
+SHORTER = {
+    "gives the declaration's kind, name, statement, path, line and commit": (
+        "gives the declaration's full name, its statement and its file:line"
+    ),
+    "With additive_of, it is": 'One marked "from" another declaration is',
+}
+
+
+def short(answer: str) -> str:
+    """The same hits in the same order, as find shows its own."""
+    lines = []
+    for group in json.loads(answer)["groups"]:
+        for hit in group["hits"]:
+            origin = f" (from {hit['additive_of']})" if hit["additive_of"] else ""
+            lines.append(f"{hit['name']} : {hit['statement']}{origin}")
+            lines.append(f"  {hit['path']}:{hit['line']}")
+    return "\n".join(lines) or "no matches"
+
+
 def tool(name: str, description: str, needed: Mapping[str, str], **optional: str) -> dict[str, Any]:
     properties = {key: {"type": kind} for key, kind in {**needed, **optional}.items()}
     schema = {"type": "object", "properties": properties, "required": list(needed)}
     return {"name": name, "description": description, "input_schema": schema}
 
 
-def tools(arm: str, sources: Path, find: Callable[[str], str]) -> list[Tool]:
+def tools(
+    arm: str, sources: Path, find: Callable[[str], str], physrag: PhysRAG | None = None
+) -> list[Tool]:
     searching: list[Tool] = [
         (
             tool(
@@ -158,7 +233,9 @@ def tools(arm: str, sources: Path, find: Callable[[str], str]) -> list[Tool]:
             lambda i: read(sources, i["path"], int(i["line"]), int(i.get("count", 40))),
         ),
     ]
-    if arm != "grep":
+    if physrag is not None and arm.startswith("physrag"):
+        searching += physrag.tools(arm)
+    elif arm != "grep":
         searching.append((tool("find", FIND, {"query": "string"}), lambda i: find(i["query"])))
     return searching
 
@@ -254,11 +331,11 @@ def arguments(text: str) -> dict[str, Any]:
     return value if isinstance(value, dict) else {}
 
 
-def choose(places: Mapping[str, tuple[str, int]]) -> list[Task]:
-    """fresh.tsv's tasks, one library after another so that every shard has a mix."""
+def choose(places: Mapping[str, tuple[str, int]], file: str = "fresh.tsv") -> list[Task]:
+    """The file's tasks, one library after another so that every shard has a mix."""
     chosen: dict[str, list[Task]] = {library: [] for library in CHECKOUTS}
-    lines = (HERE / "fresh.tsv").read_text("utf8").splitlines()[1:]
-    for name, meaning, _ in csv.reader(lines, delimiter="\t", quoting=csv.QUOTE_NONE):
+    lines = (HERE / file).read_text("utf8").splitlines()[1:]
+    for name, meaning, *_ in csv.reader(lines, delimiter="\t", quoting=csv.QUOTE_NONE):
         module = places[name][0].removesuffix(".lean").replace("/", ".")
         library = module.split(".")[0]
         prompt = f"Find the declaration for: {meaning}"
@@ -266,16 +343,28 @@ def choose(places: Mapping[str, tuple[str, int]]) -> list[Task]:
     return [task for turn in zip_longest(*chosen.values()) for task in turn if task]
 
 
-def main(sources: Path, work: Path, server: str, name: str, shard: int, shards: int) -> None:
-    sources = sources.resolve()
+def main(
+    sources: Path,
+    work: Path,
+    server: str,
+    name: str,
+    shard: int,
+    shards: int,
+    index: Path,
+    cache: Path,
+    file: str = "fresh.tsv",
+) -> None:
+    sources, index, cache = sources.resolve(), index.resolve(), cache.resolve()
     find = Finder(sources, work)
     if server == "-":  # make the index before the model takes the memory
         say("declarations", len(find.places), "| tasks", len(choose(find.places)))
         return
+    physrag = PhysRAG(index, cache)
     model = LocalModel(server)
-    for number, task in list(enumerate(choose(find.places)))[shard::shards]:
+    for number, task in list(enumerate(choose(find.places, file)))[shard::shards]:
         # The arms take turns going first.
-        for arm in ARMS if (number // shards + shard) % 2 else ARMS[::-1]:
+        first = (number // shards + shard) % len(ARMS)
+        for arm in ARMS[first:] + ARMS[:first]:
             model.start()
             began = time.monotonic()
             calls: list[Any] = []
@@ -292,7 +381,8 @@ def main(sources: Path, work: Path, server: str, name: str, shard: int, shards: 
 
                 return call
 
-            offered = [(schema, logged(schema, run)) for schema, run in tools(arm, sources, find)]
+            found = tools(arm, sources, find, physrag)
+            offered = [(schema, logged(schema, run)) for schema, run in found]
             record = run_task(model, task, arm, offered, max_turns=TURNS)
             spent = {
                 k: sum(u.get(k, 0) for u in record.usage) for k in ("input", "cached", "output")
@@ -315,4 +405,10 @@ def main(sources: Path, work: Path, server: str, name: str, shard: int, shards: 
 
 
 if __name__ == "__main__":
-    main(*map(Path, sys.argv[1:3]), *sys.argv[3:5], *map(int, sys.argv[5:7]))
+    main(
+        *map(Path, sys.argv[1:3]),
+        *sys.argv[3:5],
+        *map(int, sys.argv[5:7]),
+        *map(Path, sys.argv[7:9]),
+        *sys.argv[9:10],
+    )

@@ -113,7 +113,7 @@ def test_every_shard_together_runs_each_task_once(trial: Any) -> None:
     listed = re.search(r"shard: \[([\d, ]+)\]", workflow)
     assert listed is not None
     shards = [int(shard) for shard in listed[1].split(",")]
-    assert f'"$SHARD" {len(shards)}\n' in workflow
+    assert f'"$SHARD" {len(shards)} \\\n' in workflow
     assert sorted(t for s in shards for t in ids[s :: len(shards)]) == sorted(names)
 
 
@@ -167,3 +167,21 @@ def test_every_download_is_pinned() -> None:
     assert all(re.search(r"/resolve/[0-9a-f]{40}/", url) for url, _ in models)
     assert re.search(r"SERVER_SHA256: [0-9a-f]{64}\n", text)
     assert text.count("| sha256sum -c") == 2
+
+
+def test_the_short_answer_keeps_the_same_hits_in_order(trial: Any) -> None:
+    def hit(name: str, origin: str | None) -> dict[str, Any]:
+        place = {"path": "Mathlib/A.lean", "line": 3, "commit": "c" * 40}
+        return {"name": name, "statement": f"theorem {name}", "additive_of": origin} | place
+
+    groups = [{"hits": [hit("a", None)]}, {"hits": []}, {"hits": [hit("b", "c")]}]
+    full = json.dumps({"schema_version": 1, "groups": groups}, separators=(",", ":"))
+    brief = trial.short(full)
+    assert brief == (
+        "a : theorem a\n  Mathlib/A.lean:3\nb : theorem b (from c)\n  Mathlib/A.lean:3"
+    )
+    finder = trial.Finder.__new__(trial.Finder)
+    finder.places = {"b": ("Mathlib/A.lean", 3), "z": ("Mathlib/Z.lean", 1)}
+    assert [finder.rank("b", full), finder.rank("b", brief)] == [2, 2]
+    assert [finder.rank("z", full), finder.rank("z", brief)] == [0, 0]
+    assert trial.short('{"groups":[]}') == "no matches"

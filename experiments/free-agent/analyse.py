@@ -61,11 +61,12 @@ def compare(tasks: list[Any], arm: str, base: str) -> str:
 def retrieval(tasks: list[Any]) -> str:
     """Each query a model wrote, unaided, averaged within its task and then over tasks."""
     text = []
-    for arm, tool in (("grep", "grep"), ("find", "find")):
+    for arm in tasks[0]:
+        tool = "lookup" if arm.startswith("physrag") else arm
         values = [reciprocal(x[arm]["calls"], tool) for x in tasks]
         found = [value for value in values if value is not None]
         mean, low, high = interval(found, lambda v: sum(v) / len(v))
-        text.append(f"{tool} {mean:.3f} [{low:.3f}, {high:.3f}] over {len(found)} tasks")
+        text.append(f"{arm} {mean:.3f} [{low:.3f}, {high:.3f}] over {len(found)} tasks")
     return "MRR@10 of each query: " + "; ".join(text)
 
 
@@ -77,7 +78,11 @@ def repeats(rows: list[dict[str, Any]]) -> int:
 def main() -> None:
     for model, found in sorted(read(sys.stdin).items()):
         names = {arm for arms in found.values() for arm in arms}
-        order = [a for a in ("grep", "find", "text", "combined") if a in names]
+        order = [
+            a
+            for a in ("grep", "find", "physrag", "physrag short", "text", "combined")
+            if a in names
+        ]
         whole = [arms for arms in found.values() if len(arms) == len(names)]
         sys.stdout.write(f"\n{model}: {len(whole)} tasks, {len(found) - len(whole)} incomplete\n")
         if not whole:
