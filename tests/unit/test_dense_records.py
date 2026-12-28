@@ -10,6 +10,7 @@ from physrag.dense.records import (
     module_name,
     name_words,
     records,
+    statement_of,
 )
 from physrag.registry.loader import parse_registry
 from physrag.registry.models import Source
@@ -108,10 +109,48 @@ def test_each_declaration_keeps_its_doc_and_statement() -> None:
     assert conserved.statement == "axiom energy_conserved : True end Mechanics"
 
 
+@pytest.mark.parametrize(
+    ("header", "statement"),
+    [
+        ("theorem t : f (n := 1) = 0 := rfl", "theorem t : f (n := 1) = 0"),
+        ("def d (n : Nat := 3) : Nat := n", "def d (n : Nat := 3) : Nat"),
+        ("theorem t : let x := 1; x = 1 := rfl", "theorem t : let x := 1; x = 1"),
+        ("theorem t : (match n with\n  | 0 => 1\n  | _ => 2) = 1 := rfl",
+         "theorem t : (match n with | 0 => 1 | _ => 2) = 1"),
+        ("structure S (n : Nat := by exact 1) : Prop\n    extends T n",
+         "structure S (n : Nat := by exact 1) : Prop extends T n"),
+        ("def d : Nat → Nat\n  | 0 => 1\n  | n => n", "def d : Nat → Nat"),
+        ("theorem t : a ∈ Ico [0, 1) := by\n  exact h", "theorem t : a ∈ Ico [0, 1)"),
+        ("theorem t : a ∈ (0, 1] := foo (n := 1)", "theorem t : a ∈ (0, 1]"),
+        ("theorem t : [0, 1) = s := by\n  simp [a]\n\nopen X", "theorem t : [0, 1) = s"),
+    ],
+)  # fmt: skip
+def test_a_statement_ends_where_the_header_does(header: str, statement: str) -> None:
+    (record,) = records(source(), "Example/A.lean", header + "\n")
+    assert record.statement == statement
+    assert statement_of(record.text()) == statement
+
+
+def test_a_statement_holds_no_comments() -> None:
+    text = """\
+/-- The doc. -/
+theorem t /- one /- nested -/ := -/ (a : Nat) -- two :=
+    -- a whole line
+    (b : Nat) :
+    /- several
+       lines -/
+    a = b := by
+  sorry
+"""
+    (record,) = records(source(), "Example/A.lean", text)
+    assert record.statement == "theorem t (a : Nat) (b : Nat) : a = b"
+
+
 def test_long_statements_are_cut() -> None:
     text = "theorem long : " + " ∧ ".join(["True"] * 1000) + " := by trivial\n"
     (record,) = records(source(), "Example/Long.lean", text)
     assert len(record.statement) == MAX_STATEMENT_CHARS
+    assert statement_of(record.text()) == f"{record.statement} …"
     assert record.text().startswith("theorem long\nlong\nExample.Long\ntheorem long : True ∧")
 
 

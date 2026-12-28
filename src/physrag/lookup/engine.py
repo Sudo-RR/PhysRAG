@@ -25,9 +25,10 @@ from collections.abc import Callable, Mapping, Sequence
 from dataclasses import dataclass
 from typing import Any, Final, Literal, Protocol
 
-from physrag.benchmark.common import excluded, root_module
+from physrag.benchmark.common import clean, excluded, root_module
 from physrag.dense.embed import Vectors
 from physrag.dense.index import DenseIndex, Hit
+from physrag.dense.records import MAX_STATEMENT_CHARS, statement_of
 from physrag.lookup.keyword import DEPTH, KeywordIndex, described, fuse
 from physrag.lookup.order import MAX_PER_LIBRARY, Library, LibraryRoot, LookupOrder
 from physrag.registry.models import Source
@@ -322,9 +323,30 @@ def index_json(index: DenseIndex) -> dict[str, Any]:
     }
 
 
+def statement(index: DenseIndex, row: int) -> str | None:
+    """The declaration's statement as its source writes it, or None from an index without
+    texts or from before extraction 3, whose statements can be cut short or hold comments."""
+    if not index.has_texts or index.manifest.get("extraction", {}).get("version", 1) < 3:
+        return None
+    return clean(statement_of(index.text(row)), MAX_STATEMENT_CHARS + 2)
+
+
+def additive_of(index: DenseIndex, row: int) -> str | None:
+    """The declaration that ``to_additive`` makes this one from, if it does: the statement is
+    then PhysRAG's translation. An index keeps both at the original's line, the original first."""
+    file, line = index.rows[row][:2], index.rows[row][2]
+    original = None
+    for before in range(row - 1, -1, -1):
+        if index.rows[before][:2] != file:
+            break
+        if index.rows[before][2] == line:
+            original = str(index.rows[before][4])
+    return original
+
+
 def answer_json(answer: Answer, index: DenseIndex) -> dict[str, Any]:
     """The answer as a JSON document. Every hit names its library, source, commit, path
-    and line."""
+    and line, and gives its statement if the index holds whole ones."""
     manifest = index.manifest
     commits = {str(corpus["source"]): str(corpus["commit"]) for corpus in manifest["corpus"]}
 
@@ -339,6 +361,8 @@ def answer_json(answer: Answer, index: DenseIndex) -> dict[str, Any]:
             "line": line,
             "kind": kind,
             "name": name,
+            "statement": statement(index, found.row),
+            "additive_of": additive_of(index, found.row),
             "score": None if found.score is None else round(found.score, 4),
         }
 

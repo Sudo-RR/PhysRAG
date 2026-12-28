@@ -621,7 +621,8 @@ def translate_doc(doc: str) -> str:
 def translate_statement(statement: str, source: str, target: str, namer: Namer) -> str:
     """A multiplicative statement in additive notation: its own name, the names the source
     translates, ``∏``, ``*``, ``/``, ``⁻¹`` and the identity ``1``. Powers are left as they
-    are. The text is only embedded, never shown, so an occasional slip costs little."""
+    are. It can slip, so a lookup says which
+    declaration a statement was translated from."""
     own, new = source.rpartition(".")[2], target.rpartition(".")[2]
 
     def name(match: re.Match[str]) -> str:

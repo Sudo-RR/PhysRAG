@@ -1,4 +1,4 @@
-"""Declarations as the dense index embeds them: representation v1, extraction v2.
+"""Declarations as the dense index embeds them: representation v1, extraction v3.
 
 **Extraction.** Declarations are found the way baseline A finds them, by reading source
 text without elaborating it. Since extraction v2:
@@ -6,6 +6,8 @@ text without elaborating it. Since extraction v2:
 - the declarations that Mathlib's ``to_additive`` attribute makes are added
   (:mod:`physrag.dense.additive`), if another file of the source uses their name and no
   file declares it. Each points at the declaration it is made from.
+Since extraction v3, a statement holds no comments, and doesn't end inside brackets, as in
+``f (n := 1) = 0``, or at the ``:=`` of a ``let`` in it.
 
 **Representation.** Each declaration becomes one text:
 
@@ -13,7 +15,7 @@ text without elaborating it. Since extraction v2:
 2. the name split into words: ``poissonBracket_comm`` gives ``poisson bracket comm``;
 3. its module;
 4. its doc comment, if it has one;
-5. its statement: the header up to the first ``:=``, ``where``, pattern-matching arm or
+5. its statement: the header up to its ``:=``, ``where``, pattern-matching arm or
    blank line.
 
 Whitespace collapses and control characters become spaces. The statement is cut to
@@ -35,10 +37,13 @@ from physrag.dense import additive
 from physrag.registry.models import Source
 
 REPRESENTATION: Final = {"id": "declaration-text", "version": 1}
-EXTRACTION: Final = {"id": "lean-source-text", "version": 2}
+EXTRACTION: Final = {"id": "lean-source-text", "version": 3}
 MAX_DOC_CHARS: Final = 1500
 MAX_STATEMENT_CHARS: Final = 1500
 _STATEMENT_END: Final = re.compile(r":=|\bwhere\b|\n[ \t]*\||\n[ \t]*\n")
+_COMMENT: Final = re.compile(r"(?:\n[ \t]*)?(?:/-|--[^\n]*)")
+_COMMENT_EDGE: Final = re.compile(r"/-|-/")
+_LET: Final = re.compile(r"\b(?:let|have)I?\b")
 _DOC: Final = re.compile(r"/--(.*?)-/", re.DOTALL)
 _CAMEL: Final = re.compile(r"(?<=[a-z0-9])(?=[A-Z])|(?<=[A-Z])(?=[A-Z][a-z])")
 _SEPARATORS: Final = re.compile(r"[\W_]+")
@@ -64,6 +69,56 @@ class Record:
     def to_json(self) -> list[object]:
         """What an index keeps for each row: enough to show and find the declaration."""
         return [self.source, self.path, self.line, self.kind, self.name]
+
+
+def statement_of(text: str) -> str:
+    """The statement in a text that :meth:`Record.text` made: its last line."""
+    statement = text.rpartition("\n")[2]
+    return f"{statement} …" if len(statement) == MAX_STATEMENT_CHARS else statement
+
+
+def _without_comments(text: str) -> str:
+    """``text`` without its comments, which nest. A line that holds only one goes whole, so
+    it leaves no blank line, which would end a statement."""
+    kept, at = [], 0
+    while comment := _COMMENT.search(text, at):
+        kept.append(text[at : comment.start()])
+        at = comment.end()
+        depth = 1 if comment[0].endswith("/-") and "--" not in comment[0] else 0
+        while depth:
+            edge = _COMMENT_EDGE.search(text, at)
+            if edge is None:
+                return "".join(kept)
+            depth += 1 if edge[0] == "/-" else -1
+            at = edge.end()
+    return "".join([*kept, text[at:]])
+
+
+def _opened(text: str) -> int:
+    """How many more brackets ``text`` opens than it closes."""
+    return sum(text.count(c) for c in "([{⦃") - sum(text.count(c) for c in ")]}⦄")
+
+
+def _statement(body: str) -> str:
+    """The declaration's header, without the ``:=`` or other mark that ends it."""
+    body = _without_comments(body)
+    at = opened = lets = 0
+    for end in _STATEMENT_END.finditer(body):
+        part = body[at : end.start()]
+        at = end.end()
+        opened += _opened(part)
+        lets += len(_LET.findall(part))
+        if end[0] == ":=" and lets:
+            lets -= 1
+        elif opened <= 0:
+            return body[: end.start()]
+        elif not end[0].strip():
+            break  # a blank line: the brackets don't match, so they can't say where it ends
+    else:
+        if opened + _opened(body[at:]) <= 0:
+            return body  # nothing ends it before the next declaration
+    first = _STATEMENT_END.search(body)
+    return body if first is None else body[: first.start()]
 
 
 def name_words(name: str) -> str:
@@ -92,8 +147,6 @@ def _records(
         header = declaration.line - 1
         doc = _DOC.search("\n".join(lines[declaration.start : header]))
         body = "\n".join(lines[header:end])
-        cut = _STATEMENT_END.search(body)
-        statement = body[: cut.start()] if cut else body
         record = Record(
             source=source.id,
             path=shown_path,
@@ -102,7 +155,7 @@ def _records(
             name=declaration.name,
             module=module,
             doc=clean(doc[1], MAX_DOC_CHARS) if doc else "",
-            statement=clean(statement, MAX_STATEMENT_CHARS),
+            statement=clean(_statement(body), MAX_STATEMENT_CHARS),
         )
         result.append((declaration, record))
     return result

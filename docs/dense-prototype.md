@@ -10,6 +10,7 @@
 2. **Find declarations.** Declarations are found as baseline A finds them, by reading the source text without elaborating it. Names made by macros or `variable` binders are invisible here. Extraction v2, since 8 December 2026:
    - declarations without a name, mostly anonymous instances, are left out;
    - the declarations that Mathlib's `@[to_additive]` attribute makes, such as `add_comm` from `mul_comm`, are added, named by Mathlib's own rules ([below](#additive-declarations)).
+   - Extraction v3, since 28 December 2026: a statement holds no comments, and doesn't end inside brackets or at the `:=` of a `let` in it. Before, about 2% of statements were cut short.
 3. **Represent.** Each declaration becomes one text, representation v1 (`src/physrag/dense/records.py`):
    - its kind and full name;
    - the name split into words: `poissonBracket_comm` gives `poisson bracket comm`;

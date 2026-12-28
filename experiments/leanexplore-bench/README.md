@@ -347,3 +347,38 @@ script. These are the development queries that suggested the change.
 - **4B is too slow to ship on a processor:** about 3.4 minutes for 30 results in one library on a GitHub runner. The runners
   differed widely in speed.
 - The run was looked at twice while 4B was unfinished. Nothing was changed or stopped because of it.
+
+## Ninth round: whole statements
+
+Status: plan written on 2026-12-27, before this round was scored.
+
+**Why.** Search results now give each declaration's statement. In an index of 8 December, the brackets don't match in
+6,145 of 278,391 statements, mostly because extraction stopped at the `:=` of a named argument, as in `f (n := 1)`.
+Extraction 3 mends that and takes comments out. The search and the reranker read the same text, so what they find can change.
+
+**Arms.** `physrag lookup --combined` as shipped, 30 reranked, on two indexes of the same commits of Physlib and Mathlib.
+- `cut statements`: the index of the earlier rounds. It must repeat round seven's 66.0. **The baseline.**
+- `whole statements`: the same commits, extracted again. Only changed texts are embedded again.
+
+**Rule.** The change is for correct results, not a better score, so it stays unless it does harm: a 95% interval wholly below
+zero, or a loss of more than 1 point.
+
+**Also measured.** How many statements are still cut, and the size of an answer with 5 hits a library, with statements and
+without. `python statements.py measure` prints the first.
+
+### Result of the ninth round, 28 December 2026: no change to the search, so whole statements stay
+
+[Run 52191348372](https://github.com/Sudo-RR/PhysRAG/actions/runs/52191348372); every query's hits are in
+[run9.jsonl](run9.jsonl).
+
+| Arm | Score | 95% | Against `cut statements` | First hit right | In first 10 |
+|---|---|---|---|---|---|
+| **`whole statements`** | **66.1** | 62.8 to 69.2 | **+0.0** (-0.1 to 0.1) | 59.1% | 78.8% |
+| `cut statements`, the baseline | 66.0 | 62.8 to 69.2 | | 59.1% | 78.9% |
+
+- The baseline repeats round seven's hits exactly, for all 640 queries. One query does better with whole statements, one worse.
+- **Statements cut short:** 6,254 of 283,545 before, 38 after, by brackets that don't match. 36 of the 38 are Physlib's,
+  longer than the limit of 1,500 characters, and end in `…`. The other 2 ran to the next declaration, which was mended
+  after this run.
+- **Size:** for 5 hits from each of 3 libraries, the median answer grows from 4,681 to 7,328 bytes, or 185 bytes a hit.
+- Making the index again took 194 s, as 7,060 texts had changed.

@@ -10,7 +10,7 @@ from collections.abc import Sequence
 from dataclasses import dataclass, replace
 from pathlib import Path
 from types import SimpleNamespace
-from typing import Any
+from typing import Any, cast
 
 import pytest
 import yaml
@@ -75,6 +75,7 @@ FILES = {
     "far": {"Far/Notes.lean": "-- Nothing declared here.\n"},
 }
 HIT_FIELDS = {"rank", "library", "source", "commit", "path", "line", "kind", "name", "score"}
+HIT_FIELDS |= {"statement", "additive_of"}
 LIB_ROOTS = [
     {"module": "Core", "tier": "reviewed"},
     {"module": "Extra", "tier": "alpha"},
@@ -236,13 +237,43 @@ def test_every_hit_names_its_library_and_commit_and_points_at_a_declaration(
     for text in ("Poisson bracket", "Mechanics.inner", "energy momentum"):
         for group in lookup.answer(text, "-k", "50")["groups"]:
             for rank, hit in enumerate(group["hits"], start=1):
-                # Names, kinds and places only: never doc comments or statements.
+                # Never a doc comment.
                 assert set(hit) == HIT_FIELDS
                 assert (hit["rank"], hit["library"]) == (rank, group["library"])
                 assert hit["commit"] == world.heads[hit["source"]]
                 line = FILES[hit["source"]][hit["path"]].split("\n")[hit["line"] - 1]
                 assert hit["name"].rsplit(".", 1)[-1] in line
                 assert hit["kind"] in line
+                assert hit["statement"] == line.partition(" :=")[0]
+                assert hit["additive_of"] is None
+
+
+def test_an_older_index_gives_no_statements(world: World, tmp_path: Path) -> None:
+    path = tmp_path / "old"
+    shutil.copytree(world.index, path)
+    index = DenseIndex(path)
+    assert lookup_engine.statement(index, 0) is not None
+    index.manifest["extraction"]["version"] = 2  # its statements can be cut or hold comments
+    assert lookup_engine.statement(index, 0) is None
+
+
+def test_an_index_without_texts_gives_no_statements(world: World, tmp_path: Path) -> None:
+    path = tmp_path / "old"
+    shutil.copytree(world.index, path)
+    strip_texts(path)
+    assert lookup_engine.statement(DenseIndex(path), 0) is None
+
+
+def test_a_hit_says_what_an_additive_declaration_is_made_from() -> None:
+    rows = [
+        ["maths", "A.lean", 3, "theorem", "other"],
+        ["maths", "B.lean", 3, "theorem", "mul_comm"],
+        ["maths", "B.lean", 9, "theorem", "mul_one"],
+        ["maths", "B.lean", 3, "theorem", "add_comm"],
+    ]
+    index = cast("DenseIndex", SimpleNamespace(rows=rows))
+    made_from = [lookup_engine.additive_of(index, row) for row in range(4)]
+    assert made_from == [None, None, None, "mul_comm"]
 
 
 def test_a_library_can_hold_several_roots(lookup: Runner) -> None:
@@ -265,9 +296,11 @@ def test_an_exact_name_answers_at_once_from_every_library_that_has_it(
         "",
         f"Core  lib@{world.heads['lib'][:12]}",
         "   1  def Mechanics.inner  Core/Mechanics.lean:7",
+        "      def inner (x y : Nat) : Nat",
         "",
         f"Maths  maths@{world.heads['maths'][:12]}",
         "   1  def Mechanics.inner  Maths/Inner.lean:4",
+        "      def inner (x y : Nat) : Nat",
     ]
     answer = lookup.answer("  Mechanics.inner\n")
     assert (answer["mode"], answer["query"]) == ("exact", "Mechanics.inner")

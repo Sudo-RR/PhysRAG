@@ -148,7 +148,7 @@ Status is one of:
   - Problem messages quote upstream values with `repr`, which escapes control characters.
   - Git's error output is stripped of control characters.
   - Commit subjects, paths, declaration names and policy problems that benchmark files and output carry have every unprintable character replaced by a space, and are capped in length.
-  - `physrag lookup` cleans names and paths again as it prints them, so a changed index file cannot reach the terminal with control characters either.
+  - `physrag lookup` cleans names, statements and paths again as it prints them, so a changed index file cannot reach the terminal with control characters either.
   - `physrag quality-sets` collapses the whitespace of each query it builds and leaves out a query with any other control character, so the files it writes pass the known-answer checks of T23. Its errors are cleaned before they are printed.
 - **Status:** Built
 - **Evidence:** `tests/unit/test_lake.py::test_malformed_lakefiles_are_rejected`, `tests/unit/test_lake.py::test_malformed_manifests_are_rejected`, `tests/unit/test_git.py::test_git_errors_never_carry_control_characters`, `tests/unit/test_benchmark_tasks.py::test_upstream_subjects_are_cleaned_and_wordless_ones_never_repeat`, `tests/unit/test_benchmark_tasks.py::test_policy_failures_stop_generation`, `tests/unit/test_baseline_a.py::test_upstream_names_are_cleaned`, `tests/unit/test_lookup.py::test_names_and_paths_from_the_index_are_cleaned`, `tests/unit/test_quality.py::test_the_text_report_lists_tuning_queries_only`, `tests/unit/test_query_sets.py::test_a_query_keeps_usable_answers_in_one_library`
@@ -296,7 +296,7 @@ Status is one of:
   - No retrieved text can change permissions, trigger requests, run commands or reach secrets.
   - Tests use injection fixtures (§9.1).
   - **Built:**
-    - `physrag lookup --json`, the `lookup` tool of `physrag mcp` and `physrag serve` return a hit's name, kind, path, line and commit, each in its own JSON field, and never its doc comment or statement. That narrows what an injection can carry.
+    - `physrag lookup --json`, the `lookup` tool of `physrag mcp` and `physrag serve` return a hit's name, kind, statement, path, line and commit, each in its own JSON field, and never its doc comment. A statement is Lean code of at most 1,500 characters, taken out of its comments, so an injection has only names and string literals to hide in. An index from before comments were taken out gives no statements.
     - The tool's description tells the agent that hits come from upstream source text and are data, not instructions.
     - With `--rerank`, a declaration's text is read by the reranker, which turns it into a score and nothing else: the text still never reaches the answer. Text written to rank well can move a hit within its library's 10 best, as it can already move it through its vector.
     - With `--combined`, descriptions of Mathlib's declarations, written by a language model and published by a third party, are read by the keyword search and the reranker. They can move a hit, but no answer holds any of their text.
@@ -305,7 +305,7 @@ Status is one of:
     - The free agent trial (`experiments/free-agent`) lets a small local model read upstream source. Its tools only search and read Lean files in the libraries' own folders and run nothing from them; the job has a read-only token and no secret, and its server listens on the runner alone.
   - **Not built:** escaping for retrieved prose, which no output carries yet, and tests with injection fixtures.
 - **Status:** Partly built (the rest in Stage 3)
-- **Evidence:** `tests/unit/test_lookup_keyword.py::test_a_description_is_searched_and_reranked_but_never_returned`, `tests/unit/test_mcp_lookup.py::test_upstream_doc_comments_never_reach_the_agent`, `tests/unit/test_mcp_lookup.py::test_the_tool_describes_the_order_it_searches`, `tests/unit/test_mcp_lookup.py::test_a_reranking_service_loads_the_reranker_once_words_need_it`, `tests/unit/test_free_agent.py::test_read_stays_inside_the_libraries`
+- **Evidence:** `tests/unit/test_lookup_keyword.py::test_a_description_is_searched_and_reranked_but_never_returned`, `tests/unit/test_mcp_lookup.py::test_upstream_doc_comments_never_reach_the_agent`, `tests/unit/test_dense_records.py::test_a_statement_holds_no_comments`, `tests/unit/test_lookup.py::test_an_older_index_gives_no_statements`, `tests/unit/test_mcp_lookup.py::test_the_tool_describes_the_order_it_searches`, `tests/unit/test_mcp_lookup.py::test_a_reranking_service_loads_the_reranker_once_words_need_it`, `tests/unit/test_free_agent.py::test_read_stays_inside_the_libraries`
 
 ### T17: Hostile queries
 

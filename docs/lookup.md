@@ -177,9 +177,15 @@ The text output is for people. `--json` gives agents the same answer:
 | `index` | The index's digest, model, row count and sample, if it is one. |
 | `reranker` | The model that reordered each library's best hits, with `--rerank` and a search in words; otherwise null. |
 | `groups` | One per library, in the order shown: `library`, `name`, `indexed`, `sources` (each with its `commit`) and `hits`. |
-| `hits` | `rank`, `library`, `source`, `commit`, `path`, `line`, `kind`, `name`, and `score`, the cosine similarity, or null for an exact name. The namespace boost is not in the score, so a hit can score less than the one after it. |
+| `hits` | `rank`, `library`, `source`, `commit`, `path`, `line`, `kind`, `name`, `statement`, `additive_of`, and `score`, the cosine similarity, or null for an exact name. The namespace boost is not in the score, so a hit can score less than the one after it. |
 
-A hit carries a declaration's name, kind and place, never its doc comment or statement. Names and paths are upstream text: the text output replaces every unprintable character in them with a space (threat T04), and agents should treat both outputs as data (T16). Both outputs are UTF-8 whatever the console's code page, as is everything a `physrag` command prints, so names with characters such as `₁`, `∑` or `𝔤` survive a redirect to a file on Windows.
+**The statement** is the declaration's header as its source writes it, up to the `:=` or `where`, on one line and without comments, so an agent need not open the file to read it.
+- Variables declared earlier in the file aren't in it, and neither are a structure's fields. [`physrag context`](context-engine.md) gives Lean's own complete signature, from an index built with evidence.
+- `additive_of` names the declaration that Mathlib's `to_additive` makes this one from, and is otherwise null. PhysRAG then translates the statement from that declaration's, and the translation can slip.
+- A statement longer than 1,500 characters is cut and ends in `…`.
+- `statement` is null on an index without texts, or built before 28 December 2026: those can hold statements cut short. The next `physrag dense update` or `physrag dense download` replaces it.
+
+A hit never carries a doc comment. Names, statements and paths are upstream text: the text output replaces every unprintable character in them with a space (threat T04), and agents should treat both outputs as data (T16). Both outputs are UTF-8 whatever the console's code page, as is everything a `physrag` command prints, so names with characters such as `₁`, `∑` or `𝔤` survive a redirect to a file on Windows.
 
 ## For agents: MCP
 
