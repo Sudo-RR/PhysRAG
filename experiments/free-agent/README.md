@@ -135,6 +135,10 @@ on the 4B, which had asked for 50 hits a library. The check stopped the run befo
 the test followed: the pilot was taken out, and the tasks were split over 30 jobs a model instead of 15, so that four arms
 at the full 25 minutes a task fit in a job. The arms, tasks, limits, rules and PhysRAG itself are as planned.
 
+**Lost machines,** decided while the run was going, with nine task runs of one job seen: a job whose runner GitHub shuts down is run
+again whole once the run ends, and only the second attempt counts. Qwen3.5-4B's job 11 was the first. A job that fails for any
+other reason is reported.
+
 **Known in advance.** `fresh.tsv` was used before, to score `find` and an earlier `--combined` that had no Frontier descriptions
 either. PhysRAG ranked its answers higher there (50.5 against 26.5 by meaning), so better ranks are expected; whether they save
 tokens is open. Nothing in PhysRAG was tuned on it. Several comparisons a model are made, without a correction for that. The other
