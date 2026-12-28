@@ -1,0 +1,172 @@
+name: Reranker training pilot
+
+# Does training the reranker on Lean queries help the lookup (experiments/leanexplore-bench, sixth round)? No secret, no
+# paid service, and nothing is released: the trained model is a workflow artifact, kept for 7 days. The search model and
+# its vectors are the fifth round's artifacts. Every download is pinned by revision and digest.
+
+on:
+  push:
+    branches: [experiment/train-embedder]
+    paths: [.github/workflows/reranking.yml]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: reranking-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  COUNT: 6600
+  FIFTH_ROUND: "52025056347"
+  BENCH: https://huggingface.co/datasets/project-numina/lean-explore-bench/resolve/b57a1b2d03d9f1b6737fe1893299ac6b2d5c1962/queries
+  DEVELOPMENT_SHA256: 9c346904e949893191ec423491f4db5c8ce559e5c0d9cdff85be50acd9abdad8
+  TEST_SHA256: ce5484ebafca5fa8ed3796b20987904a63b7ed590be172bcd4561549d145b875
+  VIEWS: https://huggingface.co/datasets/uw-math-ai/Math2Vec-embedding-dataset/resolve/91f4a6b09d9e85c46caf73c2595454f6fef52244/MathlibViews.jsonl
+  VIEWS_SHA256: 35429d95df22cb4abe4fbaef276eac9f6e4da229e906d0b5f9c12f11b66a38a5
+  WEIGHTS: https://huggingface.co/Alibaba-NLP/gte-reranker-modernbert-base/resolve/f7481e6055501a30fb19d090657df9ec1f79ab2c
+  WEIGHTS_SHA256: 13c533d902d6a48fa97375c6856c3e60854f9228ea760e3fc18ebde057e0cf31
+  CONFIG_SHA256: c9316ff715158502dad782f35454eee18de984160618dc30afe7508feb46b7ce
+  TOKENIZER_SHA256: 2aea6ff4701d063e7e029b6be695a1659f2caaa2ae4fb0e8b18285818271becd
+  SCRIPT: experiments/leanexplore-bench/reranking.py
+
+jobs:
+  mine:
+    name: Near-misses ${{ matrix.shard }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7]
+    steps:
+      - &checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - &uv
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          version: "0.13.12"
+      - &install
+        name: Install locked dependencies
+        run: uv sync --locked --no-dev --extra dense
+      - &index
+        name: The index from the cache
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ${{ runner.temp }}/store
+          key: lookup-index-51937985140
+          fail-on-cache-miss: true
+      - &models
+        name: Fetch and check the models and descriptions
+        run: >-
+          uv run --locked --no-dev --extra dense physrag dense fetch --model bge-small-en-v1.5
+          --model gte-reranker-modernbert-base --model mathlib-descriptions
+          --cache-dir "$RUNNER_TEMP/physrag"
+      - name: Fetch the fifth round's search model and vectors
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          pattern: "*trained*"
+          path: ${{ runner.temp }}/fifth
+          run-id: ${{ env.FIFTH_ROUND }}
+          github-token: ${{ github.token }}
+      - name: Fetch and check the training data
+        run: |
+          mkdir "$RUNNER_TEMP/data"
+          get() {
+            curl -fsSL --proto-redir =https --retry 3 -o "$1" "$2"
+            echo "$3  $1" | sha256sum -c
+          }
+          get "$RUNNER_TEMP/data/development.jsonl" "$BENCH/development.jsonl" "$DEVELOPMENT_SHA256"
+          get "$RUNNER_TEMP/data/test.jsonl" "$BENCH/test.jsonl" "$TEST_SHA256"
+          get "$RUNNER_TEMP/data/views.jsonl" "$VIEWS" "$VIEWS_SHA256"
+      - name: Collect near-misses
+        env:
+          SHARD: ${{ matrix.shard }}
+        run: >-
+          uv run --locked --no-dev --extra dense python "$SCRIPT" mine "$RUNNER_TEMP/store" "$RUNNER_TEMP/physrag" .
+          "$RUNNER_TEMP/data/views.jsonl" "$RUNNER_TEMP/fifth/trained-model/trained.onnx" "$RUNNER_TEMP/fifth"
+          "$COUNT" "$RUNNER_TEMP/groups-$SHARD.jsonl" "$SHARD" 8
+          "$RUNNER_TEMP/data/development.jsonl" "$RUNNER_TEMP/data/test.jsonl"
+      - uses: &upload actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: groups-${{ matrix.shard }}
+          path: ${{ runner.temp }}/groups-${{ matrix.shard }}.jsonl
+          retention-days: 7
+
+  train:
+    name: Train
+    needs: mine
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - *checkout
+      - *uv
+      - name: Fetch the groups
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          pattern: groups-*
+          path: ${{ runner.temp }}/groups
+      - name: Fetch and check the weights
+        run: |
+          mkdir "$RUNNER_TEMP/weights"
+          get() {
+            curl -fsSL --proto-redir =https --retry 3 -o "$1" "$2"
+            echo "$3  $1" | sha256sum -c
+          }
+          get "$RUNNER_TEMP/weights/model.safetensors" "$WEIGHTS/model.safetensors" "$WEIGHTS_SHA256"
+          get "$RUNNER_TEMP/weights/config.json" "$WEIGHTS/config.json" "$CONFIG_SHA256"
+          get "$RUNNER_TEMP/weights/tokenizer.json" "$WEIGHTS/tokenizer.json" "$TOKENIZER_SHA256"
+      - name: Install the training environment
+        run: |
+          uv venv --python 3.12 "$RUNNER_TEMP/training"
+          uv pip install --python "$RUNNER_TEMP/training/bin/python" --require-hashes --only-binary :all: \
+            --torch-backend cpu -r experiments/leanexplore-bench/training-requirements.txt
+          uv pip install --python "$RUNNER_TEMP/training/bin/python" --no-deps .
+      - name: Train
+        env:
+          HF_HUB_OFFLINE: "1"
+        run: >-
+          "$RUNNER_TEMP/training/bin/python" "$SCRIPT" train "$RUNNER_TEMP/groups" "$RUNNER_TEMP/weights"
+          "$RUNNER_TEMP/reranker.onnx" 300
+      - uses: *upload
+        with:
+          name: trained-reranker
+          path: ${{ runner.temp }}/reranker.onnx
+          retention-days: 7
+
+  score:
+    name: Queries ${{ matrix.shard }}
+    needs: train
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]
+    steps:
+      - *checkout
+      - *uv
+      - *install
+      - *index
+      - *models
+      - name: Fetch the trained reranker
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: trained-reranker
+          path: ${{ runner.temp }}/model
+      - name: Fetch and check the queries
+        run: |
+          curl -fsSL --proto-redir =https --retry 3 -o "$RUNNER_TEMP/development.jsonl" "$BENCH/development.jsonl"
+          echo "$DEVELOPMENT_SHA256  $RUNNER_TEMP/development.jsonl" | sha256sum -c
+      - name: Put the fifth round's hits in the new order
+        env:
+          SHARD: ${{ matrix.shard }}
+        run: >-
+          uv run --locked --no-dev --extra dense python "$SCRIPT" score "$RUNNER_TEMP/store" "$RUNNER_TEMP/physrag" .
+          "$RUNNER_TEMP/model/reranker.onnx" experiments/leanexplore-bench/run5.jsonl "$RUNNER_TEMP/development.jsonl"
+          "$RUNNER_TEMP/part-$SHARD.jsonl" "$SHARD" 16
+      - uses: *upload
+        with:
+          name: part-${{ matrix.shard }}
+          path: ${{ runner.temp }}/part-${{ matrix.shard }}.jsonl
+          retention-days: 7

@@ -167,3 +167,183 @@ no more than 2 points below that; otherwise the vectors are. The arms are chosen
 | `read only` | 55.0 | 51.5 to 58.5 | -7.9 (-10.2 to -5.6) | 66.1% |
 
 `one keyword index` by bucket: formal 60.3, names and keywords 76.2, natural language 75.9, real questions 46.1.
+
+## Fifth round: training the search model on Lean queries
+
+Status: plan written on 2026-12-26, before this round was scored. A pilot.
+
+**Why.** bge-small-en-v1.5 (33 million parameters) has never been trained for Lean. In the shipped `--combined`, a right
+answer is in the first 10 for 76.6% of queries, against 89% to 93% for Octo Search, LeanSearch and Lean Finder.
+
+**Training pairs.** 50,000 Mathlib declarations, each with one query, drawn at random from the 105,193 usable.
+- The queries are made from [Math2Vec](https://huggingface.co/datasets/uw-math-ai/Math2Vec-embedding-dataset)
+  (Apache-2.0, at `91f4a6b09d9e`) by a program, without a language model: about 35% a rephrased statement, 15% its
+  conclusion, 15% words of the name, 15% keywords and 20% a Lean statement without its name, or its goal.
+- The text is what `--combined` gives its reranker: LeanSearch's description, then the index's text. For 30% the
+  description is left out, as Physlib's declarations have none.
+- **Kept out:** every declaration that is an answer, of any grade, to a development or test query (2,841). Of the test
+  queries only those names are read. LeanExplore's descriptions, which the query writer saw, aren't used.
+
+**Training.** Each query must pick its own text out of the 64 in its batch, where groups of up to 8 share a module (InfoNCE,
+temperature 0.02). One pass, AdamW, rate 2e-5, no dropout on attention, on one free runner. Nothing is tuned.
+
+**Arms.** All of Mathlib's texts are embedded again, in at most 256 tokens. An exact name is answered as before.
+- `shipped`: `--combined` with descriptions, as the fourth round built it. **The baseline.**
+- `untrained`: the search by meaning uses vectors of the texts with descriptions, by the model as published. **The control:**
+  it shows what the new texts give without training.
+- `trained`: the same, with the trained model. **The arm being tested.**
+- `untrained alone` and `trained alone`: those vectors, without keywords or reranker.
+
+**Pass mark.** `trained` beats `shipped` by at least 3 points with a 95% interval above zero, and beats `untrained` with a
+95% interval above zero. If it fails, but `trained alone` beats `untrained alone` by at least 5 points, a longer
+training may still be worth it. Otherwise this line of work stops.
+
+**Known in advance.** Declarations close to a benchmark answer, such as its additive twin, can still be trained on. Few
+queries here look like the real questions. These are the queries that suggested the change.
+
+### Result of the fifth round, 27 December 2026: missed the pass mark
+
+[Run 52025056347](https://github.com/Sudo-RR/PhysRAG/actions/runs/52025056347), the same index; every query's hits are in
+[run5.jsonl](run5.jsonl). Training took 2 h 50 min for 50,000 pairs, in one job.
+
+| Arm | Score | 95% | Against `shipped` | First hit right | In first 10 | In 50 |
+|---|---|---|---|---|---|---|
+| **`trained`** | **66.4** | 63.3 to 69.5 | **+1.8** (0.2 to 3.4) | 59.5% | 78.6% | 83.9% |
+| `untrained` | 64.9 | 61.7 to 68.0 | +0.2 (-1.7 to 2.2) | 58.0% | 77.3% | 84.5% |
+| `shipped`, the baseline | 64.7 | 61.4 to 67.9 | | 58.0% | 76.6% | 83.4% |
+| `trained alone` | 50.8 | 47.5 to 54.0 | -13.9 (-16.8 to -11.0) | 42.0% | 67.8% | 79.4% |
+| `untrained alone` | 43.4 | 40.2 to 46.6 | -21.2 (-24.3 to -18.3) | 35.3% | 59.7% | 75.5% |
+
+- **Both parts of the mark were missed:** the gain is under 3 points, and against `untrained` it is +1.5 (-0.0 to 3.1).
+- **The search itself improved:** `trained alone` beats `untrained alone` by 7.4 (4.5 to 10.3), above the 5 points set for
+  thinking a longer training worth it. Most of that is on formal queries, +19.9 (13.8 to 26.1).
+- **Little of it reaches the final order.** The first 20, which the reranker orders, hold an answer for 79.5% of queries,
+  against 77.7% in `shipped`.
+- **By bucket,** `trained` against `shipped`: natural language +5.3 (2.2 to 9.0), names and keywords +3.5 (0.5 to 6.9), real
+  questions +0.4 (-2.5 to 3.6), formal -2.2 (-5.4 to 0.9).
+
+## Sixth round: training the reranker
+
+Status: plan written on 2026-12-27, before this round was scored. A pilot.
+
+**Why.** In `trained`, an answer is in the 20 that the reranker orders for 79.5% of queries, but first for 59.5%. The reranker
+(gte-reranker-modernbert-base, 150 million parameters) has never been trained for Lean.
+
+**Training groups.** Each is a query, its own declaration and 5 wrong ones, with the texts that the reranker reads.
+- The queries are made as in the fifth round, from usable declarations that the search model was not trained on. The same
+  benchmark answers are left out as answers to train on; they can still appear among the wrong ones.
+- The wrong ones are drawn at random from the first 20 of `trained`'s search, the ones the reranker must tell apart.
+  Some will be right answers that nobody labelled, so the target gives them a little weight (label smoothing 0.1).
+- For 30% of groups every description is left out.
+
+**Training.** The last 8 of 22 layers and the head, to fit one free job; AdamW, rate 2e-5, 8 groups a step, one pass. There
+are 6,400 groups, which leaves some room under 5 hours at the speed of a small run (0.41 a second). Nothing is tuned.
+
+**Arms.** The same first 20 as in run5.jsonl, put in the trained reranker's order: `trained, new reranker`, **the arm being
+tested**, and `shipped, new reranker`.
+
+**Pass mark.** `trained, new reranker` beats `trained` (66.4) by at least 3 points, with a 95% interval above zero.
+
+**Known in advance.** The most any order of those 20 can score is 79.5, or 77.7 for `shipped`. These are the queries that
+suggested the change.
+
+### Result of the sixth round, 27 December 2026: failed, the trained reranker is worse
+
+[Run 52107930305](https://github.com/Sudo-RR/PhysRAG/actions/runs/52107930305); every query's hits are in
+[run6.jsonl](run6.jsonl). All 6,400 groups were trained on, in 3 h 15 min.
+
+| Arm | Score | 95% | Against `trained` | First hit right | In first 10 |
+|---|---|---|---|---|---|
+| **`trained, new reranker`** | **63.6** | 60.4 to 66.7 | **-2.8** (-4.6 to -1.1) | 56.2% | 77.7% |
+| `trained`, the baseline | 66.4 | 63.3 to 69.5 | | 59.5% | 78.6% |
+| `shipped, new reranker` | 62.3 | 59.0 to 65.5 | -4.1 (-6.5 to -1.9) | 55.2% | 75.8% |
+
+- **The loss is on real questions:** -8.0 (-11.8 to -4.5), 7 queries better and 35 worse. The other buckets have no clear
+  change: names and keywords -3.1 (-6.4 to 0.1), natural language -0.9 (-3.8 to 2.0), formal +0.7 (-3.4 to 4.9).
+- **It did learn its training task:** on 200 held-out groups the MRR rose from 81.1 to 86.0. Those queries are made by the
+  same program as the training ones, so they didn't show the loss. The likely cause is that none of them is like a real
+  question; this run doesn't prove it.
+- The two rerankers ordered the same 20 results for every query, so only the order differs.
+- The shipped reranker stays. More training on these queries isn't worth trying.
+
+## Seventh round: reranking more than 20
+
+Status: plan written on 2026-12-27, before this round was scored.
+
+**Why.** In the earlier rounds, reranking 50 scored 1.9 and 2.7 points more than 20. Neither the shipped descriptions with one
+keyword index nor the trained search has been measured beyond 20.
+
+**Arms.** `shipped` and `trained` from run5.jsonl, with the first 20, 30, 40 or 50 put in the shipped reranker's order.
+At 20 they must repeat the fifth round's 64.7 and 66.4.
+
+**Rule.** For `shipped`, a deeper setting is worth proposing if it beats 20 with a 95% interval above zero. Of those, the
+smallest within 0.5 points of the best is proposed. Otherwise 20 stays. The cost, in seconds a result, is reported with it.
+
+**Known in advance.** Three depths are compared with 20, without a correction for that. These are the development queries.
+
+### Result of the seventh round, 27 December 2026: 30 is worth proposing
+
+[Run 52137975375](https://github.com/Sudo-RR/PhysRAG/actions/runs/52137975375); every query's hits are in
+[run7.jsonl](run7.jsonl). At 20, both arms repeat the fifth round's order for all 640 queries.
+
+| Reranked | `shipped` | Against 20 | In first 10 | `trained` | Against 20 | In first 10 |
+|---|---|---|---|---|---|---|
+| 20 | 64.7 | | 76.6% | 66.4 | | 78.6% |
+| **30** | **66.0** | **+1.4** (0.3 to 2.6) | 78.9% | 66.9 | +0.4 (-0.3 to 1.3) | 79.8% |
+| 40 | 66.0 | +1.3 (0.2 to 2.6) | 79.4% | 66.7 | +0.3 (-0.6 to 1.2) | 80.6% |
+| 50 | 65.9 | +1.2 (-0.0 to 2.5) | 79.7% | 66.6 | +0.2 (-0.8 to 1.2) | 81.1% |
+
+- **By the rule, 30 is proposed for `shipped`.** 40 and 50 add nothing to the score: 50 against 30 is -0.2 (-0.8 to 0.5).
+- An answer is in the first 10 more often at every step: for `shipped`, +2.3 (0.9 to 3.8) at 30 and +3.1 (1.4 to 5.0) at 50.
+  This wasn't part of the rule.
+- **Time:** 0.22 s a result on a GitHub runner, so 10 more take about 2.2 s for each library.
+- With the trained search, no depth has a clear effect on the score.
+
+## Eighth round: larger rerankers
+
+Status: plan written on 2026-12-27, before this round was scored.
+
+**Why.** LeanSearch scores 73.7 with 8-billion-parameter models that weren't trained on Lean, against 66.0 here with a reranker
+of 150 million. Training that reranker made it worse. Is its size the limit?
+
+**Arms.** The same first 30 of `shipped` for every arm, so only the order changes.
+- `shipped at 30`, from [run7.jsonl](run7.jsonl): gte-reranker-modernbert-base, 150 million parameters. **The baseline.**
+- `shipped, 0.6B`: Qwen3-Reranker-0.6B (Apache-2.0), not trained further.
+- `shipped, 4B`: Qwen3-Reranker-4B (Apache-2.0), not trained further.
+
+**How they run.** Qwen's published weights, turned into 8 bits by llama.cpp `b13735`, which also runs them, so 4B fits a free
+runner. Before scoring, six pairs are checked against the published weights: no score may differ by more than 0.1. A pair's
+score is how sure the model is of "yes" against "no", with its authors' prompt. The instruction in it names Lean and Mathlib;
+it was written once and not tuned. A text longer than 512 tokens is cut.
+
+**Rule.**
+- `shipped, 0.6B` is worth proposing if it beats the baseline by at least 3 points, with a 95% interval above zero.
+- `shipped, 4B` is too slow to ship. If it passes the same mark and 0.6B doesn't, size is a limit, and a graphics card, a
+  shared server or a smaller model taught by it are the ways on. If neither passes, larger rerankers aren't the way on.
+- The cost, in seconds a result, is reported for both.
+
+**Known in advance.** The most any order of those 30 can score is 81.4. One small model was tried on one query to test the
+script. These are the development queries that suggested the change.
+
+### Result of the eighth round, 27 December 2026: 4B passes the mark, 0.6B fails
+
+[Run 52154745931](https://github.com/Sudo-RR/PhysRAG/actions/runs/52154745931); every query's hits and scores are in
+[run8-0.6B.jsonl](run8-0.6B.jsonl) and [run8-4B.jsonl](run8-4B.jsonl). On the six check pairs the 8-bit scores were within
+0.001 (0.6B) and 0.018 (4B) of the published weights'.
+
+| Arm | Score | 95% | Against `shipped at 30` | First hit right | In first 10 | Seconds a result |
+|---|---|---|---|---|---|---|
+| **`shipped, 4B`** | **69.9** | 66.8 to 72.9 | **+3.8** (1.5 to 6.1) | 61.9% | 81.2% | 6.8 |
+| `shipped at 30`, the baseline | 66.0 | 62.8 to 69.2 | | 59.1% | 78.9% | 0.2 |
+| `shipped, 0.6B` | 63.8 | 60.7 to 66.9 | -2.3 (-4.6 to 0.1) | 53.9% | 80.6% | 0.9 |
+
+| Gain over `shipped at 30` | Formal | Names and keywords | Natural language | Real questions |
+|---|---|---|---|---|
+| `shipped, 4B` | +7.9 (2.8 to 13.0) | -3.8 (-8.3 to 0.7) | +3.4 (-0.5 to 7.3) | +7.9 (3.2 to 12.6) |
+| `shipped, 0.6B` | -0.0 (-5.0 to 5.1) | -5.6 (-10.7 to -0.6) | -1.5 (-5.7 to 2.6) | -1.9 (-6.7 to 2.6) |
+
+- **By the rule,** 0.6B isn't proposed, and size is a limit: 4B passes the mark where 0.6B doesn't.
+- **Size alone isn't enough:** 0.6B has 4 times the baseline's parameters and orders these results no better.
+- **4B is too slow to ship on a processor:** about 3.4 minutes for 30 results in one library on a GitHub runner. The runners
+  differed widely in speed.
+- The run was looked at twice while 4B was unfinished. Nothing was changed or stopped because of it.

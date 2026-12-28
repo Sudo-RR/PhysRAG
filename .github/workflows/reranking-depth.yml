@@ -1,0 +1,65 @@
+name: Reranking depth
+
+# Does reranking 30, 40 or 50 results beat 20 (experiments/leanexplore-bench, seventh round)? The shipped reranker, on the
+# fifth round's hits. No secret, no paid service, nothing is released.
+
+on:
+  push:
+    branches: [experiment/train-embedder]
+    paths: [.github/workflows/reranking-depth.yml]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: reranking-depth-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  BENCH: https://huggingface.co/datasets/project-numina/lean-explore-bench/resolve/b57a1b2d03d9f1b6737fe1893299ac6b2d5c1962/queries
+  DEVELOPMENT_SHA256: 9c346904e949893191ec423491f4db5c8ce559e5c0d9cdff85be50acd9abdad8
+
+jobs:
+  score:
+    name: Queries ${{ matrix.shard }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          version: "0.13.12"
+      - name: Install locked dependencies
+        run: uv sync --locked --no-dev --extra dense
+      - name: The index from the cache
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ${{ runner.temp }}/store
+          key: lookup-index-51937985140
+          fail-on-cache-miss: true
+      - name: Fetch and check the models and descriptions
+        run: >-
+          uv run --locked --no-dev --extra dense physrag dense fetch --model bge-small-en-v1.5
+          --model gte-reranker-modernbert-base --model mathlib-descriptions
+          --cache-dir "$RUNNER_TEMP/physrag"
+      - name: Fetch and check the queries
+        run: |
+          curl -fsSL --proto-redir =https --retry 3 -o "$RUNNER_TEMP/development.jsonl" "$BENCH/development.jsonl"
+          echo "$DEVELOPMENT_SHA256  $RUNNER_TEMP/development.jsonl" | sha256sum -c
+      - name: Rerank 20, 30, 40 and 50
+        env:
+          SHARD: ${{ matrix.shard }}
+        run: >-
+          uv run --locked --no-dev --extra dense python experiments/leanexplore-bench/reranking.py depths
+          "$RUNNER_TEMP/store" "$RUNNER_TEMP/physrag" . experiments/leanexplore-bench/run5.jsonl
+          "$RUNNER_TEMP/development.jsonl" "$RUNNER_TEMP/part-$SHARD.jsonl" "$SHARD" 16
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: part-${{ matrix.shard }}
+          path: ${{ runner.temp }}/part-${{ matrix.shard }}.jsonl
+          retention-days: 7

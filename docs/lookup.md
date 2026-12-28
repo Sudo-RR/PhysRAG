@@ -372,7 +372,7 @@ uv run physrag mcp --combined --index runs/lookup
 | BM25 | 31.7 |
 
 - **The descriptions** passed a mark set beforehand: +12.9 with 50 re-ranked and the descriptions searched by meaning (95% interval 9.9 to 15.8). Searching them by keyword instead scored as well with 20 re-ranked, 64.7, and needs no vectors.
-- **30 are re-ranked** by a rule set beforehand: 20 scored 64.7, 30 scored 66.0 (+1.4, 95% interval 0.3 to 2.6), 40 scored 66.0 and 50 scored 65.9. A right answer is in the first 10 for 78.9% of queries, against 76.6% with 20 ([plan and result](https://github.com/Sudo-RR/PhysRAG/blob/9c0bf26/experiments/leanexplore-bench/README.md#seventh-round-reranking-more-than-20)).
+- **30 are re-ranked** by a rule set beforehand: 20 scored 64.7, 30 scored 66.0 (+1.4, 95% interval 0.3 to 2.6), 40 scored 66.0 and 50 scored 65.9. A right answer is in the first 10 for 78.9% of queries, against 76.6% with 20 ([plan and result](../experiments/leanexplore-bench/README.md#seventh-round-reranking-more-than-20)).
 - **Not confirmed on the test split.** The changes were chosen on these same queries.
 - **On other queries,** 267 about Mathlib, Physlib and PhyslibFrontier that chose none of this, it scored 66.4 with 20 re-ranked, and 64.9 without descriptions. The Writer's `find_declaration`, a keyword search with no model, scores 56.4 ([comparison](../experiments/writer-comparison/README.md)).
 - PhysRAG's own hits weren't graded for extra right answers, as the hosted engines' were, so its scores are lower bounds.
