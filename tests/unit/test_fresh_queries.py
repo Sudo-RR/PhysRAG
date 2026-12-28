@@ -1,0 +1,70 @@
+"""The new queries hide the answer, and only public text leaves (experiments/fresh-queries)."""
+
+from __future__ import annotations
+
+import importlib
+from pathlib import Path
+from typing import Any
+
+import pytest
+
+SCRIPTS = Path(__file__).resolve().parents[2] / "experiments" / "fresh-queries"
+
+
+@pytest.fixture
+def queries(monkeypatch: pytest.MonkeyPatch) -> Any:
+    monkeypatch.syspath_prepend(str(SCRIPTS))
+    monkeypatch.syspath_prepend(str(SCRIPTS.parent / "leanexplore-bench"))
+    return importlib.import_module("queries")
+
+
+def test_a_statement_loses_its_name(queries: Any) -> None:
+    assert queries.nameless("lemma add_zero (a : M) : a + 0 = a", "Foo.add_zero") == (
+        "lemma _____ (a : M) : a + 0 = a"
+    )
+    assert queries.nameless("Foo.add_zero.{u} (a : M) : a + 0 = a", "Foo.add_zero") is None
+    assert queries.nameless("lemma other (a : M) : a = a", "Foo.add_zero") is None
+
+
+def test_a_query_that_gives_the_name_away_is_refused(queries: Any) -> None:
+    target = {"kind": "words", "name": "Real.exp_add"}
+    assert queries.fault("uses Real.exp_add", target) == "gives the name away"
+    assert queries.fault("the exponential of a sum", target) is None
+    assert queries.fault("Real.exp_add", {**target, "kind": "name"}) is None
+    assert queries.fault("exp of a sum", {**target, "name": "Real.exp"}) is None
+    assert queries.fault("", target) is not None
+
+
+def test_a_use_is_shown_without_the_name(queries: Any, tmp_path: Path) -> None:
+    (tmp_path / "Mathlib").mkdir()
+    (tmp_path / "Mathlib/B.lean").write_text(
+        "theorem b : 1 = 1 := by\n  rw [A.a_b, A.a_b']\n\n-- A.a_b\ntheorem c : 1 = 1 := A.a_b\n",
+        encoding="utf-8",
+    )
+    found = queries.uses(tmp_path, {"A.a_b": "Mathlib/A.lean"})
+    assert found == {"A.a_b": ["theorem b : 1 = 1 := by\n  rw [_____, A.a_b']"]}
+    assert queries.uses(tmp_path, {"A.a_b": "Mathlib/B.lean"}) == {}
+
+
+def test_only_the_public_query_is_sent(
+    queries: Any, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    sent: list[tuple[str, dict[str, Any]]] = []
+
+    def get(_: Any, path: str, **given: Any) -> dict[str, Any] | None:
+        sent.append((path, given))
+        return None if given["q"] == "b" else {"results": [{"name": "X", "source_text": "t"}]}
+
+    monkeypatch.setattr(queries.Service, "get", get)
+    rows = [{"id": q, "query": q, "answers": [{"name": "secret", "grade": 3}]} for q in "ab"]
+    source, out = tmp_path / "queries.jsonl", tmp_path / "out.jsonl"
+    queries.write(str(source), rows)
+    queries.ask(str(source), str(out))
+    assert sent == [("search", {"q": q, "limit": 10, "packages": "Mathlib"}) for q in "ab"]
+    assert [row["documents"] for row in queries.read(str(out))] == [["X"], []]
+    assert [row["failed"] for row in queries.read(str(out))] == [False, True]
+
+
+def test_the_models_must_run_on_this_machine(queries: Any) -> None:
+    with pytest.raises(ValueError, match="this machine"):
+        queries.reply("https://example.org", "", "", 1, 1, 0.0)
