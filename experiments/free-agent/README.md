@@ -139,6 +139,10 @@ at the full 25 minutes a task fit in a job. The arms, tasks, limits, rules and P
 again whole once the run ends, and only the second attempt counts. Qwen3.5-4B's job 11 was the first. A job that fails for any
 other reason is reported.
 
+Two gpt-oss-20b jobs failed in other ways and are run again under the same rule, decided before any score was looked at. Job 25's
+download of the libraries broke off before its first task. Job 6's runner lost contact with GitHub partway; its log is gone, so
+whether the test itself overloaded the machine is unknown.
+
 **Known in advance.** `fresh.tsv` was used before, to score `find` and an earlier `--combined` that had no Frontier descriptions
 either. PhysRAG ranked its answers higher there (50.5 against 26.5 by meaning), so better ranks are expected; whether they save
 tokens is open. Nothing in PhysRAG was tuned on it. Several comparisons a model are made, without a correction for that. The other
