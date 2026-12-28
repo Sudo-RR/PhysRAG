@@ -5,7 +5,8 @@ usage: python grading.py eligible <july.db> <january.db> <out.jsonl>
        python grading.py check <queries.jsonl> <eligible.jsonl> <count> <out.jsonl> <published run.jsonl>...
        python grading.py grade <tasks.jsonl> <grades.jsonl> <ledger>
        python grading.py agree <tasks.jsonl> <grades.jsonl>
-       python grading.py apply <queries.jsonl> <tasks.jsonl> <grades.jsonl> <out.jsonl>
+       python grading.py apply <queries.jsonl> <tasks.jsonl> <grades.jsonl> <out.jsonl> [<least grade>]
+       python grading.py estimate <queries.jsonl> <run.jsonl> <arm> <tasks.jsonl> <grades.jsonl>
 
 As in the paper, a result is graded if it is in the first ten, before the first known answer, and is a Mathlib declaration
 with the same name and module in January and July 2026. The judge sees the query, the known answers and the candidates in
@@ -24,10 +25,11 @@ import subprocess
 import sys
 import tempfile
 import threading
-from collections import Counter
+from collections import Counter, defaultdict
 from collections.abc import Iterable
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
+from statistics import mean
 from typing import Any
 
 MODEL = "claude-opus-5-5"  # the paper's pool judge
@@ -265,8 +267,8 @@ def agree(source: str, graded: str) -> None:
         say(f"{label} by the authors' judge: {same} of {total} the same here")
 
 
-def apply(queries: str, source: str, graded: str, out: str) -> None:
-    """Adds the 2s and 3s. A label that was there is never changed."""
+def apply(queries: str, source: str, graded: str, out: str, least: str = "2") -> None:
+    """Adds the 2s and 3s, or for the strict score the 3s. No earlier label is changed."""
     wanted = {row["id"]: {c["name"] for c in row["candidates"]} for row in read(source)}
     found = {row["id"]: row["grades"] for row in read(graded)}
     if any(wanted.get(query) != set(grades) for query, grades in found.items()):
@@ -274,7 +276,7 @@ def apply(queries: str, source: str, graded: str, out: str) -> None:
     say("queries graded", len(found), "of", len(wanted))
     added, rows = 0, read(queries)
     for query in rows:
-        new = {n: g for n, g in found.get(query["id"], {}).items() if g >= 2}
+        new = {n: g for n, g in found.get(query["id"], {}).items() if g >= int(least)}
         if not new.keys().isdisjoint(answers(query)):
             raise SystemExit("a graded candidate already has a label")
         query["answers"] += [{"name": n, "grade": g} for n, g in sorted(new.items())]
@@ -283,6 +285,35 @@ def apply(queries: str, source: str, graded: str, out: str) -> None:
     say("answers added", added, "of", sum(map(len, found.values())), "candidates")
 
 
+def estimate(queries: str, run: str, arm: str, source: str, graded: str) -> None:
+    """The score if every task had been graded: in each bucket, the ungraded tasks are given the
+    mean of the graded ones, which are a random sample of them."""
+    asked = {row["id"] for row in read(source)}
+    grades = {row["id"]: row["grades"] for row in read(graded)}
+    found = {row["id"]: row["arms"][arm] for row in read(run)}
+    for least in (2, 3):
+        known: dict[str, list[float]] = defaultdict(list)
+        sample: dict[str, list[float]] = defaultdict(list)
+        waiting: Counter[str] = Counter()
+        for query in read(queries):
+            name, new = query["id"], grades.get(query["id"], {})
+            right = {n for n, g in answers(query).items() if g >= 2}
+            right |= {n for n, g in new.items() if g >= least}
+            place = next((i for i, n in enumerate(found[name][:TOP], 1) if n in right), None)
+            if name in asked and name not in grades:
+                waiting[query["bucket"]] += 1
+            else:
+                part = sample if name in asked else known
+                part[query["bucket"]].append(1 / place if place else 0.0)
+        scores = {
+            b: (sum(known[b]) + mean(sample[b]) * (len(sample[b]) + waiting[b]))
+            / (len(known[b]) + len(sample[b]) + waiting[b])
+            for b in sorted(known)
+        }
+        each = {b: round(100 * v, 1) for b, v in scores.items()}
+        say(f"grade {least} or more counts: {100 * mean(scores.values()):.1f}", each)
+
+
 if __name__ == "__main__":
-    commands = (eligible, tasks, check, grade, agree, apply)
+    commands = (eligible, tasks, check, grade, agree, apply, estimate)
     {command.__name__: command for command in commands}[sys.argv[1]](*sys.argv[2:])

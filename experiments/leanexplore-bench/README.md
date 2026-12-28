@@ -475,3 +475,39 @@ must have rejected (90.4%). It gave a 3 to 2 of those 302. It used 183,788 token
 `grading-check-tasks.jsonl` and `grading-check-grades.jsonl`.
 - So it is a little more generous than the benchmark's judge, and that favours PhysRAG, the only engine it grades.
 - A strict score, which adds only the 3s, is therefore reported beside the headline, as well as the ungraded one.
+
+### Result of the final run, 28 December 2026
+
+[Run 52285552238](https://github.com/Sudo-RR/PhysRAG/actions/runs/52285552238), after 64 of 64 development queries gave the ninth
+round's hits. Every query's hits are in [run-test.jsonl](run-test.jsonl) and every grade in [grades-test.jsonl](grades-test.jsonl).
+
+| System | Ungraded | **Graded, the headline** | 95% | Against PhysRAG | Strict |
+|---|---|---|---|---|---|
+| Lumen (designed on the development queries) | 92.5 | 92.8 | 91.9 to 93.6 | +25.2 (23.7 to 26.7) | 92.5 |
+| Lean Finder | 83.4 | 83.9 | 82.6 to 85.0 | +16.3 (14.6 to 17.9) | 83.4 |
+| LeanSearch | 73.6 | 74.4 | 73.0 to 75.7 | +6.8 (5.2 to 8.5) | 73.6 |
+| Octo Search | 67.0 | 67.7 | 66.2 to 69.2 | +0.1 (-1.6 to 1.8) | 67.1 |
+| **PhysRAG** | **63.9** | **67.6** | 66.1 to 69.1 | | **64.4** |
+| LeanExplore | 48.4 | 49.0 | 47.5 to 50.5 | -18.6 (-20.3 to -16.8) | 48.4 |
+| BM25 | 31.4 | 32.1 | 30.7 to 33.6 | -35.5 (-37.1 to -33.7) | 31.4 |
+
+"Ungraded" means without PhysRAG's own grading; that column equals the paper's Table 6 for the other six.
+
+| PhysRAG | Formal | Names and keywords | Natural language | Real questions | First hit right | In first 10 |
+|---|---|---|---|---|---|---|
+| Ungraded | 63.0 | 79.7 | 73.6 | 39.2 | 55.8% | 78.2% |
+| Graded | 65.3 | 82.9 | 77.5 | 44.6 | 59.5% | 82.0% |
+
+- **The cap stopped the grading** at 585 of 1,095 queries (3,231 of 5,890 candidates), after 1469503 tokens with the judge's test. The
+  rest count as misses. If the ungraded queries are like the graded ones, a random sample, full grading would give about 70.5,
+  or 64.6 counting only 3s. That is an estimate, not a result.
+- **How much of the graded gain is real is uncertain.** The judge accepted 7.0% of the candidates, near the 7.7% of the authors'
+  first round. But in its test it also accepted 9.6% of results that the authors' judge must have rejected. So part of the gain,
+  and possibly much of it, can be generosity. Only 27 of the 227 added answers are 3s.
+- **What can be claimed:** PhysRAG is above LeanExplore and BM25, and below LeanSearch, Lean Finder and Lumen, by every one of
+  the three scores. Against Octo Search it is level on the graded score, and 3.1 (1.4 to 4.9) behind ungraded and 2.7 (1.0 to
+  4.4) behind on the strict one, so "level with Octo Search" needs the grades to be trusted.
+- **Development against test:** 66.1 fell to 63.9 ungraded, most of it on real questions (46.4 to 39.2). The hosted engines fell
+  by 0.1 to 2.2.
+- 89 of the 2,560 queries have no answer in PhysRAG's index, which is newer than the benchmark's Mathlib.
+- The test split has now been used. A later score on it is no longer from unseen queries, and must say so.
