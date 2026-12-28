@@ -9,7 +9,12 @@ from pathlib import Path
 
 import pytest
 
-SCRIPTS = Path(__file__).resolve().parents[2] / "experiments" / "leanexplore-bench"
+from physrag.lookup.order import load_order
+from physrag.lookup.sets import held_out
+from physrag.registry.loader import load_registry
+
+ROOT = Path(__file__).resolve().parents[2]
+SCRIPTS = ROOT / "experiments" / "leanexplore-bench"
 
 
 def test_answers_of_the_benchmark_are_not_trained_on(
@@ -41,3 +46,21 @@ def test_answers_of_the_benchmark_are_not_trained_on(
     usable, left_out, _ = training.usable_entries(set(names[:-1]), str(views), benches)
     assert sorted(entry["concept_id"] for entry in usable) == ["Free.one", "Free.two"]
     assert left_out == 3
+
+
+def test_the_ranker_trains_on_no_answer_of_the_benchmark(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.syspath_prepend(str(SCRIPTS))
+    ranker = importlib.import_module("ranker")
+    order = load_order(ROOT / "config/lookup.yaml", load_registry(ROOT / "config/sources.yaml"))
+    every = ranker.written_questions(ROOT, order, set())
+    assert every
+    assert not any(held_out(question["id"]) for question in every)
+    # One of a question's answers, even a poor one, is enough to leave the question out.
+    answer = next(q["right"][-1] for q in every if len(q["right"]) > 1)
+    bench = tmp_path / "bench.jsonl"
+    bench.write_text(json.dumps({"answers": [{"name": answer, "grade": 0}]}), encoding="utf-8")
+    kept = ranker.written_questions(ROOT, order, ranker.barred_names([str(bench)]))
+    assert kept == [question for question in every if answer not in question["right"]]
+    assert len(kept) < len(every)

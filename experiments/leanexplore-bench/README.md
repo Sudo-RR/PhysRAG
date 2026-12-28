@@ -382,3 +382,38 @@ without. `python statements.py measure` prints the first.
   after this run.
 - **Size:** for 5 hits from each of 3 libraries, the median answer grows from 4,681 to 7,328 bytes, or 185 bytes a hit.
 - Making the index again took 194 s, as 7,060 texts had changed.
+
+## Tenth round: a learned ranker over a wider list
+
+Status: plan written on 2026-12-28, before this round was scored.
+
+**Why.** Right answers are found and then dropped. The 30 that `shipped` reranks hold one for 81.4% of queries. Its 50, with the
+first 50 of the fifth round's `untrained` vectors, hold one for 88.0%, but fusing them by the fixed formula gained 0.2 points.
+Part of that rise is only that the list is longer. Lumen chooses among its candidates with small decision trees.
+
+**Candidates.** The first 100 each of the search by meaning, the keyword search and the search by the fifth round's vectors of
+the texts with descriptions (`untrained`: the published model). About 170 for each query.
+
+**Trees** (LightGBM 4.7.0, MIT; LambdaRank, 200 rounds of 15 leaves, rate 0.05; nothing is tuned):
+- The first set chooses the 30 to rerank, from ranks, scores, words shared with the name, statement and description, the kind,
+  and the form of the query. It never sees which declaration it is.
+- The second set puts those 30 in their final order, from the same features and the reranker's score.
+
+**Training questions.** PhysRAG's own tuning queries for Mathlib (567 before the test split's answers are taken out) and 4,000
+made by the fifth round's program from declarations that it didn't use. The two kinds weigh the same. A question is left out if
+any answer to it is an answer, of any grade, to a development or test query. Of the test queries only those names are read. The
+benchmark's own queries are not trained on, though its rules would allow the development ones.
+
+**Arms,** on the earlier rounds' index:
+- `shipped`: `--combined`, 30 reranked. It must repeat the seventh round's 66.0. **The baseline.**
+- `trees`: **the arm being tested.**
+- `chosen, reranker's order`: the same 30 without the second set of trees, to show which set did the work.
+
+**Pass mark.** Both must hold: the 30 chosen hold an answer for at least 84.4% of queries, and `trees` beats `shipped` by at
+least 3 points, with a 95% interval above zero.
+
+**Then the test split, once.** This rule is fixed now, whatever the development result:
+- If the mark is passed, `trees` is the system that is frozen and run on the 2,560 test queries, with `shipped` beside it as a
+  reference. If not, `shipped` is frozen and run alone.
+- The score is reported whatever it is, beside the published runs scored by the same code. Nothing is changed after it.
+- It is a lower bound until PhysRAG's ungraded results are graded by the paper's rules. That step is separate.
