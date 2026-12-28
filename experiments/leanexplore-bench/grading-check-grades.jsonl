@@ -1,0 +1,100 @@
+{"id": "9ba7f4ea05af", "grades": {"Finsupp.linearCombinationOn_range": 1, "Finsupp.supported": 1, "Finsupp.supported_eq_span_single": 1, "PFunctor.M.Approx.sMk": 0, "span_range_eq_top_iff_surjective_finsuppLinearCombination": 3}}
+{"id": "7b68bbdca639", "grades": {"QuadraticAlgebra": 0, "QuadraticAlgebra.C": 1, "QuadraticAlgebra.C_mul": 2, "QuadraticAlgebra.instAlgebra": 1, "QuadraticAlgebra.smul_C": 3}}
+{"id": "cf5ee09d667d", "grades": {"MeasureTheory.integral_tendsto_of_tendsto_of_monotone": 3, "MeasureTheory.tendsto_of_integral_tendsto_of_monotone": 1}}
+{"id": "0dc98849f340", "grades": {"Associates.prod_coe": 1, "Associates.unique'": 3, "Finset.pairwiseDisjoint_smul_iff": 0, "Multiset.Pairwise.forall": 0, "Set.pairwiseDisjoint_smul_iff": 0}}
+{"id": "c50c3d502aad", "grades": {"NonUnitalRingHom.coe_one": 2, "NonUnitalRingHom.id": 1, "NonUnitalRingHom.id_apply": 0, "RingHom.id": 0, "RingHom.instOne": 1}}
+{"id": "7953051901b4", "grades": {"IsPGroup.of_card": 2, "IsPGroup.to_sup_of_normal_right": 1, "IsPGroup.to_sup_of_normal_right'": 1, "Sylow.exists_subgroup_card_pow_prime": 2, "pNilradical_prime": 0}}
+{"id": "3030b417f844", "grades": {"FirstOrder.Language.Formula.equivSentence": 1, "FirstOrder.Language.Formula.realize_equivSentence_symm": 3, "FirstOrder.Language.Sentence.Realize": 1}}
+{"id": "55264a72305c", "grades": {"Padic.AddValuation.map_mul": 1, "Padic.mulValuation": 0, "Padic.valuation_natCast": 0, "Padic.valuation_ofNat": 0, "padicValNat.prime_pow": 1}}
+{"id": "b339a680c460", "grades": {"Set.BijOn.iInter_comp": 0, "Set.MapsTo.inter_bijOn": 3}}
+{"id": "303f2dcdf449", "grades": {"CategoryTheory.Limits.HasLimit.isoOfNatIso": 1, "CategoryTheory.Limits.HasLimit.lift_isoOfNatIso_hom": 3, "CategoryTheory.Limits.IsLimit.postcomposeHomEquiv": 1}}
+{"id": "c3b39eee1b45", "grades": {"PadicInt": 1, "PadicInt.denseRange_intCast": 3}}
+{"id": "68194cdcf26f", "grades": {"LinearMap.IsReflective.coroot": 0, "RootPairing.bijOn_coreflection_coroot": 1, "RootPairing.coroot'_reflectionPerm": 2, "RootPairing.corootSpanMem_reflectionPerm_self": 1, "RootPairing.pairing": 0}}
+{"id": "6b0307f37570", "grades": {"MonoidHom.coeFn_apply": 0, "MonoidHom.coeToMulHom": 0, "MonoidHom.coe_mk": 1, "MonoidHom.mk'_apply": 0, "RingHom.coe_monoidHom_mk": 3}}
+{"id": "d788ec186c60", "grades": {"QuadraticAlgebra.C": 1, "QuadraticAlgebra.C_eq_algebraMap": 1, "QuadraticAlgebra.algebraMap_dvd_iff_dvd": 3, "QuadraticAlgebra.coe": 1, "QuadraticAlgebra.lift_apply_apply": 0}}
+{"id": "6fd25f98a492", "grades": {"IntervalIntegrable.aestronglyMeasurable'": 2, "MeasureTheory.Integrable.intervalIntegrable": 0}}
+{"id": "302a9529375a", "grades": {"AddAction.Supports.mono": 0, "ContDiffMapSupportedIn.support_subset": 3, "Finsupp.support_update_subset": 1, "Function.support_subset_iff": 1, "support_deriv_subset": 1}}
+{"id": "eb7128fd1c6e", "grades": {"IntermediateField.eq_of_le_of_finrank_eq": 2, "IntermediateField.finiteDimensional_right": 0, "IntermediateField.finrank_dvd_of_le_left": 1, "IntermediateField.finrank_lt_of_gt": 1, "IntermediateField.relrank_eq_one_of_le": 1}}
+{"id": "32c0be9d1956", "grades": {"Cardinal.aleph0_add_aleph0": 1, "Cardinal.aleph0_add_ofENat": 2, "Cardinal.aleph0_add_ofNat": 3, "Cardinal.nat_add_aleph0": 2, "Cardinal.ofENat_add_aleph0": 1}}
+{"id": "44c9fe34aa3e", "grades": {"Finite.Set.finite_image": 1, "Finset.image": 2}}
+{"id": "539cd6d587dd", "grades": {"GroupNorm": 1, "GroupNorm.coe_lt_coe": 2, "GroupNorm.groupNormClass": 0, "NormedAddGroupHom": 0, "NormedAddGroupHom.NormNoninc": 0}}
+{"id": "7f2ee1a89be7", "grades": {"Functor.Liftp": 1, "QPF.LiftpPreservation": 1, "QPF.liftpPreservation_iff_uniform": 0, "QPF.liftp_iff'": 3, "QPF.liftr_iff": 1}}
+{"id": "0e9b1e2c42c3", "grades": {"QuadraticForm.associated_isSymm": 3, "QuadraticMap.associated": 1, "QuadraticMap.associated'": 1, "QuadraticMap.associatedHom": 1, "QuadraticMap.coe_associatedHom": 0}}
+{"id": "df50cc978f02", "grades": {"FirstOrder.Language.PartialEquiv": 1, "FirstOrder.Language.PartialEquiv.instLE": 1, "FirstOrder.Language.PartialEquiv.instPartialOrder": 1, "FirstOrder.Language.PartialEquiv.le_codRestrict": 1, "FirstOrder.Language.PartialEquiv.monotone_cod": 3}}
+{"id": "61380a0d97a3", "grades": {"ContractingWith.one_sub_K_pos": 0, "ContractingWith.one_sub_K_pos'": 0, "Mul.gMul": 0, "MvPolynomial.aeval_comp_rename": 3, "MvPolynomial.aeval_id_rename": 1}}
+{"id": "a7bb270d468c", "grades": {"Function.FromTypes.uncurry": 3, "Function.FromTypes.uncurry_curry": 1, "Mathlib.Meta.FunProp.mkUncurryFun": 2}}
+{"id": "c8bea2b3cff3", "grades": {"MeasureTheory.SimpleFunc.instZero": 0, "MeasureTheory.SimpleFunc.simpleFunc_bot'": 3}}
+{"id": "6600ced6216c", "grades": {"CategoryTheory.Limits.PushoutCocone.eta": 1, "CategoryTheory.Limits.PushoutCocone.eta_inv_hom": 1, "CategoryTheory.Limits.PushoutCocone.isoMk_hom_hom": 1, "CategoryTheory.Limits.pushoutCoconeOfLeftIso_inr": 3}}
+{"id": "f7c109150e2d", "grades": {"AddSubmonoid.coe_bot": 2, "AddSubmonoid.eq_bot_iff_forall": 1}}
+{"id": "d73d083a5777", "grades": {"Matroid.IsBasis": 1, "Matroid.isBasis_iff_indep_subset_closure": 3}}
+{"id": "2b2191f05e21", "grades": {"FirstOrder.Field.model_hasChar_of_charP": 3, "FirstOrder.Language.Theory.field": 1, "FirstOrder.Language.Theory.fieldOfChar": 2}}
+{"id": "a3e6c06d150c", "grades": {"SemidirectProduct": 1, "SemidirectProduct.inl": 1, "SemidirectProduct.map_right": 1, "SemidirectProduct.one_right": 1, "SemidirectProduct.rightHom_comp_inr": 2}}
+{"id": "941acc472576", "grades": {"AddSubgroup.topologicalClosure_coe": 2, "Subgroup.topologicalClosure": 1}}
+{"id": "7acec748f6b5", "grades": {"Equiv.forall_congr": 1, "Equiv.forall_congr'": 1, "Prop.exists_iff": 0, "forall_prop_congr": 3, "«term_→A[_]_»": 0}}
+{"id": "afb0bfd0c50e", "grades": {"Behrend.nValue": 0, "Behrend.nValue_pos": 0, "Fin.castSucc_lt_succ_iff": 2, "Fin.val_add_one_of_lt'": 0, "finSuccEquivLast_castSucc": 0}}
+{"id": "2897f0eef84c", "grades": {"Associated": 1, "Associated.neg_left_iff": 3, "Associated.neg_neg": 1}}
+{"id": "78d6570ed8e4", "grades": {"Cubic.degree_of_a_ne_zero'": 0, "Cubic.ne_zero_of_a_ne_zero": 0, "MeasureTheory.Measure.coe_zero": 0, "MeasureTheory.withDensity_zero": 0, "essSup_const": 2}}
+{"id": "ed7c5dedd74b", "grades": {"Finset.exists_min_image": 2, "Finset.min'": 1, "Set.exists_min_image": 2}}
+{"id": "12c946fc270d", "grades": {"AlgebraicGeometry.Scheme.Pullback.Triplet.tensorCongr": 1, "AlgebraicGeometry.Scheme.Pullback.Triplet.tensorCongr_trans_hom": 3}}
+{"id": "06c3d964498e", "grades": {"Order.krullDim_ne_bot_of_finiteDimensionalOrder": 3, "Order.krullDim_ne_top_of_finiteDimensionalOrder": 1}}
+{"id": "3ae3c2bc1ea8", "grades": {"RingHom.ext_zmod": 3, "ZMod.commRing": 0, "ZMod.ringHom_eq_of_ker_eq": 1, "ZMod.ringHom_map_cast": 1, "ZMod.ringHom_surjective": 1}}
+{"id": "5c39dfc97a61", "grades": {"MeasureTheory.StronglyMeasurable.Finset.stronglyMeasurable_prod_apply": 0, "MeasureTheory.StronglyMeasurable.comp_measurable": 2, "MeasureTheory.StronglyMeasurable.fst": 1, "Multiset.stronglyMeasurable_fun_sum": 0, "measurable_pi_iff": 0}}
+{"id": "a541e3efec0e", "grades": {"LieModule.toEnd_matrix": 1, "Matrix.toLinAlgEquiv": 2}}
+{"id": "7d1fb823a729", "grades": {"Subfield.inf_relfinrank_right": 2, "Subfield.inf_relrank_left": 2, "Subfield.relrank": 1}}
+{"id": "835aa412184b", "grades": {"ContinuousLinearEquiv.nhds": 2, "ContinuousLinearMap.isOpenMap": 0, "ContinuousLinearMap.isUnit_iff_bijective": 0, "geometric_hahn_banach_open": 0, "isOpenMap_of_hasStrictFDerivAt_equiv": 0}}
+{"id": "aea0e94a74a6", "grades": {"Polynomial.Splits": 1, "Polynomial.splits_iff_exists_multiset'": 3}}
+{"id": "1dd10e04d7ef", "grades": {"InnerProductGeometry.angle": 1, "InnerProductGeometry.angle_self": 0, "InnerProductGeometry.angle_zero_left": 3}}
+{"id": "bc7aa6582ea7", "grades": {"AlgebraicClosure.isAlgebraic": 0, "IntermediateField.set_range_subset": 0, "IsAlgClosed.algebraMap_bijective_of_isIntegral": 2, "IsAlgClosed.instIsAlgClosure": 0, "IsIntegrallyClosedIn.algebraMap_eq_of_integral": 1}}
+{"id": "400f05277a86", "grades": {"Multiset.card": 0, "Multiset.instCanonicallyOrderedAdd": 0, "Multiset.instGradeMinOrder": 0, "Multiset.toEnumFinset": 1, "Multiset.toFinsupp": 3}}
+{"id": "3a1eb89c3c2a", "grades": {"MeasureTheory.ProbabilityMeasure": 3, "PMF.instInhabited": 0, "ProbabilityTheory.exists_hasLaw_indepFun": 1, "ProbabilityTheory.instIsProbabilityMeasureGaussianReal": 1, "WithBot.unbotA": 0}}
+{"id": "f9c84eac2f11", "grades": {"IsUnit.neg_iff": 3, "Units.instHasDistribNeg": 1, "Units.instNeg": 1}}
+{"id": "a3685c73281d", "grades": {"AbsolutelyContinuousOnInterval.uIoc_subset_of_mem_disjWithin": 0, "IsConnected": 1, "IsConnected.Ioo_csInf_csSup_subset": 2, "NNReal.Icc_subset_segment": 0, "Real.convex_iff_isPreconnected": 2}}
+{"id": "925118a48543", "grades": {"Algebra.pushoutDesc_right": 3, "CategoryTheory.Limits.pushout.desc": 1}}
+{"id": "e48f862be4be", "grades": {"CategoryTheory.Limits.Cones.extendIso": 2, "CategoryTheory.Limits.IsColimit.ofIsoColimit": 1, "CategoryTheory.Limits.IsLimit.ofIsoLimit": 1, "CategoryTheory.Limits.PullbackCone.isoMk_hom_hom": 1, "CategoryTheory.Limits.pullbackConeOfRightIsoIsLimit": 0}}
+{"id": "b455db8bd6d0", "grades": {"Equiv.Perm.mul_apply": 0, "FinVec.map_eq": 2, "List.ofFn_comp'": 1, "MeasureTheory.SimpleFunc.coe_map": 0, "dvd_c_of_prime_of_dvd_a_of_dvd_b_of_FLT": 0}}
+{"id": "6bdfe1db705e", "grades": {"Finset.coe_range": 2, "Finset.range": 1, "List.toFinset_range": 0}}
+{"id": "df81a705492d", "grades": {"Finset.monotone_filter_left": 0, "Finset.npow": 1, "Finset.pow_subset_pow_left": 3, "Finset.subtype_mono": 0, "Finset.zpow": 0}}
+{"id": "46b0de4c1e27", "grades": {"OrderIso.symm": 0, "OrderIso.toRelIsoLT_ofRelIsoLT": 0, "RelEmbedding.isWellOrder": 2, "instIsTransOfIsWellOrder": 0, "«term_≃A[_]_»": 0}}
+{"id": "a937e619de0c", "grades": {"RCLike.im_eq_zero": 1, "RCLike.ofReal_eq_zero": 0, "RCLike.zero_im": 3}}
+{"id": "46aa3cd10102", "grades": {"CochainComplex.instIsIsoIntπTruncGEOfIsStrictlyGE": 2, "HomologicalComplex.instIsStrictlySupportedStupidTrunc": 1, "HomologicalComplex.instIsStrictlySupportedTruncLE": 1}}
+{"id": "bf5cac0438bb", "grades": {"MeasurableSet.everywherePosSubset": 0, "MeasureTheory.ae_restrict_iff'₀": 2, "MeasureTheory.ae_restrict_mem": 2, "RingHom.HoldsForLocalization": 0, "RingHom.PropertyIsLocal.HoldsForLocalizationAway": 0}}
+{"id": "bce908a1740c", "grades": {"IsAlgClosed.factors": 0, "Polynomial.Splits.eq_prod_roots": 2, "Polynomial.Splits.of_degree_eq_one": 1, "Polynomial.splits_of_degree_eq_one": 1, "Polynomial.splits_of_natDegree_eq_one": 1}}
+{"id": "c5c4e9a19295", "grades": {"FiniteField.X_pow_card_pow_sub_X_ne_zero": 0, "IsAlgClosed.exists_root": 1, "IsAlgClosed.roots_eq_zero_iff_degree_nonpos": 2, "IsAlgClosed.roots_eq_zero_iff_natDegree_eq_zero": 2, "Polynomial.eq_prod_roots_of_splits_id": 2}}
+{"id": "b02e1dc8e92f", "grades": {"ContinuousMap.continuous_prodMk_const": 0, "ContinuousMap.instContinuousMapClass": 0, "ContinuousMap.mkD_of_continuous": 2, "Pell.x_sub_y_dvd_pow": 0, "continuous_uliftMap": 0}}
+{"id": "40d9d7fd9bc3", "grades": {"Finset.sup'": 3, "Finset.sup'_univ_eq_ciSup": 2, "Finset.sup_eq_iSup": 1, "iSup": 1, "le_ciSup": 1}}
+{"id": "12fd62dae15c", "grades": {"HasQuotient": 1, "IndexedPartition.proj": 1, "Quotient.instSubsingletonQuotient": 0, "Semiquot.blur'": 0, "Setoid.ker": 2}}
+{"id": "9c46c7e64e5c", "grades": {"WithTop": 1, "WithTop.coe": 1, "WithTop.coe_ne_top": 1, "WithTop.coe_nonneg": 0, "WithTop.range_coe": 2}}
+{"id": "3369619e34a2", "grades": {"MeasureTheory.Measure.prod": 1, "MeasureTheory.MemLp.of_fst_snd": 0, "MeasureTheory.integral_continuousLinearMap_prod": 3, "MeasureTheory.integral_fun_snd": 1, "MeasureTheory.integral_prod_mul": 1}}
+{"id": "38a4286c4c9b", "grades": {"CompleteLatticeHom.id": 2, "SupBotHom.id": 1, "SupHom.coe_id": 0, "SupHom.id": 1}}
+{"id": "240e85125ef4", "grades": {"Fin.cast_eq_cast'": 1, "Fin.heq_ext_iff": 0, "Fin.val_eq_val": 0, "Fintype.card_congr'": 2, "fin_injective": 3}}
+{"id": "1a857548329d", "grades": {"Rep.FiniteCyclicGroup.moduleCatChainComplex": 3, "Rep.FiniteCyclicGroup.normHomCompSub": 1, "Rep.FiniteCyclicGroup.subCompNormHom": 1}}
+{"id": "93e06491a315", "grades": {"instNontrivialShrink": 0, "not_small_type": 3, "small_neg": 0, "small_subsingleton": 0, "small_univ": 0}}
+{"id": "8bb020b27ddc", "grades": {"CategoryTheory.Limits.pullback.snd": 1, "CategoryTheory.Limits.pullbackIsoOpPushout_hom_inr": 1, "CategoryTheory.Limits.pullbackIsoUnopPushout": 1, "CategoryTheory.Limits.pullbackIsoUnopPushout_hom_inr_assoc": 2, "CategoryTheory.Limits.pushoutIsoUnopPullback_inv_snd": 1}}
+{"id": "264103d79def", "grades": {"Finset.mem_sup": 3, "Set.mem_or_mem_of_mem_union": 1, "Set.mem_sUnion": 1, "Set.mem_sUnion_of_mem": 0, "ZFSet.mem_sUnion": 1}}
+{"id": "e6ab7eecbb1b", "grades": {"Field.powerBasisOfFiniteOfSeparable": 0, "IntermediateField.adjoin_simple_eq_adjoin_pow_expChar_of_isSeparable'": 2, "IntermediateField.adjoin_simple_eq_adjoin_pow_expChar_pow_of_isSeparable'": 3}}
+{"id": "2c3b1507b95e", "grades": {"CategoryTheory.MonoidalOpposite.mop_braiding": 3, "CategoryTheory.MonoidalOpposite.mop_hom_braiding": 2, "CategoryTheory.MonoidalOpposite.unmop_braiding": 3, "CategoryTheory.instBraidedCategoryOpposite": 1, "CategoryTheory.unop_hom_braiding": 1}}
+{"id": "ad16b7926103", "grades": {"ProbabilityTheory.indep_biSup_limsup": 1, "ProbabilityTheory.indep_iSup_directed_limsup": 2, "ProbabilityTheory.indep_iSup_limsup": 3}}
+{"id": "5574b6b2748b", "grades": {"Matrix.BlockTriangular": 1, "Matrix.BlockTriangular.add": 2, "Matrix.BlockTriangular.add_iff_left": 3, "Matrix.BlockTriangular.mul": 0}}
+{"id": "06f6fb2167c6", "grades": {"Filter.Tendsto.const_mul_atTop_of_neg": 2, "Filter.tendsto_const_mul_pow_atBot_iff": 3, "Filter.tendsto_mul_const_atTop_of_neg": 1}}
+{"id": "3d698045218d", "grades": {"PLift.down_inj": 0, "PLift.down_surjective": 0, "ULift.down_inj": 1, "ULift.instLE_mathlib": 1, "ULift.up_bot": 0}}
+{"id": "ed19a82a9fff", "grades": {"ZMod.natAbs_min_of_le_div_two": 1, "ZMod.valMinAbs": 1, "ZMod.valMinAbs_mem_Ioc": 2, "ZMod.valMinAbs_natCast_of_le_half": 1}}
+{"id": "1ca9f4688a0a", "grades": {"Finsupp.mapRange_injective": 0, "Fintype.prod_of_injective": 3, "Function.Injective.map_atTop_finset_prod_eq": 1}}
+{"id": "2986c5faf51d", "grades": {"Algebra.IsAlgebraic.ringHom_of_comp_eq": 1, "Ideal.Filtration.sInf_N": 0, "Ideal.Filtration.sSup_N": 0, "IsAlgebraic.ringHom_of_comp_eq": 2, "RingHom.rangeS": 0}}
+{"id": "c65fa61edc27", "grades": {"Finite.nonempty_decidableEq": 0, "Finset.decidableEq": 1, "Set.Finite.toFinset_inj": 2, "Set.toFinset": 1, "Set.toFinset_setOf": 1}}
+{"id": "8dd9aee402ec", "grades": {"CategoryTheory.Subobject.arrow": 1, "CategoryTheory.Subobject.isIso_iff_mk_eq_top": 3}}
+{"id": "1c83d0740b89", "grades": {"CochainComplex.HomComplex.Cochain.v": 0, "ContMDiffWithinAt.prodMk_space": 0, "MDifferentiableAt.smul": 2, "MDifferentiableOn.prodMk_space": 1, "Manifold.«termMDiff[_]__»": 0}}
+{"id": "e4a21a556073", "grades": {"ENat.toNat_sub": 0, "MonovaryOn.sub_left": 1, "Nat.instOrderedSub": 1, "Nat.instPredSubOrder": 0, "antitone_const_tsub": 2}}
+{"id": "e3578f0df091", "grades": {"Function.periodicOrbit": 3, "Function.periodicOrbit_eq_cycle_map": 3}}
+{"id": "f412a68486de", "grades": {"MeasureTheory.MeasurePreserving": 0, "SupBotHom.copy": 2, "SupHomClass.toOrderHomClass": 0, "map_iSup": 0, "sInfHom.copy": 1}}
+{"id": "4e744ca41569", "grades": {"EMetric.nhdsWithin_basis_closed_eball": 1, "EMetric.nhds_basis_closed_eball": 2, "Euclidean.nhds_basis_closedBall": 2, "Metric.closedBall_mem_nhds": 1}}
+{"id": "d956829c686f", "grades": {"WeierstrassCurve.isElliptic_iff": 1, "WeierstrassCurve.Δ'": 3}}
+{"id": "f17ca3292d56", "grades": {"CategoryTheory.CartesianMonoidalCategory.preservesTerminalIso": 2, "CategoryTheory.Limits.PreservesTerminal.of_iso_comparison": 3, "SSet.hoFunctor.terminalIso": 1}}
+{"id": "1d57023b8eda", "grades": {"SimpleGraph.Connected": 2, "SimpleGraph.ConnectedComponent.instSetLike": 1, "SimpleGraph.ConnectedComponent.supp": 1, "SimpleGraph.edgeSet": 1, "SimpleGraph.iUnion_connectedComponentSupp": 2}}
+{"id": "b8dd28f2907f", "grades": {"Polynomial.Monic.not_dvd_of_degree_lt": 3, "Polynomial.degree": 0, "Polynomial.eq_mul_leadingCoeff_of_monic_of_dvd_of_natDegree_le": 1, "Polynomial.modByMonic_eq_zero_iff_dvd": 1, "Polynomial.modByMonic_eq_zero_iff_quotient_eq_zero": 0}}
+{"id": "362037a62931", "grades": {"FiniteDimensional": 1, "FiniteDimensional.finiteDimensional_subalgebra": 1, "IntermediateField.adjoin_simple_toSubalgebra_of_integral": 1, "IsIntegral.fg_adjoin_singleton": 2}}
+{"id": "98eacd7ca016", "grades": {"Int.cast_div": 1, "Subgroup.div": 1, "SubgroupClass.coe_div": 3, "SubgroupClass.div": 1, "div_eq_iff_eq_mul'": 0}}
+{"id": "9d7c0c44abb4", "grades": {"Dilation": 1, "Dilation.coe_comp": 3, "Dilation.comp": 2, "DilationEquiv.coe_mul": 2, "DilationEquiv.trans": 1}}
+{"id": "ded40b2a5c79", "grades": {"FreeGroupBasis.instIsFreeGroupFreeGroup": 0, "IsCancelSMul": 3, "MulAction.IsPreprimitive": 1, "QuaternionGroup.a_mul_a": 0, "QuaternionGroup.orderOf_a": 0}}
+{"id": "3117481c5984", "grades": {"TensorProduct.AlgebraTensorModule.homTensorHomMap": 1, "homTensorHomEquiv": 3, "rTensorHomEquivHomRTensor": 1}}
+{"id": "1790bcffbb7e", "grades": {"CochainComplex.mappingCone.mapHomologicalComplexIso": 3, "CochainComplex.mappingCone.mapHomologicalComplexXIso'": 2}}
+{"id": "d8384c6b2668", "grades": {"AddMonoidAlgebra.lift": 2, "AddMonoidAlgebra.liftNCAlgHom": 1, "MonoidAlgebra.liftNCAlgHom": 1, "MonoidAlgebra.lift_apply'": 1, "Representation.asAlgebraHom_def": 3}}

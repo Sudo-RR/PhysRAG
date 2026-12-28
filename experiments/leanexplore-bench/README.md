@@ -468,3 +468,10 @@ first as it stands, then after grading. The headline is the graded one. Nothing 
 - PhysRAG's index is five months newer than the benchmark's Mathlib, so renamed answers are misses. The hosted engines' indexes
   have other dates too.
 - PhysRAG's makers grade its results, as Lumen's did. The prompt and every grade are kept here for others to check.
+
+**The judge's test, 28 December 2026: passed, narrowly.** Written before any score on the test split was seen. On 100 development
+queries it accepted 97 of 100 answers that the benchmark accepts, and rejected 273 of 302 results that the benchmark's judge
+must have rejected (90.4%). It gave a 3 to 2 of those 302. It used 183,788 tokens. The tasks and grades are in
+`grading-check-tasks.jsonl` and `grading-check-grades.jsonl`.
+- So it is a little more generous than the benchmark's judge, and that favours PhysRAG, the only engine it grades.
+- A strict score, which adds only the 3s, is therefore reported beside the headline, as well as the ungraded one.
