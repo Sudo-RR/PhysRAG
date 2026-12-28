@@ -94,6 +94,11 @@ def _without_comments(text: str) -> str:
     return "".join([*kept, text[at:]])
 
 
+def _opened(text: str) -> int:
+    """How many more brackets ``text`` opens than it closes."""
+    return sum(text.count(c) for c in "([{⦃") - sum(text.count(c) for c in ")]}⦄")
+
+
 def _statement(body: str) -> str:
     """The declaration's header, without the ``:=`` or other mark that ends it."""
     body = _without_comments(body)
@@ -101,7 +106,7 @@ def _statement(body: str) -> str:
     for end in _STATEMENT_END.finditer(body):
         part = body[at : end.start()]
         at = end.end()
-        opened += sum(part.count(c) for c in "([{⦃") - sum(part.count(c) for c in ")]}⦄")
+        opened += _opened(part)
         lets += len(_LET.findall(part))
         if end[0] == ":=" and lets:
             lets -= 1
@@ -109,6 +114,9 @@ def _statement(body: str) -> str:
             return body[: end.start()]
         elif not end[0].strip():
             break  # a blank line: the brackets don't match, so they can't say where it ends
+    else:
+        if opened + _opened(body[at:]) <= 0:
+            return body  # nothing ends it before the next declaration
     first = _STATEMENT_END.search(body)
     return body if first is None else body[: first.start()]
 

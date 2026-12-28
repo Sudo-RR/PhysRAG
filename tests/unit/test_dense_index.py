@@ -55,7 +55,7 @@ def test_the_manifest_records_model_sources_and_files(
     assert manifest["kind"] == "dense-index"
     assert manifest["model"] == tiny_embedder().model.fingerprint()
     assert manifest["representation"] == {"id": "declaration-text", "version": 1}
-    assert manifest["extraction"] == {"id": "lean-source-text", "version": 2}
+    assert manifest["extraction"] == {"id": "lean-source-text", "version": 3}
     assert manifest["parameters"] == {
         "max_tokens": 64,
         "max_file_bytes": 4 * 1024 * 1024,

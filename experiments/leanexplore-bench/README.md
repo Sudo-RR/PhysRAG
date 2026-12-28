@@ -350,7 +350,7 @@ script. These are the development queries that suggested the change.
 
 ## Ninth round: whole statements
 
-Status: plan written on 2026-12-28, before this round was scored.
+Status: plan written on 2026-12-27, before this round was scored.
 
 **Why.** Search results now give each declaration's statement. In the index these rounds use, the brackets don't match in
 6,145 of 278,391 statements, mostly because extraction stopped at the `:=` of a named argument, as in `f (n := 1)`.

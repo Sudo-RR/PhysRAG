@@ -117,6 +117,8 @@ def test_each_declaration_keeps_its_doc_and_statement() -> None:
         ("theorem t : let x := 1; x = 1 := rfl", "theorem t : let x := 1; x = 1"),
         ("theorem t : (match n with\n  | 0 => 1\n  | _ => 2) = 1 := rfl",
          "theorem t : (match n with | 0 => 1 | _ => 2) = 1"),
+        ("structure S (n : Nat := by exact 1) : Prop\n    extends T n",
+         "structure S (n : Nat := by exact 1) : Prop extends T n"),
         ("def d : Nat → Nat\n  | 0 => 1\n  | n => n", "def d : Nat → Nat"),
         ("theorem t : a ∈ Ico [0, 1) := by\n  exact h", "theorem t : a ∈ Ico [0, 1)"),
         ("theorem t : a ∈ (0, 1] := foo (n := 1)", "theorem t : a ∈ (0, 1]"),
