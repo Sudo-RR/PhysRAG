@@ -417,3 +417,54 @@ least 3 points, with a 95% interval above zero.
   reference. If not, `shipped` is frozen and run alone.
 - The score is reported whatever it is, beside the published runs scored by the same code. Nothing is changed after it.
 - It is a lower bound until PhysRAG's ungraded results are graded by the paper's rules. That step is separate.
+
+### Result of the tenth round, 28 December 2026: missed the pass mark
+
+[Run 52199435085](https://github.com/Sudo-RR/PhysRAG/actions/runs/52199435085) on the earlier rounds' index; every query's hits
+are in [run10.jsonl](run10.jsonl).
+
+| Arm | Score | 95% | Against `shipped` | First hit right | In first 10 | In the 30 reranked |
+|---|---|---|---|---|---|---|
+| **`trees`** | **68.6** | 65.5 to 71.7 | **+2.6** (0.8 to 4.3) | 61.4% | 81.2% | 85.3% |
+| `chosen, reranker's order` | 67.9 | 64.8 to 70.9 | +1.8 (0.6 to 3.2) | 60.3% | 82.7% | 85.3% |
+| `shipped`, the baseline | 66.0 | 62.8 to 69.2 | | 59.1% | 78.9% | 81.4% |
+
+- **The mark had two parts.** The 30 chosen hold an answer for 85.3% of queries, over the 84.4% asked. The gain is 2.6 points,
+  under the 3 asked. So the ranker isn't proposed, and by the rule above `shipped` goes to the test split, alone.
+- **The gain is real but small.** The first trees, which choose the 30, give most of it. The second add 0.7 (-0.8 to 2.3).
+- **By bucket,** `trees` against `shipped`: formal +3.8 (-0.7 to 8.3), real questions +3.3 (-0.1 to 6.9), natural language +2.4
+  (-0.3 to 5.4), names and keywords +0.7 (-2.1 to 3.5). None is clear by itself.
+- `shipped` repeats the seventh round's hits for all 640 queries.
+- **What went wrong on the way:** the run's last step stopped, before anything was scored, because 10 training questions had the
+  ID of another. Those 20 of 4,531 were left out, and the step was run again on a laptop, in 22 s, from the run's artifacts.
+
+## Final run: the test split, once
+
+Status: written on 2026-12-28, before any test query was run.
+
+**System, frozen.** `physrag lookup --combined` as `main` ships it (30 reranked, whole statements), on the ninth round's index:
+Mathlib `e54eebe85d97` of December 2026. Its Mathlib hits are scored. The run starts only if 64 development queries give
+exactly the ninth round's hits.
+
+**Queries.** All 2,560 of the test split, once. Until now only the names of its answers were read, to keep them out of training.
+A query longer than the lookup's 1,000 characters counts as a miss.
+
+**Comparison.** The authors' published runs, scored by the same code on the same queries. The score is reported whatever it is,
+first as it stands, then after grading. The headline is the graded one. Nothing is changed and run again.
+
+**Grading,** as the paper asks of a new engine, by `grading.py`:
+- Graded: results in the first ten, before the first known answer, that have the same name and module in the benchmark's
+  snapshots of Mathlib of January and July 2026, as its own answers must. Exact-name queries aren't graded.
+- The judge is Claude Opus 5.5, the paper's, seeing the query, the known answers and 400 characters of each candidate, in name
+  order. It isn't told that an engine is being tested, or which. A 2 or 3 becomes an answer, for every engine.
+- The authors' instructions to their judge aren't public. Ours use their published grade scale.
+- **The judge is tested first,** on up to 100 development queries whose grades are known. It must accept at least 75% of the
+  answers that the benchmark accepts, and reject at least 90% of the results that the benchmark's judge must have rejected.
+  Otherwise nothing is graded and only the ungraded score is given.
+- All of it may use 1.5 million tokens. Queries are graded in a random order, and what the cap leaves ungraded is a miss.
+
+**Known in advance.**
+- PhysRAG was designed on the development queries, as Lumen was. The hosted engines weren't.
+- PhysRAG's index is five months newer than the benchmark's Mathlib, so renamed answers are misses. The hosted engines' indexes
+  have other dates too.
+- PhysRAG's makers grade its results, as Lumen's did. The prompt and every grade are kept here for others to check.

@@ -64,3 +64,12 @@ def test_the_ranker_trains_on_no_answer_of_the_benchmark(
     kept = ranker.written_questions(ROOT, order, ranker.barred_names([str(bench)]))
     assert kept == [question for question in every if answer not in question["right"]]
     assert len(kept) < len(every)
+
+
+def test_repeated_questions_are_left_out(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.syspath_prepend(str(SCRIPTS))
+    ranker = importlib.import_module("ranker")
+    twice, once = {"source": "made", "id": "A"}, {"source": "bench", "id": "A"}
+    assert ranker.without_repeats([twice, once, dict(twice)]) == [once]
+    with pytest.raises(SystemExit):
+        ranker.without_repeats([once, dict(once)])

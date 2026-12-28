@@ -391,8 +391,19 @@ def rerank(
             file.write(json.dumps(row) + "\n")
 
 
+def without_repeats(questions: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    """Leaves out training questions whose ID, a declaration's name, stands for more than one."""
+    count = Counter((q["source"], q["id"]) for q in questions)
+    kept = [q for q in questions if count[q["source"], q["id"]] == 1]
+    if any(q["source"] == "bench" and count["bench", q["id"]] > 1 for q in questions):
+        raise SystemExit("a query of the benchmark is repeated")
+    say("left out as repeated", len(questions) - len(kept), "of", len(questions))
+    return kept
+
+
 def order(collected: str, pools: str, scored: str, out: str, models: str = "") -> None:
     questions, x, columns = load(collected)
+    questions = without_repeats(questions)
     Path(out).mkdir(parents=True, exist_ok=True)
 
     def by_question(lines: list[str]) -> dict[tuple[str, str], dict[str, Any]]:
