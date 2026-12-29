@@ -1,9 +1,11 @@
 name: Rebuild
 
-# Keeps the lookup's index current (ADR 0005, decision 4; docs/lookup.md). Every six hours, and
-# on demand, `physrag dense update` resolves each source's tracked ref. If one moved, it
-# reads the declarations again, embeds only texts the last index lacks, checks the new
-# index and switches to it. The store is kept in the Actions cache between runs.
+# Keeps the lookup's index current (ADR 0005, decision 4, and ADR 0006; docs/lookup.md). Every six hours, and
+# on demand, `physrag dense update` reads Physlib's newest commit and Mathlib at the commit
+# that Physlib's lake-manifest.json pins, as Physlib City does; other sources at their tracked
+# refs. If one moved, it reads the declarations again, embeds only texts the last index
+# lacks, checks the new index and switches to it. The store is kept in the Actions cache
+# between runs.
 #
 # A run on the default branch that made a new index publishes it as a GitHub release tagged
 # index-NAME, for `physrag dense download`. Only the publish job's token can write, and that
@@ -64,13 +66,27 @@ jobs:
           path: ${{ runner.temp }}/store
           key: lookup-index-${{ github.run_id }}
           restore-keys: lookup-index-
+      - name: Physlib's newest commit, and the Mathlib commit it pins
+        id: pins
+        run: |
+          uv run --locked --no-dev --extra dense physrag sources resolve --source physlib --json \
+            --cache-dir "$RUNNER_TEMP/resolve" > "$RUNNER_TEMP/physlib.json"
+          physlib=$(jq -r '.sources[0].environment.commit' "$RUNNER_TEMP/physlib.json")
+          read -r mathlib url < <(jq -r '.sources[0].environment.packages[]
+            | select(.name == "mathlib") | "\(.rev) \(.url)"' "$RUNNER_TEMP/physlib.json")
+          [[ "$physlib" =~ ^[0-9a-f]{40}$ && "$mathlib" =~ ^[0-9a-f]{40}$ ]]
+          [[ "$url" =~ ^https://github\.com/leanprover-community/mathlib4(\.git)?$ ]]
+          echo "at=physlib=$physlib mathlib=$mathlib" >> "$GITHUB_OUTPUT"
+          echo "Physlib \`$physlib\`, Mathlib \`$mathlib\` as Physlib pins it" >> "$GITHUB_STEP_SUMMARY"
       - name: Update
         env:
           SOURCES: ${{ inputs.sources || 'physlib mathlib' }}
+          AT: ${{ steps.pins.outputs.at }}
         run: |
           read -ra chosen <<< "$SOURCES"
           if [ "${#chosen[@]}" -eq 0 ]; then echo "name at least one source" >&2; exit 1; fi
           options=()
+          for pin in $AT; do options+=(--at "$pin"); done
           for source in "${chosen[@]}"; do options+=(--source "$source"); done
           uv run --locked --no-dev --extra dense physrag dense update \
             --store "$RUNNER_TEMP/store" "${options[@]}" --keep 1 \
@@ -159,18 +175,14 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
-          # Keeps the 7 newest, and every one made in the last 30 days (SPECIFICATION §8.3).
-          KEEP: 7
-          KEEP_DAYS: 30
+          # Keeps the 2 newest: the one in use, and the one before it to go back to (ADR 0006).
+          KEEP: 2
         run: |
           set -euo pipefail
-          cutoff="index-$(date -u -d "$KEEP_DAYS days ago" +%Y%m%dT%H%M%S)000000Z"
           gh release list --limit 1000 --json tagName \
             --jq '.[].tagName | select(test("^index-[0-9]{8}T[0-9]{12}Z$"))' \
             | sort -r | tail -n "+$((KEEP + 1))" \
             | while read -r tag; do
-                if [[ "$tag" < "$cutoff" ]]; then
-                  gh release delete "$tag" --cleanup-tag --yes
-                  echo "Removed $tag" >> "$GITHUB_STEP_SUMMARY"
-                fi
+                gh release delete "$tag" --cleanup-tag --yes
+                echo "Removed $tag" >> "$GITHUB_STEP_SUMMARY"
               done
