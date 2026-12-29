@@ -1,0 +1,59 @@
+name: Close the gap, Qwen through onnxruntime
+
+# Can PhysRAG's own runtime run Qwen3-Embedding-0.6B fast enough, and does it agree with llama.cpp (experiments/close-gap)?
+# No secret, no paid service, nothing released. Every download is pinned by digest; the server listens on its own machine.
+
+on:
+  push:
+    branches: [experiment/close-gap]
+    paths: [.github/workflows/close-gap-onnx.yml]
+
+permissions:
+  contents: read
+
+env:
+  SERVER_URL: https://github.com/ggml-org/llama.cpp/releases/download/b13368/llama-b13368-bin-ubuntu-x64.tar.gz
+  SERVER_SHA256: 20bc773e5520fd593df1cd7f51d9845f4b7e565296fbda940db739727358ba83
+  ONNX: https://huggingface.co/onnx-community/Qwen3-Embedding-0.6B-ONNX/resolve/c25a394dd583836952667c12f008335071b3f43d
+
+jobs:
+  check:
+    name: Check
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          version: "0.13.12"
+      - name: Install locked dependencies
+        run: uv sync --locked --no-dev --extra dense
+      - name: The tenth round's index, of 26 December 2026
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ${{ runner.temp }}/store
+          key: lookup-index-51937985140
+          fail-on-cache-miss: true
+      - name: Fetch and check the descriptions and the ONNX model
+        run: |
+          uv run --locked --no-dev --extra dense physrag dense fetch --model mathlib-descriptions --cache-dir "$RUNNER_TEMP/physrag"
+          curl -fsSL --proto-redir =https --retry 3 -o "$RUNNER_TEMP/model.onnx" "$ONNX/onnx/model_int8.onnx"
+          curl -fsSL --proto-redir =https --retry 3 -o "$RUNNER_TEMP/tokenizer.json" "$ONNX/tokenizer.json"
+          echo "6d0ea863f78b4a84afa3c7fcba1ec341572b5e28121aef77b7092b1dfdf679c7  $RUNNER_TEMP/model.onnx" | sha256sum -c
+          echo "def76fb086971c7867b829c23a26261e38d9d74e02139253b38aeb9df8b4b50a  $RUNNER_TEMP/tokenizer.json" | sha256sum -c
+      - name: Texts
+        run: >-
+          uv run --locked --no-dev --extra dense python experiments/close-gap/probe.py texts "$RUNNER_TEMP/store"
+          "$RUNNER_TEMP/physrag" . "$RUNNER_TEMP/texts.jsonl" 400
+      - name: Serve the same model with llama.cpp
+        run: >-
+          bash experiments/close-gap/serve.sh
+          https://huggingface.co/Qwen/Qwen3-Embedding-0.6B-GGUF/resolve/370f27d7550e0def9b39c1f16d3fbaa13aa67728/Qwen3-Embedding-0.6B-Q8_0.gguf
+          06507c7b42688469c4e7298b0a1e16deff06caf291cf0a5b278c308249c3e439
+          --embedding --pooling last -c 16384 -np 16 -b 16384 -ub 2048
+      - name: Check
+        run: >-
+          uv run --locked --no-dev --extra dense python experiments/close-gap/onnx_check.py "$RUNNER_TEMP/model.onnx"
+          "$RUNNER_TEMP/tokenizer.json" "$RUNNER_TEMP/texts.jsonl" http://127.0.0.1:8080 400
