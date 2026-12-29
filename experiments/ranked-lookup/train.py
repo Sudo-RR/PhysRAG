@@ -15,6 +15,7 @@ embedded, scored and compared.
 from __future__ import annotations
 
 import json
+import os
 import random
 import sys
 import time
@@ -27,7 +28,16 @@ import numpy as np
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "leanexplore-bench"))
 
 from descriptions import embedder_for, open_lookup, say
-from ranker import FOLDS, PARAMETERS, ROUNDS, SEED, barred_names, made_questions, written_questions
+from ranker import (
+    FOLDS,
+    PARAMETERS,
+    ROUNDS,
+    SEED,
+    barred_names,
+    bench_questions,
+    made_questions,
+    written_questions,
+)
 
 from physrag.dense.commands import MODELS_CACHE, LazyReranker
 from physrag.lookup.descriptions import load_descriptions
@@ -80,8 +90,15 @@ def collect(
     written = written_questions(Path(repo), lookup.order, banned)
     made = made_questions(held, views, int(count), list(barred))
     made = [q for q in made if banned.isdisjoint(q["right"])]
-    say("training questions: written", len(written), "made", len(made))
-    asked = written + made
+    # EXTRA_QUESTIONS: benchmark-format files to train on as well, separated by ":"
+    extra = [
+        q
+        for path in filter(None, os.environ.get("EXTRA_QUESTIONS", "").split(":"))
+        for q in bench_questions(path)
+        if q["right"] and banned.isdisjoint(q["right"])
+    ]
+    say("training questions: written", len(written), "made", len(made), "extra", len(extra))
+    asked = written + made + extra
     about, blocks, columns, started = [], [], None, time.perf_counter()
     for question in asked[int(shard) :: int(shards)]:
         query = question["query"].strip()

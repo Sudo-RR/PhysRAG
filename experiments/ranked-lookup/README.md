@@ -63,3 +63,11 @@ LeanExplore 74.2 (71.8 to 76.6), a gap of 10.8 (8.2 to 13.5). `ranked-second.yml
 Ranked minus combined: +4.6 (3.0 to 6.3). `--combined` scored 63.4 here exactly as in run 52556836392, so the two runs
 agree. Answer in the first 50: ranked 91.1%, LeanExplore 84.6%. The gap to LeanExplore went from 10.8 to 6.2 points,
 nearly all of what remains in plain English and mid-proof searches.
+
+## Next: more training questions (ranked-retrain.yml)
+
+On the development queries the ranked lookup puts the right answer first in 397, 2nd to 10th in 139, 11th to 50th in
+35, and misses it in 69 (35 of them real questions); it orders 75 worse than `--combined`. So ordering, not finding,
+is the main loss. The trees were trained on 4,537 questions, mostly one style made from Math2Vec views. This run trains
+them again on the same index with 16,000 made questions plus the first set of 1,000 new queries, and scores them on the
+development queries and the second set. Only the training questions change.
