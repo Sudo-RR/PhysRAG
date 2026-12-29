@@ -54,3 +54,15 @@ LeanExplore run is from November 2026.
 - The writer and the judge are small models. A wrong query is a miss for both tools.
 
 A pilot of 40 other declarations is written first, to time the work and to correct the prompts. It is never scored.
+
+## The pilot, 29 December 2026
+
+[Run 52411915449](https://github.com/Sudo-RR/PhysRAG/actions/runs/52411915449). No search tool had been asked anything.
+
+- **Queries:** 17 of 20 `words` and `statement` queries were accepted, but only 8 of 20 `name` and `need` ones. Many of those were broken
+  names or held filler such as "Lean4 Mathlib", and most `need` queries guessed a name. The prompts now have an example each, `need`
+  asks for plain words, and a query with a library's name, or a `need` query with a name in it, is written again. The same 40 are written
+  again to check this.
+- **Judges:** neither passed. gpt-oss-20b accepted 70 of 100 accepted answers and rejected 279 of 302 rejected ones (92.4%);
+  Qwen3.5-9B 75 and 251 (83.1%). gpt-oss-20b gets **one more try,** with its reasoning effort raised from low to medium. If that fails there is
+  no graded score. It is the third attempt on the same 100 tasks, so a narrow pass would flatter it a little.

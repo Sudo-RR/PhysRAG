@@ -33,6 +33,9 @@ def test_a_query_that_gives_the_name_away_is_refused(queries: Any) -> None:
     assert queries.fault("Real.exp_add", {**target, "kind": "name"}) is None
     assert queries.fault("exp of a sum", {**target, "name": "Real.exp"}) is None
     assert queries.fault("", target) is not None
+    assert queries.fault("exponential of a sum lean4", target) is not None
+    assert queries.fault("exp_sum", {**target, "kind": "need"}) == "guesses a name"
+    assert queries.fault("theorem e (a : Nat) : a = a", {**target, "kind": "statement"}) is not None
 
 
 def test_a_use_is_shown_without_the_name(queries: Any, tmp_path: Path) -> None:
@@ -68,3 +71,10 @@ def test_only_the_public_query_is_sent(
 def test_the_models_must_run_on_this_machine(queries: Any) -> None:
     with pytest.raises(ValueError, match="this machine"):
         queries.reply("https://example.org", "", "", 1, 1, 0.0)
+
+
+def test_every_kind_has_a_question(queries: Any) -> None:
+    for kind in queries.KINDS:
+        for number in ("000", "001"):
+            target = {"id": f"{kind}-{number}", "kind": kind, "statement": "lemma _____ : 1 = 1"}
+            assert queries.asked(target).endswith("lemma _____ : 1 = 1")
