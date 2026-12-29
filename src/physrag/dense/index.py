@@ -7,11 +7,13 @@ An index is a directory of these files:
 - ``texts.bin`` and ``text-offsets.npy``: each declaration's text in UTF-8, one after
   another, and where each starts, with the end as a last entry, for re-ranking;
 - ``records.json``: each row's source, path, line, kind and name;
+- ``uses.npy``: for each row, how often its full name and its name's last part are written
+  in the sources' text (:mod:`physrag.dense.uses`), two int32 a row;
 - ``manifest.json``: the model's fingerprint, the representation, each source's commit
   and its rows, the SHA-256 of the other files, and measurements.
 
-The texts are optional: an index built before they were added opens and searches as
-before, and reports that it has none.
+The texts and the use counts are optional: an index built before they were added opens and
+searches as before, and reports that it has none.
 
 Rows are grouped by source, so a query limited to some sources scans only their rows.
 Search is a matrix product over blocks of rows read from a memory map: exact, with no
@@ -44,6 +46,7 @@ from physrag.benchmark.common import canonical_json, digest
 from physrag.benchmark.lean_files import CorpusTooLarge, LeanFiles
 from physrag.dense.embed import Embedder, Vectors
 from physrag.dense.records import EXTRACTION, REPRESENTATION, Record, SourceRecords
+from physrag.dense.uses import UseCounts
 from physrag.documents import DocumentInvalid, parse_json, read_text
 from physrag.registry.models import Source
 from physrag.resolve.git import RemoteCache
@@ -60,6 +63,7 @@ DIGESTS: Final = "text-digests.npy"
 TEXTS: Final = "texts.bin"
 OFFSETS: Final = "text-offsets.npy"
 RECORDS: Final = "records.json"
+USES: Final = "uses.npy"
 MANIFEST: Final = "manifest.json"
 DIGEST_BYTES: Final = 32
 _HASH_CHUNK: Final = 8 * 1024 * 1024
@@ -111,6 +115,7 @@ def _read_corpus(
     sample: int | None,
     max_file_bytes: int,
     max_source_bytes: int,
+    uses: UseCounts,
 ) -> dict[str, object]:
     repository = cache.repository(source.url)
     commit = repository.resolve_ref(ref)
@@ -128,6 +133,7 @@ def _read_corpus(
     file_count = byte_count = 0
     for path, text, size in files.read():
         corpus.add(path, text)
+        uses.add(text)
         file_count += 1
         byte_count += size
     found = corpus.all()
@@ -263,6 +269,7 @@ def build(
 
     started = time.perf_counter()
     rows: list[Record] = []
+    uses = UseCounts()
     corpora = [
         _read_corpus(
             source,
@@ -272,6 +279,7 @@ def build(
             sample=sample,
             max_file_bytes=max_file_bytes,
             max_source_bytes=max_source_bytes,
+            uses=uses,
         )
         for source in sources
     ]
@@ -285,6 +293,8 @@ def build(
             {"schema_version": SCHEMA_VERSION, "rows": [row.to_json() for row in rows]}
         )
         (partial / RECORDS).write_bytes(records_bytes)
+        np.save(partial / USES, uses.of([row.name for row in rows]), allow_pickle=False)
+        del uses
         texts = [row.text() for row in rows]
         del rows
         digests = text_digests(texts)
@@ -315,6 +325,7 @@ def build(
                 TEXTS: _sha256(partial / TEXTS),
                 OFFSETS: _sha256(partial / OFFSETS),
                 RECORDS: digest(records_bytes),
+                USES: _sha256(partial / USES),
             },
         }
         manifest = {
@@ -334,6 +345,7 @@ def build(
                     TEXTS: (partial / TEXTS).stat().st_size,
                     OFFSETS: (partial / OFFSETS).stat().st_size,
                     RECORDS: len(records_bytes),
+                    USES: (partial / USES).stat().st_size,
                 },
             ),
         }
@@ -417,7 +429,13 @@ class DenseIndex:
                 raise ValueError(f"the records do not hold {count} rows")
             ranges = _source_ranges(manifest, count)
             texts = _open_texts(path, manifest, count)
+            uses = None
+            if USES in manifest["files"]:
+                uses = np.load(path / USES, mmap_mode="r", allow_pickle=False)
+                if uses.dtype != np.int32 or uses.shape != (count, 2):
+                    raise ValueError(f"use counts are {uses.dtype} {uses.shape}")
             checked = (RECORDS, VECTORS, DIGESTS) + (() if texts is None else (TEXTS, OFFSETS))
+            checked += () if uses is None else (USES,)
             expected = {name: str(manifest["files"][name]) for name in checked}
         except DocumentInvalid as invalid:
             problems = "; ".join(problem.message for problem in invalid.problems)
@@ -436,6 +454,8 @@ class DenseIndex:
         self.digests: NDArray[np.uint8] = digests
         self.ranges = ranges
         self._texts = texts
+        self.uses: NDArray[np.int32] | None = uses
+        """How often each row's full name and last part are used, if the index holds it."""
 
     @property
     def has_texts(self) -> bool:

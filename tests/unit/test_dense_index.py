@@ -49,6 +49,7 @@ def test_the_manifest_records_model_sources_and_files(
         "text-digests.npy",
         "text-offsets.npy",
         "texts.bin",
+        "uses.npy",
         "vectors.npy",
     ]
     assert json.loads((path / "manifest.json").read_text(encoding="utf-8")) == manifest
@@ -69,7 +70,14 @@ def test_the_manifest_records_model_sources_and_files(
     assert example["skipped"] == [{"path": "Example/Latin1.lean", "reason": "not valid UTF-8"}]
     assert (second["rows"], second["files"], second["skipped"]) == ([5, 5], 1, [])
     assert second["declarations"] == 0
-    names = ("vectors.npy", "text-digests.npy", "texts.bin", "text-offsets.npy", "records.json")
+    names = (
+        "vectors.npy",
+        "text-digests.npy",
+        "texts.bin",
+        "text-offsets.npy",
+        "records.json",
+        "uses.npy",
+    )
     assert sorted(manifest["files"]) == sorted(names)
     for name in names:
         expected = "sha256:" + hashlib.sha256((path / name).read_bytes()).hexdigest()
@@ -535,3 +543,14 @@ def test_text_digests_are_sha256_of_utf8() -> None:
     for row, text in zip(found, ["a", "é", ""], strict=True):
         assert row.tobytes() == hashlib.sha256(text.encode()).digest()
     assert text_digests([]).shape == (0, 32)
+
+
+def test_the_index_counts_how_often_each_name_is_used(built: tuple[Path, dict[str, Any]]) -> None:
+    path, _ = built
+    index = DenseIndex(path, verify=True)
+    assert index.uses is not None
+    assert index.uses.shape == (len(index.rows), 2)
+    for row, (full, last) in zip(index.rows, index.uses, strict=True):
+        # Every declaration writes at least its own name, and a last part is never rarer.
+        assert int(last) >= 1
+        assert int(full) <= int(last) or "." not in str(row[4])

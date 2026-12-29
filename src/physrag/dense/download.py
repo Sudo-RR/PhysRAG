@@ -40,6 +40,7 @@ from physrag.dense.index import (
     RECORDS,
     SCHEMA_VERSION,
     TEXTS,
+    USES,
     VECTORS,
     DenseIndex,
 )
@@ -49,7 +50,7 @@ from physrag.documents import DocumentInvalid, parse_json, read_text
 
 API: Final = "https://api.github.com"
 TAG_PREFIX: Final = "index-"
-INDEX_FILES: Final = frozenset({RECORDS, VECTORS, DIGESTS, TEXTS, OFFSETS})
+INDEX_FILES: Final = frozenset({RECORDS, VECTORS, DIGESTS, TEXTS, OFFSETS, USES})
 """The only files a release may make the store write, besides the manifest."""
 REQUIRED_FILES: Final = frozenset({RECORDS, VECTORS, DIGESTS})
 MAX_LISTING_BYTES: Final = 8 * 1024 * 1024

@@ -2,8 +2,10 @@
 
 Texts are tokenized by the model's own ``tokenizer.json``, truncated to ``max_tokens``,
 and run in batches of similar length so little is spent on padding. The first output,
-the last hidden state, is pooled (the first token's state, or the mean over real tokens)
-and scaled to unit length, so a dot product is the cosine similarity.
+the last hidden state, is pooled (the first token's state, the mean over real tokens, or the
+last real token's state) and scaled to unit length, so a dot product is the cosine similarity.
+A model exported for generation, which also takes positions and a cache of earlier tokens, is
+given the positions and an empty cache.
 """
 
 from __future__ import annotations
@@ -25,7 +27,9 @@ from physrag.dense.models import (
     read_verified,
 )
 
-_INPUTS: Final = frozenset({"input_ids", "attention_mask", "token_type_ids"})
+_INPUTS: Final = frozenset({"input_ids", "attention_mask", "token_type_ids", "position_ids"})
+_CACHE: Final = "past_key_values."
+_HIDDEN: Final = "last_hidden_state"
 
 type Vectors = NDArray[np.float32]
 
@@ -35,8 +39,10 @@ class Session(Protocol):
 
     def get_inputs(self) -> Sequence[Any]: ...
 
+    def get_outputs(self) -> Sequence[Any]: ...
+
     def run(
-        self, output_names: None, input_feed: dict[str, NDArray[np.int64]]
+        self, output_names: list[str] | None, input_feed: dict[str, NDArray[Any]]
     ) -> Sequence[NDArray[Any]]: ...
 
 
@@ -57,10 +63,22 @@ class Embedder:
         pad_id = tokenizer.token_to_id(model.pad_token)
         if pad_id is None:
             raise ModelError(f"{model.id}: the tokenizer has no {model.pad_token!r} token")
-        names = [str(node.name) for node in session.get_inputs()]
+        nodes = list(session.get_inputs())
+        names = [str(node.name) for node in nodes if not str(node.name).startswith(_CACHE)]
         unexpected = sorted(set(names) - _INPUTS)
         if unexpected or not {"input_ids", "attention_mask"} <= set(names):
             raise ModelError(f"{model.id}: unexpected model inputs {sorted(names)}")
+        cache: dict[str, tuple[int, int]] = {}
+        for node in nodes:
+            if str(node.name).startswith(_CACHE):
+                shape = list(node.shape)
+                if len(shape) != 4 or not all(isinstance(n, int) for n in (shape[1], shape[3])):
+                    raise ModelError(f"{model.id}: cannot feed an empty {node.name}")
+                cache[str(node.name)] = (int(shape[1]), int(shape[3]))
+        outputs = [str(node.name) for node in session.get_outputs()]
+        # A generation export also returns its cache, which can be far larger than the states.
+        self._outputs = [_HIDDEN] if cache and _HIDDEN in outputs else None
+        self._cache = cache
         tokenizer.enable_truncation(max_tokens)
         tokenizer.enable_padding(pad_id=pad_id, pad_token=model.pad_token)
         self.model = model
@@ -99,12 +117,17 @@ class Embedder:
         encodings = self._tokenizer.encode_batch(texts)
         ids = np.array([encoding.ids for encoding in encodings], dtype=np.int64)
         mask = np.array([encoding.attention_mask for encoding in encodings], dtype=np.int64)
-        feeds = {
+        feeds: dict[str, NDArray[Any]] = {
             "input_ids": ids,
             "attention_mask": mask,
             "token_type_ids": np.array([encoding.type_ids for encoding in encodings], np.int64),
+            # Padding is on the right, so each text's real tokens sit at 0, 1, 2, ...
+            "position_ids": np.broadcast_to(np.arange(ids.shape[1], dtype=np.int64), ids.shape),
         }
-        hidden = self._session.run(None, {name: feeds[name] for name in self._inputs})[0]
+        feed = {name: feeds[name] for name in self._inputs}
+        for name, (heads, size) in self._cache.items():
+            feed[name] = np.zeros((len(ids), heads, 0, size), dtype=np.float32)
+        hidden = self._session.run(self._outputs, feed)[0]
         if hidden.shape != (*ids.shape, self.model.dimensions):
             raise ModelError(
                 f"{self.model.id}: the model returned shape {hidden.shape}; expected "
@@ -114,6 +137,9 @@ class Embedder:
         pooled: NDArray[Any]
         if self.model.pooling == "cls":
             pooled = states[:, 0, :]
+        elif self.model.pooling == "last":
+            last = np.maximum(mask.sum(axis=1) - 1, 0)
+            pooled = states[np.arange(len(ids)), last, :]
         else:
             weights = mask[:, :, None].astype(np.float32)
             pooled = (states * weights).sum(axis=1) / np.maximum(weights.sum(axis=1), 1.0)
