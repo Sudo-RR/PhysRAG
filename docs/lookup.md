@@ -12,7 +12,7 @@ uv run physrag lookup ClassicalMechanics.poissonBracket --index runs/lookup
 uv run physrag lookup "inner product space" --maths --json --index runs/lookup
 ```
 
-`dense download` takes the index the daily rebuild published ([The published index](#the-published-index)). `physrag dense update --store runs/lookup --source physlib --source mathlib` builds one on this machine instead, which takes about 2 hours from nothing ([Keeping it current](#keeping-it-current)).
+`dense download` takes the index the scheduled rebuild published ([The published index](#the-published-index)). `physrag dense update --store runs/lookup --source physlib --source mathlib` builds one on this machine instead, which takes about 2 hours from nothing ([Keeping it current](#keeping-it-current)).
 
 `--index` takes a store made by `physrag dense download` or `physrag dense update`, and reads its live index, or an index directory made by `physrag dense index`.
 
@@ -116,7 +116,7 @@ Only one update runs at a time. An update holds `update.lock` while it runs. A l
 
 ### The scheduled rebuild
 
-[.github/workflows/rebuild.yml](../.github/workflows/rebuild.yml) runs the update on GitHub every day at 04:17 UTC, and on demand from the Actions tab:
+[.github/workflows/rebuild.yml](../.github/workflows/rebuild.yml) runs the update on GitHub every six hours, at 04:17, 10:17, 16:17 and 22:17 UTC, and on demand from the Actions tab. GitHub may start a scheduled run late: in December 2026 the daily run often started some seven hours after its time.
 - **Sources:** Physlib and Mathlib. A run started by hand can name others from the registry.
 - **Storage:** the store is kept in the Actions cache between runs, one cache entry per run that made a new index. The run keeps one index (`--keep 1`). Older entries stay in the cache until GitHub evicts them: by default, after 7 days unused or once the repository's caches pass 10 GB.
 - **Publish:** a run on the default branch that makes a new index publishes it as a GitHub release ([The published index](#the-published-index)). The run also keeps the packaged files as the artifact `lookup-release` for 3 days.
@@ -155,7 +155,7 @@ A download that fails at any step removes its partial directory and leaves the l
 
 How a run publishes:
 - **Package.** After an update makes a new index, `physrag dense package` checks it as a download will: digests, model and lookup order. It writes the files, the tag and the release notes to a new directory. The notes give the row count, the model, the manifest's digest, and each source's repository, commit and licence from the registry. An index with a source the registry lacks is not packaged, since the licence of its texts is not known.
-- **Off until a maintainer turns it on.** Publishing runs only while the repository variable `PUBLISH_INDEX` is `true` (Settings → Secrets and variables → Actions → Variables). Nothing irreversible may depend on a Proposed ADR ([docs/adr/README.md](adr/README.md)), so a maintainer sets it once ADR 0005 is accepted. Unsetting it stops publishing without a change to the code.
+- **On since 29 December 2026.** Publishing runs only while the repository variable `PUBLISH_INDEX` is `true` (Settings → Secrets and variables → Actions → Variables). Nothing irreversible may depend on a Proposed ADR ([docs/adr/README.md](adr/README.md)), so it waited until the maintainer accepted ADR 0005, on 29 December 2026. Unsetting it stops publishing without a change to the code.
 - **Publish.** A second job, `publish`, makes the release from those files, tagged at the commit the run built from. It is the only job whose token can write (`contents: write`), and it runs only after the rebuild job made a new index on the default branch. It checks out nothing and runs no PhysRAG code or dependencies: it checks the tag against the naming pattern and the files against the index's file names, then runs the runner's `gh`. An upload that fails leaves at most a draft, which downloads skip. Releases are not marked as the repository's latest.
 - **Keep.** The job then removes `index-*` releases more than 30 days old, except the 7 newest: the retention SPECIFICATION §8.3 proposes. An index of Physlib and Mathlib built on 8 December 2026 is 546 MB, 428 MB of it vectors, so if the sources change every day the releases hold about 16 GB.
 

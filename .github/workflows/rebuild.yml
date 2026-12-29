@@ -1,6 +1,6 @@
 name: Rebuild
 
-# Keeps the lookup's index current (ADR 0005, decision 4; docs/lookup.md). Once a day, and
+# Keeps the lookup's index current (ADR 0005, decision 4; docs/lookup.md). Every six hours, and
 # on demand, `physrag dense update` resolves each source's tracked ref. If one moved, it
 # reads the declarations again, embeds only texts the last index lacks, checks the new
 # index and switches to it. The store is kept in the Actions cache between runs.
@@ -17,7 +17,7 @@ name: Rebuild
 
 on:
   schedule:
-    - cron: "17 4 * * *"
+    - cron: "17 */6 * * *"
   workflow_dispatch:
     inputs:
       sources:
@@ -114,9 +114,9 @@ jobs:
     name: Publish the new index as a release
     needs: rebuild
     # Only an index made on the default branch is published. A run started by hand on
-    # another branch still uploads its index as an artifact of the run. Publishing is off
-    # until a maintainer sets the repository variable PUBLISH_INDEX to true, once ADR 0005
-    # is accepted: nothing irreversible may depend on a Proposed ADR (docs/adr/README.md).
+    # another branch still uploads its index as an artifact of the run. Publishing runs only
+    # while the repository variable PUBLISH_INDEX is true, which a maintainer sets: ADR 0005,
+    # which it depends on, was accepted on 29 December 2026 (docs/adr/README.md).
     if: >-
       needs.rebuild.outputs.status == 'updated' && github.ref == 'refs/heads/main'
       && vars.PUBLISH_INDEX == 'true'
