@@ -59,3 +59,18 @@ the differences between arms mean anything.** No interval was computed.
 - **For statements the shipped text is still best,** so the larger model would join the searches, not replace them.
 - **Cost:** about 1 text a second for the longer text on a runner. All of Mathlib, about 330,000, would be about 5 hours on 20 runners
   once, and the rebuild would embed only what changes. Each query would need the 0.6B model on the user's machine (640 MB).
+
+## Step 4, 29 December 2026: the free model's descriptions are good enough; the gain on Mathlib is small
+
+[Run 52525365000](https://github.com/Sudo-RR/PhysRAG/actions/runs/52525365000): gpt-oss-20b wrote 3,069 descriptions. Only the
+reranker's order of `--combined`'s own 30 changes; the keyword search over descriptions was not rerun.
+
+| Test | Queries | LeanSearch's descriptions | With the free model's | Difference |
+|---|---|---|---|---|
+| fill: the answer has none, so every candidate lacking one gets the free model's | 162 | 56.3 | 59.4 | +3.1 (-0.2 to +6.7) |
+| swap: every description is the free model's | 50 | 59.6 | 64.4 | +4.8 (-2.1 to +12.1) |
+
+- **Not shown by the rule above:** both intervals reach below zero.
+- **The free model's descriptions serve the reranker at least as well as LeanSearch's** in this small sample. That matters most for
+  Physlib and Frontier, which have none; their gain was not measured here.
+- **On Mathlib the gain is small:** the 162 queries are 16% of the set, so +3.1 on them is about +0.5 overall.
