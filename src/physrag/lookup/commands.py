@@ -21,6 +21,7 @@ from physrag.lookup.descriptions import load_descriptions
 from physrag.lookup.engine import Answer, Lookup, LookupFailed, answer_json, statement
 from physrag.lookup.keyword import keyword_indexes
 from physrag.lookup.order import LookupOrder
+from physrag.lookup.ranker import RankerError, ranked_inputs
 from physrag.registry.models import Source
 
 
@@ -70,10 +71,12 @@ def run_lookup(
     out: TextIO,
     rerank: bool = False,
     combined: bool = False,
+    ranked: Path | None = None,
 ) -> int:
     """Look the text up in the index and print the answer. The models are loaded only for a
     search in words. With ``rerank``, the pinned reranker reorders each library's best
-    hits."""
+    hits. ``ranked``, a folder of trees, makes it a ranked lookup, which is combined too."""
+    combined = combined or ranked is not None
     try:
         index = DenseIndex(live_index(index_dir), verify=verify)
         model = index_model(index)
@@ -94,8 +97,9 @@ def run_lookup(
             else None,
             keyword=keyword_indexes(lookup, descriptions) if combined else None,
             descriptions=descriptions,
+            **({} if ranked is None else ranked_inputs(index, ranked, cache_dir, threads)),
         )
-    except (DenseIndexError, ModelError, LookupFailed, StoreError) as error:
+    except (DenseIndexError, ModelError, LookupFailed, StoreError, RankerError) as error:
         out.write(f"error: {error}\n")
         return 1
     if as_json:

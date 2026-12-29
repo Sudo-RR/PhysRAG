@@ -248,3 +248,33 @@ class Ranker:
     def last(self, columns: Mapping[str, NDArray[np.float64]]) -> NDArray[np.float64]:
         names = self.order.feature_name()
         return np.asarray(self.order.predict(self.matrix(columns, names)), dtype=np.float64)
+
+
+def ranked_inputs(
+    index: Any, folder: Path | None, cache_dir: Path, threads: int | None
+) -> dict[str, Any]:
+    """What :meth:`physrag.lookup.engine.Lookup.find` needs for a ranked lookup on ``index``:
+    the trees in ``folder``, each row's use signals, and the larger model, loaded at the first
+    query, if the index holds its vectors. With no ``folder``, no trees: for training them."""
+    from physrag.dense.commands import MODELS_CACHE, load_embedder
+    from physrag.dense.models import LARGE_MODEL, MODELS
+    from physrag.dense.uses import log_uses
+
+    ranker = None if folder is None else Ranker.load(folder)
+    names = [str(row[4]) for row in index.rows]
+    uses = None if index.uses is None else log_uses(np.asarray(index.uses), names)
+    large = None
+    if index.large is not None:
+        model = MODELS[LARGE_MODEL]
+        if index.manifest["large"]["model"] != model.fingerprint():
+            raise RankerError(f"{index.path.as_posix()} holds another larger model's vectors")
+        loaded: list[Any] = []
+
+        def large(query: str) -> Any:
+            if not loaded:
+                loaded.append(
+                    load_embedder(model, cache_dir / MODELS_CACHE, model.max_tokens, 1, threads)
+                )
+            return loaded[0].embed([query], query=True)
+
+    return {"ranker": ranker, "large": large, "uses": uses}

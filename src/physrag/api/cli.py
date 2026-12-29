@@ -336,6 +336,13 @@ def _add_rerank(parser: argparse.ArgumentParser) -> None:
         "library's best hits than --rerank does: the best answers and the slowest; for Mathlib "
         f"it also needs {DESCRIPTIONS.id} fetched",
     )
+    parser.add_argument(
+        "--ranked",
+        type=Path,
+        metavar="DIR",
+        help="choose and order each library's candidates from every search with the trees in "
+        "DIR, as --combined does and more (experimental; needs the dense extra's LightGBM)",
+    )
 
 
 def _add_quality_sets(commands: argparse._SubParsersAction[argparse.ArgumentParser]) -> None:
@@ -1297,6 +1304,7 @@ def lookup_command(args: argparse.Namespace, out: TextIO) -> int:
         out=out,
         rerank=args.rerank,
         combined=args.combined,
+        ranked=args.ranked,
     )
 
 
@@ -1342,6 +1350,7 @@ def _start_service(args: argparse.Namespace, err: TextIO, command: str) -> Looku
             cache_dir=args.cache_dir,
             rerank=args.rerank,
             combined=args.combined,
+            ranked=args.ranked,
             overlay=None if overlay_path is None else load_overlay(overlay_path),
             graph=graph,
         )

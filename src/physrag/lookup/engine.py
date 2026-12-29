@@ -185,6 +185,10 @@ class Lookup:
         self._spans = spans
         self._names = names
 
+    def exact(self, query: str) -> bool:
+        """Whether the query is the full name of a declaration, so a lookup answers it at once."""
+        return query in self._names
+
     def spans(self, library: str) -> tuple[Span, ...]:
         """The ranges of rows that the library with this ID serves, in order."""
         return tuple(self._spans[library])

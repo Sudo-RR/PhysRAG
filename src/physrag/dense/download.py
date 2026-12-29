@@ -35,6 +35,8 @@ from typing import Any, Final
 from physrag.benchmark.common import canonical_json, digest
 from physrag.dense.index import (
     DIGESTS,
+    LARGE,
+    LARGE_DIGESTS,
     MANIFEST,
     OFFSETS,
     RECORDS,
@@ -50,7 +52,9 @@ from physrag.documents import DocumentInvalid, parse_json, read_text
 
 API: Final = "https://api.github.com"
 TAG_PREFIX: Final = "index-"
-INDEX_FILES: Final = frozenset({RECORDS, VECTORS, DIGESTS, TEXTS, OFFSETS, USES})
+INDEX_FILES: Final = frozenset(
+    {RECORDS, VECTORS, DIGESTS, TEXTS, OFFSETS, USES, LARGE, LARGE_DIGESTS}
+)
 """The only files a release may make the store write, besides the manifest."""
 REQUIRED_FILES: Final = frozenset({RECORDS, VECTORS, DIGESTS})
 MAX_LISTING_BYTES: Final = 8 * 1024 * 1024

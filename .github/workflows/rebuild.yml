@@ -165,6 +165,7 @@ jobs:
             case "${path#assets/}" in
               manifest.json | records.json | vectors.npy) files+=("$path") ;;
               text-digests.npy | texts.bin | text-offsets.npy | uses.npy) files+=("$path") ;;
+              large-vectors.npy | large-digests.npy) files+=("$path") ;;
               *) echo "not an index file: $path" >&2; exit 1 ;;
             esac
           done

@@ -12,6 +12,7 @@ from pathlib import Path
 from types import SimpleNamespace
 from typing import Any, cast
 
+import numpy as np
 import pytest
 import yaml
 
@@ -37,7 +38,9 @@ from physrag.lookup.engine import (
     namespace_first,
     reranked,
 )
+from physrag.lookup.keyword import keyword_indexes
 from physrag.lookup.order import Library, LibraryRoot, LookupOrder
+from physrag.lookup.ranker import Ranker
 from physrag.registry.loader import parse_registry
 from physrag.registry.models import Source
 from physrag.registry.urls import comparable_url
@@ -681,3 +684,49 @@ def test_lookup_needs_the_dense_extra(
         "physrag lookup needs the dense extra; physrag.lookup.commands is missing. "
         "Install it with: uv sync --extra dense\n"
     )
+
+
+class FakeTrees:
+    """Stands in for LightGBM trees: scores one column, so the order is known."""
+
+    def __init__(self, columns: Sequence[str], by: str, sign: float = 1.0) -> None:
+        self.columns, self.by, self.sign = list(columns), by, sign
+        self.seen: list[Any] = []
+
+    def feature_name(self) -> list[str]:
+        return self.columns
+
+    def predict(self, data: Any) -> Any:
+        self.seen.append(data)
+        return self.sign * np.nan_to_num(data[:, self.columns.index(self.by)], nan=-1e9)
+
+
+def test_a_ranked_lookup_chooses_with_the_first_trees_and_orders_with_the_second(
+    world: World,
+) -> None:
+    index = DenseIndex(world.index)
+    engine = Lookup(index, order_of("Core", "Zeta"), world.sources)
+    keyword = keyword_indexes(engine, {})
+    first = ["fused_rank", "uses_full", "statement_order", "cosine_gap", "query_formal"]
+    choose = FakeTrees(first, "fused_rank", -1.0)
+    order = FakeTrees([*first, "read_rank", "read_score"], "read_score")
+    ranker = Ranker(choose, order, "fake")
+    reranker = ShortestFirst()
+    answer = find(
+        engine,
+        world,
+        "Lorentz boost energy",
+        per_library=3,
+        rerank=reranker,
+        keyword=keyword,
+        ranker=ranker,
+    )
+    assert answer.reranker == "shortest-first"
+    for group in answer.groups:
+        texts = [index.text(found.row) for found in group.hits]
+        # The second trees follow the reranker, which prefers shorter texts.
+        assert [len(t) for t in texts] == sorted(len(t) for t in texts)
+    assert all(data.shape[1] == len(first) for data in choose.seen)
+    assert all(data.shape[1] == len(first) + 2 for data in order.seen)
+    with pytest.raises(LookupFailed, match="needs the reranker"):
+        find(engine, world, "Lorentz boost energy", keyword=keyword, ranker=ranker)
