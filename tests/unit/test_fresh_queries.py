@@ -3,6 +3,8 @@
 from __future__ import annotations
 
 import importlib
+import io
+import json
 import sys
 from pathlib import Path
 from types import SimpleNamespace
@@ -56,7 +58,7 @@ def test_only_the_public_query_is_sent(
 ) -> None:
     sent: list[tuple[str, dict[str, Any]]] = []
 
-    def get(_: Any, path: str, **given: Any) -> dict[str, Any] | None:
+    def get(_: Any, path: str, /, **given: Any) -> dict[str, Any] | None:
         sent.append((path, given))
         return None if given["q"] == "b" else {"results": [{"name": "X", "source_text": "t"}]}
 
@@ -107,3 +109,37 @@ def test_the_judge_sees_both_tools_results_mixed(
         {"name": "new", "statement": "lemma new"},
         {"name": "z", "statement": "lemma z : P"},
     ]
+
+
+def test_the_set_holds_only_accepted_queries_that_leanexplore_can_answer(
+    queries: Any, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    asked: list[str] = []
+
+    def urlopen(request: Any, **_: Any) -> io.BytesIO:
+        asked.append(request.full_url)
+        first = "offset=0" in request.full_url
+        names = ["A.a", "A.b"] if first else ["A.d"]
+        body = {"results": [{"name": n} for n in names], "next_offset": 2 if first else None}
+        return io.BytesIO(json.dumps(body).encode())
+
+    monkeypatch.setattr(queries.urllib.request, "urlopen", urlopen)
+    monkeypatch.setattr(queries, "EVERY", 0.0)
+    monkeypatch.setattr(queries.Service.__init__, "__defaults__", (0.0,))
+    monkeypatch.setattr(queries, "KINDS", ("words",))
+    monkeypatch.setattr(queries, "FEWEST", 1)
+    paths = [str(tmp_path / name) for name in ("targets", "written", "graded", "out")]
+    base = {"kind": "words", "path": "Mathlib/A.lean", "pilot": False}
+    rows: list[tuple[str, str, str | None, int]] = [
+        ("1", "A.a", "one", 3),
+        ("2", "A.b", "two", 1),
+        ("3", "A.c", "three", 3),
+    ]
+    rows += [("4", "A.d", "four", 2), ("5", "A.a", "One", 3), ("6", "A.a", None, 0)]
+    queries.write(paths[0], [{**base, "id": i, "name": n} for i, n, _, _ in rows])
+    queries.write(paths[1], [{"id": i, "query": q} for i, _, q, _ in rows])
+    queries.write(paths[2], [{"id": i, "grades": {n: g}} for i, n, _, g in rows])
+    queries.freeze(*paths)
+    assert [row["query"] for row in queries.read(paths[3])] == ["one", "four"]
+    assert len(asked) == 2  # one file, two pages
+    assert asked[0].startswith("https://www.leanexplore.com/api/v2/files/contents?path=Mathlib.A&")

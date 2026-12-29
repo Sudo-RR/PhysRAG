@@ -300,7 +300,7 @@ class Service:
     def __init__(self, every: float = EVERY) -> None:
         self.every, self.last = every, 0.0
 
-    def get(self, path: str, **given: Any) -> dict[str, Any] | None:
+    def get(self, path: str, /, **given: Any) -> dict[str, Any] | None:
         """The answer, or None if the path is unknown or three tries fail."""
         address = f"{SERVICE}/{path}?{urllib.parse.urlencode(given)}"
         for wait in (30, 60, 0):

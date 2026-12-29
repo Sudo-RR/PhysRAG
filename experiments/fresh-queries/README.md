@@ -74,3 +74,10 @@ stops if one has fewer than 150. Name guesses are the weakest kind: what is kept
 
 The whole run then goes by itself: write, accept, fix the set, ask both tools, score, and grade. The grades are used only if the judge
 passed its last test, whose result wasn't known when the run started.
+
+**The judge failed its last test,** so by the rule above there is no graded score: with medium effort it accepted 73 of 100 accepted answers,
+where 75 are needed, and rejected 279 of 302. The strict score decides alone.
+
+**The full run,** [52418013512](https://github.com/Sudo-RR/PhysRAG/actions/runs/52418013512): of 3,150 queries, 2,168 were accepted (308 `words`, 402
+`statement`, 709 `name`, 749 `need`). It then stopped on an error in the script that asks LeanExplore for a file's declarations, before any
+query was sent to either tool. A second run fixes the set from those same queries and asks both.
