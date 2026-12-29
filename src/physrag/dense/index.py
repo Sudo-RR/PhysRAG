@@ -77,6 +77,31 @@ _MAX_MANIFEST_BYTES: Final = 16 * 1024 * 1024
 _MAX_RECORDS_BYTES: Final = 512 * 1024 * 1024
 
 
+@dataclass(frozen=True, slots=True)
+class Large:
+    """What a build needs for the larger model's vectors: the model, the descriptions put
+    before each row's text by full name, an identity for them, and vectors already made, by
+    the SHA-256 of their text (a seed, such as a sharded run's), to copy rather than embed."""
+
+    embedder: Embedder
+    descriptions: Mapping[str, str]
+    described_by: str
+    seed: Mapping[bytes, NDArray[np.float16]]
+
+    def spec(self) -> dict[str, Any]:
+        return {
+            "model": self.embedder.model.fingerprint(),
+            "max_tokens": self.embedder.max_tokens,
+            "descriptions": self.described_by,
+        }
+
+    def texts(self, names: Sequence[str], texts: Sequence[str]) -> list[str]:
+        return [
+            f"{told}\n{text}" if (told := self.descriptions.get(name)) else text
+            for name, text in zip(names, texts, strict=True)
+        ]
+
+
 class DenseIndexError(Exception):
     """The index cannot be built, opened or searched as asked."""
 
@@ -245,6 +270,67 @@ def _write_vectors(
     return time.perf_counter() - started
 
 
+def _write_large(
+    large: Large,
+    names: Sequence[str],
+    texts: Sequence[str],
+    folder: Path,
+    previous: DenseIndex | None,
+    progress: Callable[[int, int], None] | None,
+) -> dict[str, Any]:
+    """Write the larger model's vectors and their texts' digests, copying each vector that
+    ``previous``, built with the same model and descriptions, or the seed already holds."""
+    wide_texts = large.texts(names, texts)
+    digests = text_digests(wide_texts)
+    np.save(folder / LARGE_DIGESTS, digests, allow_pickle=False)
+    known: dict[bytes, NDArray[np.float16]] = dict(large.seed)
+    if (
+        previous is not None
+        and previous.large is not None
+        and previous.large_digests is not None
+        and previous.manifest.get("large") == large.spec()
+    ):
+        for row, digest_row in enumerate(previous.large_digests):
+            known.setdefault(digest_row.tobytes(), previous.large[row])
+    width = large.embedder.model.dimensions
+    mapped = np.lib.format.open_memmap(
+        folder / LARGE, mode="w+", dtype=np.float16, shape=(len(wide_texts), width)
+    )
+    missing: list[int] = []
+    for row, digest_row in enumerate(digests):
+        vector = known.get(digest_row.tobytes())
+        if vector is None or vector.shape != (width,):
+            missing.append(row)
+        else:
+            mapped[row] = vector
+    started = time.perf_counter()
+    done = 0
+    try:
+        for start in range(0, len(missing), EMBED_CHUNK):
+            rows = missing[start : start + EMBED_CHUNK]
+            mapped[rows] = large.embedder.embed([wide_texts[row] for row in rows]).astype(
+                np.float16
+            )
+            done += len(rows)
+            if progress:
+                progress(done, len(missing))
+        mapped.flush()
+    except BaseException as error:
+        del mapped
+        traceback.clear_frames(error.__traceback__)
+        raise
+    del mapped
+    took = time.perf_counter() - started
+    return {
+        "files": (LARGE, LARGE_DIGESTS),
+        "measured": {
+            "embedded": len(missing),
+            "reused": len(wide_texts) - len(missing),
+            "seconds": round(took, 3),
+        },
+    }
+
+
 def build(
     embedder: Embedder,
     sources: Sequence[Source],
@@ -257,13 +343,15 @@ def build(
     max_source_bytes: int = MAX_SOURCE_BYTES,
     progress: Callable[[int, int], None] | None = None,
     previous: DenseIndex | None = None,
+    large: Large | None = None,
 ) -> dict[str, Any]:
     """Embed every declaration under the sources' roots and write the index to
     ``out_dir``, which must not exist. It is written beside it first and moved into place
     when complete. ``sample`` keeps a seeded random sample of at most that many
     declarations from each source, in their order, to measure a model without embedding
     everything. ``progress`` is told how many declarations are embedded, of how many need
-    it. If ``previous`` is :func:`reusable`, each text it holds is copied, not embedded."""
+    it. If ``previous`` is :func:`reusable`, each text it holds is copied, not embedded.
+    ``large`` adds the larger model's vectors, copied where ``previous`` or its seed has them."""
     if out_dir.exists():
         raise DenseIndexError(f"{out_dir.as_posix()} already exists")
     if sample is not None and sample < 1:
@@ -299,7 +387,8 @@ def build(
             {"schema_version": SCHEMA_VERSION, "rows": [row.to_json() for row in rows]}
         )
         (partial / RECORDS).write_bytes(records_bytes)
-        np.save(partial / USES, uses.of([row.name for row in rows]), allow_pickle=False)
+        names = [row.name for row in rows]
+        np.save(partial / USES, uses.of(names), allow_pickle=False)
         del uses
         texts = [row.text() for row in rows]
         del rows
@@ -312,6 +401,9 @@ def build(
         earlier = donor.vectors if donor is not None else np.empty((0, dimensions), np.float32)
         embed_seconds = _write_vectors(embedder, texts, partial / VECTORS, progress, reuse, earlier)
         embedded = len(texts) - len(reuse)
+        wide: dict[str, Any] = {}
+        if large is not None:
+            wide = _write_large(large, names, texts, partial, previous, progress)
         core: dict[str, Any] = {
             "schema_version": SCHEMA_VERSION,
             "kind": "dense-index",
@@ -332,8 +424,11 @@ def build(
                 OFFSETS: _sha256(partial / OFFSETS),
                 RECORDS: digest(records_bytes),
                 USES: _sha256(partial / USES),
+                **{name: _sha256(partial / name) for name in wide.get("files", ())},
             },
         }
+        if large is not None:
+            core["large"] = large.spec()
         manifest = {
             **core,
             "digest": digest(canonical_json(core)),
@@ -344,6 +439,7 @@ def build(
                 reused=len(reuse),
                 reused_from=None if donor is None else donor.manifest["digest"],
                 per_second=round(embedded / embed_seconds, 1) if embedded else None,
+                large=wide.get("measured"),
                 batch_size=embedder.batch_size,
                 bytes={
                     VECTORS: (partial / VECTORS).stat().st_size,

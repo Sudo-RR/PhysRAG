@@ -167,8 +167,11 @@ class FakeCrossSession:
     def get_inputs(self) -> list[SimpleNamespace]:
         return [SimpleNamespace(name=name) for name in self.inputs]
 
+    def get_outputs(self) -> list[SimpleNamespace]:
+        return [SimpleNamespace(name="logits")]
+
     def run(
-        self, output_names: None, input_feed: dict[str, NDArray[np.int64]]
+        self, output_names: list[str] | None, input_feed: dict[str, NDArray[Any]]
     ) -> list[NDArray[Any]]:
         assert output_names is None
         self.calls.append(input_feed)

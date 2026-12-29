@@ -12,6 +12,7 @@ declaration it is.
 
 from __future__ import annotations
 
+import importlib
 import json
 import re
 from collections import Counter
@@ -223,10 +224,10 @@ class Ranker:
             about = json.loads((folder / "ranker.json").read_text(encoding="utf-8"))
             if not isinstance(about, dict) or about.get("format") != FORMAT:
                 raise RankerError(f"{folder.as_posix()}: not ranker format {FORMAT}")
-            import lightgbm
-
-            choose = lightgbm.Booster(model_str=(folder / "choose.txt").read_text(encoding="utf-8"))
-            order = lightgbm.Booster(model_str=(folder / "order.txt").read_text(encoding="utf-8"))
+            # LightGBM ships no type information, so it is imported untyped.
+            booster = importlib.import_module("lightgbm").Booster
+            choose = booster(model_str=(folder / "choose.txt").read_text(encoding="utf-8"))
+            order = booster(model_str=(folder / "order.txt").read_text(encoding="utf-8"))
         except (OSError, ValueError) as error:
             raise RankerError(f"{folder.as_posix()}: {error}") from error
         return Ranker(choose, order, str(about.get("id", folder.name)))

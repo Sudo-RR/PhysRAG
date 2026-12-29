@@ -618,6 +618,17 @@ def _add_dense(commands: argparse._SubParsersAction[argparse.ArgumentParser]) ->
         help="indexes kept: 1 keeps only the live one, 2 also the previous (default: %(default)s)",
     )
     update.add_argument("--report", type=Path, help="also write the outcome as JSON here")
+    update.add_argument(
+        "--large",
+        action="store_true",
+        help="also keep the larger model's vectors of each text, after Mathlib's description, "
+        "which the ranked lookup reads (needs both fetched; slow the first time)",
+    )
+    update.add_argument(
+        "--large-seed",
+        type=Path,
+        help="a folder of .npz files of digests and vectors already made, copied, not embedded",
+    )
     for command in (index, update):
         command.add_argument(
             "--source",
@@ -1218,6 +1229,8 @@ def dense_command(
             out=out,
             protocols=protocols,
             url_map=url_map,
+            large=args.large,
+            large_seed=args.large_seed,
         )
     if args.text is not None:
         if args.out is not None:

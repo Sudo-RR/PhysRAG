@@ -16,6 +16,7 @@ from physrag.dense.index import (
     DenseIndex,
     DenseIndexError,
     Hit,
+    Large,
     build,
     reusable,
     text_digests,
@@ -554,3 +555,46 @@ def test_the_index_counts_how_often_each_name_is_used(built: tuple[Path, dict[st
         # Every declaration writes at least its own name, and a last part is never rarer.
         assert int(last) >= 1
         assert int(full) <= int(last) or "." not in str(row[4])
+
+
+def test_the_larger_models_vectors_are_built_copied_and_searched(
+    corpus: DenseSources, built: tuple[Path, dict[str, Any]]
+) -> None:
+    path, _ = built
+    first = DenseIndex(path)
+    names_ = [str(row[4]) for row in first.rows]
+    told = {names_[0]: "a described declaration"}
+    large = Large(tiny_embedder(), told, "test descriptions", {})
+    wide_path = corpus.root / "wide"
+    manifest = build(tiny_embedder(), corpus.sources, corpus.cache(), wide_path, large=large)
+    wide = DenseIndex(wide_path, verify=True)
+    assert manifest["large"] == large.spec()
+    assert wide.large is not None
+    assert wide.large.dtype == np.float16
+    assert wide.large.shape == (len(wide.rows), tiny_embedder().model.dimensions)
+    texts = large.texts(names_, [first.text(r) for r in range(len(first.rows))])
+    assert texts[0].startswith("a described declaration\n")
+    expected = tiny_embedder().embed(texts).astype(np.float16)
+    np.testing.assert_array_equal(np.asarray(wide.large), expected)
+    assert manifest["measurements"]["large"]["embedded"] == len(texts)
+    hits = wide.search_large(tiny_embedder().embed([texts[2]]), 1, [(0, len(wide.rows))])
+    assert hits[0].row == 2
+    # A later build copies every vector it already has, from the earlier index or a seed.
+    again = build(
+        tiny_embedder(),
+        corpus.sources,
+        corpus.cache(),
+        corpus.root / "again",
+        previous=wide,
+        large=large,
+    )
+    assert again["measurements"]["large"] == {**again["measurements"]["large"], "embedded": 0}
+    digests = np.asarray(wide.large_digests)
+    seeded = Large(tiny_embedder(), told, "test descriptions", {digests[1].tobytes(): expected[1]})
+    third = build(
+        tiny_embedder(), corpus.sources, corpus.cache(), corpus.root / "third", large=seeded
+    )
+    assert third["measurements"]["large"]["reused"] == 1
+    assert first.large is None
+    with pytest.raises(DenseIndexError, match="larger model"):
+        first.search_large(expected[:1].astype(np.float32), 1, [(0, 1)])
