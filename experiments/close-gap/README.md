@@ -39,3 +39,23 @@ with a new query were left out (about 7% of them), so `old signals` is retrained
 - **Plain English didn't move** (45.5 → 45.7). That is the finding of step 3's and step 4's question.
 - On the new queries the gap to LeanExplore goes from 11.6 points to 7.6.
 - The new queries were written from statements, which suits the statement signal; the development queries were not, and gain less.
+
+## Step 3, 29 December 2026: encouraging, for plain English most of all
+
+[Run 52525059708](https://github.com/Sudo-RR/PhysRAG/actions/runs/52525059708). Each arm searched by meaning alone, over a sample of
+9,988 Mathlib declarations: the 1,988 answers the index holds and 8,000 others. **Scores are higher than on all of Mathlib, and only
+the differences between arms mean anything.** No interval was computed.
+
+| Queries | bge-small, shipped text | bge-small, description and text | Qwen 0.6B, name and description | **Qwen 0.6B, description and text** |
+|---|---|---|---|---|
+| All 1,640 (MRR@10) | 66.2 | 67.4 | 71.9 | **78.5** |
+| New, plain English (250) | 49.6 | 65.0 | 76.4 | **79.2** |
+| New, plain English: answer in first 50 | 76.8% | 85.2% | 96.8% | **97.2%** |
+| Benchmark, real questions (160) | 56.7 | 66.5 | 65.8 | **68.5** |
+| New, statements (250) | **73.0** | 51.5 | 57.8 | 67.1 |
+
+- **The larger model finds plain-English answers far more often:** +14 points of MRR@10 over the same texts with bge-small, and the
+  answer in the first 50 for 97% of those queries against 85%. That is the part of the gap steps 1 and 2 didn't touch.
+- **For statements the shipped text is still best,** so the larger model would join the searches, not replace them.
+- **Cost:** about 1 text a second for the longer text on a runner. All of Mathlib, about 330,000, would be about 5 hours on 20 runners
+  once, and the rebuild would embed only what changes. Each query would need the 0.6B model on the user's machine (640 MB).
