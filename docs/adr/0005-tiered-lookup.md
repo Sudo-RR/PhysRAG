@@ -1,6 +1,6 @@
 # ADR 0005: A tiered lookup, kept current
 
-- **Status:** Proposed
+- **Status:** Accepted
 - **Date:** 2026-12-08
 - **Deciders:** PhysRAG maintainers
 - **Drafted by:** Claude (agent), for maintainer review; first drafted 5 December 2026, redrafted 8 December 2026
@@ -28,6 +28,7 @@ PhysRAG has one human maintainer. Much of §10 needs human judgement at a scale 
 - **8 December 2026: no Tau Ceti.** They removed Tau Ceti from the lookup and from the source registry, because they do not trust it. PhysRAG no longer fetches, reads or indexes it. Physlib Alpha's `Mathematics/TauCeti` folder, 428 declarations in namespace `TauCeti` at Physlib commit `d0fd66544a9d`, is left out through the registry's `exclude` list (pull request 18).
 - **8 December 2026: a way to measure.** They asked for a way to tell whether a change to the ranking helps. That became the known-answer set and the query sets of decision 6 (pull requests 19 and 22).
 - **8 December 2026: how others get the index.** They chose the free option: the scheduled rebuild publishes the index as GitHub release assets, and each user downloads it and runs the lookup on their own machine. Nothing is hosted, and nothing is paid for.
+- **29 December 2026: accepted, and more often.** They accepted this record, turned publishing on, and asked for a new index every six hours instead of once a day.
 
 ### What exists on 8 December 2026
 
@@ -90,7 +91,7 @@ Extraction from elaborated environments (§4.3, ADR 0002, ADR 0004 decision 3) s
 
 ### 4. Kept current, and published for each user to run
 
-- **Check.** A scheduled GitHub Actions workflow, [rebuild.yml](../../.github/workflows/rebuild.yml), reads each source's tracked ref once a day, and on demand.
+- **Check.** A scheduled GitHub Actions workflow, [rebuild.yml](../../.github/workflows/rebuild.yml), reads each source's tracked ref every six hours, and on demand. GitHub may start a scheduled run late.
 - **Rebuild.** When a ref moves, it reads that source's declarations again. It embeds only texts it has not embedded before, keyed by the SHA-256 of the text and the model, and reuses the rest. The store is kept in the Actions cache between runs.
 - **Switch.** It writes the new index beside the old one, checks it, and switches to it in one step. The last good index is kept, to switch back to.
 - **Publish.** A run on the default branch that makes a new index publishes it as a GitHub release of this repository, tagged `index-NAME`. A separate job does this: its token is the only one that can write, and it runs no PhysRAG code. It keeps the 7 newest releases and every one less than 30 days old, the retention §8.3 proposes. It runs only while a maintainer has set the repository variable `PUBLISH_INDEX` to `true` (pull request 28).
@@ -142,7 +143,8 @@ The command line, MCP over standard input and output, and HTTP on the user's own
 ## Consequences
 
 - **The specification is narrowed.** §14 points here. The sections this record drops or defers stay in the text for reference, but do not bind while this record stands.
-- **Publishing waits for this record.** [docs/adr/README.md](README.md) lets nothing irreversible, such as a published snapshot, depend on an ADR before it is accepted. So the publish job stays off until a maintainer sets `PUBLISH_INDEX`, which they should do only once they accept this record.
+- **Publishing waited for this record.** [docs/adr/README.md](README.md) lets nothing irreversible, such as a published snapshot, depend on an ADR before it is accepted. The maintainer accepted it on 29 December 2026 and set `PUBLISH_INDEX`.
+- **Releases add up.** With a new index up to four times a day, and every release of the last 30 days kept, the releases can reach about 120, some 65 GB at 8 December's size. The retention is §8.3's, for the maintainer to change.
 - **Published indexes carry the sources' text.** `texts.bin` and `records.json` hold declaration text from Physlib and Mathlib, both Apache-2.0. Each release's notes name every source's repository, commit and licence (§9.3). Whether that attribution is enough is for the maintainer to judge.
 - **A release is checksummed, not signed.** A download shows that the files match the manifest and were served from the repository's releases, not who made them (threat model T15, T25).
 - **Benchmarks.** `physrag benchmark` and its rules, labels and baseline A stay in the repository, unused by the plan. External reuse labelling stops, and [benchmarks/README.md](../../benchmarks/README.md) says so.
