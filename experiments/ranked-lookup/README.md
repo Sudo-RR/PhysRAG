@@ -71,3 +71,30 @@ On the development queries the ranked lookup puts the right answer first in 397,
 is the main loss. The trees were trained on 4,537 questions, mostly one style made from Math2Vec views. This run trains
 them again on the same index with 16,000 made questions plus the first set of 1,000 new queries, and scores them on the
 development queries and the second set. Only the training questions change.
+
+## Stages, 29 December 2026 (run 52635057808)
+
+Where the trained ranked lookup (run 52556828562) puts the best right answer, strict, over queries whose answer is in the
+index and not answered by exact name: 608 development queries, 995 of the second set. Each search alone is ranked to 1,000
+over all of Mathlib. "Reranker" orders the 30 the first trees chose by the cross-encoder alone.
+
+| MRR@10 | bge-small | Qwen 0.6B | keywords | first trees | reranker | final | answer in the 30 (ceiling) |
+|---|---|---|---|---|---|---|---|
+| Development, all | 37.7 | 50.4 | 44.0 | 65.7 | 70.9 | **72.4** | 91.1% |
+| natural language | 36.7 | 68.9 | 49.4 | 73.1 | 82.6 | 83.6 | 96.2% |
+| names and keywords | 45.4 | 56.5 | 55.0 | 74.0 | **80.6** | 78.3 | 98.6% |
+| real questions | 25.3 | 39.3 | 26.5 | 46.5 | 52.0 | 52.4 | 77.9% |
+| formal | 43.7 | 36.8 | 45.8 | 69.7 | 68.6 | **75.4** | 92.1% |
+| Second set, all | 34.4 | 39.7 | 45.2 | 60.2 | 65.9 | **68.1** | 89.0% |
+| words | 22.6 | 42.3 | 36.2 | 43.6 | **54.4** | 52.4 | 79.2% |
+| statement | 41.1 | 31.2 | 58.6 | 75.1 | 71.6 | **80.4** | 93.6% |
+| name | 39.3 | 39.5 | 47.6 | 58.1 | 65.9 | 65.9 | 90.6% |
+| need | 34.8 | 45.7 | 38.4 | 64.0 | 71.7 | 73.6 | 92.8% |
+
+- **Qwen does transfer.** Alone on all of Mathlib it scores 50.4 on development (68.9 on natural language), not the 78.5
+  of the 10,000-row sample: the sample had a thirtieth of the look-alikes. The final order beats Qwen alone on every kind.
+- **Finding is not the limit; ordering the 30 is.** The answer is among the 30 reranked for 91.1% of development queries,
+  but MRR@10 is 72.4. Only 4.3% are lost choosing the 30 (9.7% of real questions).
+- **The second trees combine badly by kind.** The cross-encoder alone beats the final order on names and keywords (80.6
+  against 78.3) and on the second set's words (54.4 against 52.4); the final order wins on formal and statement queries.
+- **Real questions** are the weakest kind: for 12.3% no search has the answer in its first 100.
