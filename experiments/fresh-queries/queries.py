@@ -16,6 +16,7 @@ send LeanExplore a file's module or a query of the public set, nothing else.
 from __future__ import annotations
 
 import json
+import os
 import random
 import re
 import sys
@@ -113,8 +114,11 @@ def used_names(paths: tuple[str, ...]) -> set[str]:
     for path in map(Path, paths):
         for line in path.read_text(encoding="utf-8").splitlines():
             if path.suffix == ".jsonl":
-                answers = json.loads(line).get("answers", [])
+                row = json.loads(line)
+                answers = row.get("answers", [])
                 names |= {a["name"] if isinstance(a, dict) else str(a) for a in answers}
+                if isinstance(row.get("name"), str):  # a drawn declaration of an earlier set
+                    names.add(row["name"])
             else:
                 names.add(line.split("\t")[0].strip())
     return names
@@ -162,7 +166,7 @@ def targets(store: str, repo: str, mathlib: str, out: str, *used: str) -> None:
     )
     where = uses(Path(mathlib), {row["name"]: row["path"] for row in rows})
     say("with a use in another file", len(where))
-    rng = random.Random(20261228)  # noqa: S311
+    rng = random.Random(int(os.environ.get("DRAW_SEED", "20261228")))  # noqa: S311
     rng.shuffle(rows)
     needed = (row for row in rows if row["name"] in where)
     taken: set[str] = set()

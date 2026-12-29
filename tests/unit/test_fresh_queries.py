@@ -143,3 +143,11 @@ def test_the_set_holds_only_accepted_queries_that_leanexplore_can_answer(
     assert [row["query"] for row in queries.read(paths[3])] == ["one", "four"]
     assert len(asked) == 2  # one file, two pages
     assert asked[0].startswith("https://www.leanexplore.com/api/v2/files/contents?path=Mathlib.A&")
+
+
+def test_an_earlier_sets_declarations_are_left_out(queries: Any, tmp_path: Path) -> None:
+    earlier = tmp_path / "targets.jsonl"
+    queries.write(
+        str(earlier), [{"name": "A.drawn", "kind": "words"}, {"answers": [{"name": "B.b"}]}]
+    )
+    assert queries.used_names((str(earlier),)) == {"A.drawn", "B.b"}
