@@ -49,3 +49,17 @@ Strict MRR@10 out of 100, 95% intervals from the bootstrap. Both sets had been s
 
 The second set of new queries (run 52556836392), unseen by the trees, scored `--combined` 63.4 (60.9 to 65.9) against
 LeanExplore 74.2 (71.8 to 76.6), a gap of 10.8 (8.2 to 13.5). `ranked-second.yml` scores the ranked lookup on it.
+
+### On the second set, unseen (run 52614155101)
+
+| | `--combined` | ranked | LeanExplore |
+|---|---|---|---|
+| All 1,000 | 63.4 (60.9 to 65.9) | **68.0** (65.7 to 70.4) | 74.2 (71.8 to 76.6) |
+| Statement | 70.8 | 80.3 | 81.0 |
+| Need | 66.3 | 73.6 | 80.7 |
+| Name | 65.7 | 66.2 | 70.0 |
+| Words | 50.9 | 52.1 | 65.3 |
+
+Ranked minus combined: +4.6 (3.0 to 6.3). `--combined` scored 63.4 here exactly as in run 52556836392, so the two runs
+agree. Answer in the first 50: ranked 91.1%, LeanExplore 84.6%. The gap to LeanExplore went from 10.8 to 6.2 points,
+nearly all of what remains in plain English and mid-proof searches.
