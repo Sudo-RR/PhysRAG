@@ -21,6 +21,7 @@ Until an ADR is accepted, code may follow it, but nothing irreversible may depen
 | [0003](0003-serving-engines.md) | Serving engines for the snapshot bundle | Accepted |
 | [0004](0004-retrieval-models.md) | Retrieval models and the declaration graph | Proposed |
 | [0005](0005-tiered-lookup.md) | A tiered lookup, kept current | Accepted |
+| [0006](0006-mathlib-at-physlib-pin.md) | Mathlib at Physlib's pin, and two releases kept | Accepted |
 
 `tests/unit/test_adrs.py` checks that this table matches the files.
 
