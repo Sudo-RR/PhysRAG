@@ -1,0 +1,93 @@
+name: Ranked lookup, save candidates and scores
+
+# Saves, for each query of LeanExplore Bench's development split and the second set of new queries, the ranked lookup's
+# candidates, signals and reranker scores (experiments/ranked-lookup/dump.py), so fusion and ranking can be tried offline.
+# Earlier description of the training run:
+# Builds the index of 28 December 2026 again with use counts and Qwen3-Embedding-0.6B's vectors, trains the ranked
+# lookup's trees on it through the lookup's own code, and scores `--combined` and the ranked lookup on LeanExplore Bench's
+# development queries and the 1,000 new queries (experiments/ranked-lookup). No secret, no paid service, nothing
+# released: the index and the trees are workflow artifacts. Models are pinned in src/physrag/dense/models.py.
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [feat/ranked-lookup]
+    paths: [.github/workflows/ranked-dump.yml]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ranked-dump-${{ github.ref }}
+  cancel-in-progress: false
+
+env:
+  FRESH_RUN: "52418013512"  # its index is the one the new queries were drawn from and asked on
+  COUNT: 4000
+  BENCH: https://huggingface.co/datasets/project-numina/lean-explore-bench/resolve/b57a1b2d03d9f1b6737fe1893299ac6b2d5c1962/queries
+  DEVELOPMENT_SHA256: 9c346904e949893191ec423491f4db5c8ce559e5c0d9cdff85be50acd9abdad8
+  TEST_SHA256: ce5484ebafca5fa8ed3796b20987904a63b7ed590be172bcd4561549d145b875
+  VIEWS: https://huggingface.co/datasets/uw-math-ai/Math2Vec-embedding-dataset/resolve/91f4a6b09d9e85c46caf73c2595454f6fef52244/MathlibViews.jsonl
+  VIEWS_SHA256: 35429d95df22cb4abe4fbaef276eac9f6e4da229e906d0b5f9c12f11b66a38a5
+  TRAIN: experiments/ranked-lookup/train.py
+  TRAINED_RUN: "52556828562"
+  SECOND_RUN: "52556836392"
+
+jobs:
+  run:
+    name: Save ${{ matrix.shard }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]
+    steps:
+      - &checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - &uv
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          version: "0.13.12"
+      - &install
+        name: Install locked dependencies
+        run: uv sync --locked --no-dev --extra dense
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: ranked-index
+          path: ${{ runner.temp }}/store
+          run-id: ${{ env.TRAINED_RUN }}
+          github-token: ${{ github.token }}
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: trees
+          path: ${{ runner.temp }}/trees
+          run-id: ${{ env.TRAINED_RUN }}
+          github-token: ${{ github.token }}
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: queries
+          path: ${{ runner.temp }}/second
+          run-id: ${{ env.SECOND_RUN }}
+          github-token: ${{ github.token }}
+      - &models
+        name: Fetch and check the models and descriptions
+        run: >-
+          uv run --locked --no-dev --extra dense physrag dense fetch --model bge-small-en-v1.5
+          --model qwen3-embedding-0.6b --model gte-reranker-modernbert-base --model mathlib-descriptions
+          --cache-dir "$RUNNER_TEMP/physrag"
+      - name: Benchmark's development queries
+        run: |
+          curl -fsSL --proto-redir =https --retry 3 -o "$RUNNER_TEMP/development.jsonl" "$BENCH/development.jsonl"
+          echo "$DEVELOPMENT_SHA256  $RUNNER_TEMP/development.jsonl" | sha256sum -c
+      - name: Candidates, signals and scores
+        run: |
+          uv run --locked --no-dev --extra dense python experiments/ranked-lookup/dump.py "$RUNNER_TEMP/store" \
+            "$RUNNER_TEMP/physrag" . "$RUNNER_TEMP/trees" "$RUNNER_TEMP/dump" "${{ matrix.shard }}" 20 \
+            "$RUNNER_TEMP/development.jsonl" "$RUNNER_TEMP/second/queries.jsonl"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: dump-${{ matrix.shard }}
+          path: ${{ runner.temp }}/dump
+          retention-days: 30
