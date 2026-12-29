@@ -31,3 +31,21 @@ same text alone and batched). One text at a time it embeds 4.2 texts a second on
 **Known in advance.** The new queries have been used twice, so their score is not unseen; a new set is needed for that. The
 development queries were developed on. The ranked lookup is trained on Mathlib questions only; on Physlib it is untested.
 **Nothing changes the default:** `--combined` stays the lookup's best until a result on unseen queries says otherwise.
+
+## Result, 29 December 2026 (run 52556828562)
+
+Strict MRR@10 out of 100, 95% intervals from the bootstrap. Both sets had been seen before.
+
+| | `--combined` | ranked | LeanExplore |
+|---|---|---|---|
+| LeanExplore Bench development, 640 | 66.1 (62.8 to 69.2) | **70.0** (66.9 to 73.0) | not run |
+| First set of new queries, 1,000 | 61.5 (58.9 to 64.1) | **66.9** (64.4 to 69.3) | 72.6 (70.2 to 74.9) |
+
+- Ranked minus combined: +3.9 (1.9 to 6.0) on development, +5.3 (3.6 to 7.1) on the new queries.
+- On the new queries, by kind: statement 71.4 → 83.7, need 67.6 → 73.2, name 61.4 → 62.4, words 45.7 → 48.2.
+- **Plain English barely moved,** though Qwen alone lifted it from 65 to 79 on the sample in close-gap step 3. Why is not
+  yet known.
+- The gap to LeanExplore went from 11.1 to 5.7 points.
+
+The second set of new queries (run 52556836392), unseen by the trees, scored `--combined` 63.4 (60.9 to 65.9) against
+LeanExplore 74.2 (71.8 to 76.6), a gap of 10.8 (8.2 to 13.5). `ranked-second.yml` scores the ranked lookup on it.
