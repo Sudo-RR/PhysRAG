@@ -6,6 +6,7 @@ usage: python queries.py targets <index store> <repo root> <mathlib checkout> <o
        python queries.py judge <tasks.jsonl> <server> <out.jsonl> <shard> <shards> [<reasoning effort>]
        python queries.py freeze <targets.jsonl> <written.jsonl> <grades.jsonl> <out.jsonl>
        python queries.py ask <queries.jsonl> <out.jsonl>
+       python queries.py pool <index store> <repo root> <queries.jsonl> <physrag.jsonl> <leanexplore.jsonl> <out.jsonl>
 
 Statements, Mathlib's source, the models' replies and LeanExplore's answers are untrusted text: they are parsed as data, and
 nothing in them is run. The models run on this machine. `freeze` and `ask` are the only ones that use the network, and they
@@ -28,12 +29,14 @@ from typing import Any
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "leanexplore-bench"))
 
-from grading import SYSTEM, parsed, prompt, read, say, write
+from grading import SYSTEM, before_answer, parsed, prompt, read, say, task, write
 
 KINDS = ("words", "statement", "name", "need")
 PILOT = 10  # of each kind, and first
-DRAWN = 420  # of each kind, after the pilot
+# After the pilot: more of the kinds whose queries are accepted less often.
+DRAWN = {"words": 450, "statement": 500, "name": 1300, "need": 900}
 WANTED = 250
+FEWEST = 150
 TRIES = 3
 HOLE = "_____"
 LONGEST = 400  # characters of a query
@@ -164,14 +167,14 @@ def targets(store: str, repo: str, mathlib: str, out: str, *used: str) -> None:
     needed = (row for row in rows if row["name"] in where)
     taken: set[str] = set()
     made = []
-    for number in range(PILOT + DRAWN):
-        for kind in KINDS:
+    for number in range(PILOT + max(DRAWN.values())):
+        for kind in (k for k in KINDS if number < PILOT + DRAWN[k]):
             source = needed if kind == "need" else iter(rows)
             row = next(row for row in source if row["name"] not in taken)
             taken.add(row["name"])
             others = [o for o in files[row["path"]] if o is not row]
             near = sorted(others, key=lambda o: (abs(o["line"] - row["line"]), o["name"]))[:2]
-            target = row | {"id": f"{kind}-{number:03}", "kind": kind, "pilot": number < PILOT}
+            target = row | {"id": f"{kind}-{number:04}", "kind": kind, "pilot": number < PILOT}
             target["near"] = [{"name": o["name"], "statement": o["statement"]} for o in near]
             if kind == "need":
                 target["use"] = rng.choice(where[row["name"]])
@@ -273,18 +276,18 @@ def tasks(source: str, written: str, out: str) -> None:
 def judge(source: str, server: str, out: str, shard: str, shards: str, effort: str = "low") -> None:
     """Grades by the rules of leanexplore-bench/grading.py. No valid reply, no grade."""
     with Path(out).open("w", encoding="utf-8") as file:
-        for task in read(source)[int(shard) :: int(shards)]:
+        for row in read(source)[int(shard) :: int(shards)]:
             started = time.perf_counter()
             for seed in range(1, TRIES + 1):
                 heat = 0.0 if seed == 1 else 0.7
-                text = reply(server, SYSTEM, prompt(task), seed, 6000, heat, effort)
-                grades = parsed(text, len(task["candidates"]))
+                text = reply(server, SYSTEM, prompt(row), seed, 6000, heat, effort)
+                grades = parsed(text, len(row["candidates"]))
                 if grades is not None:
                     break
-            names = [c["name"] for c in task["candidates"]]
-            row = {"id": task["id"], "grades": dict(zip(names, grades or [], strict=False))}
-            row["seconds"] = round(time.perf_counter() - started, 1)
-            file.write(json.dumps(row, ensure_ascii=False) + "\n")
+            names = [c["name"] for c in row["candidates"]]
+            graded = {"id": row["id"], "grades": dict(zip(names, grades or [], strict=False))}
+            graded["seconds"] = round(time.perf_counter() - started, 1)
+            file.write(json.dumps(graded, ensure_ascii=False) + "\n")
             file.flush()
 
 
@@ -364,10 +367,10 @@ def freeze(source: str, written: str, graded: str, out: str) -> None:
                 }
             )
         say(kind, kept)
+        if kept < FEWEST:
+            raise SystemExit("too few queries")
     say(dict(lost))
     write(out, made)
-    if len(made) != WANTED * len(KINDS):
-        raise SystemExit(f"only {len(made)} queries")
 
 
 def ask(source: str, out: str) -> None:
@@ -388,6 +391,34 @@ def ask(source: str, out: str) -> None:
     say("failed requests", failed)
 
 
+def pool(store: str, repo: str, source: str, ours: str, theirs: str, out: str) -> None:
+    """What the judge grades: both tools' results above the chosen declaration, mixed. A text comes
+    from PhysRAG's index whoever found it, and from LeanExplore only if the index lacks the name."""
+    from descriptions import open_lookup
+
+    from physrag.lookup.engine import statement
+
+    lookup = open_lookup(store, repo)
+    texts: dict[str, str] = {}
+    for low, high in lookup.spans("mathlib"):
+        for row in range(low, high):
+            doc = " ".join(lookup.index.text(row).split("\n")[3:-1])[:200]
+            shown = (statement(lookup.index, row) or "")[:400]
+            texts[str(lookup.index.rows[row][4])] = f"/-- {doc} -/\n{shown}" if doc else shown
+    found = {row["id"]: [row["arms"]["shipped"]] for row in read(ours)}
+    for row in read(theirs):
+        found[row["id"]].append(row["documents"])
+        for name, text in zip(row["documents"], row["texts"], strict=True):
+            texts.setdefault(name, text)
+    made = []
+    for query in read(source):
+        names = {n for names in found[query["id"]] for n in before_answer(query, names)}
+        if names := {n for n in names if texts.get(n)}:
+            made.append(task(query, names, [a["name"] for a in query["answers"]], texts))
+    write(out, made)
+    say(len(made), "queries to grade,", sum(len(t["candidates"]) for t in made), "results")
+
+
 if __name__ == "__main__":
     commands = {
         "targets": targets,
@@ -396,5 +427,6 @@ if __name__ == "__main__":
         "judge": judge,
         "freeze": freeze,
         "ask": ask,
+        "pool": pool,
     }
     commands[sys.argv[1]](*sys.argv[2:])

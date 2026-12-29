@@ -1,7 +1,7 @@
 name: Fresh queries
 
-# Makes new Mathlib search queries with free models on free runners (experiments/fresh-queries). STAGE is `pilot`
-# (40 declarations, and the test of the two judges) or `full`. No secret, no paid service, and nothing is released. The
+# Makes 1,000 new Mathlib search queries with free models on free runners, fixes them, and only then asks PhysRAG and
+# LeanExplore's public search (experiments/fresh-queries). No secret, no paid service, and nothing is released. The
 # models and their server are pinned by digest and listen on their own machine alone. Mathlib is read as text, never run.
 
 on:
@@ -13,11 +13,11 @@ permissions:
   contents: read
 
 concurrency:
-  group: fresh-queries-${{ github.ref }}
+  group: fresh-queries-full-${{ github.ref }}
   cancel-in-progress: false
 
 env:
-  STAGE: pilot
+  STAGE: full
   BENCH: https://huggingface.co/datasets/project-numina/lean-explore-bench/resolve/b57a1b2d03d9f1b6737fe1893299ac6b2d5c1962
   SCRIPT: experiments/fresh-queries/queries.py
   SERVER_URL: https://github.com/ggml-org/llama.cpp/releases/download/b13368/llama-b13368-bin-ubuntu-x64.tar.gz
@@ -37,10 +37,12 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+      - &uv
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
         with:
           version: "0.13.12"
-      - name: Install locked dependencies
+      - &install
+        name: Install locked dependencies
         run: uv sync --locked --no-dev --extra dense
       - name: The index of 28 December 2026
         uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
@@ -91,7 +93,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        shard: [0, 1, 2, 3]
+        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]
     steps:
       - *checkout
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
@@ -121,7 +123,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        shard: [0, 1, 2, 3]
+        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]
     steps:
       - *checkout
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
@@ -144,23 +146,138 @@ jobs:
           path: ${{ runner.temp }}/accepted-*.jsonl
           retention-days: 30
 
-  judges:
-    name: Test the judge again ${{ matrix.shard }}
+  freeze:
+    name: Fix the set
+    needs: accept
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - *checkout
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          pattern: "{targets,written-*,accepted-*}"
+          merge-multiple: true
+          path: ${{ runner.temp }}
+      - name: Keep the first 250 of each kind that both tools hold
+        run: |
+          cat "$RUNNER_TEMP"/written-*.jsonl > "$RUNNER_TEMP/written.jsonl"
+          cat "$RUNNER_TEMP"/accepted-*.jsonl > "$RUNNER_TEMP/accepted.jsonl"
+          python3 -u "$SCRIPT" freeze "$RUNNER_TEMP/targets.jsonl" "$RUNNER_TEMP/written.jsonl" \
+            "$RUNNER_TEMP/accepted.jsonl" "$RUNNER_TEMP/queries.jsonl"
+          sha256sum "$RUNNER_TEMP/queries.jsonl"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: queries
+          path: ${{ runner.temp }}/queries.jsonl
+          retention-days: 30
+
+  leanexplore:
+    name: Ask LeanExplore
+    needs: freeze
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - *checkout
+      - &queries
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: queries
+          path: ${{ runner.temp }}
+      - name: Ask, at most 30 times a minute
+        run: python3 -u "$SCRIPT" ask "$RUNNER_TEMP/queries.jsonl" "$RUNNER_TEMP/leanexplore.jsonl"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: leanexplore
+          path: ${{ runner.temp }}/leanexplore.jsonl
+          retention-days: 30
+
+  physrag:
+    name: Ask PhysRAG ${{ matrix.shard }}
+    needs: freeze
     runs-on: ubuntu-latest
     timeout-minutes: 240
     strategy:
       fail-fast: false
       matrix:
-        shard: [0, 1, 2, 3, 4, 5, 6, 7]
+        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]
+    steps:
+      - *checkout
+      - *uv
+      - *install
+      - *queries
+      - &index
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: index
+          path: ${{ runner.temp }}/store
+      - name: Fetch and check the models and descriptions
+        run: >-
+          uv run --locked --no-dev --extra dense physrag dense fetch --model bge-small-en-v1.5
+          --model gte-reranker-modernbert-base --model mathlib-descriptions --cache-dir "$RUNNER_TEMP/physrag"
+      - name: Ask
+        run: >-
+          uv run --locked --no-dev --extra dense python experiments/leanexplore-bench/final.py run "$RUNNER_TEMP/store"
+          "$RUNNER_TEMP/physrag" . "$RUNNER_TEMP/queries.jsonl" "$RUNNER_TEMP/physrag-${{ matrix.shard }}.jsonl"
+          "${{ matrix.shard }}" "${{ strategy.job-total }}"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: physrag-${{ matrix.shard }}
+          path: ${{ runner.temp }}/physrag-*.jsonl
+          retention-days: 30
+
+  strict:
+    name: Strict score
+    needs: [leanexplore, physrag]
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - *checkout
+      - *uv
+      - *install
+      - *index
+      - &answers
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          pattern: "{queries,leanexplore,physrag-*}"
+          merge-multiple: true
+          path: ${{ runner.temp }}/answers
+      - name: Score, and list what the judge would grade
+        run: |
+          cd "$RUNNER_TEMP/answers" && cat physrag-*.jsonl > ours.jsonl && asked=$(wc -l < queries.jsonl)
+          test "$(wc -l < ours.jsonl)" -eq "$asked" && test "$(wc -l < leanexplore.jsonl)" -eq "$asked" && cd "$GITHUB_WORKSPACE"
+          python3 experiments/leanexplore-bench/bench.py report "$RUNNER_TEMP/answers/queries.jsonl" shipped \
+            "$RUNNER_TEMP/answers/ours.jsonl" "$RUNNER_TEMP/answers/leanexplore.jsonl"
+          uv run --locked --no-dev --extra dense python "$SCRIPT" pool "$RUNNER_TEMP/store" . \
+            "$RUNNER_TEMP/answers/queries.jsonl" "$RUNNER_TEMP/answers/ours.jsonl" \
+            "$RUNNER_TEMP/answers/leanexplore.jsonl" "$RUNNER_TEMP/tasks.jsonl"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: tasks
+          path: ${{ runner.temp }}/tasks.jsonl
+          retention-days: 30
+
+  grade:
+    name: Grade ${{ matrix.shard }}
+    needs: strict
+    runs-on: ubuntu-latest
+    timeout-minutes: 345
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]
     steps:
       - *checkout
       - *gpt
-      - name: Grade the tasks whose grades are known
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: tasks
+          path: ${{ runner.temp }}
+      - name: Grade
         run: >-
-          python3 "$SCRIPT" judge experiments/leanexplore-bench/grading-check-tasks.jsonl http://127.0.0.1:8080
-          "$RUNNER_TEMP/judge-${{ matrix.shard }}.jsonl" "${{ matrix.shard }}" 8 medium
+          python3 "$SCRIPT" judge "$RUNNER_TEMP/tasks.jsonl" http://127.0.0.1:8080
+          "$RUNNER_TEMP/graded-${{ matrix.shard }}.jsonl" "${{ matrix.shard }}" "${{ strategy.job-total }}" medium
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: judge-${{ matrix.shard }}
-          path: ${{ runner.temp }}/judge-*.jsonl
+          name: graded-${{ matrix.shard }}
+          path: ${{ runner.temp }}/graded-*.jsonl
           retention-days: 30

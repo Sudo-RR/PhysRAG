@@ -3,7 +3,9 @@
 from __future__ import annotations
 
 import importlib
+import sys
 from pathlib import Path
+from types import SimpleNamespace
 from typing import Any
 
 import pytest
@@ -78,3 +80,30 @@ def test_every_kind_has_a_question(queries: Any) -> None:
         for number in ("000", "001"):
             target = {"id": f"{kind}-{number}", "kind": kind, "statement": "lemma _____ : 1 = 1"}
             assert queries.asked(target).endswith("lemma _____ : 1 = 1")
+
+
+def test_the_judge_sees_both_tools_results_mixed(
+    queries: Any, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    rows = [("a", "about a"), ("right", ""), ("z", "")]
+    texts = [f"lemma {n}\nw\nM\n" + (f"{d}\n" if d else "") + f"lemma {n} : P" for n, d in rows]
+    index = SimpleNamespace(
+        rows=[["mathlib", "M.lean", 1, "theorem", name] for name, _ in rows],
+        text=texts.__getitem__,
+        has_texts=True,
+        manifest={"extraction": {"version": 3}},
+    )
+    lookup = SimpleNamespace(index=index, spans=lambda _: [(0, 3)])
+    fake = SimpleNamespace(open_lookup=lambda *_: lookup)
+    monkeypatch.setitem(sys.modules, "descriptions", fake)
+    paths = [str(tmp_path / name) for name in ("queries", "ours", "theirs", "out")]
+    queries.write(paths[0], [{"id": "1", "query": "q", "answers": [{"name": "right", "grade": 3}]}])
+    queries.write(paths[1], [{"id": "1", "arms": {"shipped": ["z", "right", "after"]}}])
+    queries.write(paths[2], [{"id": "1", "documents": ["new", "a"], "texts": ["lemma new", "no"]}])
+    queries.pool("", "", *paths)
+    (made,) = queries.read(paths[3])
+    assert made["candidates"] == [
+        {"name": "a", "statement": "/-- about a -/\nlemma a : P"},
+        {"name": "new", "statement": "lemma new"},
+        {"name": "z", "statement": "lemma z : P"},
+    ]

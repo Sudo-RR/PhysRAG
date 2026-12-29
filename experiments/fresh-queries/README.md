@@ -25,7 +25,8 @@ LeanExplore run is from November 2026.
   times. A guessed name may be right.
 - **A query is kept** if Qwen3.5-9B, which didn't write it, grades the declaration 2 or 3 for it, beside two others from the same file.
 - **Both tools must hold the answer.** LeanExplore's own list of the file's declarations says whether it does.
-- The first 250 of each kind that pass, in the order drawn, are the set. It is committed before either tool is asked.
+- The first 250 of each kind that pass, in the order drawn, are the set. The run fixes it, and prints its digest, before a job that asks
+  either tool can start.
 
 ## The tools
 
@@ -66,3 +67,10 @@ A pilot of 40 other declarations is written first, to time the work and to corre
 - **Judges:** neither passed. gpt-oss-20b accepted 70 of 100 accepted answers and rejected 279 of 302 rejected ones (92.4%);
   Qwen3.5-9B 75 and 251 (83.1%). gpt-oss-20b gets **one more try,** with its reasoning effort raised from low to medium. If that fails there is
   no graded score. It is the third attempt on the same 100 tasks, so a narrow pass would flatter it a little.
+
+**The second pilot** ([run 52415868140](https://github.com/Sudo-RR/PhysRAG/actions/runs/52415868140)), the same 40 declarations: accepted were 9 of 10 `words`, 7
+`statement`, 4 `name` and 7 `need`. So 450, 500, 1,300 and 900 are drawn. If a kind still ends under 250, it is scored as it is, and the run
+stops if one has fewer than 150. Name guesses are the weakest kind: what is kept leans towards declarations whose names are easy to guess.
+
+The whole run then goes by itself: write, accept, fix the set, ask both tools, score, and grade. The grades are used only if the judge
+passed its last test, whose result wasn't known when the run started.
