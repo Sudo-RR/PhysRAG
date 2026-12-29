@@ -7,6 +7,10 @@ An index is a directory of these files:
 - ``texts.bin`` and ``text-offsets.npy``: each declaration's text in UTF-8, one after
   another, and where each starts, with the end as a last entry, for re-ranking;
 - ``records.json``: each row's source, path, line, kind and name;
+- ``large-vectors.npy`` and ``large-digests.npy``: optionally, a second, larger model's
+  float16 unit vector of each row's text, after its description if it has one, and that
+  text's SHA-256; the manifest's ``large`` names the model, its token limit and the
+  descriptions;
 - ``uses.npy``: for each row, how often its full name and its name's last part are written
   in the sources' text (:mod:`physrag.dense.uses`), two int32 a row;
 - ``manifest.json``: the model's fingerprint, the representation, each source's commit
@@ -64,6 +68,8 @@ TEXTS: Final = "texts.bin"
 OFFSETS: Final = "text-offsets.npy"
 RECORDS: Final = "records.json"
 USES: Final = "uses.npy"
+LARGE: Final = "large-vectors.npy"
+LARGE_DIGESTS: Final = "large-digests.npy"
 MANIFEST: Final = "manifest.json"
 DIGEST_BYTES: Final = 32
 _HASH_CHUNK: Final = 8 * 1024 * 1024
@@ -436,6 +442,16 @@ class DenseIndex:
                     raise ValueError(f"use counts are {uses.dtype} {uses.shape}")
             checked = (RECORDS, VECTORS, DIGESTS) + (() if texts is None else (TEXTS, OFFSETS))
             checked += () if uses is None else (USES,)
+            large = large_digests = None
+            if LARGE in manifest["files"]:
+                width = int(manifest["large"]["model"]["dimensions"])
+                large = np.load(path / LARGE, mmap_mode="r", allow_pickle=False)
+                large_digests = np.load(path / LARGE_DIGESTS, mmap_mode="r", allow_pickle=False)
+                if large.dtype != np.float16 or large.shape != (count, width):
+                    raise ValueError(f"large vectors are {large.dtype} {large.shape}")
+                if large_digests.dtype != np.uint8 or large_digests.shape != (count, DIGEST_BYTES):
+                    raise ValueError(f"large digests are {large_digests.dtype}")
+                checked += (LARGE, LARGE_DIGESTS)
             expected = {name: str(manifest["files"][name]) for name in checked}
         except DocumentInvalid as invalid:
             problems = "; ".join(problem.message for problem in invalid.problems)
@@ -455,6 +471,9 @@ class DenseIndex:
         self.ranges = ranges
         self._texts = texts
         self.uses: NDArray[np.int32] | None = uses
+        self.large: NDArray[np.float16] | None = large
+        """The larger model's vectors, if the index holds them."""
+        self.large_digests: NDArray[np.uint8] | None = large_digests
         """How often each row's full name and last part are used, if the index holds it."""
 
     @property
@@ -524,12 +543,31 @@ class DenseIndex:
         if queries.ndim != 2 or queries.shape[1] != self.vectors.shape[1]:
             raise DenseIndexError(f"queries must have shape (n, {self.vectors.shape[1]})")
 
-    def _scan(self, queries: Vectors, k: int, spans: Sequence[tuple[int, int]]) -> list[list[Hit]]:
+    def search_large(self, query: Vectors, k: int, spans: Sequence[tuple[int, int]]) -> list[Hit]:
+        """The best ``k`` rows of the spans by the larger model's vectors, for one query vector
+        of that model, best first."""
+        if self.large is None:
+            raise DenseIndexError(f"{self.path.as_posix()} holds no larger model's vectors")
+        if not 1 <= k <= MAX_K:
+            raise DenseIndexError(f"k must be between 1 and {MAX_K}")
+        if query.ndim != 2 or query.shape != (1, self.large.shape[1]):
+            raise DenseIndexError(f"the query must have shape (1, {self.large.shape[1]})")
+        return self._scan(query, k, sorted(spans), self.large)[0]
+
+    def _scan(
+        self,
+        queries: Vectors,
+        k: int,
+        spans: Sequence[tuple[int, int]],
+        matrix: NDArray[Any] | None = None,
+    ) -> list[list[Hit]]:
+        source = self.vectors if matrix is None else matrix
         rows: list[list[NDArray[np.intp]]] = [[] for _ in range(len(queries))]
         scores: list[list[NDArray[np.float32]]] = [[] for _ in range(len(queries))]
         for low, high in spans:
             for start in range(low, high, BLOCK_ROWS):
-                block = np.asarray(self.vectors[start : min(start + BLOCK_ROWS, high)])
+                end = min(start + BLOCK_ROWS, high)
+                block = np.asarray(source[start:end], dtype=np.float32)
                 products = block @ queries.T
                 for column in range(len(queries)):
                     column_scores = products[:, column]
