@@ -22,3 +22,20 @@ found every answer LeanExplore found, 67.7. Answers without a description scored
 - "Encouraging" means a gain whose 95% interval is above zero on both query sets, or for step 3 a clear rise in answers found.
 - The index is that of 26 December 2026, the tenth round's. The new queries were drawn from that of 28 December, so a few
   answers may be missing from it; the count is reported, and every arm is scored on the same index.
+
+## Steps 1 and 2, 29 December 2026: encouraging
+
+[Run 52522544052](https://github.com/Sudo-RR/PhysRAG/actions/runs/52522544052). Strict MRR@10. Training questions that share an answer
+with a new query were left out (about 7% of them), so `old signals` is retrained too, not the tenth round's trees.
+
+| Queries | `--combined` | Trees, old signals | Trees, new signals | LeanExplore |
+|---|---|---|---|---|
+| 640 development | 66.0 | 68.0 | **68.6** (+2.6, 0.9 to 4.3) | 50.6 (November run) |
+| 1,000 new | 61.0 | 62.4 | **65.0** (+4.0, 2.3 to 5.7) | 72.6 |
+
+- **The new signals did the work on the new queries:** +2.6 over the same trees without them. On the development queries only +0.6.
+- **Lean statements gained most:** 70.4 → 81.0 on the new queries, near LeanExplore's 83.9; formal queries on the benchmark 61.1 →
+  67.9. The order-aware match of query and statement is among the trees' most used signals, beside the use counts.
+- **Plain English didn't move** (45.5 → 45.7). That is the finding of step 3's and step 4's question.
+- On the new queries the gap to LeanExplore goes from 11.6 points to 7.6.
+- The new queries were written from statements, which suits the statement signal; the development queries were not, and gain less.
