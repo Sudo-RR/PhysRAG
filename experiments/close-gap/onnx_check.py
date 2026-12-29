@@ -30,14 +30,14 @@ def main(model: str, tokenizer_file: str, texts: str, server: str, count: str) -
     options = onnxruntime.SessionOptions()
     options.intra_op_num_threads = 4
     session = onnxruntime.InferenceSession(model, options, providers=["CPUExecutionProvider"])
-    say("inputs", [(i.name, i.shape, i.type) for i in session.get_inputs()])
-    say("outputs", [(o.name, o.shape) for o in session.get_outputs()])
+    say("inputs", [(i.name, i.shape, i.type) for i in session.get_inputs()][:4])
     tokenizer = Tokenizer.from_file(tokenizer_file)
     probe = tokenizer.encode("hello world")
     say("hello world ->", probe.tokens)
     end = tokenizer.token_to_id("<|endoftext|>")
     pad = end
     names = {i.name for i in session.get_inputs()}
+    shapes = {i.name: i.shape for i in session.get_inputs()}
     rows = read(texts)[: int(count)]
     inputs = [f"{r['described']}\n{r['text']}".strip()[:LONG] for r in rows]
 
@@ -50,9 +50,12 @@ def main(model: str, tokenizer_file: str, texts: str, server: str, count: str) -
         feed = {"input_ids": input_ids, "attention_mask": mask}
         if "position_ids" in names:
             feed["position_ids"] = np.clip(np.cumsum(mask, axis=1) - 1, 0, None)
-        for extra in names - feed.keys():
-            raise SystemExit(f"the model also wants {extra}")
-        states = session.run(None, feed)[0]
+        for extra in sorted(names - feed.keys()):
+            if not extra.startswith("past_key_values."):
+                raise SystemExit(f"the model also wants {extra}")
+            heads, size = shapes[extra][1], shapes[extra][3]
+            feed[extra] = np.zeros((len(ids), heads, 0, size), dtype=np.float32)
+        states = session.run(["last_hidden_state"], feed)[0]
         last = states[:, -1, :]
         return last / np.linalg.norm(last, axis=1, keepdims=True)
 
