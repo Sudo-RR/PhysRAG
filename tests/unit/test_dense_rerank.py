@@ -17,6 +17,7 @@ from physrag.dense.models import (
     MODELS,
     RERANK_MODEL,
     RERANKERS,
+    TREES,
     ModelError,
     ModelFile,
     RerankerModel,
@@ -48,7 +49,12 @@ def test_the_reranker_is_pinned_to_checked_files() -> None:
         assert model.url(file) == (
             f"https://huggingface.co/{model.repository}/resolve/{model.revision}/{file.path}"
         )
-    assert pinned() == {**MODELS, **RERANKERS, DESCRIPTIONS.id: DESCRIPTIONS}
+    assert pinned() == {**MODELS, **RERANKERS, DESCRIPTIONS.id: DESCRIPTIONS, TREES.id: TREES}
+    for file in TREES.files:
+        assert re.fullmatch(r"[0-9a-f]{64}", file.sha256)
+        assert TREES.url(file) == (
+            f"https://github.com/Sudo-RR/PhysRAG/releases/download/trees-20261230/{file.path}"
+        )
     assert not set(MODELS) & set(RERANKERS)
 
 

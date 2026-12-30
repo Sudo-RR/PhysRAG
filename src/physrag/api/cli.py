@@ -31,9 +31,12 @@ from physrag.dense.models import (
     DEFAULT_BATCH,
     DEFAULT_MAX_TOKENS,
     DESCRIPTIONS,
+    LARGE_MODEL,
     LOOKUP_MODEL,
     MODELS,
     RERANK_MODEL,
+    TREES,
+    local_path,
     pinned,
 )
 from physrag.lookup.order import MAX_PER_LIBRARY, OrderInvalid, load_order
@@ -336,12 +339,18 @@ def _add_rerank(parser: argparse.ArgumentParser) -> None:
         "library's best hits than --rerank does: the best answers and the slowest; for Mathlib "
         f"it also needs {DESCRIPTIONS.id} fetched",
     )
+    group.add_argument(
+        "--plain",
+        action="store_true",
+        help="search by meaning only, the fastest, even where the ranked lookup is ready",
+    )
     parser.add_argument(
         "--ranked",
         type=Path,
         metavar="DIR",
         help="choose and order each library's candidates from every search with the trees in "
-        "DIR, as --combined does and more (experimental; needs the dense extra's LightGBM)",
+        "DIR, as --combined does and more. With no option, the default: the trees of "
+        f"{TREES.id}, once fetched, on an index that holds {MODELS[LARGE_MODEL].id}'s vectors",
     )
 
 
@@ -1272,6 +1281,31 @@ def dense_command(
     )
 
 
+def _default_ranked(args: argparse.Namespace, err: TextIO) -> None:
+    """With no search chosen, choose the ranked lookup (ADR 0007) if its trees are fetched
+    and the live index holds the larger model's vectors; otherwise leave the plain search."""
+    if args.rerank or args.combined or args.plain or args.ranked is not None:
+        return
+    from physrag.dense.commands import MODELS_CACHE
+    from physrag.dense.store import StoreError, live_index
+
+    models = args.cache_dir / MODELS_CACHE
+    if not all(local_path(models, TREES, file).is_file() for file in TREES.files):
+        return
+    try:
+        manifest = json.loads((live_index(args.index) / "manifest.json").read_text("utf-8"))
+        held = "large-vectors.npy" in manifest["files"]
+    except (OSError, ValueError, KeyError, TypeError, StoreError):
+        held = False
+    if held:
+        args.ranked = models / TREES.id
+    else:
+        err.write(
+            f"note: {TREES.id} is fetched, but the index holds no {MODELS[LARGE_MODEL].id} "
+            "vectors, so this is the plain search; physrag dense download fetches a newer index\n"
+        )
+
+
 def lookup_command(args: argparse.Namespace, out: TextIO) -> int:
     """Run ``physrag lookup``."""
     try:
@@ -1290,6 +1324,7 @@ def lookup_command(args: argparse.Namespace, out: TextIO) -> int:
         order = load_order(args.order, registry)
     except OrderInvalid as invalid:
         return _report_problems(args.order.as_posix(), invalid.problems, out)
+    _default_ranked(args, sys.stderr)
     return lookup.run_lookup(
         args.index,
         args.text,
@@ -1328,6 +1363,7 @@ def _start_service(args: argparse.Namespace, err: TextIO, command: str) -> Looku
         order = load_order(args.order, registry)
     except OrderInvalid as invalid:
         return _report_problems(args.order.as_posix(), invalid.problems, err)
+    _default_ranked(args, err)
     try:
         # Only physrag quality takes an overlay or a graph.
         overlay_path: Path | None = getattr(args, "overlay", None)
