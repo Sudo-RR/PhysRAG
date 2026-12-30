@@ -141,6 +141,16 @@ Its limits:
 - **Scheduled runs start late.** GitHub started these two at 13:31 and 15:24 UTC, not 04:17.
 - **GitHub turns off scheduled workflows** in a public repository after 60 days without activity in it.
 
+The first index with PhyslibFrontier, from a run started by hand on 30 December 2026 at 23:04 UTC, after ADR 0008's change was merged ([run 52858639399](https://github.com/Sudo-RR/PhysRAG/actions/runs/52858639399), release `index-20261230T230604196572Z`):
+
+| Source | Commit | Declarations |
+| --- | --- | ---: |
+| PhyslibFrontier | `2b792888b9a7`, its newest | 6,892 |
+| Physlib | `936d36f9f48a`, Frontier's pin (was `cd4d4e0bf505`, Physlib's newest) | 30,813 |
+| Mathlib | `58f6e1abecd1`, Frontier's pin, unchanged | 251,366 |
+
+289,071 rows: 7,287 embedded, 281,784 reused, in 1,318.4 s; the release is 1,173.6 MB, with Qwen's vectors.
+
 ### The published index
 
 There is no hosted lookup. A run of the scheduled rebuild on the default branch that makes a new index publishes it as a release of this repository, tagged `index-NAME` after the index (ADR 0005, decision 4). Each user downloads it, once and again after each change, and runs `physrag lookup`, `mcp` or `serve` on their own machine.
