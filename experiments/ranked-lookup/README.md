@@ -161,6 +161,13 @@ by kind, for `--combined`, the frozen ranked lookup and LeanExplore's live searc
 
 Passing these lets the maintainer consider making the ranked lookup the default; it does not change it.
 
+### Result, 30 December 2026
+
+Criteria 1 to 3 are met on the third Mathlib set (run 52737330527): `--combined` 60.7, ranked **67.7**, +7.0 (5.3 to 8.6).
+The same trees on new Physlib queries (run 52737337655): 70.9 against **76.6**, +5.6 (4.1 to 7.2); and on the benchmark's
+test split, its second use (run 52748703816): 63.8 against **71.4**, +7.7 (6.7 to 8.7). LeanExplore could not be asked:
+its site was down. Full tables, by kind of query, in [EXPERIMENT-LOG.md](../EXPERIMENT-LOG.md#phase-7-29-to-30-december).
+
 ## CPU cost, 30 December 2026 (run 52648922069, `speed.py`)
 
 One standard GitHub runner: 4 CPUs, 16 GB. 40 development queries after one warm-up, each answered as `physrag lookup`
