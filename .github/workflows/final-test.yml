@@ -2,8 +2,8 @@ name: Final test
 
 # The one run of the shipped lookup on LeanExplore Bench's test split (experiments/leanexplore-bench, final run). It starts
 # only if the system repeats an earlier run's hits. No secret, no paid service, and nothing is released. The index is the
-# ninth round's artifact. Every other download is pinned: by digest, or, for the snapshots, whose digest nobody
-# publishes, by size.
+# ninth round's artifact. Every other download is pinned by digest; the snapshots' digests, which nobody publishes, are
+# those the run printed, with their sizes.
 
 on:
   push:
@@ -48,7 +48,11 @@ jobs:
           done
           test "$(stat -c %s "$RUNNER_TEMP/20260714_172516.db")" -eq 2176835584
           test "$(stat -c %s "$RUNNER_TEMP/20260127_103630.db")" -eq 2010804224
-          sha256sum "$RUNNER_TEMP"/*.db
+          # Digests as the final test's run 52285552238 printed them; nobody else publishes them.
+          sha256sum -c <<EOF
+          5ffc35ab68db5c60b535a416148a327de9a862a03048c41d62bfcb0b3903424d  $RUNNER_TEMP/20260714_172516.db
+          d98bbef58ca52b1121babb994278ac94dd810ea1ef8f8e0c150eb1ce24ff185e  $RUNNER_TEMP/20260127_103630.db
+          EOF
           python3 experiments/leanexplore-bench/grading.py eligible "$RUNNER_TEMP/20260714_172516.db" \
             "$RUNNER_TEMP/20260127_103630.db" "$RUNNER_TEMP/eligible.jsonl"
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
