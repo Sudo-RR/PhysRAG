@@ -8,7 +8,7 @@ import json
 import sys
 from collections.abc import Mapping
 from pathlib import Path
-from typing import Any
+from typing import Any, cast
 
 import pytest
 import yaml
@@ -34,7 +34,7 @@ from physrag.lookup.quality import (
 )
 from physrag.lookup.service import LookupService
 from physrag.registry.loader import load_registry
-from support.lookup import Models, World, make_world
+from support.lookup import ORDER, Models, World, make_world
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 COMMITTED = REPO_ROOT / "benchmarks" / "known-answers.yaml"
@@ -294,6 +294,28 @@ def test_physrag_quality_measures_every_query(world: World) -> None:
         text.splitlines()[1]
         == f"Rank of the first accepted answer in its library's first {DEPTH} hits."
     )
+
+
+@pytest.mark.usefixtures("models")
+def test_physrag_quality_leaves_out_queries_for_a_library_switched_off(
+    world: World, tmp_path: Path
+) -> None:
+    example, second = cast("list[dict[str, Any]]", ORDER["libraries"])
+    switched = tmp_path / "lookup.yaml"
+    switched.write_text(
+        yaml.safe_dump(
+            {
+                **ORDER,
+                "libraries": [example, {**second, "enabled": False}],
+                "mathematics_first": "example",
+            }
+        ),
+        encoding="utf-8",
+    )
+    code, out, err = run_quality(world, "--json", "--order", str(switched))
+    assert code == 0
+    assert err == "note: left out 1 queries for libraries switched off in the lookup order\n"
+    assert [row["id"] for row in json.loads(out)["queries"]] == ["bracket", "boost"]
 
 
 @pytest.mark.usefixtures("models")

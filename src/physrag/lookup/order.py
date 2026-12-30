@@ -52,8 +52,11 @@ class Library:
 @dataclass(frozen=True, slots=True)
 class LookupOrder:
     libraries: tuple[Library, ...]
+    """The libraries a lookup searches, in order: those switched off are not here."""
     mathematics_first: str
     per_library: int
+    off: tuple[Library, ...] = ()
+    """Libraries switched off (``enabled: false``): their rows are never served."""
 
     def ordered(self, *, mathematics: bool) -> tuple[Library, ...]:
         """The libraries in the order a lookup shows them."""
@@ -63,8 +66,12 @@ class LookupOrder:
         return (*first, *(library for library in self.libraries if library not in first))
 
     def library_of(self) -> dict[LibraryRoot, Library]:
-        """Each root's library."""
+        """Each root's library, among the libraries switched on."""
         return {root: library for library in self.libraries for root in library.roots}
+
+    def switched_off(self) -> frozenset[LibraryRoot]:
+        """The roots of the libraries switched off."""
+        return frozenset(root for library in self.off for root in library.roots)
 
 
 def load_schema() -> dict[str, Any]:
@@ -86,7 +93,7 @@ def _library(raw: Mapping[str, Any]) -> Library:
     )
 
 
-def _problems(order: LookupOrder, registry: Registry) -> list[Problem]:
+def _problems(order: LookupOrder, registry: Registry, listed: tuple[Library, ...]) -> list[Problem]:
     problems: list[Problem] = []
     registered = {
         LibraryRoot(source.id, root.module): source
@@ -95,7 +102,7 @@ def _problems(order: LookupOrder, registry: Registry) -> list[Problem]:
     }
     seen_ids: set[str] = set()
     placed: dict[LibraryRoot, str] = {}
-    for index, library in enumerate(order.libraries):
+    for index, library in enumerate(listed):
         where = f"libraries[{index}]"
         if library.id in seen_ids:
             problems.append(Problem(f"{where}.id", f"library {library.id} again"))
@@ -112,10 +119,15 @@ def _problems(order: LookupOrder, registry: Registry) -> list[Problem]:
                 problems.append(
                     Problem(at, f"the registry has no root {root.module} in source {root.source}")
                 )
-    if order.mathematics_first not in seen_ids:
+    if order.mathematics_first not in {library.id for library in order.libraries}:
         problems.append(
-            Problem("mathematics_first", f"no library has the ID {order.mathematics_first}")
+            Problem(
+                "mathematics_first",
+                f"no library has the ID {order.mathematics_first}",
+            )
         )
+    if not order.libraries:
+        problems.append(Problem("libraries", "every library is switched off"))
     for root, source in registered.items():
         if source.enabled and root not in placed:
             problems.append(
@@ -133,12 +145,15 @@ def parse_order(text: str, registry: Registry) -> LookupOrder:
     except DocumentInvalid as invalid:
         raise OrderInvalid(list(invalid.problems)) from None
     raw = cast("Mapping[str, Any]", document)
+    listed = tuple(_library(library) for library in raw["libraries"])
+    on = [library.get("enabled", True) for library in raw["libraries"]]
     order = LookupOrder(
-        libraries=tuple(_library(library) for library in raw["libraries"]),
+        libraries=tuple(library for library, keep in zip(listed, on, strict=True) if keep),
         mathematics_first=raw["mathematics_first"],
         per_library=raw["per_library"],
+        off=tuple(library for library, keep in zip(listed, on, strict=True) if not keep),
     )
-    problems = _problems(order, registry)
+    problems = _problems(order, registry, listed)
     if problems:
         raise OrderInvalid(problems)
     return order

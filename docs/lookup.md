@@ -1,6 +1,10 @@
 # Lookup
 
-`physrag lookup` finds a declaration by its full name or in words. It shows the best hits from each library in a set order: Physlib, then Physlib Alpha, then Mathlib. It searches the [dense prototype](dense-prototype.md)'s index, and `physrag dense update` keeps that index current. `physrag mcp` gives agents the same lookup over the Model Context Protocol ([below](#for-agents-mcp)), and `physrag serve` over HTTP ([below](#over-http)). Both come from [ADR 0005](adr/0005-tiered-lookup.md), which is proposed.
+`physrag lookup` finds a declaration by its full name or in words. It shows the best hits from each library in a set order: PhyslibFrontier, then Physlib, then Mathlib. Physlib Alpha is indexed but switched off ([Switching a library off](#switching-a-library-off)). It searches the [dense prototype](dense-prototype.md)'s index, and `physrag dense update` keeps that index current. `physrag mcp` gives agents the same lookup over the Model Context Protocol ([below](#for-agents-mcp)), and `physrag serve` over HTTP ([below](#over-http)). Both come from [ADR 0005](adr/0005-tiered-lookup.md), which is proposed.
+
+## Switching a library off
+
+A library in [config/lookup.yaml](../config/lookup.yaml) with `enabled: false` stays in the index, but no lookup, MCP or HTTP answer shows its declarations, and `physrag quality` leaves out its queries and says how many. Physlib Alpha is off, because agents building on Physlib or PhyslibFrontier can't import it. Set `enabled: true`, or remove the line, to search it again; no rebuild is needed.
 
 ## Use
 
@@ -117,7 +121,7 @@ Only one update runs at a time. An update holds `update.lock` while it runs. A l
 ### The scheduled rebuild
 
 [.github/workflows/rebuild.yml](../.github/workflows/rebuild.yml) runs the update on GitHub every six hours, at 04:17, 10:17, 16:17 and 22:17 UTC, and on demand from the Actions tab. GitHub may start a scheduled run late: in December 2026 the daily run often started some seven hours after its time.
-- **Sources:** Physlib at its newest commit, and Mathlib at the commit Physlib's `lake-manifest.json` pins, as Physlib City does. That is the Mathlib Physlib, and projects built on it, compile against, so a hit never names a Mathlib declaration their build lacks ([ADR 0006](adr/0006-mathlib-at-physlib-pin.md)). It lags Mathlib's newest by up to the time between Physlib's updates of the pin, about a month. `physrag sources resolve` reads the pin, and the run's summary shows both commits. A run started by hand can name other sources from the registry, read at their tracked refs.
+- **Sources:** PhyslibFrontier at its newest commit, from its GitHub mirror, and Physlib and Mathlib at the commits Frontier's `lake-manifest.json` pins. Those are the commits a Frontier build compiles against, so a hit never names a declaration that build lacks ([ADR 0008](adr/0008-frontier-and-its-pins.md), proposed, changing [ADR 0006](adr/0006-mathlib-at-physlib-pin.md)). Physlib and Mathlib lag their newest commits by however far Frontier's pins lag. `physrag sources resolve` reads the pins, and the run's summary shows all three commits. A run started by hand can name other sources from the registry, read at their tracked refs.
 - **Storage:** the store is kept in the Actions cache between runs, one cache entry per run that made a new index. The run keeps one index (`--keep 1`). Older entries stay in the cache until GitHub evicts them: by default, after 7 days unused or once the repository's caches pass 10 GB.
 - **Publish:** a run on the default branch that makes a new index publishes it as a GitHub release ([The published index](#the-published-index)). The run also keeps the packaged files as the artifact `lookup-release` for 3 days.
 - **Report:** the run's summary shows the update report, and the release it published.

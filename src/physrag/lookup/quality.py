@@ -90,7 +90,7 @@ def _validator() -> Draft202012Validator:
 
 def _problems(known: Sequence[KnownAnswer], order: LookupOrder) -> list[Problem]:
     problems: list[Problem] = []
-    libraries = {library.id for library in order.libraries}
+    libraries = {library.id for library in (*order.libraries, *order.off)}
     seen: set[str] = set()
     for index, query in enumerate(known):
         where = f"queries[{index}]"

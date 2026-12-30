@@ -49,7 +49,7 @@ def test_schema_is_valid_draft_2020_12() -> None:
 def test_committed_registry_matches_the_specification(committed_registry: Path) -> None:
     registry = load_registry(committed_registry)
     by_id = {source.id: source for source in registry.sources}
-    assert list(by_id) == ["physlib", "mathlib"]
+    assert list(by_id) == ["physlib", "mathlib", "frontier"]
     assert registry.allowed_hosts == ("github.com",)
 
     physlib = by_id["physlib"]
@@ -62,6 +62,12 @@ def test_committed_registry_matches_the_specification(committed_registry: Path) 
     assert physlib.exclude == ("PhyslibAlpha.Mathematics.TauCeti",)
     assert by_id["mathlib"].exclude == ()
     assert by_id["mathlib"].update == UpdatePolicy(poll_seconds=300, track_dependency_pins=True)
+    # The maintainer's request of 30 December 2026: PhyslibFrontier, from its GitHub mirror.
+    frontier = by_id["frontier"]
+    assert frontier.url == "https://github.com/physlib-community/PhyslibFrontier_mirror.git"
+    assert [(root.module, root.tier) for root in frontier.roots] == [
+        ("PhyslibFrontier", Tier.REVIEWED)
+    ]
     assert all(source.trust.execution is Execution.ISOLATED for source in registry.sources)
     assert all(source.enabled for source in registry.sources)
 
@@ -72,7 +78,7 @@ def test_another_source_needs_only_configuration(
     document = yaml.safe_load(committed_registry.read_text(encoding="utf-8"))
     document["sources"].append(source)
     registry = parse(document)
-    assert [s.id for s in registry.sources] == ["physlib", "mathlib", "example"]
+    assert [s.id for s in registry.sources] == ["physlib", "mathlib", "frontier", "example"]
 
 
 # Parsing and defaults

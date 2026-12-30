@@ -89,7 +89,7 @@ def write_registry(tmp_path: Path, document: dict[str, Any]) -> Path:
 def test_committed_registry_validates(committed_registry: Path) -> None:
     out = io.StringIO()
     assert validate_sources(committed_registry, as_json=False, out=out) == 0
-    assert out.getvalue().endswith("valid, 2 source(s): physlib, mathlib\n")
+    assert out.getvalue().endswith("valid, 3 source(s): physlib, mathlib, frontier\n")
 
 
 def test_disabled_sources_are_marked(

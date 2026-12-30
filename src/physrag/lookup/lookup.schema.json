@@ -37,6 +37,10 @@
       "required": ["id", "name", "roots"],
       "properties": {
         "id": { "$ref": "#/$defs/id" },
+        "enabled": {
+          "description": "false switches the library off: its rows are left out of every lookup. Default true.",
+          "type": "boolean"
+        },
         "name": {
           "description": "The name shown to people and agents.",
           "type": "string",

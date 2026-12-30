@@ -1,9 +1,9 @@
 name: Rebuild
 
-# Keeps the lookup's index current (ADR 0005, decision 4, and ADR 0006; docs/lookup.md). Every six hours, and
-# on demand, `physrag dense update` reads Physlib's newest commit and Mathlib at the commit
-# that Physlib's lake-manifest.json pins, as Physlib City does; other sources at their tracked
-# refs. If one moved, it reads the declarations again, embeds only texts the last index
+# Keeps the lookup's index current (ADR 0005, decision 4, ADR 0006 and ADR 0008; docs/lookup.md).
+# Every six hours, and on demand, `physrag dense update` reads PhyslibFrontier's newest commit,
+# and Physlib and Mathlib at the commits Frontier's lake-manifest.json pins, so every hit exists
+# in a Frontier build; other sources at their tracked refs. If one moved, it reads the declarations again, embeds only texts the last index
 # lacks, checks the new index and switches to it. The store is kept in the Actions cache
 # between runs.
 #
@@ -25,7 +25,7 @@ on:
       sources:
         description: "Sources to index, separated by spaces"
         type: string
-        default: "physlib mathlib"
+        default: "frontier physlib mathlib"
 
 permissions:
   contents: read
@@ -82,21 +82,24 @@ jobs:
           path: ${{ runner.temp }}/store
           key: lookup-index-${{ github.run_id }}
           restore-keys: lookup-index-
-      - name: Physlib's newest commit, and the Mathlib commit it pins
+      - name: Frontier's newest commit, and the Physlib and Mathlib commits it pins
         id: pins
         run: |
-          uv run --locked --no-dev --extra dense physrag sources resolve --source physlib --json \
-            --cache-dir "$RUNNER_TEMP/resolve" > "$RUNNER_TEMP/physlib.json"
-          physlib=$(jq -r '.sources[0].environment.commit' "$RUNNER_TEMP/physlib.json")
-          read -r mathlib url < <(jq -r '.sources[0].environment.packages[]
-            | select(.name == "mathlib") | "\(.rev) \(.url)"' "$RUNNER_TEMP/physlib.json")
-          [[ "$physlib" =~ ^[0-9a-f]{40}$ && "$mathlib" =~ ^[0-9a-f]{40}$ ]]
-          [[ "$url" =~ ^https://github\.com/leanprover-community/mathlib4(\.git)?$ ]]
-          echo "at=physlib=$physlib mathlib=$mathlib" >> "$GITHUB_OUTPUT"
-          echo "Physlib \`$physlib\`, Mathlib \`$mathlib\` as Physlib pins it" >> "$GITHUB_STEP_SUMMARY"
+          uv run --locked --no-dev --extra dense physrag sources resolve --source frontier --json \
+            --cache-dir "$RUNNER_TEMP/resolve" > "$RUNNER_TEMP/frontier.json"
+          frontier=$(jq -r '.sources[0].environment.commit' "$RUNNER_TEMP/frontier.json")
+          pin() { jq -r --arg name "$1" '.sources[0].environment.packages[]
+            | select(.name == $name) | "\(.rev) \(.url)"' "$RUNNER_TEMP/frontier.json"; }
+          read -r physlib physlib_url < <(pin Physlib)
+          read -r mathlib mathlib_url < <(pin mathlib)
+          [[ "$frontier" =~ ^[0-9a-f]{40}$ && "$physlib" =~ ^[0-9a-f]{40}$ && "$mathlib" =~ ^[0-9a-f]{40}$ ]]
+          [[ "$physlib_url" =~ ^https://github\.com/leanprover-community/physlib(\.git)?$ ]]
+          [[ "$mathlib_url" =~ ^https://github\.com/leanprover-community/mathlib4(\.git)?$ ]]
+          echo "at=frontier=$frontier physlib=$physlib mathlib=$mathlib" >> "$GITHUB_OUTPUT"
+          echo "Frontier \`$frontier\`; Physlib \`$physlib\` and Mathlib \`$mathlib\` as Frontier pins them" >> "$GITHUB_STEP_SUMMARY"
       - name: Update
         env:
-          SOURCES: ${{ inputs.sources || 'physlib mathlib' }}
+          SOURCES: ${{ inputs.sources || 'frontier physlib mathlib' }}
           AT: ${{ steps.pins.outputs.at }}
         run: |
           read -ra chosen <<< "$SOURCES"
