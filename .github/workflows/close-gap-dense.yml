@@ -1,0 +1,135 @@
+name: Close the gap, step 3
+
+# Fast test: Qwen3-Embedding-0.6B (Apache-2.0) against bge-small, on a sample of Mathlib that holds every answer
+# (experiments/close-gap). No secret, no paid service, nothing released. The model and its server are pinned by digest
+# and listen on their own machine alone.
+
+on:
+  push:
+    branches: [experiment/close-gap]
+    paths: [.github/workflows/close-gap-dense.yml]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: close-gap-dense-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  FIFTH: "52025056347"
+  OTHERS: 8000
+  BENCH: https://huggingface.co/datasets/project-numina/lean-explore-bench/resolve/b57a1b2d03d9f1b6737fe1893299ac6b2d5c1962/queries
+  DEVELOPMENT_SHA256: 9c346904e949893191ec423491f4db5c8ce559e5c0d9cdff85be50acd9abdad8
+  SERVER_URL: https://github.com/ggml-org/llama.cpp/releases/download/b13368/llama-b13368-bin-ubuntu-x64.tar.gz
+  SERVER_SHA256: 20bc773e5520fd593df1cd7f51d9845f4b7e565296fbda940db739727358ba83
+  QWEN_URL: https://huggingface.co/Qwen/Qwen3-Embedding-0.6B-GGUF/resolve/370f27d7550e0def9b39c1f16d3fbaa13aa67728/Qwen3-Embedding-0.6B-Q8_0.gguf
+  QWEN_SHA256: 06507c7b42688469c4e7298b0a1e16deff06caf291cf0a5b278c308249c3e439
+  SCRIPT: experiments/close-gap/dense.py
+  FRESH: experiments/close-gap/fresh.jsonl
+
+jobs:
+  sample:
+    name: Draw the sample
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - &checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - &uv
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          version: "0.13.12"
+      - &install
+        name: Install locked dependencies
+        run: uv sync --locked --no-dev --extra dense
+      - &index
+        name: The tenth round's index, of 26 December 2026
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ${{ runner.temp }}/store
+          key: lookup-index-51937985140
+          fail-on-cache-miss: true
+      - &models
+        name: Fetch and check bge-small and the descriptions
+        run: >-
+          uv run --locked --no-dev --extra dense physrag dense fetch --model bge-small-en-v1.5
+          --model mathlib-descriptions --cache-dir "$RUNNER_TEMP/physrag"
+      - &development
+        name: Fetch and check the development queries
+        run: |
+          curl -fsSL --proto-redir =https --retry 3 -o "$RUNNER_TEMP/development.jsonl" "$BENCH/development.jsonl"
+          echo "$DEVELOPMENT_SHA256  $RUNNER_TEMP/development.jsonl" | sha256sum -c
+      - name: Draw
+        run: >-
+          uv run --locked --no-dev --extra dense python "$SCRIPT" sample "$RUNNER_TEMP/store" "$RUNNER_TEMP/physrag" .
+          "$RUNNER_TEMP/sample.jsonl" "$OTHERS" "$FRESH" "$RUNNER_TEMP/development.jsonl"
+      - uses: &upload actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: sample
+          path: ${{ runner.temp }}/sample.jsonl
+          retention-days: 14
+
+  embed:
+    name: Embed ${{ matrix.shard }}
+    needs: sample
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]
+    steps:
+      - *checkout
+      - *uv
+      - *install
+      - &sample
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: sample
+          path: ${{ runner.temp }}
+      - &qwen
+        name: Serve Qwen3-Embedding-0.6B
+        run: >-
+          bash experiments/close-gap/serve.sh "$QWEN_URL" "$QWEN_SHA256"
+          --embedding --pooling last -c 16384 -np 16 -b 16384 -ub 2048
+      - name: Embed
+        run: >-
+          uv run --locked --no-dev --extra dense python "$SCRIPT" embed "$RUNNER_TEMP/sample.jsonl"
+          http://127.0.0.1:8080 "$RUNNER_TEMP/qwen-${{ matrix.shard }}.npz" "${{ matrix.shard }}" 20
+      - uses: *upload
+        with:
+          name: qwen-${{ matrix.shard }}
+          path: ${{ runner.temp }}/qwen-${{ matrix.shard }}.npz
+          retention-days: 14
+
+  score:
+    name: Score
+    needs: embed
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - *checkout
+      - *uv
+      - *install
+      - *index
+      - *models
+      - *development
+      - *sample
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          pattern: qwen-*
+          path: ${{ runner.temp }}/qwen
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          pattern: vectors-untrained-*
+          path: ${{ runner.temp }}/fifth
+          run-id: ${{ env.FIFTH }}
+          github-token: ${{ github.token }}
+      - *qwen
+      - name: Score
+        run: >-
+          uv run --locked --no-dev --extra dense python "$SCRIPT" score "$RUNNER_TEMP/store" "$RUNNER_TEMP/physrag" .
+          "$RUNNER_TEMP/sample.jsonl" "$RUNNER_TEMP/qwen" "$RUNNER_TEMP/fifth" http://127.0.0.1:8080
+          "$FRESH" "$RUNNER_TEMP/development.jsonl"
