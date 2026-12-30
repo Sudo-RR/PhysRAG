@@ -187,3 +187,21 @@ does: all three libraries, five hits each, 30 reranked in each library.
   after that `physrag dense update --large` embeds only what changed. The other index files are built as before.
 - **Where the time goes:** the cross-encoder reads 90 pairs a query, 30 in each library, in both lookups; the ranked
   lookup's extra searches and trees add about a second.
+
+## Memory, 30 December 2026 (run 52781870698, `memory.py`)
+
+Each search in a fresh process, opened as `physrag mcp` and `serve` open it, then 15 development queries, on a 4-CPU,
+16 GB runner, with the published trees (`ranked-trees`). Peak MB: RssAnon is memory only the process holds; RssFile is
+file pages, mostly the memory-mapped vectors, which the system can drop and read again; VmHWM is both.
+
+| Search | RssAnon | RssFile | VmHWM | Open | Seconds a query |
+|---|---|---|---|---|---|
+| plain | 499 | 478 | 977 | 0.7 s | 0.1 |
+| rerank | 2,084 | 483 | 2,431 | 0.7 s | 5.5 |
+| combined | 2,383 | 553 | 2,781 | 18.7 s | 19.3 |
+| ranked | 4,231 | 1,117 | 5,358 | 19.4 s | 20.7 |
+
+Read by difference: the cross-encoder adds about 1.6 GB once loaded; Mathlib's descriptions and the keyword index about
+0.5 GB (and the 18 s to open); Qwen about 1.8 GB, and its vectors about 0.55 GB of file pages. Most of the ranked
+lookup's memory is the two ONNX models at run time, not the index. Not yet tried: ONNX Runtime's options that keep less
+memory between calls (`enable_cpu_mem_arena`, `enable_mem_pattern`).
