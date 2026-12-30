@@ -1,6 +1,6 @@
 # ADR 0008: PhyslibFrontier indexed, Physlib and Mathlib at its pins, Physlib Alpha off
 
-- **Status:** Proposed
+- **Status:** Accepted
 - **Date:** 2026-12-30
 - **Deciders:** PhysRAG maintainers
 - **Drafted by:** Claude (agent), for maintainer review, from the maintainer's request of 30 December 2026 to add Frontier and keep Alpha off
