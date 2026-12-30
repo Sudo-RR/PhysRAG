@@ -247,9 +247,18 @@ second-set queries:
 
 Recombining the same signals gains about 1.5 at most; reranking deeper gains nothing. The cross-encoder is the limit.
 
-**7.6 Other cross-encoders** (run 52646632588): *results to be added.*
+**7.6 Other cross-encoders** (run 52646632588): the same 30 candidates scored by granite-embedding-reranker-english-r2
+(150M), bge-reranker-v2-m3 (568M) and mxbai-rerank-base-v2 (494M). Alone, granite scored 61.4 and bge-reranker-v2-m3 60.0,
+against 68.4 for the shipped gte-reranker-modernbert-base; with trees, 67.1 and 66.2 against 70.4. Both were slower (16.9
+and 28.2 s median for 30, in PyTorch). mxbai had not finished when the design was frozen. **The shipped cross-encoder
+stays.**
 
-**7.7 The final evaluation**: *to be added.*
+**7.6a First trees on benchmark-style queries** (offline): retraining the trees that choose the 30 as well lowered both
+sets (development 68.2, second set 63.1) and dropped answers from the 30 (88% against 91%). **The shipped first trees stay.**
+
+**7.7 The final evaluation.** Plan and criteria fixed before the third set existed: see
+[ranked-lookup, "Final evaluation"](ranked-lookup/README.md#final-evaluation-plan-fixed-on-30-december-2026-before-the-third-set-existed).
+*Result to be added.*
 
 ## Negative results
 
