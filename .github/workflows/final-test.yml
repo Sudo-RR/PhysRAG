@@ -1,0 +1,173 @@
+name: Final test
+
+# The one run of the shipped lookup on LeanExplore Bench's test split (experiments/leanexplore-bench, final run). It starts
+# only if the system repeats an earlier run's hits. No secret, no paid service, and nothing is released. The index is the
+# ninth round's artifact. Every other download is pinned by digest; the snapshots' digests, which nobody publishes, are
+# those the run printed, with their sizes.
+
+on:
+  push:
+    branches: [experiment/learned-ranker]
+    paths: [.github/workflows/final-test.yml]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: final-test-${{ github.ref }}
+  cancel-in-progress: false
+
+env:
+  NINTH_ROUND: "52191348372"
+  BENCH: https://huggingface.co/datasets/project-numina/lean-explore-bench/resolve/b57a1b2d03d9f1b6737fe1893299ac6b2d5c1962
+  DEVELOPMENT_SHA256: 9c346904e949893191ec423491f4db5c8ce559e5c0d9cdff85be50acd9abdad8
+  TEST_SHA256: ce5484ebafca5fa8ed3796b20987904a63b7ed590be172bcd4561549d145b875
+  PUBLISHED_SHA256: |
+    7a59b21afebe9f9cfd440f15ca8a85b116ce0f56b26e06db635e4627935fb814  bm25.jsonl
+    7d03e17673f39fa56ad80614a535f38e92bd1c38c48a211e578d7aa7b92da32b  leanexplore.jsonl
+    1a678946dc53c83ba6573a0eeea0a7342013e75c900038607a9b45a33249c498  leanfinder.jsonl
+    0bf824b106d7a2b161bc869652732f8c49f146849e1f0bd255d9ad24b7cd082e  leansearch.jsonl
+    a82aa3f1198e68f3825c62422022a929c8f359043c46958be334da5bb27f77ad  lumen.jsonl
+    9905bd00c08497246e8c470169316cef7280b94f636ba8c2795ec99eb5def44d  octosearch.jsonl
+  SNAPSHOTS: https://pub-48b75babc4664808b15520033423c765.r2.dev/assets
+  SCRIPT: experiments/leanexplore-bench/final.py
+
+jobs:
+  eligible:
+    name: Names the benchmark allows as answers
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Fetch the benchmark's two snapshots and keep what both hold
+        run: |
+          for snapshot in 20260714_172516 20260127_103630; do
+            curl -fsSL --proto-redir =https --retry 3 -o "$RUNNER_TEMP/$snapshot.db" "$SNAPSHOTS/$snapshot/lean_explore.db"
+          done
+          test "$(stat -c %s "$RUNNER_TEMP/20260714_172516.db")" -eq 2176835584
+          test "$(stat -c %s "$RUNNER_TEMP/20260127_103630.db")" -eq 2010804224
+          # Digests as the final test's run 52285552238 printed them; nobody else publishes them.
+          sha256sum -c <<EOF
+          5ffc35ab68db5c60b535a416148a327de9a862a03048c41d62bfcb0b3903424d  $RUNNER_TEMP/20260714_172516.db
+          d98bbef58ca52b1121babb994278ac94dd810ea1ef8f8e0c150eb1ce24ff185e  $RUNNER_TEMP/20260127_103630.db
+          EOF
+          python3 experiments/leanexplore-bench/grading.py eligible "$RUNNER_TEMP/20260714_172516.db" \
+            "$RUNNER_TEMP/20260127_103630.db" "$RUNNER_TEMP/eligible.jsonl"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: eligible
+          path: ${{ runner.temp }}/eligible.jsonl
+          retention-days: 30
+
+  same:
+    name: The same system ${{ matrix.shard }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7]
+    steps:
+      - &checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - &uv
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          version: "0.13.12"
+      - &install
+        name: Install locked dependencies
+        run: uv sync --locked --no-dev --extra dense
+      - &index
+        name: Fetch the ninth round's index
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: new-index
+          path: ${{ runner.temp }}/store
+          run-id: ${{ env.NINTH_ROUND }}
+          github-token: ${{ github.token }}
+      - &models
+        name: Fetch and check the models and descriptions
+        run: >-
+          uv run --locked --no-dev --extra dense physrag dense fetch --model bge-small-en-v1.5
+          --model gte-reranker-modernbert-base --model mathlib-descriptions
+          --cache-dir "$RUNNER_TEMP/physrag"
+      - name: Search for eight development queries and compare
+        env:
+          SHARD: ${{ matrix.shard }}
+        run: |
+          curl -fsSL --proto-redir =https --retry 3 -o "$RUNNER_TEMP/development.jsonl" "$BENCH/queries/development.jsonl"
+          echo "$DEVELOPMENT_SHA256  $RUNNER_TEMP/development.jsonl" | sha256sum -c
+          uv run --locked --no-dev --extra dense python "$SCRIPT" run "$RUNNER_TEMP/store" "$RUNNER_TEMP/physrag" . \
+            "$RUNNER_TEMP/development.jsonl" "$RUNNER_TEMP/part.jsonl" "$SHARD" 8 8
+          uv run --locked --no-dev --extra dense python "$SCRIPT" same \
+            experiments/leanexplore-bench/run9.jsonl "whole statements" "$RUNNER_TEMP/part.jsonl"
+
+  test:
+    name: Test queries ${{ matrix.shard }}
+    needs: [same, eligible]
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]
+    steps:
+      - *checkout
+      - *uv
+      - *install
+      - *index
+      - *models
+      - name: Search
+        env:
+          SHARD: ${{ matrix.shard }}
+        run: |
+          curl -fsSL --proto-redir =https --retry 3 -o "$RUNNER_TEMP/test.jsonl" "$BENCH/queries/test.jsonl"
+          echo "$TEST_SHA256  $RUNNER_TEMP/test.jsonl" | sha256sum -c
+          uv run --locked --no-dev --extra dense python "$SCRIPT" run "$RUNNER_TEMP/store" "$RUNNER_TEMP/physrag" . \
+            "$RUNNER_TEMP/test.jsonl" "$RUNNER_TEMP/part-$SHARD.jsonl" "$SHARD" 20
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: part-${{ matrix.shard }}
+          path: ${{ runner.temp }}/part-${{ matrix.shard }}.jsonl
+          retention-days: 30
+
+  report:
+    name: Score
+    needs: test
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - *checkout
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          pattern: part-*
+          path: ${{ runner.temp }}/parts
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: eligible
+          path: ${{ runner.temp }}
+      - name: Score every engine and list what is ungraded
+        run: |
+          cat "$RUNNER_TEMP"/parts/*/*.jsonl > "$RUNNER_TEMP/run-test.jsonl"
+          test "$(wc -l < "$RUNNER_TEMP/run-test.jsonl")" -eq 2560
+          curl -fsSL --proto-redir =https --retry 3 -o "$RUNNER_TEMP/test.jsonl" "$BENCH/queries/test.jsonl"
+          echo "$TEST_SHA256  $RUNNER_TEMP/test.jsonl" | sha256sum -c
+          mkdir "$RUNNER_TEMP/published"
+          for engine in bm25 leanexplore leanfinder leansearch lumen octosearch; do
+            curl -fsSL --proto-redir =https --retry 3 -o "$RUNNER_TEMP/published/$engine.jsonl" "$BENCH/runs/$engine.jsonl"
+          done
+          (cd "$RUNNER_TEMP/published" && echo "$PUBLISHED_SHA256" | sed '/^$/d' | sha256sum -c)
+          python3 experiments/leanexplore-bench/grading.py tasks "$RUNNER_TEMP/test.jsonl" "$RUNNER_TEMP/run-test.jsonl" \
+            shipped "$RUNNER_TEMP/eligible.jsonl" "$RUNNER_TEMP/tasks-test.jsonl"
+          python3 experiments/leanexplore-bench/bench.py report "$RUNNER_TEMP/test.jsonl" shipped \
+            "$RUNNER_TEMP/run-test.jsonl" "$RUNNER_TEMP"/published/*.jsonl
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: scored
+          path: |
+            ${{ runner.temp }}/run-test.jsonl
+            ${{ runner.temp }}/tasks-test.jsonl
+          retention-days: 30

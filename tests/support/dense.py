@@ -72,19 +72,29 @@ class FakeSession:
         inputs: Sequence[str] = ("input_ids", "attention_mask", "token_type_ids"),
         *,
         extra_dimension: bool = False,
+        cache_layers: int = 0,
     ) -> None:
         self.dimensions = dimensions
         self.inputs = tuple(inputs)
         self.extra_dimension = extra_dimension
-        self.calls: list[dict[str, NDArray[np.int64]]] = []
+        self.cache = [f"past_key_values.{n}.{part}" for n in range(cache_layers) for part in "kv"]
+        self.calls: list[dict[str, NDArray[Any]]] = []
+        self.asked: list[list[str] | None] = []
 
     def get_inputs(self) -> list[SimpleNamespace]:
-        return [SimpleNamespace(name=name) for name in self.inputs]
+        plain = [SimpleNamespace(name=name, shape=["batch", "length"]) for name in self.inputs]
+        return plain + [SimpleNamespace(name=n, shape=["batch", 2, "past", 3]) for n in self.cache]
+
+    def get_outputs(self) -> list[SimpleNamespace]:
+        present = [
+            SimpleNamespace(name=n.replace("past_key_values", "present")) for n in self.cache
+        ]
+        return [SimpleNamespace(name="last_hidden_state"), *present]
 
     def run(
-        self, output_names: None, input_feed: dict[str, NDArray[np.int64]]
+        self, output_names: list[str] | None, input_feed: dict[str, NDArray[Any]]
     ) -> list[NDArray[Any]]:
-        assert output_names is None
+        self.asked.append(output_names)
         self.calls.append(input_feed)
         ids = input_feed["input_ids"]
         mask = input_feed["attention_mask"]
@@ -98,7 +108,7 @@ class FakeSession:
 
 
 def tiny_model(
-    pooling: Literal["cls", "mean"] = "mean",
+    pooling: Literal["cls", "mean", "last"] = "mean",
     *,
     model_id: str = "tiny-test",
     onnx: ModelFile | None = None,
@@ -157,8 +167,11 @@ class FakeCrossSession:
     def get_inputs(self) -> list[SimpleNamespace]:
         return [SimpleNamespace(name=name) for name in self.inputs]
 
+    def get_outputs(self) -> list[SimpleNamespace]:
+        return [SimpleNamespace(name="logits")]
+
     def run(
-        self, output_names: None, input_feed: dict[str, NDArray[np.int64]]
+        self, output_names: list[str] | None, input_feed: dict[str, NDArray[Any]]
     ) -> list[NDArray[Any]]:
         assert output_names is None
         self.calls.append(input_feed)

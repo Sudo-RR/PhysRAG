@@ -167,3 +167,25 @@ def test_load_builds_from_checked_bytes_on_the_cpu(
 
 def test_onnxruntime_is_importable() -> None:
     assert callable(embed._onnxruntime().InferenceSession)
+
+
+def test_last_token_pooling_reads_each_texts_last_real_token() -> None:
+    session = FakeSession()
+    embedder = Embedder(tiny_model("last"), tiny_tokenizer(), session, max_tokens=512, batch_size=4)
+    batched = embedder.embed(TEXTS)
+    alone = tiny_embedder(tiny_model("last"), batch_size=1).embed(TEXTS)
+    np.testing.assert_allclose(batched, alone, rtol=1e-6)
+    ids, mask = session.calls[0]["input_ids"], session.calls[0]["attention_mask"]
+    last = ids[np.arange(len(ids)), mask.sum(axis=1) - 1] % DIMENSIONS
+    np.testing.assert_array_equal(np.argmax(batched[np.argsort([len(t) for t in TEXTS])], 1), last)
+
+
+def test_a_generation_export_gets_positions_an_empty_cache_and_returns_only_states() -> None:
+    session = FakeSession(inputs=("input_ids", "attention_mask", "position_ids"), cache_layers=2)
+    embedder = Embedder(tiny_model("last"), tiny_tokenizer(), session, max_tokens=512, batch_size=4)
+    embedder.embed(TEXTS)
+    feed = session.calls[0]
+    assert sorted(feed) == sorted(["input_ids", "attention_mask", "position_ids", *session.cache])
+    assert feed["past_key_values.0.k"].shape == (len(TEXTS), 2, 0, 3)
+    np.testing.assert_array_equal(feed["position_ids"][0], np.arange(feed["input_ids"].shape[1]))
+    assert session.asked == [["last_hidden_state"]]

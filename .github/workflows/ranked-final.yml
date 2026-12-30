@@ -1,0 +1,172 @@
+name: Ranked lookup, final evaluation
+
+# The final evaluation (experiments/ranked-lookup/README.md, "Final evaluation"). Builds the frozen trees from saved runs
+# (offline.py final), then scores `--combined` and the frozen ranked lookup on the third set of 1,000 new Mathlib queries
+# (run 52646757430), which no tree and no design choice has seen, with LeanExplore's answers beside them. Once only.
+# Earlier description of the training run:
+# Builds the index of 28 December 2026 again with use counts and Qwen3-Embedding-0.6B's vectors, trains the ranked
+# lookup's trees on it through the lookup's own code, and scores `--combined` and the ranked lookup on LeanExplore Bench's
+# development queries and the 1,000 new queries (experiments/ranked-lookup). No secret, no paid service, nothing
+# released: the index and the trees are workflow artifacts. Models are pinned in src/physrag/dense/models.py.
+
+on:
+  workflow_dispatch:  # started by hand once the third set is fixed; never by a push
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ranked-final-${{ github.ref }}
+  cancel-in-progress: false
+
+env:
+  FRESH_RUN: "52418013512"  # its index is the one the new queries were drawn from and asked on
+  COUNT: 4000
+  BENCH: https://huggingface.co/datasets/project-numina/lean-explore-bench/resolve/b57a1b2d03d9f1b6737fe1893299ac6b2d5c1962/queries
+  DEVELOPMENT_SHA256: 9c346904e949893191ec423491f4db5c8ce559e5c0d9cdff85be50acd9abdad8
+  TEST_SHA256: ce5484ebafca5fa8ed3796b20987904a63b7ed590be172bcd4561549d145b875
+  VIEWS: https://huggingface.co/datasets/uw-math-ai/Math2Vec-embedding-dataset/resolve/91f4a6b09d9e85c46caf73c2595454f6fef52244/MathlibViews.jsonl
+  VIEWS_SHA256: 35429d95df22cb4abe4fbaef276eac9f6e4da229e906d0b5f9c12f11b66a38a5
+  TRAIN: experiments/ranked-lookup/train.py
+  TRAINED_RUN: "52556828562"
+  SECOND_RUN: "52556836392"
+  DUMP_RUN: "52636602599"
+  THIRD_RUN: "52646757430"
+
+jobs:
+  trees:
+    name: The frozen trees
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - &checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - &uv
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          version: "0.13.12"
+      - &install
+        name: Install locked dependencies
+        run: uv sync --locked --no-dev --extra dense
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          pattern: dump-*
+          path: ${{ runner.temp }}/dump
+          run-id: ${{ env.DUMP_RUN }}
+          github-token: ${{ github.token }}
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          pattern: collected-*
+          path: ${{ runner.temp }}/train/collected
+          run-id: ${{ env.TRAINED_RUN }}
+          github-token: ${{ github.token }}
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: chosen
+          path: ${{ runner.temp }}/train/chosen
+          run-id: ${{ env.TRAINED_RUN }}
+          github-token: ${{ github.token }}
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          pattern: scores-*
+          path: ${{ runner.temp }}/train/scores
+          run-id: ${{ env.TRAINED_RUN }}
+          github-token: ${{ github.token }}
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: trees
+          path: ${{ runner.temp }}/shipped
+          run-id: ${{ env.TRAINED_RUN }}
+          github-token: ${{ github.token }}
+      - run: >-
+          uv run --locked --no-dev --extra dense python experiments/ranked-lookup/offline.py final "$RUNNER_TEMP/dump"
+          "$RUNNER_TEMP/train" "$RUNNER_TEMP/shipped" "$RUNNER_TEMP/trees"
+      - run: sha256sum "$RUNNER_TEMP"/trees/*
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: final-trees
+          path: ${{ runner.temp }}/trees
+          retention-days: 90
+
+  run:
+    name: Answer ${{ matrix.shard }}
+    needs: trees
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    strategy:
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]
+    steps:
+      - *checkout
+      - *uv
+      - *install
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: ranked-index
+          path: ${{ runner.temp }}/store
+          run-id: ${{ env.TRAINED_RUN }}
+          github-token: ${{ github.token }}
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: queries
+          path: ${{ runner.temp }}/third
+          run-id: ${{ env.THIRD_RUN }}
+          github-token: ${{ github.token }}
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: final-trees
+          path: ${{ runner.temp }}/trees
+      - &models
+        name: Fetch and check the models and descriptions
+        run: >-
+          uv run --locked --no-dev --extra dense physrag dense fetch --model bge-small-en-v1.5
+          --model qwen3-embedding-0.6b --model gte-reranker-modernbert-base --model mathlib-descriptions
+          --cache-dir "$RUNNER_TEMP/physrag"
+      - name: Answer with --combined and with the frozen ranked lookup
+        run: |
+          uv run --locked --no-dev --extra dense python "$TRAIN" run "$RUNNER_TEMP/store" "$RUNNER_TEMP/physrag" . \
+            "$RUNNER_TEMP/trees" "$RUNNER_TEMP/third/queries.jsonl" "$RUNNER_TEMP/run-${{ matrix.shard }}.jsonl" "${{ matrix.shard }}" 20
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: run-${{ matrix.shard }}
+          path: ${{ runner.temp }}/run-${{ matrix.shard }}.jsonl
+          retention-days: 90
+
+  report:
+    name: Score
+    needs: run
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: queries
+          path: ${{ runner.temp }}/third
+          run-id: ${{ env.THIRD_RUN }}
+          github-token: ${{ github.token }}
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: leanexplore
+          path: ${{ runner.temp }}/third
+          run-id: ${{ env.THIRD_RUN }}
+          github-token: ${{ github.token }}
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          pattern: run-*
+          path: ${{ runner.temp }}/runs
+      - name: Score
+        run: |
+          cat "$RUNNER_TEMP"/runs/*/run-*.jsonl > "$RUNNER_TEMP/run.jsonl"
+          test "$(wc -l < "$RUNNER_TEMP/run.jsonl")" -eq "$(wc -l < "$RUNNER_TEMP/third/queries.jsonl")"
+          python3 experiments/leanexplore-bench/bench.py report "$RUNNER_TEMP/third/queries.jsonl" combined \
+            "$RUNNER_TEMP/run.jsonl" "$RUNNER_TEMP/third/leanexplore.jsonl"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: final-run
+          path: ${{ runner.temp }}/run.jsonl
+          retention-days: 90

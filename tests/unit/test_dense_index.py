@@ -16,6 +16,7 @@ from physrag.dense.index import (
     DenseIndex,
     DenseIndexError,
     Hit,
+    Large,
     build,
     reusable,
     text_digests,
@@ -49,6 +50,7 @@ def test_the_manifest_records_model_sources_and_files(
         "text-digests.npy",
         "text-offsets.npy",
         "texts.bin",
+        "uses.npy",
         "vectors.npy",
     ]
     assert json.loads((path / "manifest.json").read_text(encoding="utf-8")) == manifest
@@ -69,7 +71,14 @@ def test_the_manifest_records_model_sources_and_files(
     assert example["skipped"] == [{"path": "Example/Latin1.lean", "reason": "not valid UTF-8"}]
     assert (second["rows"], second["files"], second["skipped"]) == ([5, 5], 1, [])
     assert second["declarations"] == 0
-    names = ("vectors.npy", "text-digests.npy", "texts.bin", "text-offsets.npy", "records.json")
+    names = (
+        "vectors.npy",
+        "text-digests.npy",
+        "texts.bin",
+        "text-offsets.npy",
+        "records.json",
+        "uses.npy",
+    )
     assert sorted(manifest["files"]) == sorted(names)
     for name in names:
         expected = "sha256:" + hashlib.sha256((path / name).read_bytes()).hexdigest()
@@ -535,3 +544,57 @@ def test_text_digests_are_sha256_of_utf8() -> None:
     for row, text in zip(found, ["a", "é", ""], strict=True):
         assert row.tobytes() == hashlib.sha256(text.encode()).digest()
     assert text_digests([]).shape == (0, 32)
+
+
+def test_the_index_counts_how_often_each_name_is_used(built: tuple[Path, dict[str, Any]]) -> None:
+    path, _ = built
+    index = DenseIndex(path, verify=True)
+    assert index.uses is not None
+    assert index.uses.shape == (len(index.rows), 2)
+    for row, (full, last) in zip(index.rows, index.uses, strict=True):
+        # Every declaration writes at least its own name, and a last part is never rarer.
+        assert int(last) >= 1
+        assert int(full) <= int(last) or "." not in str(row[4])
+
+
+def test_the_larger_models_vectors_are_built_copied_and_searched(
+    corpus: DenseSources, built: tuple[Path, dict[str, Any]]
+) -> None:
+    path, _ = built
+    first = DenseIndex(path)
+    names_ = [str(row[4]) for row in first.rows]
+    told = {names_[0]: "a described declaration"}
+    large = Large(tiny_embedder(), told, "test descriptions", {})
+    wide_path = corpus.root / "wide"
+    manifest = build(tiny_embedder(), corpus.sources, corpus.cache(), wide_path, large=large)
+    wide = DenseIndex(wide_path, verify=True)
+    assert manifest["large"] == large.spec()
+    assert wide.large is not None
+    assert wide.large.dtype == np.float16
+    assert wide.large.shape == (len(wide.rows), tiny_embedder().model.dimensions)
+    texts = large.texts(names_, [first.text(r) for r in range(len(first.rows))])
+    assert texts[0].startswith("a described declaration\n")
+    expected = tiny_embedder().embed(texts).astype(np.float16)
+    np.testing.assert_array_equal(np.asarray(wide.large), expected)
+    assert manifest["measurements"]["large"]["embedded"] == len(texts)
+    hits = wide.search_large(tiny_embedder().embed([texts[2]]), 1, [(0, len(wide.rows))])
+    assert hits[0].row == 2
+    # A later build copies every vector it already has, from the earlier index or a seed.
+    again = build(
+        tiny_embedder(),
+        corpus.sources,
+        corpus.cache(),
+        corpus.root / "again",
+        previous=wide,
+        large=large,
+    )
+    assert again["measurements"]["large"] == {**again["measurements"]["large"], "embedded": 0}
+    digests = np.asarray(wide.large_digests)
+    seeded = Large(tiny_embedder(), told, "test descriptions", {digests[1].tobytes(): expected[1]})
+    third = build(
+        tiny_embedder(), corpus.sources, corpus.cache(), corpus.root / "third", large=seeded
+    )
+    assert third["measurements"]["large"]["reused"] == 1
+    assert first.large is None
+    with pytest.raises(DenseIndexError, match="larger model"):
+        first.search_large(expected[:1].astype(np.float32), 1, [(0, 1)])

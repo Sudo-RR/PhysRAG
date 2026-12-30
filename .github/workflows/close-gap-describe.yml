@@ -1,0 +1,143 @@
+name: Close the gap, step 4
+
+# Fast test: descriptions written by gpt-oss-20b, through the reranker, on `--combined`'s own candidates for the new
+# queries (experiments/close-gap). No secret, no paid service, nothing released. The model and its server are pinned by
+# digest and listen on their own machine alone.
+
+on:
+  push:
+    branches: [experiment/close-gap]
+    paths: [.github/workflows/close-gap-describe.yml]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: close-gap-describe-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  FRESH_RUN: "52418013512"  # its index is the one the new queries were drawn from and asked on
+  SWAP: 50
+  SERVER_URL: https://github.com/ggml-org/llama.cpp/releases/download/b13368/llama-b13368-bin-ubuntu-x64.tar.gz
+  SERVER_SHA256: 20bc773e5520fd593df1cd7f51d9845f4b7e565296fbda940db739727358ba83
+  GPT_URL: https://huggingface.co/ggml-org/gpt-oss-20b-GGUF/resolve/41e8a94d15d62070b36cf4553a0250717ecf46b8/gpt-oss-20b-MXFP4.gguf
+  GPT_SHA256: 27cd6c432c7672cb812a92f611cf3ba7bbc35928262bb1e1253ff4ee6ae35901
+  SCRIPT: experiments/close-gap/describe.py
+
+jobs:
+  plan:
+    name: What to describe
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - &checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - &uv
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          version: "0.13.12"
+      - &install
+        name: Install locked dependencies
+        run: uv sync --locked --no-dev --extra dense
+      - &index
+        name: The index of 28 December 2026
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: index
+          path: ${{ runner.temp }}/store
+          run-id: ${{ env.FRESH_RUN }}
+          github-token: ${{ github.token }}
+      - &models
+        name: Fetch and check the reranker and the descriptions
+        run: >-
+          uv run --locked --no-dev --extra dense physrag dense fetch --model gte-reranker-modernbert-base
+          --model mathlib-descriptions --cache-dir "$RUNNER_TEMP/physrag"
+      - name: Plan
+        run: >-
+          uv run --locked --no-dev --extra dense python "$SCRIPT" plan "$RUNNER_TEMP/store" "$RUNNER_TEMP/physrag" .
+          experiments/close-gap/fresh.jsonl experiments/close-gap/shipped.jsonl "$SWAP" "$RUNNER_TEMP/plan"
+      - uses: &upload actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: plan
+          path: ${{ runner.temp }}/plan
+          retention-days: 14
+
+  write:
+    name: Write ${{ matrix.shard }}
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]
+    steps:
+      - *checkout
+      - *uv
+      - *install
+      - &plan
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: plan
+          path: ${{ runner.temp }}/plan
+      - name: Serve gpt-oss-20b
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android
+          bash experiments/close-gap/serve.sh "$GPT_URL" "$GPT_SHA256"
+      - name: Write
+        run: >-
+          uv run --locked --no-dev --extra dense python "$SCRIPT" write "$RUNNER_TEMP/plan/tasks.jsonl"
+          http://127.0.0.1:8080 "$RUNNER_TEMP/written-${{ matrix.shard }}.jsonl" "${{ matrix.shard }}" 20
+      - uses: *upload
+        with:
+          name: written-${{ matrix.shard }}
+          path: ${{ runner.temp }}/written-${{ matrix.shard }}.jsonl
+          retention-days: 14
+
+  score:
+    name: Rerank ${{ matrix.shard }}
+    needs: write
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      matrix:
+        shard: [0, 1, 2, 3]
+    steps:
+      - *checkout
+      - *uv
+      - *install
+      - *index
+      - *models
+      - *plan
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          pattern: written-*
+          path: ${{ runner.temp }}/written
+      - name: Rerank before and after
+        run: >-
+          uv run --locked --no-dev --extra dense python "$SCRIPT" score "$RUNNER_TEMP/store" "$RUNNER_TEMP/physrag" .
+          "$RUNNER_TEMP/plan" "$RUNNER_TEMP/written" "$RUNNER_TEMP/scored-${{ matrix.shard }}.jsonl" "${{ matrix.shard }}" 4
+      - uses: *upload
+        with:
+          name: scored-${{ matrix.shard }}
+          path: ${{ runner.temp }}/scored-${{ matrix.shard }}.jsonl
+          retention-days: 14
+
+  report:
+    name: Report
+    needs: score
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - *checkout
+      - *uv
+      - *install
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          pattern: scored-*
+          path: ${{ runner.temp }}/scored
+      - name: Report
+        run: uv run --locked --no-dev --extra dense python "$SCRIPT" report "$RUNNER_TEMP/scored"

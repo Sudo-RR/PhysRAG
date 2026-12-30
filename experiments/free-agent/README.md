@@ -103,10 +103,55 @@ Checks made after seeing the result, so not part of the rule:
 - Most tasks still fail with `find`: 52 to 69 of 89.
 - These models grep badly: they often search for English phrases. In a sample of 40 different patterns per model, 15 to 20 matched nothing. The benchmark also shows only grep's first 100 lines, Mathlib's first. An agent that greps better would save less.
 
+## Third benchmark: PhysRAG's lookup, plan fixed before it ran
+
+Status: written on 28 December 2026. **Question:** does `physrag lookup --combined` save an agent tokens, and is it worth having
+over the Writer's own simpler search?
+
+| Arm | Tools |
+|---|---|
+| `grep` | grep, and reading a file's lines |
+| `find` | the same, and the Writer's `find_declaration`, as in the second benchmark |
+| `physrag` | the same as `grep`, and PhysRAG's `lookup` as `physrag mcp --combined` serves it: its own description and JSON |
+| `physrag short` | the same hits in the same order, cut to two lines each: name and statement, then file and line |
+
+- **Tasks:** the 89 of [fresh.tsv](fresh.tsv), asked for by meaning. **Models and limits** as in the second benchmark. All four
+  arms are run again, and take turns going first.
+- **Libraries:** the same three at Frontier's pins, for every arm. PhysRAG doesn't index Frontier today; this index, made for
+  the test, does.
+- **Primary measure and rule, for each model:** as before, `physrag` against `grep`. A saving counts if the 95% interval for tokens
+  saved is above zero and the interval for the change in tasks solved does not go below -10 points. "It saves tokens" without
+  naming a model needs all three.
+- **Is it worth having over `find`?** The same rule for `physrag`, and for `physrag short`, against `find`. If only the short form
+  passes, the shipped answer is too long, and that is what to change.
+- **Also reported:** tasks solved against `find`, with intervals; tokens not cached; the rank of the answer in each query's hits;
+  seconds; and each library by itself.
+- **No changes after the first result,** as before. A pilot first ran one task of an earlier benchmark in every arm, to see that
+  each model and PhysRAG fit on one runner. It isn't scored.
+
+**The pilot** ([run 52300333028](https://github.com/Sudo-RR/PhysRAG/actions/runs/52300333028)): all three models fit. Its check asked
+every arm to finish in time, which was wrong, since running out of time is a result: grep did on the 9B model, and `physrag short`
+on the 4B, which had asked for 50 hits a library. The check stopped the run before any scored task. Two changes to the running of
+the test followed: the pilot was taken out, and the tasks were split over 30 jobs a model instead of 15, so that four arms
+at the full 25 minutes a task fit in a job. The arms, tasks, limits, rules and PhysRAG itself are as planned.
+
+**Lost machines,** decided while the run was going, with nine task runs of one job seen: a job whose runner GitHub shuts down is run
+again whole once the run ends, and only the second attempt counts. Qwen3.5-4B's job 11 was the first. A job that fails for any
+other reason is reported.
+
+Two gpt-oss-20b jobs failed in other ways and are run again under the same rule, decided before any score was looked at. Job 25's
+download of the libraries broke off before its first task. Job 6's runner lost contact with GitHub partway; its log is gone, so
+whether the test itself overloaded the machine is unknown.
+
+**Known in advance.** `fresh.tsv` was used before, to score `find` and an earlier `--combined` that had no Frontier descriptions
+either. PhysRAG ranked its answers higher there (50.5 against 26.5 by meaning), so better ranks are expected; whether they save
+tokens is open. Nothing in PhysRAG was tuned on it. Several comparisons a model are made, without a correction for that. The other
+limits below still hold: these are small models, and none of this is a whole Writer session.
+
 ## What it cannot show
 
 - What Claude or Codex would save: a small model searches differently.
 - What a whole Writer session would save: nothing here is proved, built or reviewed.
 - An unbiased success rate: an agent (Claude) wrote the queries after reading the statements.
 
-[The workflow](../../.github/workflows/free-agent.yml) runs when its files change on `experiment/free-agent`. Its log holds every answer, tool call and token count.
+[The workflow](../../.github/workflows/free-agent.yml) runs when its files change on `experiment/agent-physrag`. Its log holds every answer, tool call and token count.

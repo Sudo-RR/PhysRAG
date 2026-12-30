@@ -1,0 +1,83 @@
+name: Ranked lookup, Qwen through PhysRAG's embedder
+
+# Step 3's sample test again, with Qwen3-Embedding-0.6B run by PhysRAG's own embedder on onnxruntime instead of llama.cpp
+# (experiments/ranked-lookup). No secret, no paid service, nothing released. Models are pinned in src/physrag/dense/models.py.
+
+on:
+  push:
+    branches: [feat/ranked-lookup]
+    paths: [.github/workflows/ranked-large-check.yml]
+
+permissions:
+  contents: read
+
+env:
+  STEP3: "52525059708"
+  BENCH: https://huggingface.co/datasets/project-numina/lean-explore-bench/resolve/b57a1b2d03d9f1b6737fe1893299ac6b2d5c1962/queries
+  DEVELOPMENT_SHA256: 9c346904e949893191ec423491f4db5c8ce559e5c0d9cdff85be50acd9abdad8
+  SCRIPT: experiments/ranked-lookup/large_check.py
+
+jobs:
+  embed:
+    name: Embed ${{ matrix.shard }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]
+    steps:
+      - &checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - &uv
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          version: "0.13.12"
+      - &install
+        name: Install locked dependencies
+        run: uv sync --locked --no-dev --extra dense
+      - &model
+        name: Fetch and check Qwen3-Embedding-0.6B
+        run: uv run --locked --no-dev --extra dense physrag dense fetch --model qwen3-embedding-0.6b --cache-dir "$RUNNER_TEMP/physrag"
+      - &sample
+        name: Step 3's sample
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: sample
+          path: ${{ runner.temp }}
+          run-id: ${{ env.STEP3 }}
+          github-token: ${{ github.token }}
+      - name: Embed
+        run: >-
+          uv run --locked --no-dev --extra dense python "$SCRIPT" embed "$RUNNER_TEMP/sample.jsonl" "$RUNNER_TEMP/physrag"
+          "$RUNNER_TEMP/part-${{ matrix.shard }}.npz" "${{ matrix.shard }}" 20
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: part-${{ matrix.shard }}
+          path: ${{ runner.temp }}/part-${{ matrix.shard }}.npz
+          retention-days: 7
+
+  score:
+    name: Score
+    needs: embed
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - *checkout
+      - *uv
+      - *install
+      - *model
+      - *sample
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          pattern: part-*
+          path: ${{ runner.temp }}/parts
+      - name: Score
+        run: |
+          curl -fsSL --proto-redir =https --retry 3 -o "$RUNNER_TEMP/development.jsonl" "$BENCH/development.jsonl"
+          echo "$DEVELOPMENT_SHA256  $RUNNER_TEMP/development.jsonl" | sha256sum -c
+          git fetch -q --depth 1 origin experiment/close-gap
+          git show FETCH_HEAD:experiments/close-gap/fresh.jsonl > "$RUNNER_TEMP/fresh.jsonl"
+          uv run --locked --no-dev --extra dense python "$SCRIPT" score "$RUNNER_TEMP/sample.jsonl" "$RUNNER_TEMP/physrag" \
+            "$RUNNER_TEMP/parts" "$RUNNER_TEMP/fresh.jsonl" "$RUNNER_TEMP/development.jsonl"

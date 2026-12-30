@@ -1,0 +1,67 @@
+name: Close the gap, speed checks
+
+# How fast a 0.6B search model embeds Mathlib's texts, and a free model writes descriptions, on a free runner
+# (experiments/close-gap). No secret, no paid service, nothing released. Models and server pinned by digest, on this
+# machine alone.
+
+on:
+  push:
+    branches: [experiment/close-gap]
+    paths: [.github/workflows/close-gap-probe.yml]
+
+permissions:
+  contents: read
+
+env:
+  SERVER_URL: https://github.com/ggml-org/llama.cpp/releases/download/b13368/llama-b13368-bin-ubuntu-x64.tar.gz
+  SERVER_SHA256: 20bc773e5520fd593df1cd7f51d9845f4b7e565296fbda940db739727358ba83
+  SCRIPT: experiments/close-gap/probe.py
+
+jobs:
+  probe:
+    name: ${{ matrix.what }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        what: [embed, describe]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          version: "0.13.12"
+      - name: Install locked dependencies
+        run: uv sync --locked --no-dev --extra dense
+      - name: The index of 26 December 2026
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ${{ runner.temp }}/store
+          key: lookup-index-51937985140
+          fail-on-cache-miss: true
+      - name: Fetch and check the descriptions
+        run: >-
+          uv run --locked --no-dev --extra dense physrag dense fetch --model mathlib-descriptions
+          --cache-dir "$RUNNER_TEMP/physrag"
+      - name: Texts
+        run: >-
+          uv run --locked --no-dev --extra dense python "$SCRIPT" texts "$RUNNER_TEMP/store" "$RUNNER_TEMP/physrag" .
+          "$RUNNER_TEMP/texts.jsonl" 2000
+      - name: Embed with Qwen3-Embedding-0.6B
+        if: matrix.what == 'embed'
+        run: |
+          bash experiments/close-gap/serve.sh \
+            https://huggingface.co/Qwen/Qwen3-Embedding-0.6B-GGUF/resolve/370f27d7550e0def9b39c1f16d3fbaa13aa67728/Qwen3-Embedding-0.6B-Q8_0.gguf \
+            06507c7b42688469c4e7298b0a1e16deff06caf291cf0a5b278c308249c3e439 \
+            --embedding --pooling last -c 16384 -np 16 -b 16384 -ub 2048
+          uv run --locked --no-dev --extra dense python "$SCRIPT" embed "$RUNNER_TEMP/texts.jsonl" http://127.0.0.1:8080
+      - name: Describe with gpt-oss-20b
+        if: matrix.what == 'describe'
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android
+          bash experiments/close-gap/serve.sh \
+            https://huggingface.co/ggml-org/gpt-oss-20b-GGUF/resolve/41e8a94d15d62070b36cf4553a0250717ecf46b8/gpt-oss-20b-MXFP4.gguf \
+            27cd6c432c7672cb812a92f611cf3ba7bbc35928262bb1e1253ff4ee6ae35901
+          uv run --locked --no-dev --extra dense python "$SCRIPT" describe "$RUNNER_TEMP/texts.jsonl" http://127.0.0.1:8080 30

@@ -1,0 +1,213 @@
+name: Fresh queries, Physlib
+
+# About 1,000 new search queries for Physlib declarations, made the same way as the Mathlib sets
+# (experiments/fresh-queries, LIBRARY=physlib), except that the mid-proof kind takes every declaration used in another
+# Physlib file, which is fewer than 250. Drawn at random from the index of 28 December 2026, written by gpt-oss-20b,
+# checked by Qwen3.5-9B, kept only if LeanExplore holds the declaration, fixed, and only then asked of LeanExplore.
+# PhysRAG is asked by ranked-final-physlib.yml. No secret, no paid service, and nothing is released. Physlib is read as text, never run.
+
+on:
+  push:
+    branches: [feat/best-physrag]
+    paths: [.github/workflows/fresh-queries-physlib.yml]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: fresh-queries-physlib-${{ github.ref }}
+  cancel-in-progress: false
+
+env:
+  STAGE: full
+  LIBRARY: physlib
+  DRAW_SEED: "20261231"
+  SECOND: "52556836392"  # the run that drew the second set; its declarations are left out too
+  FIRST: "52418013512"  # the run that drew the first set; its declarations are left out
+  BENCH: https://huggingface.co/datasets/project-numina/lean-explore-bench/resolve/b57a1b2d03d9f1b6737fe1893299ac6b2d5c1962
+  SCRIPT: experiments/fresh-queries/queries.py
+  SERVER_URL: https://github.com/ggml-org/llama.cpp/releases/download/b13368/llama-b13368-bin-ubuntu-x64.tar.gz
+  SERVER_SHA256: 20bc773e5520fd593df1cd7f51d9845f4b7e565296fbda940db739727358ba83
+  GPT_URL: https://huggingface.co/ggml-org/gpt-oss-20b-GGUF/resolve/41e8a94d15d62070b36cf4553a0250717ecf46b8/gpt-oss-20b-MXFP4.gguf
+  GPT_SHA256: 27cd6c432c7672cb812a92f611cf3ba7bbc35928262bb1e1253ff4ee6ae35901
+  QWEN_URL: https://huggingface.co/unsloth/Qwen3.5-9B-GGUF/resolve/3885219b6810b007914f3a7950a8d1b469d598a5/Qwen3.5-9B-Q4_K_M.gguf
+  QWEN_SHA256: 03b74727a860a56338e042c4420bb3f04b2fec5734175f4cb9fa853daf52b7e8
+
+jobs:
+  targets:
+    name: Draw the declarations
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - &checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - &uv
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          version: "0.13.12"
+      - &install
+        name: Install locked dependencies
+        run: uv sync --locked --no-dev --extra dense
+      - name: The index of 28 December 2026
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: index
+          path: ${{ runner.temp }}/store
+          run-id: ${{ env.FIRST }}
+          github-token: ${{ github.token }}
+      - name: Fetch Physlib at the index's commit
+        run: |
+          commit=$(cat "$RUNNER_TEMP"/store/*/manifest.json | jq -rs 'last.corpus[] | select(.source == "physlib") | .commit')
+          [[ "$commit" =~ ^[0-9a-f]{40}$ ]]
+          git init -q "$RUNNER_TEMP/library"
+          git -C "$RUNNER_TEMP/library" fetch -q --depth 1 https://github.com/leanprover-community/physlib.git "$commit"
+          git -C "$RUNNER_TEMP/library" -c core.symlinks=false checkout -q "$commit"
+      - name: Fetch and check the benchmark's queries, whose answers are left out
+        run: |
+          curl -fsSL --proto-redir =https --retry 3 -o "$RUNNER_TEMP/development.jsonl" "$BENCH/queries/development.jsonl"
+          curl -fsSL --proto-redir =https --retry 3 -o "$RUNNER_TEMP/test.jsonl" "$BENCH/queries/test.jsonl"
+          echo "9c346904e949893191ec423491f4db5c8ce559e5c0d9cdff85be50acd9abdad8  $RUNNER_TEMP/development.jsonl" | sha256sum -c
+          echo "ce5484ebafca5fa8ed3796b20987904a63b7ed590be172bcd4561549d145b875  $RUNNER_TEMP/test.jsonl" | sha256sum -c
+      - name: The first set's declarations, left out
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: targets
+          path: ${{ runner.temp }}/first
+          run-id: ${{ env.FIRST }}
+          github-token: ${{ github.token }}
+      - name: The second set's declarations, left out
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: targets
+          path: ${{ runner.temp }}/second
+          run-id: ${{ env.SECOND }}
+          github-token: ${{ github.token }}
+      - name: Draw
+        run: >-
+          uv run --locked --no-dev --extra dense python "$SCRIPT" targets "$RUNNER_TEMP/store" . "$RUNNER_TEMP/library"
+          "$RUNNER_TEMP/all.jsonl" "$RUNNER_TEMP/development.jsonl" "$RUNNER_TEMP/test.jsonl"
+          "$RUNNER_TEMP/first/targets.jsonl" "$RUNNER_TEMP/second/targets.jsonl" experiments/fresh-queries/mathlibqr-names.txt experiments/final-retrieval/results/fields/queries.jsonl
+          experiments/frontier-search/queries.tsv experiments/free-agent/tasks.tsv experiments/writer-comparison/fresh.tsv
+      - name: Keep this stage's
+        run: |
+          pilot=$([ "$STAGE" = pilot ] && echo true || echo false)
+          jq -c --argjson pilot "$pilot" 'select(.pilot == $pilot)' "$RUNNER_TEMP/all.jsonl" > "$RUNNER_TEMP/targets.jsonl"
+          wc -l "$RUNNER_TEMP/targets.jsonl"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: targets
+          path: ${{ runner.temp }}/targets.jsonl
+          retention-days: 30
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: index
+          path: ${{ runner.temp }}/store
+          retention-days: 30
+
+  write:
+    name: Write ${{ matrix.shard }}
+    needs: targets
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]
+    steps:
+      - *checkout
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: targets
+          path: ${{ runner.temp }}
+      - &gpt
+        name: Start gpt-oss-20b
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android
+          bash experiments/fresh-queries/serve.sh "$GPT_URL" "$GPT_SHA256"
+      - name: Write the queries
+        run: >-
+          python3 "$SCRIPT" write "$RUNNER_TEMP/targets.jsonl" http://127.0.0.1:8080
+          "$RUNNER_TEMP/written-${{ matrix.shard }}.jsonl" "${{ matrix.shard }}" "${{ strategy.job-total }}"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: written-${{ matrix.shard }}
+          path: ${{ runner.temp }}/written-*.jsonl
+          retention-days: 30
+
+  accept:
+    name: Accept ${{ matrix.shard }}
+    needs: write
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]
+    steps:
+      - *checkout
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          pattern: "{targets,written-*}"
+          merge-multiple: true
+          path: ${{ runner.temp }}
+      - &qwen
+        name: Start Qwen3.5-9B
+        run: bash experiments/fresh-queries/serve.sh "$QWEN_URL" "$QWEN_SHA256"
+      - name: Grade each declaration for its query
+        run: |
+          cat "$RUNNER_TEMP"/written-*.jsonl > "$RUNNER_TEMP/written.jsonl"
+          python3 "$SCRIPT" tasks "$RUNNER_TEMP/targets.jsonl" "$RUNNER_TEMP/written.jsonl" "$RUNNER_TEMP/tasks.jsonl"
+          python3 "$SCRIPT" judge "$RUNNER_TEMP/tasks.jsonl" http://127.0.0.1:8080 \
+            "$RUNNER_TEMP/accepted-${{ matrix.shard }}.jsonl" "${{ matrix.shard }}" "${{ strategy.job-total }}"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: accepted-${{ matrix.shard }}
+          path: ${{ runner.temp }}/accepted-*.jsonl
+          retention-days: 30
+
+  freeze:
+    name: Fix the set
+    needs: accept
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - *checkout
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          pattern: "{targets,written-*,accepted-*}"
+          merge-multiple: true
+          path: ${{ runner.temp }}
+      - name: Keep the first 250 of each kind that both tools hold
+        run: |
+          cat "$RUNNER_TEMP"/written-*.jsonl > "$RUNNER_TEMP/written.jsonl"
+          cat "$RUNNER_TEMP"/accepted-*.jsonl > "$RUNNER_TEMP/accepted.jsonl"
+          python3 -u "$SCRIPT" freeze "$RUNNER_TEMP/targets.jsonl" "$RUNNER_TEMP/written.jsonl" \
+            "$RUNNER_TEMP/accepted.jsonl" "$RUNNER_TEMP/queries.jsonl"
+          sha256sum "$RUNNER_TEMP/queries.jsonl"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: queries
+          path: ${{ runner.temp }}/queries.jsonl
+          retention-days: 30
+
+  leanexplore:
+    name: Ask LeanExplore
+    needs: freeze
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - *checkout
+      - &queries
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: queries
+          path: ${{ runner.temp }}
+      - name: Ask, at most 30 times a minute
+        run: python3 -u "$SCRIPT" ask "$RUNNER_TEMP/queries.jsonl" "$RUNNER_TEMP/leanexplore.jsonl"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: leanexplore
+          path: ${{ runner.temp }}/leanexplore.jsonl
+          retention-days: 30

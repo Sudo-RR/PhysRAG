@@ -1,7 +1,7 @@
 name: Free agent benchmark
 
-# Small open models on free runners look for Lean declarations with grep alone, and with grep plus
-# the Writer's declaration search. Every token is counted
+# Small open models on free runners look for Lean declarations with grep alone, with grep plus the
+# Writer's declaration search, and with grep plus PhysRAG's lookup. Every token is counted
 # (experiments/free-agent). No paid service, no key and no secret. Git fetches the three libraries
 # at fixed commits; nothing in them is run. The models and the program that runs them are pinned
 # by digest. A model can only call the benchmark's read-only tools, and its server listens on its
@@ -9,12 +9,9 @@ name: Free agent benchmark
 
 on:
   push:
-    branches: [experiment/free-agent]
+    branches: [experiment/agent-physrag]
     paths:
       - .github/workflows/free-agent.yml
-      - experiments/free-agent/*.py
-      - experiments/free-agent/*.tsv
-      - experiments/free-agent/*.txt
   workflow_dispatch:
 
 permissions:
@@ -26,17 +23,60 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  index:
+    name: PhysRAG's index, with Frontier
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - &checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - &uv
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          version: "0.13.12"
+      - &install
+        name: Install locked dependencies
+        run: uv sync --locked --no-dev --extra dense
+      - name: An earlier index, whose vectors are used again
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ${{ runner.temp }}/store
+          key: lookup-index-51937985140
+          fail-on-cache-miss: true
+      - &models
+        name: Fetch and check PhysRAG's models and descriptions
+        run: >-
+          uv run --locked --no-dev --extra dense physrag dense fetch --model bge-small-en-v1.5
+          --model gte-reranker-modernbert-base --model mathlib-descriptions
+          --cache-dir "$RUNNER_TEMP/physrag"
+      - name: Build the index at Frontier's pins
+        run: |
+          git init -q "$RUNNER_TEMP/project"
+          git -C "$RUNNER_TEMP/project" fetch -q --depth 1000000 https://frontier.physlib.io/PhyslibFrontier HEAD
+          git -C "$RUNNER_TEMP/project" -c core.symlinks=false checkout -q 9e0e69f
+          git -C "$RUNNER_TEMP/project" branch pin
+          uv run --locked --no-dev --extra dense python experiments/writer-comparison/compare.py index \
+            "$RUNNER_TEMP/store" "$RUNNER_TEMP/physrag" . "$RUNNER_TEMP/project" "$RUNNER_TEMP/index"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: agent-index
+          path: ${{ runner.temp }}/index
+          retention-days: 7
+
   trial:
     name: ${{ matrix.model }} ${{ matrix.shard }}
+    needs: index
     runs-on: ubuntu-latest
     timeout-minutes: 345
     strategy:
       fail-fast: false
       # Leaves runners free for the daily rebuild and other repositories.
-      max-parallel: 16
+      max-parallel: 18
       matrix:
         model: [Qwen3.5-4B, Qwen3.5-9B, gpt-oss-20b]
-        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14]
+        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29]
         include:
           - model: Qwen3.5-4B
             url: https://huggingface.co/ggml-org/Qwen3.5-4B-GGUF/resolve/8d43d974efc48399cb58957ad49c8b26bf5a109c/Qwen3.5-4B-Q4_K_M.gguf
@@ -48,14 +88,9 @@ jobs:
             url: https://huggingface.co/ggml-org/gpt-oss-20b-GGUF/resolve/41e8a94d15d62070b36cf4553a0250717ecf46b8/gpt-oss-20b-MXFP4.gguf
             sha256: 27cd6c432c7672cb812a92f611cf3ba7bbc35928262bb1e1253ff4ee6ae35901
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
-      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
-        with:
-          version: "0.13.12"
-      - name: Install locked dependencies
-        run: uv sync --locked --no-dev --extra dense
+      - *checkout
+      - *uv
+      - *install
       - name: Fetch the libraries at Frontier's pins
         run: |
           get() {
@@ -85,10 +120,16 @@ jobs:
           echo "$SERVER_SHA256  $RUNNER_TEMP/server.tar.gz" | sha256sum -c
           echo "$MODEL_SHA256  $RUNNER_TEMP/model.gguf" | sha256sum -c
           tar -xzf "$RUNNER_TEMP/server.tar.gz" -C "$RUNNER_TEMP/server"
-      - name: Make the search index
+      - name: Fetch PhysRAG's index
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: agent-index
+          path: ${{ runner.temp }}/index
+      - *models
+      - name: Make the Writer's search index
         run: >-
           PYTHONPATH=src uv run --locked --no-dev --extra dense python experiments/free-agent/trial.py
-          "$RUNNER_TEMP/sources" "$RUNNER_TEMP/work" - "" 0 1
+          "$RUNNER_TEMP/sources" "$RUNNER_TEMP/work" - "" 0 1 "$RUNNER_TEMP/index" "$RUNNER_TEMP/physrag"
       - name: Run the tasks
         env:
           MODEL: ${{ matrix.model }}
@@ -101,4 +142,5 @@ jobs:
             http://127.0.0.1:8080/health || { tail -50 "$RUNNER_TEMP/server.log"; exit 1; }
           PYTHONPATH=src uv run --locked --no-dev --extra dense \
             python experiments/free-agent/trial.py "$RUNNER_TEMP/sources" "$RUNNER_TEMP/work" \
-            http://127.0.0.1:8080 "$MODEL" "$SHARD" 15
+            http://127.0.0.1:8080 "$MODEL" "$SHARD" 30 \
+            "$RUNNER_TEMP/index" "$RUNNER_TEMP/physrag"
