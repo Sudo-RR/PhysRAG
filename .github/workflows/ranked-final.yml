@@ -10,10 +10,7 @@ name: Ranked lookup, final evaluation
 # released: the index and the trees are workflow artifacts. Models are pinned in src/physrag/dense/models.py.
 
 on:
-  workflow_dispatch:
-  push:
-    branches: [feat/best-physrag]
-    paths: [.github/workflows/ranked-final.yml]
+  workflow_dispatch:  # started by hand once the third set is fixed; never by a push
 
 permissions:
   contents: read

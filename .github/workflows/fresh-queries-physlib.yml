@@ -1,9 +1,10 @@
 name: Fresh queries, Physlib
 
-# 1,000 new search queries for Physlib declarations, made the same way as the Mathlib sets (experiments/fresh-queries,
-# LIBRARY=physlib): drawn at random from the index of 28 December 2026, written by gpt-oss-20b, checked by Qwen3.5-9B,
-# kept only if LeanExplore holds the declaration, fixed, and only then asked of LeanExplore. PhysRAG is asked by
-# ranked-final-physlib.yml. No secret, no paid service, and nothing is released. Physlib is read as text, never run.
+# About 1,000 new search queries for Physlib declarations, made the same way as the Mathlib sets
+# (experiments/fresh-queries, LIBRARY=physlib), except that the mid-proof kind takes every declaration used in another
+# Physlib file, which is fewer than 250. Drawn at random from the index of 28 December 2026, written by gpt-oss-20b,
+# checked by Qwen3.5-9B, kept only if LeanExplore holds the declaration, fixed, and only then asked of LeanExplore.
+# PhysRAG is asked by ranked-final-physlib.yml. No secret, no paid service, and nothing is released. Physlib is read as text, never run.
 
 on:
   push:

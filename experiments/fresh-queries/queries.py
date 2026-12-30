@@ -181,7 +181,9 @@ def targets(store: str, repo: str, mathlib: str, out: str, *used: str) -> None:
     for number in range(PILOT + max(DRAWN.values())):
         for kind in (k for k in KINDS if number < PILOT + DRAWN[k]):
             source = needed if kind == "need" else iter(rows)
-            row = next(row for row in source if row["name"] not in taken)
+            row = next((row for row in source if row["name"] not in taken), None)
+            if row is None:  # Physlib has few declarations used in another file: take them all
+                continue
             taken.add(row["name"])
             others = [o for o in files[row["path"]] if o is not row]
             near = sorted(others, key=lambda o: (abs(o["line"] - row["line"]), o["name"]))[:2]
