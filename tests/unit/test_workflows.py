@@ -13,7 +13,11 @@ WORKFLOWS = sorted((Path(__file__).resolve().parents[2] / ".github" / "workflows
 PINNED = re.compile(r"[A-Za-z0-9_.-]+/[A-Za-z0-9_./-]+@[0-9a-f]{40}")
 # The one job whose token may write: it publishes the scheduled rebuild's index as a
 # release (ADR 0005, decision 4).
-WRITERS = {("rebuild.yml", "publish"): {"contents": "write"}}
+WRITERS = {
+    ("rebuild.yml", "publish"): {"contents": "write"},
+    # Starts the rebuild when PhyslibFrontier moves; it checks out and runs nothing.
+    ("watch-frontier.yml", "watch"): {"contents": "read", "actions": "write"},
+}
 
 
 def load(path: Path) -> dict[Any, Any]:
@@ -59,7 +63,8 @@ def test_actions_are_pinned_by_commit(path: Path) -> None:
 @pytest.mark.parametrize("path", WORKFLOWS, ids=lambda path: path.name)
 def test_checkout_does_not_keep_credentials(path: Path) -> None:
     checkouts = [s for s in steps(load(path)) if s.get("uses", "").startswith("actions/checkout@")]
-    assert checkouts
+    # The watcher checks out nothing, so it has no credentials to keep.
+    assert checkouts or path.name == "watch-frontier.yml"
     assert all(step.get("with", {}).get("persist-credentials") is False for step in checkouts)
 
 
@@ -91,7 +96,21 @@ def test_downloads_are_checked_against_a_digest(path: Path) -> None:
 
 
 def test_the_rebuild_is_scheduled() -> None:
-    assert [path.name for path in SCHEDULED] == ["rebuild.yml"]
+    assert [path.name for path in SCHEDULED] == ["rebuild.yml", "watch-frontier.yml"]
+
+
+def test_the_watcher_watches_the_registered_frontier_and_runs_nothing() -> None:
+    root = Path(__file__).resolve().parents[2]
+    sources = yaml.safe_load((root / "config" / "sources.yaml").read_text(encoding="utf-8"))
+    frontier = next(s for s in sources["sources"] if s["id"] == "frontier")
+    watch = load(root / ".github" / "workflows" / "watch-frontier.yml")["jobs"]["watch"]
+    env = watch["steps"][0]["env"]
+    assert (env["URL"], env["REF"]) == (frontier["url"], frontier["ref"])
+    actions = [step["uses"].split("@")[0] for step in watch["steps"] if "uses" in step]
+    assert actions == ["actions/cache/restore", "actions/cache/save"]
+    started = [step["run"] for step in watch["steps"] if "gh workflow run" in step.get("run", "")]
+    assert len(started) == 1
+    assert "gh workflow run rebuild.yml " in started[0]
 
 
 def test_the_job_that_publishes_runs_nothing_from_the_repository() -> None:

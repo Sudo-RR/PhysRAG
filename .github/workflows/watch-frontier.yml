@@ -1,0 +1,90 @@
+name: Watch PhyslibFrontier
+
+# Starts the rebuild soon after PhyslibFrontier changes, instead of waiting for its six-hourly
+# schedule, which GitHub often starts hours late (docs/lookup.md, "The scheduled rebuild").
+# Every merged Frontier change, including a version bump that moves its Physlib and Mathlib
+# pins, moves its newest commit; the rebuild then reads all three again (ADR 0008).
+#
+# Every 15 minutes it compares the newest commit of Frontier's mirror with the Frontier commit
+# of the newest published index, and starts the rebuild on the default branch when they
+# differ. It starts at most one rebuild per Frontier commit, so a rebuild that fails or makes
+# no new index isn't started again every 15 minutes: the six-hourly schedule retries it.
+#
+# The job checks out nothing and runs no PhysRAG code, only git ls-remote and the runner's
+# gh. Its token can start workflows (actions: write) and read the repository; nothing else.
+
+on:
+  schedule:
+    - cron: "*/15 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: watch-frontier
+  cancel-in-progress: false
+
+jobs:
+  watch:
+    name: Start the rebuild if Frontier moved
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      actions: write  # to start rebuild.yml
+    steps:
+      - name: Frontier's newest commit, and the published index's
+        id: compare
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          # The frontier source's url and ref in config/sources.yaml (a test checks they match).
+          URL: https://github.com/physlib-community/PhyslibFrontier_mirror.git
+          REF: refs/heads/main
+        run: |
+          set -euo pipefail
+          head="$(timeout 60 git ls-remote "$URL" "$REF" | cut -f1)"
+          if [[ ! "$head" =~ ^[0-9a-f]{40}$ ]]; then
+            echo "no commit for $REF at $URL: '$head'" >&2
+            exit 1
+          fi
+          # The newest index release, chosen as physrag dense download chooses it: by tag name.
+          tag="$(gh release list --limit 1000 --json tagName \
+            --jq '.[].tagName | select(test("^index-[0-9]{8}T[0-9]{12}Z$"))' | sort -r | head -n 1)"
+          live=""
+          if [ -n "$tag" ]; then
+            gh release download "$tag" --pattern manifest.json --dir "$RUNNER_TEMP/live"
+            live="$(jq -r '[.corpus[] | select(.source == "frontier") | .commit][0] // ""' \
+              "$RUNNER_TEMP/live/manifest.json")"
+          fi
+          echo "Frontier: $head; published index ${tag:-none}: ${live:-no Frontier}" >> "$GITHUB_STEP_SUMMARY"
+          echo "head=$head" >> "$GITHUB_OUTPUT"
+          if [ "$head" = "$live" ]; then echo "moved=false" >> "$GITHUB_OUTPUT"
+          else echo "moved=true" >> "$GITHUB_OUTPUT"; fi
+      - name: Whether a rebuild was already started for this commit
+        id: seen
+        if: steps.compare.outputs.moved == 'true'
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ${{ runner.temp }}/seen
+          key: watch-frontier-${{ steps.compare.outputs.head }}
+          lookup-only: true
+      - name: Start the rebuild
+        if: steps.compare.outputs.moved == 'true' && steps.seen.outputs.cache-hit != 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          HEAD_COMMIT: ${{ steps.compare.outputs.head }}
+          BRANCH: ${{ github.event.repository.default_branch }}
+        run: |
+          set -euo pipefail
+          gh workflow run rebuild.yml --ref "$BRANCH"
+          mkdir -p "$RUNNER_TEMP/seen" && echo "$HEAD_COMMIT" > "$RUNNER_TEMP/seen/commit"
+          echo "Started the rebuild for Frontier $HEAD_COMMIT" >> "$GITHUB_STEP_SUMMARY"
+      - name: Remember the commit
+        if: steps.compare.outputs.moved == 'true' && steps.seen.outputs.cache-hit != 'true'
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ${{ runner.temp }}/seen
+          key: watch-frontier-${{ steps.compare.outputs.head }}
