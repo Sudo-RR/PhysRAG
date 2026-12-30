@@ -24,9 +24,10 @@ the entry says so. See [Errors and corrections](#errors-and-corrections).
 8. [Phase 5, 28 to 29 December: new queries, and LeanExplore today](#phase-5-28-to-29-december)
 9. [Phase 6, 29 December: four fast tests to close the gap](#phase-6-29-december)
 10. [Phase 7, 29 to 30 December: the ranked lookup](#phase-7-29-to-30-december)
-11. [Negative results](#negative-results)
-12. [Errors and corrections](#errors-and-corrections)
-13. [How to reproduce](#how-to-reproduce)
+11. [The other systems, and what PhysRAG took from them](#the-other-systems-and-what-physrag-took-from-them)
+12. [Negative results](#negative-results)
+13. [Errors and corrections](#errors-and-corrections)
+14. [How to reproduce](#how-to-reproduce)
 
 ## Where PhysRAG stands
 
@@ -263,6 +264,31 @@ sets (development 68.2, second set 63.1) and dropped answers from the 30 (88% ag
 **7.7 The final evaluation.** Plan and criteria fixed before the third set existed: see
 [ranked-lookup, "Final evaluation"](ranked-lookup/README.md#final-evaluation-plan-fixed-on-30-december-2026-before-the-third-set-existed).
 *Result to be added.*
+
+## The other systems, and what PhysRAG took from them
+
+From the systems' papers, public code and live services, read on 28 and 29 December 2026. Parameter counts are of the
+models a query runs through.
+
+| System | Candidates | Ordering | Models at query time | Development score (graded) |
+|---|---|---|---|---|
+| Lumen (LeanExplore's development version; tuned on the development split) | Qwen3-Embedding-8B over name, statement and description (1,000) + BM25 (1,000) | LightGBM, then Qwen3-Reranker-4B on about 135, a second LightGBM, then a paid closed model on 20 | about 11.6B + closed | 92.6 |
+| Lean Finder | one fine-tuned 7 to 8B embedder over formal text | none | about 8B | 84.2 |
+| LeanSearch | embeddings over AI-written descriptions with the statement | a large reranker on the first 50 | about 11.6B | 73.7 |
+| Octo Search | Qwen3-Embedding-8B, 512 dimensions, over informal and formal text | none (reranker off) | about 7.6B | 68.8 |
+| LeanExplore, November | BM25 on names + embeddings of descriptions | reciprocal rank fusion, dependents, Qwen3-Reranker-0.6B (mis-prompted until 24 November) | about 1.2B | 50.6 |
+| LeanExplore, live, 29 December | as above, plus trees and a hosted decision model | | not published | 85.0 on 20 queries |
+| **PhysRAG ranked lookup** | bge-small (33M), Qwen3-Embedding-0.6B (8-bit), BM25 over names, docstrings and descriptions | LightGBM chooses 30; gte-reranker-modernbert-base (149M); LightGBM orders | about 0.8B, CPU only | 70.0 strict |
+
+**What PhysRAG took:** BM25 fused with embeddings (LeanExplore); AI-written descriptions from LeanSearch v2 (Apache-2.0)
+in the keyword index and the reranked text; two LightGBM stages around a cross-encoder (Lumen); Qwen3-Embedding-0.6B as an
+extra search (LeanExplore uses it alone); use counts (LeanExplore's dependents count). **What it did not:** 4 to 8B models,
+a hosted or paid stage, Lean Finder's RL-written training queries, and LeanExplore's own descriptions, which the benchmark's
+query writer saw.
+
+**Lessons that held for PhysRAG:** lexical trees plateau without the cross-encoder's score (Lumen's paper; phase 7.5
+agrees); realistic training queries matter more than their number (Lean Finder V2; the second trees gained most from
+benchmark-style queries); a small reranker can hurt (Octo with Qwen3-Reranker-0.6B; round 8 agrees).
 
 ## Negative results
 
