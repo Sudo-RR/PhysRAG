@@ -19,7 +19,7 @@ A control counts as **Built** only when a test shows it working, and that test i
 
 ## Who might attack
 
-- **Upstream repositories.** A contributor, a compromised maintainer account or a hostile fork. Any approved source can turn hostile. Tau Ceti, untrusted by policy, was removed from the registry on 8 December 2026 because the maintainer does not trust it, so PhysRAG no longer fetches, reads or indexes it. Physlib Alpha's `Mathematics/TauCeti` folder, namespace `TauCeti`, is left out of the index too.
+- **Upstream repositories.** A contributor, a compromised maintainer account or a hostile fork. Any approved source can turn hostile. Tau Ceti, untrusted by policy, was removed from the registry on 8 December 2026 because the maintainer does not trust it, so PhysRAG no longer fetches, reads or indexes it. Physlib Alpha's `Mathematics/TauCeti` folder, namespace `TauCeti`, is left out of the index too. PhyslibFrontier is read from its GitHub mirror, `physlib-community/PhyslibFrontier_mirror`, through the same Git fetcher and registry checks as every source; only changes merged in its Gerrit reach the mirror.
 - **Dependencies** named in a Lake manifest.
 - **The network and hosting:** the Git host, a mirror, a CDN or a cache bucket.
 - **Query senders** against a hosted deployment.

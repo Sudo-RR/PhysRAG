@@ -69,18 +69,19 @@ def test_schema_is_valid_draft_2020_12() -> None:
 def test_committed_order_is_adr_0005s_and_matches_the_registry() -> None:
     order = load_order(COMMITTED, load_registry(REGISTRY))
     assert [(library.id, library.name) for library in order.libraries] == [
+        ("frontier", "PhyslibFrontier"),
         ("physlib", "Physlib"),
-        ("physlib-alpha", "Physlib Alpha"),
         ("mathlib", "Mathlib"),
     ]
-    assert order.libraries[1].roots == (
+    assert [library.id for library in order.off] == ["physlib-alpha"]
+    assert order.off[0].roots == (
         LibraryRoot("physlib", "PhyslibAlpha"),
         LibraryRoot("physlib", "QuantumInfo"),
     )
     assert [library.id for library in order.ordered(mathematics=True)] == [
         "mathlib",
+        "frontier",
         "physlib",
-        "physlib-alpha",
     ]
     assert order.per_library == 5
 
@@ -117,6 +118,26 @@ def test_one_library_may_hold_roots_of_several_sources() -> None:
     raw["mathematics_first"] = "core"
     order = parse_order(yaml.safe_dump(raw), registry())
     assert order.ordered(mathematics=True) == order.libraries
+
+
+def test_a_library_switched_off_is_left_out_but_still_places_its_roots() -> None:
+    raw = document()
+    raw["libraries"][1]["enabled"] = False
+    order = parse_order(yaml.safe_dump(raw), registry())
+    assert [library.id for library in order.libraries] == ["core", "maths", "far"]
+    assert [library.id for library in order.off] == ["extra"]
+    assert order.switched_off() == frozenset({LibraryRoot("lib", "Extra")})
+    assert LibraryRoot("lib", "Extra") not in order.library_of()
+
+
+def test_the_mathematics_library_and_at_least_one_library_must_be_on() -> None:
+    raw = document()
+    for library in raw["libraries"]:
+        library["enabled"] = False
+    assert problems_in(raw) == [
+        ("mathematics_first", "no library has the ID maths"),
+        ("libraries", "every library is switched off"),
+    ]
 
 
 def test_every_problem_is_reported() -> None:

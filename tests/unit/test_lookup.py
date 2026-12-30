@@ -514,6 +514,23 @@ def test_rows_the_registry_now_excludes_are_not_served(world: World) -> None:
     }
 
 
+def test_a_library_switched_off_is_never_served(world: World) -> None:
+    on = order_of("Core", "Zeta")
+    order = replace(on, libraries=(on.libraries[0], on.libraries[2]), off=(on.libraries[1],))
+    engine = Lookup(DenseIndex(world.index), order, list(world.sources))
+    assert not engine.exact("twinA")
+    embedder = tiny_embedder(world.model)
+    words = engine.find(
+        "twin",
+        mathematics=False,
+        embed=lambda query: embedder.embed([query], query=True),
+        per_library=50,
+    )
+    assert [group.library.id for group in words.groups] == ["core", "maths"]
+    paths = {DenseIndex(world.index).rows[hit.row][1] for g in words.groups for hit in g.hits}
+    assert "Extra/Twins.lean" not in paths
+
+
 def test_bad_settings_are_reported(lookup: Runner, tmp_path: Path) -> None:
     broken = tmp_path / "lookup.yaml"
     broken.write_text(yaml.safe_dump({**ORDER, "per_library": 0}), encoding="utf-8")

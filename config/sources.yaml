@@ -38,3 +38,16 @@ sources:
     licence: {spdx: Apache-2.0}
     update: {poll_seconds: 300, track_dependency_pins: true}
     trust: {source: approved, execution: isolated}
+
+  # PhyslibFrontier: reviewed in Gerrit, mirrored to GitHub on every merge. It pins Physlib and
+  # Mathlib; the rebuild indexes both at those pins, so hits exist in the Writer's build.
+  - id: frontier
+    url: https://github.com/physlib-community/PhyslibFrontier_mirror.git
+    ref: refs/heads/main
+    adapter: lean4_lake
+    roots:
+      - {module: PhyslibFrontier, tier: reviewed}
+    dependency_policy: manifest_locked
+    licence: {spdx: Apache-2.0}
+    update: {poll_seconds: 300, track_dependency_pins: true}
+    trust: {source: approved, execution: isolated}

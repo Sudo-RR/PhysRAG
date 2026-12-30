@@ -6,12 +6,18 @@
 schema_version: 1
 
 libraries:
+  - id: frontier
+    name: PhyslibFrontier
+    roots:
+      - {source: frontier, module: PhyslibFrontier}
   - id: physlib
     name: Physlib
     roots:
       - {source: physlib, module: Physlib}
   - id: physlib-alpha
     name: Physlib Alpha
+    # Off: an agent building on Physlib or PhyslibFrontier can't import Alpha. Set true to search it.
+    enabled: false
     roots:
       - {source: physlib, module: PhyslibAlpha}
       - {source: physlib, module: QuantumInfo}

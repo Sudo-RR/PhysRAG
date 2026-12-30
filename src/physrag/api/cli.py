@@ -1471,6 +1471,12 @@ def quality_command(args: argparse.Namespace, out: TextIO, err: TextIO) -> int:
         known = quality.load_known_answers(args.queries, service.order)
     except quality.KnownAnswersInvalid as invalid:
         return _report_problems(args.queries.as_posix(), invalid.problems, err)
+    off = {library.id for library in service.order.off}
+    if skipped := sum(query.library in off for query in known):
+        err.write(
+            f"note: left out {skipped} queries for libraries switched off in the lookup order\n"
+        )
+        known = tuple(query for query in known if query.library not in off)
     try:
         results = quality.measure(
             known,

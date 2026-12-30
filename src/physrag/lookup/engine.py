@@ -150,6 +150,7 @@ class Lookup:
         source's ``exclude`` list leaves out, in an index built before it did, are not served."""
         by_id = {source.id: source for source in sources}
         library_of = order.library_of()
+        off = order.switched_off()
         spans: dict[str, list[Span]] = {library.id: [] for library in order.libraries}
         names: dict[str, list[int]] = {}
         for source_id, (low, high) in index.ranges.items():
@@ -164,14 +165,17 @@ class Lookup:
                 if library_id is None and excluded(source, path):
                     library_id = placed[path] = ""
                 if library_id is None:
-                    module = root_module(source, path)
-                    library = library_of.get(LibraryRoot(source_id, module or ""))
-                    if library is None:
+                    root = LibraryRoot(source_id, root_module(source, path) or "")
+                    library = library_of.get(root)
+                    if root in off:
+                        library_id = placed[path] = ""
+                    elif library is None:
                         raise LookupFailed(
                             f"{path} in source {source_id} is under no library's roots; the "
                             "index and the lookup order disagree"
                         )
-                    library_id = placed[path] = library.id
+                    else:
+                        library_id = placed[path] = library.id
                 if library_id != current:
                     if current:
                         spans[current].append((start, row))
