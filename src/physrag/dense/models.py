@@ -245,13 +245,56 @@ DESCRIPTIONS: Final = DescriptionSet(
     ),
 )
 
-type PinnedModel = EmbeddingModel | RerankerModel | DescriptionSet
+
+@dataclass(frozen=True, slots=True)
+class TreeSet:
+    """The ranked lookup's trees (ADR 0007): LightGBM text, numbers only, published as a
+    release of this repository and fetched and checked like a model."""
+
+    id: str
+    repository: str
+    tag: str
+    licence: str
+    choose: ModelFile
+    order: ModelFile
+    about: ModelFile
+
+    @property
+    def revision(self) -> str:
+        """The release tag, which names the trees as a commit names a model."""
+        return self.tag
+
+    @property
+    def files(self) -> tuple[ModelFile, ModelFile, ModelFile]:
+        return (self.choose, self.order, self.about)
+
+    def url(self, file: ModelFile) -> str:
+        return f"https://github.com/{self.repository}/releases/download/{self.tag}/{file.path}"
+
+
+TREES: Final = TreeSet(
+    id="ranked-trees",
+    repository="Sudo-RR/PhysRAG",
+    tag="trees-20261230",
+    licence="Apache-2.0",
+    choose=ModelFile(
+        "choose.txt", 365_147, "a4ca904569686894618b847d9283228de08eec8d6c1dca6125f06a51bf22e8c5"
+    ),
+    order=ModelFile(
+        "order.txt", 359_978, "8c0d6b8e15b2e360060a426e269b0fc38e27775d96cd7367e587f50a2930d4dc"
+    ),
+    about=ModelFile(
+        "ranker.json", 38, "c05bc0933851b76a3e4474f95eb6cb95f2e9b49a909769d70df69123aa4109cf"
+    ),
+)
+
+type PinnedModel = EmbeddingModel | RerankerModel | DescriptionSet | TreeSet
 
 
 def pinned() -> dict[str, PinnedModel]:
-    """Everything ``physrag dense fetch`` can fetch, by ID: embedding models, rerankers and
-    the descriptions."""
-    return {**MODELS, **RERANKERS, DESCRIPTIONS.id: DESCRIPTIONS}
+    """Everything ``physrag dense fetch`` can fetch, by ID: embedding models, rerankers, the
+    descriptions and the ranked lookup's trees."""
+    return {**MODELS, **RERANKERS, DESCRIPTIONS.id: DESCRIPTIONS, TREES.id: TREES}
 
 
 def local_path(models_dir: Path, model: PinnedModel, file: ModelFile) -> Path:

@@ -386,29 +386,40 @@ uv run physrag mcp --combined --index runs/lookup
 
 The plan, every hit and the limits are in [experiments/leanexplore-bench](../experiments/leanexplore-bench/README.md).
 
-## Ranked lookup (experimental)
+## Ranked lookup, the default once fetched
 
-`--ranked DIR` chooses and orders each library's candidates with small decision trees, read from `DIR`
-([experiments/ranked-lookup](../experiments/ranked-lookup/README.md)). It does what `--combined` does, and more:
+The ranked lookup chooses and orders each library's candidates with small decision trees
+([experiments/ranked-lookup](../experiments/ranked-lookup/README.md), [ADR 0007](adr/0007-ranked-lookup.md)). It does what
+`--combined` does, and more. With no search option, `physrag lookup`, `mcp`, `serve` and `quality` use it as soon as its
+trees are fetched and the live index holds Qwen's vectors, which every published index has from 30 December 2026:
 
 ```bash
-uv run physrag dense fetch --model qwen3-embedding-0.6b --model gte-reranker-modernbert-base --model mathlib-descriptions
-uv run physrag dense update --store runs/lookup --large
-uv run physrag lookup --index runs/lookup --ranked runs/trees "conjugate transpose of a block matrix"
+uv run physrag dense fetch --model bge-small-en-v1.5 --model qwen3-embedding-0.6b \
+  --model gte-reranker-modernbert-base --model mathlib-descriptions --model ranked-trees
+uv run physrag dense download --store runs/lookup
+uv run physrag lookup --index runs/lookup "conjugate transpose of a block matrix"
 ```
+
+Without the trees, a lookup is the plain search by meaning, as before. With the trees but an older index, it is the plain
+search too, and says so. `--plain`, `--rerank` and `--combined` choose those searches instead, and `--ranked DIR` reads
+other trees from `DIR`.
 
 - **Candidates** from four searches: by meaning, by keyword, their fusion as `--combined` makes it, and, if the index holds its
   vectors, by meaning with **Qwen3-Embedding-0.6B** over each declaration's description and text.
 - **Signals** of each candidate: where each search put it, its scores, words it shares with the query, how often its name is used
   in the sources, order-aware matches of the query with its statement and its name, and the form of the query.
-- **Trees:** the first choose 30 for the reranker; the second order them, with the reranker's scores as well.
-- **Index files:** every index now counts how often each name is used (`uses.npy`). `physrag dense update --large` also keeps
-  Qwen's float16 vector of each text (`large-vectors.npy`, `large-digests.npy`, about 730 MB for Mathlib and Physlib), and needs
-  the 614 MB model. The model runs one text at a time, at about 4 texts a second on a GitHub runner, so the first such update is
-  slow; `--large-seed` copies vectors made elsewhere, by the digest of their text. Later updates embed only new texts.
-- **Not the default.** The trees are trained in a workflow and not published. On the fast tests, the signals alone took the new
-  queries from 61.0 to 65.0 ([experiments/close-gap](../experiments/close-gap/README.md)); the ranked lookup as a whole is measured
-  in experiments/ranked-lookup.
+- **Trees:** the first choose 30 for the reranker; the second order them, with the reranker's scores as well. They are
+  published as the release `trees-20261230` and pinned, file by file, in `src/physrag/dense/models.py` as `ranked-trees`.
+- **Index files:** every index counts how often each name is used (`uses.npy`). The six-hourly rebuild, and
+  `physrag dense update --large`, also keep Qwen's float16 vector of each text (`large-vectors.npy`, `large-digests.npy`, about
+  550 MB for Mathlib and Physlib). The model runs one text at a time, at about 4 texts a second on a GitHub runner, so an
+  update from nothing is slow; `--large-seed` copies vectors made elsewhere, by the digest of their text, and later updates
+  embed only new texts. The vectors are memory-mapped, so other searches do not load them.
+- **Results** (strict MRR@10, final evaluations of 30 December 2026): on 1,000 unseen Mathlib queries 67.7 against
+  `--combined`'s 60.7; on 932 Physlib queries 76.6 against 70.9; on LeanExplore Bench's test split 71.4 against 63.8
+  ([log](../experiments/EXPERIMENT-LOG.md)).
+- **Cost:** 18.8 s median a query on a 4-CPU runner, against 17.7 for `--combined`; up to 5.2 GB of memory, against about 1 GB;
+  about 1.8 GB of models.
 
 ## Re-ranking
 
