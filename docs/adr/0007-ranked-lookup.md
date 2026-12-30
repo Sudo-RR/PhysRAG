@@ -1,6 +1,6 @@
 # ADR 0007: A ranked lookup, with a larger model and trained trees
 
-- **Status:** Proposed
+- **Status:** Accepted
 - **Date:** 2026-12-29
 - **Deciders:** PhysRAG maintainers
 - **Drafted by:** Claude (agent), for maintainer review

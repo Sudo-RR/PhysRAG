@@ -40,6 +40,9 @@ jobs:
     name: Rebuild the lookup index
     runs-on: ubuntu-latest
     timeout-minutes: 340
+    permissions:
+      contents: read
+      actions: read  # the Qwen seed below is an artifact of an earlier run of this repository
     outputs:
       status: ${{ steps.outcome.outputs.status }}
     steps:
@@ -59,7 +62,20 @@ jobs:
       - name: Fetch and check the model
         run: >-
           uv run --locked --no-dev --extra dense
-          physrag dense fetch --model bge-small-en-v1.5 --cache-dir "$RUNNER_TEMP/physrag"
+          physrag dense fetch --model bge-small-en-v1.5 --model qwen3-embedding-0.6b --model mathlib-descriptions
+          --cache-dir "$RUNNER_TEMP/physrag"
+      # The ranked lookup's Qwen vectors (ADR 0007) take about 22 hours on one runner from nothing, so the first index
+      # with them copies the vectors the training run made (run 52556828562, 20 shards, by text digest); later runs copy
+      # them from the last index. shortcut: the seed expires on 12 January 2027; a rebuild after that with no cached
+      # index holding Qwen vectors would need the sharded seed jobs of ranked-train.yml again.
+      - name: Qwen vectors already made
+        continue-on-error: true
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          pattern: seed-*
+          path: ${{ runner.temp }}/seed
+          run-id: "52556828562"
+          github-token: ${{ github.token }}
       - name: Last index from the cache
         uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
@@ -89,7 +105,7 @@ jobs:
           for pin in $AT; do options+=(--at "$pin"); done
           for source in "${chosen[@]}"; do options+=(--source "$source"); done
           uv run --locked --no-dev --extra dense physrag dense update \
-            --store "$RUNNER_TEMP/store" "${options[@]}" --keep 1 \
+            --store "$RUNNER_TEMP/store" "${options[@]}" --keep 1 --large --large-seed "$RUNNER_TEMP/seed" \
             --report "$RUNNER_TEMP/update.json" --cache-dir "$RUNNER_TEMP/physrag"
       - name: Outcome
         id: outcome
