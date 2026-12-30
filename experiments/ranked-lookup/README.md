@@ -98,3 +98,24 @@ over all of Mathlib. "Reranker" orders the 30 the first trees chose by the cross
 - **The second trees combine badly by kind.** The cross-encoder alone beats the final order on names and keywords (80.6
   against 78.3) and on the second set's words (54.4 against 52.4); the final order wins on formal and statement queries.
 - **Real questions** are the weakest kind: for 12.3% no search has the answer in its first 100.
+
+## Offline: recombining what is already computed (run 52636602599, `offline.py`)
+
+`dump.py` saved, for 631 development and 995 second-set queries, every candidate's signals, the first trees' scores and
+the cross-encoder's scores for the first 100. `offline.py` tries other second stages on them in minutes, on a laptop.
+Strict MRR@10 over the same queries for every row; `--combined`-style exact-name queries are left out, so the shipped row
+is 69.9 here against 70.0 in the full report.
+
+| Second stage | Development | Second set |
+|---|---|---|
+| Shipped trees, 30 reranked | 69.9 | 68.0 |
+| Cross-encoder alone | 68.4 | 65.9 |
+| z(cross-encoder) + 0.6 z(first trees), weight chosen on development | 71.1 | 67.7 |
+| Same trees, 100 reranked | 69.4 | 68.3 |
+| Lumen-like trees (63 leaves, feature fraction 0.8, 600 rounds), made questions | about 71 on a partial run | about 67 |
+| Trees on benchmark-style queries, 5-fold on development plus the second set | 70.3 to 71.3 | |
+| Trees on development plus 0.2 × made questions, scored on the second set | | 68.5 to 69.7 |
+
+- **Recombining the same signals gains about 1 to 1.5 points,** at best. Reranking 100 instead of 30 gains nothing.
+- **So the cross-encoder limits the score.** The answer is among the 30 for 91% of development queries, yet no use of its
+  scores with the other signals orders them much better. The next test is a stronger cross-encoder on the same lists.
