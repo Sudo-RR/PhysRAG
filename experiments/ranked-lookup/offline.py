@@ -1,129 +1,229 @@
-"""Offline second-stage experiments on saved candidates (dump.py) and training data (train.py collect/choose/rerank).
+"""Second-stage experiments on saved candidates, with no model run (README.md, "Offline")
 
-usage: python bench.py <dump dir> <train dir> <trees dir>
-"""
-import json, sys, zlib
+usage: python offline.py <dump dir> <training dir> <trees dir> [<name>=<scores dir>]...
+
+<dump dir> holds dump.py's output for the benchmark queries; <training dir> holds train.py's collected/, chosen/ and
+scores/ for the training questions; <trees dir> the shipped trees. Each <name>=<scores dir> gives another cross-encoder's
+scores for the development queries' 30 candidates (score_pairs.py). Prints strict MRR@10, overall and by kind, over the
+queries the lookup answers by searching. Every model here is LightGBM on numbers already saved: it runs in minutes.
+"""  # noqa: E501
+
+from __future__ import annotations
+
+import json
+import sys
+import zlib
 from collections import defaultdict
+from collections.abc import Callable, Iterable
 from pathlib import Path
-import numpy as np
+from typing import Any
+
 import lightgbm
-from physrag.lookup.ranker import second_signals
+import numpy as np
 
-DUMP, TRAIN, TREES = map(Path, sys.argv[1:4])
-read = lambda p: [json.loads(l) for l in open(p, encoding="utf-8")]
+from physrag.lookup.ranker import CHOSEN, second_signals
 
-def load_collected(folder):
-    qs, blocks, at, cols = [], [], 0, None
-    for p in sorted(folder.rglob("questions-*.jsonl")):
-        f = np.load(p.with_name(p.name.replace("questions", "features")).with_suffix(".npz"))
-        cols = f["columns"].tolist() or cols; blocks.append(f["x"])
-        for q in read(p):
+FOLDS = 5
+SEED = 2026
+TREES = {
+    "objective": "lambdarank",
+    "learning_rate": 0.05,
+    "num_leaves": 15,
+    "min_data_in_leaf": 50,
+    "deterministic": True,
+    "force_row_wise": True,
+    "seed": SEED,
+    "verbose": -1,
+}
+ROUNDS = 200
+MADE_WEIGHT = 0.2
+
+
+def read(path: Path) -> list[dict[str, Any]]:
+    with path.open(encoding="utf-8") as file:
+        return [json.loads(line) for line in file]
+
+
+def collected(folder: Path) -> tuple[list[dict[str, Any]], Any, list[str]]:
+    """train.py's format: questions-*.jsonl with features-*.npz beside them."""
+    questions, blocks, at, columns = [], [], 0, []
+    for path in sorted(folder.rglob("questions-*.jsonl")):
+        part = np.load(
+            path.with_name(path.name.replace("questions", "features")).with_suffix(".npz")
+        )
+        columns = part["columns"].tolist() or columns
+        blocks.append(part["x"])
+        for q in read(path):
             if q["mode"] == "words":
                 q["at"] = slice(at, at := at + len(q["rows"]))
-            qs.append(q)
-    return qs, np.concatenate(blocks), cols
+            questions.append(q)
+    return questions, np.concatenate(blocks), columns
 
-# --- benchmark queries: features, first scores, reranker scores at depth 100
-bq, bx, cols = load_collected(DUMP)
-extra = {(r["source"], r["id"]): r for p in sorted(DUMP.rglob("rerank-*.jsonl")) for r in read(p)}
-def bench_group(q, depth):
-    e = extra[(q["source"], q["id"])]
-    x = bx[q["at"]]; first = np.asarray(e["first"])
-    where = {r: i for i, r in enumerate(q["rows"])}
-    chosen = [where[r] for r in e["reranked"][:depth]]
-    rest = [i for i in np.argsort(-first, kind="stable") if i not in set(chosen)]
-    return x, first, chosen, np.asarray(e["scores"][:depth]), rest
-# --- training questions: features, CV first scores (pools), reranker on 30
-tq, tx, tcols = load_collected(TRAIN / "collected")
-assert tcols == cols, "columns differ"
-pools = {(p["source"], p["id"]): p for p in read(TRAIN / "chosen" / "pools.jsonl")}
-tscores = {(r["source"], r["id"]): r for p in sorted((TRAIN / "scores").rglob("*.jsonl")) for r in read(p)}
 
-def second_block(x, first_scores_chosen, chosen, read_scores):
-    f = {c: x[chosen, i] for i, c in enumerate(cols)}
-    s = second_signals(f, np.asarray(first_scores_chosen, dtype=float), list(read_scores))
-    names = sorted(s)
-    return np.column_stack([s[c] for c in names]), names
+def second(columns: list[str], x: Any, chosen: list[int], first: Any, read_: Any) -> Any:
+    made = second_signals({c: x[chosen, i] for i, c in enumerate(columns)}, first, list(read_))
+    return np.column_stack([made[c] for c in sorted(made)])
 
-def train_groups():
+
+class Groups:
+    """One entry a query: its 30 chosen candidates' second-stage signals, labels and the rest."""
+
+    def __init__(self, dump: Path, depth: int = CHOSEN) -> None:
+        questions, x, self.columns = collected(dump)
+        saved = {
+            (r["source"], r["id"]): r for p in sorted(dump.rglob("rerank-*.jsonl")) for r in read(p)
+        }
+        self.items: list[dict[str, Any]] = []
+        for q in questions:
+            if q["mode"] != "words":
+                continue
+            e = saved[(q["source"], q["id"])]
+            where = {row: i for i, row in enumerate(q["rows"])}
+            chosen = [where[r] for r in e["reranked"][:depth]]
+            first = np.asarray(e["first"])
+            taken = set(chosen)
+            rest = [int(i) for i in np.argsort(-first, kind="stable") if i not in taken]
+            item = {"q": q, "x": x[q["at"]], "chosen": chosen, "rest": rest, "first": first}
+            self.set_read(item, np.asarray(e["scores"][:depth]))
+            item["label"] = np.array(
+                [q["grades"].get(q["names"][i], 0) for i in chosen], dtype=float
+            )
+            self.items.append(item)
+
+    def set_read(self, item: dict[str, Any], scores: Any) -> None:
+        item["read"] = scores
+        item["X"] = second(
+            self.columns, item["x"], item["chosen"], item["first"][item["chosen"]], scores
+        )
+
+    def of(self, source: str) -> list[dict[str, Any]]:
+        return [g for g in self.items if g["q"]["source"] == source]
+
+
+def made_questions(train: Path, columns: list[str]) -> list[tuple[Any, Any, float]]:
+    """The training questions' second-stage rows, as train.py's order step builds them."""
+    questions, x, made_columns = collected(train / "collected")
+    if made_columns != columns:
+        raise SystemExit("the training questions' columns differ from the benchmark's")
+    pools = {(p["source"], p["id"]): p for p in read(train / "chosen" / "pools.jsonl")}
+    scores = {
+        (r["source"], r["id"]): r
+        for p in sorted((train / "scores").rglob("*.jsonl"))
+        for r in read(p)
+    }
     out = []
-    for q in tq:
-        k = (q["source"], q["id"])
-        if q["mode"] != "words" or k not in pools or k not in tscores: continue
-        p, sc = pools[k], tscores[k]
+    for q in questions:
+        key = (q["source"], q["id"])
+        if q["mode"] != "words" or key not in pools or key not in scores:
+            continue
         where = {r: i for i, r in enumerate(q["rows"])}
-        chosen = [where[r] for r in p["order"][:30]]
-        X, names = second_block(tx[q["at"]], p["scores"][:30], chosen, sc["scores"])
-        lab = np.array([q["names"][i] in q["right"] for i in chosen], dtype=float)
-        out.append((X, lab, q["source"]))
-    return out, names
-
-def bench_groups(sources, depth):
-    out = []
-    for q in bq:
-        if q["mode"] != "words" or q["source"] not in sources: continue
-        x, first, chosen, rs, rest = bench_group(q, depth)
-        X, names = second_block(x, first[chosen], chosen, rs)
-        grades = q["grades"]
-        lab = np.array([grades.get(q["names"][i], 0) for i in chosen], dtype=float)
-        out.append(dict(q=q, X=X, lab=lab, chosen=chosen, rest=rest, rs=rs, first=first))
+        chosen = [where[r] for r in pools[key]["order"][:CHOSEN]]
+        rows = second(
+            columns,
+            x[q["at"]],
+            chosen,
+            np.asarray(pools[key]["scores"][:CHOSEN]),
+            scores[key]["scores"],
+        )
+        out.append(
+            (
+                rows,
+                np.array([q["names"][i] in q["right"] for i in chosen], dtype=float),
+                MADE_WEIGHT,
+            )
+        )
     return out
 
-def mrr(groups, score_fn, by_kind=False):
-    res = defaultdict(list)
+
+def fit(groups: Iterable[tuple[Any, Any, float]]) -> Any:
+    usable = [(x, y, w) for x, y, w in groups if y.any() and w > 0]
+    return lightgbm.train(
+        TREES | {"label_gain": [0, 1, 3, 7]},
+        lightgbm.Dataset(
+            np.concatenate([x for x, _, _ in usable]),
+            label=np.concatenate([y for _, y, _ in usable]).astype(int),
+            group=[len(y) for _, y, _ in usable],
+            weight=np.concatenate([np.full(len(y), w) for _, y, w in usable]),
+        ),
+        num_boost_round=ROUNDS,
+    )
+
+
+def mrr(groups: list[dict[str, Any]], score: Callable[[dict[str, Any]], Any]) -> dict[str, float]:
+    by: dict[str, list[float]] = defaultdict(list)
     for g in groups:
-        q = g["q"]; s = score_fn(g)
-        order = [g["chosen"][i] for i in np.argsort(-s, kind="stable")] + g["rest"]
+        q = g["q"]
+        order = [g["chosen"][i] for i in np.argsort(-np.asarray(score(g)), kind="stable")] + g[
+            "rest"
+        ]
         right = set(q["right"])
-        rr = next((1 / a for a, i in enumerate(order[:10], 1) if q["names"][i] in right), 0.0)
-        res["ALL"].append(rr); res[q["kind"]].append(rr)
-    return {k: round(100 * np.mean(v), 1) for k, v in res.items()} if by_kind else round(100 * np.mean(res["ALL"]), 1)
+        rr = next((1 / at for at, i in enumerate(order[:10], 1) if q["names"][i] in right), 0.0)
+        by["all"].append(rr)
+        by[q["kind"]].append(rr)
+    return {k: round(100 * float(np.mean(v)), 1) for k, v in by.items()}
 
-PARAMS = dict(objective="lambdarank", learning_rate=0.05, num_leaves=15, min_data_in_leaf=50,
-              deterministic=True, force_row_wise=True, seed=2026, verbose=-1)
-def fit(groups_xy, params, rounds):
-    gs = [(X, (y > 0).astype(int) if params.get("_binary") else y.astype(int), w) for X, y, w in groups_xy if y.any()]
-    p = {k: v for k, v in params.items() if not k.startswith("_")}
-    return lightgbm.train(p, lightgbm.Dataset(np.concatenate([g[0] for g in gs]),
-        label=np.concatenate([g[1] for g in gs]), group=[len(g[1]) for g in gs],
-        weight=np.concatenate([np.full(len(g[1]), g[2]) for g in gs])), num_boost_round=rounds)
 
-def z(v): v = np.asarray(v, float); return (v - v.mean()) / (v.std() + 1e-9)
-fold = lambda q: zlib.crc32(q["id"].encode()) % 5
+def fold(g: dict[str, Any]) -> int:
+    return zlib.crc32(g["q"]["id"].encode()) % FOLDS
+
+
+def rows(groups: list[dict[str, Any]]) -> list[tuple[Any, Any, float]]:
+    return [(g["X"], g["label"], 1.0) for g in groups]
+
+
+def crossed(dev: list[dict[str, Any]], other: list[tuple[Any, Any, float]]) -> dict[str, float]:
+    """Each development query ordered by trees that never saw it: trained on the other folds
+    and `other`."""
+    scores: dict[int, Any] = {}
+    for k in range(FOLDS):
+        trees = fit(rows([g for g in dev if fold(g) != k]) + other)
+        for g in dev:
+            if fold(g) == k:
+                scores[id(g)] = trees.predict(g["X"])
+    return mrr(dev, lambda g: scores[id(g)])
+
+
+def say(label: str, result: dict[str, float]) -> None:
+    print(f"{label:58} {json.dumps(result)}")  # noqa: T201
+
+
+def main(dump: str, train: str, trees: str, *others: str) -> None:
+    groups = Groups(Path(dump))
+    dev, sec = groups.of("development"), groups.of("queries")
+    made = made_questions(Path(train), groups.columns)
+    shipped = lightgbm.Booster(model_file=str(Path(trees) / "order.txt"))
+    say("development, shipped trees", mrr(dev, lambda g: shipped.predict(g["X"])))
+    say("development, cross-encoder alone", mrr(dev, lambda g: g["read"]))
+    say("development, trees on benchmark-style queries, 5-fold", crossed(dev, rows(sec) + made))
+    say("second set, shipped trees", mrr(sec, lambda g: shipped.predict(g["X"])))
+    on_dev = fit(rows(dev) + made)
+    say("second set, trees on development", mrr(sec, lambda g: on_dev.predict(g["X"])))
+    for other in others:
+        name, folder = other.split("=", 1)
+        found = {r["id"]: r for p in sorted(Path(folder).rglob("*.jsonl")) for r in read(p)}
+        kept = []
+        for g in dev:
+            r = found.get(g["q"]["id"])
+            if r is None or r["rows"] != [g["q"]["rows"][i] for i in g["chosen"]]:
+                continue
+            g2 = dict(g)
+            groups.set_read(g2, np.asarray(r["scores"]))
+            kept.append(g2)
+        seconds = sorted(r["seconds"] for r in found.values())
+        say(
+            f"{name}: queries, median and p95 seconds for 30",
+            {
+                "queries": len(kept),
+                "median": round(seconds[len(seconds) // 2], 2),
+                "p95": round(seconds[int(len(seconds) * 0.95)], 2),
+            },
+        )
+        base = [g for g in dev if g["q"]["id"] in {k["q"]["id"] for k in kept}]
+        say(f"{name}: shipped cross-encoder alone, same queries", mrr(base, lambda g: g["read"]))
+        say(f"{name}: alone", mrr(kept, lambda g: g["read"]))
+        say(f"{name}: trees, 5-fold on development only", crossed(kept, []))
+        say("shipped cross-encoder: trees, 5-fold on development only", crossed(base, []))
+
 
 if __name__ == "__main__":
-    shipped = lightgbm.Booster(model_file=str(TREES / "order.txt"))
-    train, names = train_groups()
-    assert shipped.feature_name() == names, (shipped.feature_name()[:5], names[:5])
-    syn = [(X, y, 1.0) for X, y, _ in train]
-    print("training groups", len(syn))
-    for depth in (30, 50, 100):
-        dev = bench_groups({"development"}, depth); sec = bench_groups({"queries"}, depth)
-        print(f"\n== depth {depth}: development {len(dev)}, second {len(sec)}")
-        row = lambda label, fn: print(f"{label:52} dev {mrr(dev, fn, True)}\n{'':52} second {mrr(sec, fn, True)}")
-        row("shipped second trees", lambda g: shipped.predict(g["X"]))
-        row("cross-encoder alone", lambda g: g["rs"])
-        row("first trees alone", lambda g: g["first"][g["chosen"]])
-        for a in (0.3, 0.6, 1.0):
-            row(f"blend z(cross) + {a} z(first)", lambda g, a=a: z(g["rs"]) + a * z(g["first"][g["chosen"]]))
-        if depth != 30: continue
-        for label, params, rounds in (("retrained, same settings", PARAMS, 200),
-                                      ("Lumen-like: 63 leaves, ff 0.8, 600 rounds", PARAMS | dict(num_leaves=63, feature_fraction=0.8), 600)):
-            m = fit(syn, PARAMS | {"_binary": True} if params is PARAMS else params | {"_binary": True}, rounds)
-            row(label, lambda g, m=m: m.predict(g["X"]))
-    # cross-fitting on benchmark-style queries
-    import os
-    for depth in map(int, os.environ.get("DEPTHS", "30,50,100").split(",")):
-        dev = bench_groups({"development"}, depth); sec = bench_groups({"queries"}, depth)
-        for wsyn in (0.0, 0.2):
-            for label, params, rounds in (("15 leaves 200", PARAMS, 200), ("63 leaves ff0.8 400", PARAMS | dict(num_leaves=63, feature_fraction=0.8), 400)):
-                preds = {}
-                for k in range(5):
-                    tr = [(g["X"], g["lab"], 1.0) for g in dev if fold(g["q"]) != k] + [(g["X"], g["lab"], 1.0) for g in sec] + [(X, y, wsyn) for X, y, _ in syn if wsyn]
-                    m = fit(tr, params | dict(label_gain=[0, 1, 3, 7]), rounds)
-                    for g in dev:
-                        if fold(g["q"]) == k: preds[id(g)] = m.predict(g["X"])
-                dv = mrr(dev, lambda g: preds[id(g)], True)
-                m = fit([(g["X"], g["lab"], 1.0) for g in dev] + [(X, y, wsyn) for X, y, _ in syn if wsyn], params | dict(label_gain=[0, 1, 3, 7]), rounds)
-                sv = mrr(sec, lambda g: m.predict(g["X"]), True)
-                print(f"depth {depth} syn weight {wsyn} {label}: dev (5-fold, + second set) {dv}\n{'':40} second (trained on dev) {sv}")
+    main(*sys.argv[1:])
