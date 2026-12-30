@@ -160,3 +160,23 @@ by kind, for `--combined`, the frozen ranked lookup and LeanExplore's live searc
 4. **Against LeanExplore:** reported as measured, with the paired interval. The target of 74 to 75 is a target, not a mark.
 
 Passing these lets the maintainer consider making the ranked lookup the default; it does not change it.
+
+## CPU cost, 30 December 2026 (run 52648922069, `speed.py`)
+
+One standard GitHub runner: 4 CPUs, 16 GB. 40 development queries after one warm-up, each answered as `physrag lookup`
+does: all three libraries, five hits each, 30 reranked in each library.
+
+| | `--combined` | ranked lookup |
+|---|---|---|
+| Median seconds a query | 17.7 | 18.8 |
+| 95th percentile | 30.6 | 23.7 |
+| Time to open | 24.3 s | + 0.6 s |
+
+- **Memory:** 1.0 GB peak after opening the index and models for `--combined`; 5.2 GB peak after answering with both, with
+  the cross-encoder and Qwen loaded.
+- **Disk:** the index is 1,097 MB, of which Qwen's vectors are 554 MB and bge-small's 416 MB. Models: Qwen 585 MB,
+  cross-encoder 571 MB, descriptions 317 MB, bge-small 127 MB. The trees are 0.6 MB.
+- **Indexing:** Qwen's vectors for all rows took about 72 minutes on 20 runners the first time (run 52556828562, `seed`);
+  after that `physrag dense update --large` embeds only what changed. The other index files are built as before.
+- **Where the time goes:** the cross-encoder reads 90 pairs a query, 30 in each library, in both lookups; the ranked
+  lookup's extra searches and trees add about a second.

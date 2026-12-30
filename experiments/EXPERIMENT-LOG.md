@@ -253,6 +253,10 @@ against 68.4 for the shipped gte-reranker-modernbert-base; with trees, 67.1 and 
 and 28.2 s median for 30, in PyTorch). mxbai had not finished when the design was frozen. **The shipped cross-encoder
 stays.**
 
+**7.6b CPU cost** (run 52648922069): on a 4-CPU, 16 GB runner, all three libraries: `--combined` 17.7 s median (30.6 at
+the 95th percentile), ranked 18.8 s (23.7). Peak memory 5.2 GB with both loaded; index 1.1 GB, models 1.6 GB, trees
+0.6 MB. Details in [ranked-lookup](ranked-lookup/README.md#cpu-cost-30-december-2026-run-52648922069-speedpy).
+
 **7.6a First trees on benchmark-style queries** (offline): retraining the trees that choose the 30 as well lowered both
 sets (development 68.2, second set 63.1) and dropped answers from the 30 (88% against 91%). **The shipped first trees stay.**
 
