@@ -6,7 +6,10 @@ name: Ranked lookup, benchmark test split
 # Strict scoring only. No secret, no paid service, nothing released.
 
 on:
-  workflow_dispatch:  # started by hand; never by a push
+  workflow_dispatch:
+  push:  # started once, by the push that adds this file; a hand-started workflow must be on main
+    branches: [fix/final-without-leanexplore]
+    paths: [.github/workflows/ranked-final-test.yml]
 
 permissions:
   contents: read
