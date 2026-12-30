@@ -382,3 +382,132 @@ without. `python statements.py measure` prints the first.
   after this run.
 - **Size:** for 5 hits from each of 3 libraries, the median answer grows from 4,681 to 7,328 bytes, or 185 bytes a hit.
 - Making the index again took 194 s, as 7,060 texts had changed.
+
+## Tenth round: a learned ranker over a wider list
+
+Status: plan written on 2026-12-28, before this round was scored.
+
+**Why.** Right answers are found and then dropped. The 30 that `shipped` reranks hold one for 81.4% of queries. Its 50, with the
+first 50 of the fifth round's `untrained` vectors, hold one for 88.0%, but fusing them by the fixed formula gained 0.2 points.
+Part of that rise is only that the list is longer. Lumen chooses among its candidates with small decision trees.
+
+**Candidates.** The first 100 each of the search by meaning, the keyword search and the search by the fifth round's vectors of
+the texts with descriptions (`untrained`: the published model). About 170 for each query.
+
+**Trees** (LightGBM 4.7.0, MIT; LambdaRank, 200 rounds of 15 leaves, rate 0.05; nothing is tuned):
+- The first set chooses the 30 to rerank, from ranks, scores, words shared with the name, statement and description, the kind,
+  and the form of the query. It never sees which declaration it is.
+- The second set puts those 30 in their final order, from the same features and the reranker's score.
+
+**Training questions.** PhysRAG's own tuning queries for Mathlib (567 before the test split's answers are taken out) and 4,000
+made by the fifth round's program from declarations that it didn't use, less those over the lookup's 1,000 characters. The two kinds weigh the same. A question is left out if
+any answer to it is an answer, of any grade, to a development or test query. Of the test queries only those names are read. The
+benchmark's own queries are not trained on, though its rules would allow the development ones.
+
+**Arms,** on the earlier rounds' index:
+- `shipped`: `--combined`, 30 reranked. It must repeat the seventh round's 66.0. **The baseline.**
+- `trees`: **the arm being tested.**
+- `chosen, reranker's order`: the same 30 without the second set of trees, to show which set did the work.
+
+**Pass mark.** Both must hold: the 30 chosen hold an answer for at least 84.4% of queries, and `trees` beats `shipped` by at
+least 3 points, with a 95% interval above zero.
+
+**Then the test split, once.** This rule is fixed now, whatever the development result:
+- If the mark is passed, `trees` is the system that is frozen and run on the 2,560 test queries, with `shipped` beside it as a
+  reference. If not, `shipped` is frozen and run alone.
+- The score is reported whatever it is, beside the published runs scored by the same code. Nothing is changed after it.
+- It is a lower bound until PhysRAG's ungraded results are graded by the paper's rules. That step is separate.
+
+### Result of the tenth round, 28 December 2026: missed the pass mark
+
+[Run 52199435085](https://github.com/Sudo-RR/PhysRAG/actions/runs/52199435085) on the earlier rounds' index; every query's hits
+are in [run10.jsonl](run10.jsonl).
+
+| Arm | Score | 95% | Against `shipped` | First hit right | In first 10 | In the 30 reranked |
+|---|---|---|---|---|---|---|
+| **`trees`** | **68.6** | 65.5 to 71.7 | **+2.6** (0.8 to 4.3) | 61.4% | 81.2% | 85.3% |
+| `chosen, reranker's order` | 67.9 | 64.8 to 70.9 | +1.8 (0.6 to 3.2) | 60.3% | 82.7% | 85.3% |
+| `shipped`, the baseline | 66.0 | 62.8 to 69.2 | | 59.1% | 78.9% | 81.4% |
+
+- **The mark had two parts.** The 30 chosen hold an answer for 85.3% of queries, over the 84.4% asked. The gain is 2.6 points,
+  under the 3 asked. So the ranker isn't proposed, and by the rule above `shipped` goes to the test split, alone.
+- **The gain is real but small.** The first trees, which choose the 30, give most of it. The second add 0.7 (-0.8 to 2.3).
+- **By bucket,** `trees` against `shipped`: formal +3.8 (-0.7 to 8.3), real questions +3.3 (-0.1 to 6.9), natural language +2.4
+  (-0.3 to 5.4), names and keywords +0.7 (-2.1 to 3.5). None is clear by itself.
+- `shipped` repeats the seventh round's hits for all 640 queries.
+- **What went wrong on the way:** the run's last step stopped, before anything was scored, because 10 training questions had the
+  ID of another. Those 20 of 4,531 were left out, and the step was run again on a laptop, in 22 s, from the run's artifacts.
+
+## Final run: the test split, once
+
+Status: written on 2026-12-28, before any test query was run.
+
+**System, frozen.** `physrag lookup --combined` as `main` ships it (30 reranked, whole statements), on the ninth round's index:
+Mathlib `e54eebe85d97` of December 2026. Its Mathlib hits are scored. The run starts only if 64 development queries give
+exactly the ninth round's hits.
+
+**Queries.** All 2,560 of the test split, once. Until now only the names of its answers were read, to keep them out of training.
+A query longer than the lookup's 1,000 characters counts as a miss.
+
+**Comparison.** The authors' published runs, scored by the same code on the same queries. The score is reported whatever it is,
+first as it stands, then after grading. The headline is the graded one. Nothing is changed and run again.
+
+**Grading,** as the paper asks of a new engine, by `grading.py`:
+- Graded: results in the first ten, before the first known answer, that have the same name and module in the benchmark's
+  snapshots of Mathlib of January and July 2026, as its own answers must. Exact-name queries aren't graded.
+- The judge is Claude Opus 5.5, the paper's, seeing the query, the known answers and 400 characters of each candidate, in name
+  order. It isn't told that an engine is being tested, or which. A 2 or 3 becomes an answer, for every engine.
+- The authors' instructions to their judge aren't public. Ours use their published grade scale.
+- **The judge is tested first,** on up to 100 development queries whose grades are known. It must accept at least 75% of the
+  answers that the benchmark accepts, and reject at least 90% of the results that the benchmark's judge must have rejected.
+  Otherwise nothing is graded and only the ungraded score is given.
+- All of it may use 1.5 million tokens. Queries are graded in a random order, and what the cap leaves ungraded is a miss.
+
+**Known in advance.**
+- PhysRAG was designed on the development queries, as Lumen was. The hosted engines weren't.
+- PhysRAG's index is five months newer than the benchmark's Mathlib, so renamed answers are misses. The hosted engines' indexes
+  have other dates too.
+- PhysRAG's makers grade its results, as Lumen's did. The prompt and every grade are kept here for others to check.
+
+**The judge's test, 28 December 2026: passed, narrowly.** Written before any score on the test split was seen. On 100 development
+queries it accepted 97 of 100 answers that the benchmark accepts, and rejected 273 of 302 results that the benchmark's judge
+must have rejected (90.4%). It gave a 3 to 2 of those 302. It used 183,788 tokens. The tasks and grades are in
+`grading-check-tasks.jsonl` and `grading-check-grades.jsonl`.
+- So it is a little more generous than the benchmark's judge, and that favours PhysRAG, the only engine it grades.
+- A strict score, which adds only the 3s, is therefore reported beside the headline, as well as the ungraded one.
+
+### Result of the final run, 28 December 2026
+
+[Run 52285552238](https://github.com/Sudo-RR/PhysRAG/actions/runs/52285552238), after 64 of 64 development queries gave the ninth
+round's hits. Every query's hits are in [run-test.jsonl](run-test.jsonl) and every grade in [grades-test.jsonl](grades-test.jsonl).
+
+| System | Ungraded | **Graded, the headline** | 95% | Against PhysRAG | Strict |
+|---|---|---|---|---|---|
+| Lumen (designed on the development queries) | 92.5 | 92.8 | 91.9 to 93.6 | +25.2 (23.7 to 26.7) | 92.5 |
+| Lean Finder | 83.4 | 83.9 | 82.6 to 85.0 | +16.3 (14.6 to 17.9) | 83.4 |
+| LeanSearch | 73.6 | 74.4 | 73.0 to 75.7 | +6.8 (5.2 to 8.5) | 73.6 |
+| Octo Search | 67.0 | 67.7 | 66.2 to 69.2 | +0.1 (-1.6 to 1.8) | 67.1 |
+| **PhysRAG** | **63.9** | **67.6** | 66.1 to 69.1 | | **64.4** |
+| LeanExplore | 48.4 | 49.0 | 47.5 to 50.5 | -18.6 (-20.3 to -16.8) | 48.4 |
+| BM25 | 31.4 | 32.1 | 30.7 to 33.6 | -35.5 (-37.1 to -33.7) | 31.4 |
+
+"Ungraded" means without PhysRAG's own grading; that column equals the paper's Table 6 for the other six.
+
+| PhysRAG | Formal | Names and keywords | Natural language | Real questions | First hit right | In first 10 |
+|---|---|---|---|---|---|---|
+| Ungraded | 63.0 | 79.7 | 73.6 | 39.2 | 55.8% | 78.2% |
+| Graded | 65.3 | 82.9 | 77.5 | 44.6 | 59.5% | 82.0% |
+
+- **The cap stopped the grading** at 585 of 1,095 queries (3,231 of 5,890 candidates), after 1469503 tokens with the judge's test. The
+  rest count as misses. If the ungraded queries are like the graded ones, a random sample, full grading would give about 70.5,
+  or 64.6 counting only 3s. That is an estimate, not a result.
+- **How much of the graded gain is real is uncertain.** The judge accepted 7.0% of the candidates, near the 7.7% of the authors'
+  first round. But in its test it also accepted 9.6% of results that the authors' judge must have rejected. So part of the gain,
+  and possibly much of it, can be generosity. Only 27 of the 227 added answers are 3s.
+- **What can be claimed:** PhysRAG is above LeanExplore and BM25, and below LeanSearch, Lean Finder and Lumen, by every one of
+  the three scores. Against Octo Search it is level on the graded score, and 3.1 (1.4 to 4.9) behind ungraded and 2.7 (1.0 to
+  4.4) behind on the strict one, so "level with Octo Search" needs the grades to be trusted.
+- **Development against test:** 66.1 fell to 63.9 ungraded, most of it on real questions (46.4 to 39.2). The hosted engines fell
+  by 0.1 to 2.2.
+- 89 of the 2,560 queries have no answer in PhysRAG's index, which is newer than the benchmark's Mathlib.
+- The test split has now been used. A later score on it is no longer from unseen queries, and must say so.
