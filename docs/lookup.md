@@ -121,7 +121,7 @@ Only one update runs at a time. An update holds `update.lock` while it runs. A l
 ### The scheduled rebuild
 
 [.github/workflows/rebuild.yml](../.github/workflows/rebuild.yml) runs the update on GitHub every six hours, at 04:17, 10:17, 16:17 and 22:17 UTC, and on demand from the Actions tab. GitHub may start a scheduled run late: in December 2026 the daily run often started some seven hours after its time.
-- **Sources:** PhyslibFrontier at its newest commit, from its GitHub mirror, and Physlib and Mathlib at the commits Frontier's `lake-manifest.json` pins. Those are the commits a Frontier build compiles against, so a hit never names a declaration that build lacks ([ADR 0008](adr/0008-frontier-and-its-pins.md), proposed, changing [ADR 0006](adr/0006-mathlib-at-physlib-pin.md)). Physlib and Mathlib lag their newest commits by however far Frontier's pins lag. `physrag sources resolve` reads the pins, and the run's summary shows all three commits. A run started by hand can name other sources from the registry, read at their tracked refs.
+- **Sources:** PhyslibFrontier at its newest commit, from its GitHub mirror, and Physlib and Mathlib at the commits Frontier's `lake-manifest.json` pins. Those are the commits a Frontier build compiles against, so a hit never names a declaration that build lacks ([ADR 0008](adr/0008-frontier-and-its-pins.md), changing [ADR 0006](adr/0006-mathlib-at-physlib-pin.md)). Physlib and Mathlib lag their newest commits by however far Frontier's pins lag. `physrag sources resolve` reads the pins, and the run's summary shows all three commits. A run started by hand can name other sources from the registry, read at their tracked refs.
 - **Following Frontier:** [.github/workflows/watch-frontier.yml](../.github/workflows/watch-frontier.yml) checks every 15 minutes whether Frontier's mirror has a newer commit than the newest published index was built from, and if so starts the rebuild. Every merged Frontier change moves that commit, including a version bump that moves its Physlib and Mathlib pins, so PhysRAG follows a bump soon after it merges. It starts at most one rebuild per Frontier commit; one that fails is retried by the six-hourly schedule. GitHub may start the watcher late too.
 - **Storage:** the store is kept in the Actions cache between runs, one cache entry per run that made a new index. The run keeps one index (`--keep 1`). Older entries stay in the cache until GitHub evicts them: by default, after 7 days unused or once the repository's caches pass 10 GB.
 - **Publish:** a run on the default branch that makes a new index publishes it as a GitHub release ([The published index](#the-published-index)). The run also keeps the packaged files as the artifact `lookup-release` for 3 days.
@@ -140,6 +140,16 @@ The first run built the index from nothing in about 2 hours, well inside the 340
 Its limits:
 - **Scheduled runs start late.** GitHub started these two at 13:31 and 15:24 UTC, not 04:17.
 - **GitHub turns off scheduled workflows** in a public repository after 60 days without activity in it.
+
+The first index with PhyslibFrontier, from a run started by hand on 30 December 2026 at 23:04 UTC, after ADR 0008's change was merged ([run 52858639399](https://github.com/Sudo-RR/PhysRAG/actions/runs/52858639399), release `index-20261230T230604196572Z`):
+
+| Source | Commit | Declarations |
+| --- | --- | ---: |
+| PhyslibFrontier | `2b792888b9a7`, its newest | 6,892 |
+| Physlib | `936d36f9f48a`, Frontier's pin (was `cd4d4e0bf505`, Physlib's newest) | 30,813 |
+| Mathlib | `58f6e1abecd1`, Frontier's pin, unchanged | 251,366 |
+
+289,071 rows: 7,287 embedded, 281,784 reused, in 1,318.4 s; the release is 1,173.6 MB, with Qwen's vectors.
 
 ### The published index
 
