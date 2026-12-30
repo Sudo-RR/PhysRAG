@@ -1,0 +1,67 @@
+name: Ranked lookup, memory
+
+# The memory each search takes when a server keeps it open: plain, rerank, combined and the ranked lookup with the
+# published trees, each in a fresh process on one standard runner (4 CPUs, 16 GB), on the index of run 52556828562,
+# which holds use counts and Qwen's vectors (experiments/ranked-lookup/memory.py). No secret, nothing released.
+
+on:
+  workflow_dispatch:
+  push:  # a hand-started workflow must be on main, so the push that changes this file starts it
+    branches: [experiment/ranked-memory]
+    paths: [.github/workflows/ranked-memory.yml, experiments/ranked-lookup/memory.py]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ranked-memory-${{ github.ref }}
+  cancel-in-progress: false
+
+env:
+  BENCH: https://huggingface.co/datasets/project-numina/lean-explore-bench/resolve/b57a1b2d03d9f1b6737fe1893299ac6b2d5c1962/queries
+  DEVELOPMENT_SHA256: 9c346904e949893191ec423491f4db5c8ce559e5c0d9cdff85be50acd9abdad8
+  TRAINED_RUN: "52556828562"
+
+jobs:
+  run:
+    name: Memory
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    permissions:
+      contents: read
+      actions: read  # the index is an artifact of an earlier run of this repository
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          version: "0.13.12"
+      - name: Install locked dependencies
+        run: uv sync --locked --no-dev --extra dense
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: ranked-index
+          path: ${{ runner.temp }}/store
+          run-id: ${{ env.TRAINED_RUN }}
+          github-token: ${{ github.token }}
+      - name: Fetch and check the models, descriptions and trees
+        run: >-
+          uv run --locked --no-dev --extra dense physrag dense fetch --model bge-small-en-v1.5
+          --model qwen3-embedding-0.6b --model gte-reranker-modernbert-base --model mathlib-descriptions
+          --model ranked-trees --cache-dir "$RUNNER_TEMP/physrag"
+      - name: Benchmark's development queries
+        run: |
+          curl -fsSL --proto-redir =https --retry 3 -o "$RUNNER_TEMP/development.jsonl" "$BENCH/development.jsonl"
+          echo "$DEVELOPMENT_SHA256  $RUNNER_TEMP/development.jsonl" | sha256sum -c
+      - name: Memory of each search
+        run: |
+          nproc; free -m
+          uv run --locked --no-dev --extra dense python experiments/ranked-lookup/memory.py "$RUNNER_TEMP/store" \
+            "$RUNNER_TEMP/physrag" "$RUNNER_TEMP/physrag/models/ranked-trees" "$RUNNER_TEMP/development.jsonl" 15 \
+            "$RUNNER_TEMP/memory.json"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: memory
+          path: ${{ runner.temp }}/memory.json
+          retention-days: 30
