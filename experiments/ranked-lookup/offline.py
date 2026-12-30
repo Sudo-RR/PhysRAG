@@ -135,7 +135,13 @@ def made_questions(train: Path, columns: list[str]) -> list[tuple[Any, Any, floa
     return out
 
 
-def fit(groups: Iterable[tuple[Any, Any, float]]) -> Any:
+def second_names() -> list[str]:
+    """The second trees' columns, in the order `second` stacks them."""
+    probe = second_signals({"kind": np.zeros(1)}, np.zeros(1), [0.0])
+    return sorted(probe)
+
+
+def fit(groups: Iterable[tuple[Any, Any, float]], names: list[str] | None = None) -> Any:
     usable = [(x, y, w) for x, y, w in groups if y.any() and w > 0]
     return lightgbm.train(
         TREES | {"label_gain": [0, 1, 3, 7]},
@@ -144,6 +150,7 @@ def fit(groups: Iterable[tuple[Any, Any, float]]) -> Any:
             label=np.concatenate([y for _, y, _ in usable]).astype(int),
             group=[len(y) for _, y, _ in usable],
             weight=np.concatenate([np.full(len(y), w) for _, y, w in usable]),
+            feature_name=names or "auto",
         ),
         num_boost_round=ROUNDS,
     )
@@ -225,5 +232,26 @@ def main(dump: str, train: str, trees: str, *others: str) -> None:
         say("shipped cross-encoder: trees, 5-fold on development only", crossed(base, []))
 
 
+def final(dump: str, train: str, trees: str, out: str) -> None:
+    """The frozen ranked lookup's trees: the shipped first trees, and second trees trained on the
+    development queries, the second set and the made questions at MADE_WEIGHT."""
+    groups = Groups(Path(dump))
+    names = sorted({*groups.columns, *second_names()})
+    made = made_questions(Path(train), groups.columns)
+    order = fit(rows(groups.of("development")) + rows(groups.of("queries")) + made, names)
+    shipped = lightgbm.Booster(model_file=str(Path(trees) / "order.txt"))
+    if order.feature_name() != shipped.feature_name():
+        raise SystemExit("the new second trees read other columns than the shipped ones")
+    folder = Path(out)
+    folder.mkdir(parents=True, exist_ok=True)
+    order.save_model(str(folder / "order.txt"))
+    for name in ("choose.txt", "ranker.json"):
+        (folder / name).write_bytes((Path(trees) / name).read_bytes())
+    say("trees saved", {"folder": folder.as_posix(), "groups": len(groups.items) + len(made)})
+
+
 if __name__ == "__main__":
-    main(*sys.argv[1:])
+    if sys.argv[1] == "final":
+        final(*sys.argv[2:])
+    else:
+        main(*sys.argv[1:])

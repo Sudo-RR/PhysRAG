@@ -45,7 +45,7 @@ from physrag.lookup.engine import MAX_QUERY_CHARS
 from physrag.lookup.keyword import DEPTH, described, keyword_indexes
 from physrag.lookup.ranker import CHOSEN, FORMAT, ranked_inputs, second_signals, signals
 
-LIBRARY = "mathlib"
+LIBRARY = os.environ.get("LIBRARY", "mathlib")
 
 
 def read(path: Path) -> list[dict[str, Any]]:
