@@ -16,6 +16,7 @@ physrag = "physrag.api.cli:main"
 
 [project.optional-dependencies]
 dense = [
+    "lightgbm>=4.7.0",
     "numpy>=2.5.5",
     "onnxruntime>=1.32.0",
     "tokenizers>=0.23.3",
@@ -23,6 +24,7 @@ dense = [
 
 [dependency-groups]
 dev = [
+    "lightgbm>=4.7.0",
     "mypy>=1.13",
     "numpy>=2.5.5",
     "onnxruntime>=1.32.0",

@@ -21,6 +21,7 @@ from physrag.lookup.engine import Lookup, LookupFailed, answer_json, index_json
 from physrag.lookup.keyword import KeywordIndex, keyword_indexes
 from physrag.lookup.order import LookupOrder
 from physrag.lookup.overlay import Overlay, OverlayError, overlay_prior, overlay_summary
+from physrag.lookup.ranker import RankerError, ranked_inputs
 from physrag.registry.models import Source
 
 if TYPE_CHECKING:
@@ -32,7 +33,7 @@ class GraphUnavailable(LookupFailed):
     """The graph does not fit the index."""
 
 
-UNAVAILABLE = (DenseIndexError, ModelError, LookupFailed, StoreError, OverlayError)
+UNAVAILABLE = (DenseIndexError, ModelError, LookupFailed, StoreError, OverlayError, RankerError)
 """What :meth:`LookupService.answer` raises when it cannot answer."""
 
 
@@ -52,6 +53,7 @@ class LookupService:
         combined: bool = False,
         overlay: Overlay | None = None,
         graph: Graph | None = None,
+        ranked: Path | None = None,
     ) -> None:
         """Open the index now, so a server with no usable index stops at once. With
         ``rerank``, the pinned reranker reorders each library's best hits, and the index
@@ -61,7 +63,10 @@ class LookupService:
         its prior lifts the Mathlib that Physlib uses, and every index opened must hold
         Physlib at the overlay's revision. With ``graph``, the graph lifts what each query's
         best Mathlib hits are about, and every index opened must hold each source at the
-        graph's revision. Raises one of :data:`UNAVAILABLE`."""
+        graph's revision. ``ranked``, a folder of trees, makes it a ranked lookup, which is
+        combined too (:mod:`physrag.lookup.ranker`). Raises one of :data:`UNAVAILABLE`."""
+        combined = combined or ranked is not None
+        self.ranked = ranked
         self.index_dir = index_dir
         self.order = order
         self.sources = sources
@@ -78,6 +83,7 @@ class LookupService:
         self._expand: GraphRanking | None = None
         self._keyword: Mapping[str, KeywordIndex] | None = None
         self._descriptions: Mapping[int, str] = {}
+        self._ranked: dict[str, Any] = {}
         self._path: Path | None = None
         self._embedder: Embedder | None = None
         self._index, self._lookup = self._open()
@@ -105,6 +111,11 @@ class LookupService:
             self._index, self._lookup, self._prior = index, lookup, prior
             self._expand, self._keyword = expand, keyword
             self._descriptions = descriptions
+            self._ranked = (
+                {}
+                if self.ranked is None
+                else ranked_inputs(index, self.ranked, self.cache_dir, self.threads)
+            )
             self._path = path
         return self._index, self._lookup
 
@@ -146,6 +157,7 @@ class LookupService:
             expand=self._expand,
             keyword=self._keyword,
             descriptions=self._descriptions,
+            **self._ranked,
         )
         return answer_json(answer, index)
 

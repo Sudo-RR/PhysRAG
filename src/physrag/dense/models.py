@@ -26,6 +26,8 @@ HUB: Final = "https://huggingface.co"
 LOOKUP_MODEL: Final = "bge-small-en-v1.5"
 """The model the lookup's index is kept current with: the maintainer's choice on
 5 December 2026, on cost (ADR 0005, decision 2)."""
+LARGE_MODEL: Final = "qwen3-embedding-0.6b"
+"""The larger model of the ranked lookup's second search by meaning (experiments/close-gap)."""
 DEFAULT_MAX_TOKENS: Final = 512
 DEFAULT_BATCH: Final = 1
 """Texts per model call. On a laptop CPU, one at a time embedded Physlib 19% faster than
@@ -56,7 +58,7 @@ class EmbeddingModel:
     onnx: ModelFile
     tokenizer: ModelFile
     dimensions: int
-    pooling: Literal["cls", "mean"]
+    pooling: Literal["cls", "mean", "last"]
     max_tokens: int
     """The most tokens the model accepts."""
     pad_token: str
@@ -128,6 +130,32 @@ MODELS: Final[Mapping[str, EmbeddingModel]] = {
             pooling="mean",
             max_tokens=8192,
             pad_token="<pad>",  # noqa: S106 - a vocabulary entry, not a password
+        ),
+        EmbeddingModel(
+            id=LARGE_MODEL,
+            # The ONNX export of Qwen/Qwen3-Embedding-0.6B (Apache-2.0); its repository states
+            # no licence of its own.
+            repository="onnx-community/Qwen3-Embedding-0.6B-ONNX",
+            revision="c25a394dd583836952667c12f008335071b3f43d",
+            licence="Apache-2.0",
+            onnx=ModelFile(
+                "onnx/model_int8.onnx",
+                613_527_539,
+                "6d0ea863f78b4a84afa3c7fcba1ec341572b5e28121aef77b7092b1dfdf679c7",
+            ),
+            tokenizer=ModelFile(
+                "tokenizer.json",
+                11_423_705,
+                "def76fb086971c7867b829c23a26261e38d9d74e02139253b38aeb9df8b4b50a",
+            ),
+            dimensions=1024,
+            pooling="last",
+            max_tokens=512,
+            pad_token="<|endoftext|>",  # noqa: S106 - a vocabulary entry, not a password
+            query_prefix=(
+                "Instruct: Given a Mathlib search query, retrieve the Lean declaration it asks "
+                "for\nQuery: "
+            ),
         ),
     )
 }

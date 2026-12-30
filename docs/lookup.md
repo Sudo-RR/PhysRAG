@@ -386,6 +386,30 @@ uv run physrag mcp --combined --index runs/lookup
 
 The plan, every hit and the limits are in [experiments/leanexplore-bench](../experiments/leanexplore-bench/README.md).
 
+## Ranked lookup (experimental)
+
+`--ranked DIR` chooses and orders each library's candidates with small decision trees, read from `DIR`
+([experiments/ranked-lookup](../experiments/ranked-lookup/README.md)). It does what `--combined` does, and more:
+
+```bash
+uv run physrag dense fetch --model qwen3-embedding-0.6b --model gte-reranker-modernbert-base --model mathlib-descriptions
+uv run physrag dense update --store runs/lookup --large
+uv run physrag lookup --index runs/lookup --ranked runs/trees "conjugate transpose of a block matrix"
+```
+
+- **Candidates** from four searches: by meaning, by keyword, their fusion as `--combined` makes it, and, if the index holds its
+  vectors, by meaning with **Qwen3-Embedding-0.6B** over each declaration's description and text.
+- **Signals** of each candidate: where each search put it, its scores, words it shares with the query, how often its name is used
+  in the sources, order-aware matches of the query with its statement and its name, and the form of the query.
+- **Trees:** the first choose 30 for the reranker; the second order them, with the reranker's scores as well.
+- **Index files:** every index now counts how often each name is used (`uses.npy`). `physrag dense update --large` also keeps
+  Qwen's float16 vector of each text (`large-vectors.npy`, `large-digests.npy`, about 730 MB for Mathlib and Physlib), and needs
+  the 614 MB model. The model runs one text at a time, at about 4 texts a second on a GitHub runner, so the first such update is
+  slow; `--large-seed` copies vectors made elsewhere, by the digest of their text. Later updates embed only new texts.
+- **Not the default.** The trees are trained in a workflow and not published. On the fast tests, the signals alone took the new
+  queries from 61.0 to 65.0 ([experiments/close-gap](../experiments/close-gap/README.md)); the ranked lookup as a whole is measured
+  in experiments/ranked-lookup.
+
 ## Re-ranking
 
 `--rerank` reorders each library's 10 best hits with a cross-encoder: a model that reads the query and a declaration's text together and scores how well they match. `physrag lookup`, `physrag mcp`, `physrag serve` and `physrag quality` take it. It is off by default: it is slower, and it needs a 599 MB model.

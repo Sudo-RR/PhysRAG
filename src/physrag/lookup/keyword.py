@@ -53,6 +53,17 @@ class KeywordIndex:
             ),
         )
 
+    def scored(self, query: str, limit: int) -> list[tuple[int, float]]:
+        """The best ``limit`` rows that share a word with the query, best first, each with
+        its BM25 score, higher for a better match."""
+        wanted = " OR ".join(sorted({*_terms(query), *map(_whole, query.split())}))
+        found = self._db.execute(
+            "SELECT rowid, -bm25(d, ?, 1.0) FROM d WHERE d MATCH ? "
+            "ORDER BY bm25(d, ?, 1.0), rowid LIMIT ?",
+            (NAME_WEIGHT, wanted, NAME_WEIGHT, limit),
+        )
+        return [(int(row), float(score)) for row, score in found]
+
     def best(self, query: str) -> list[int]:
         """The best :data:`DEPTH` rows that share a word with the query, best first."""
         wanted = " OR ".join(sorted({*_terms(query), *map(_whole, query.split())}))

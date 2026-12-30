@@ -9,7 +9,9 @@ A query is answered in one of two ways:
   (:func:`namespace_first`). If a reranker is given, it then reorders each library's best
   :data:`RERANK_DEPTH` hits (:func:`reranked`). If keyword indexes are given too, each
   library's best hits by keyword join its best by meaning first, and the reranker reorders
-  the best :data:`COMBINED_RERANK_DEPTH`.
+  the best :data:`COMBINED_RERANK_DEPTH`. If a ranker is given too, each library's candidates
+  are those of every search, and the ranker chooses and orders them
+  (:mod:`physrag.lookup.ranker`).
 
 Groups come in the lookup order. Every library is searched whatever the others hold, so no
 score cutoff is needed to decide that a library has "no" answer. A library with no rows in
@@ -25,12 +27,24 @@ from collections.abc import Callable, Mapping, Sequence
 from dataclasses import dataclass
 from typing import Any, Final, Literal, Protocol
 
+import numpy as np
+
 from physrag.benchmark.common import clean, excluded, root_module
 from physrag.dense.embed import Vectors
 from physrag.dense.index import DenseIndex, Hit
 from physrag.dense.records import MAX_STATEMENT_CHARS, statement_of
 from physrag.lookup.keyword import DEPTH, KeywordIndex, described, fuse
 from physrag.lookup.order import MAX_PER_LIBRARY, Library, LibraryRoot, LookupOrder
+from physrag.lookup.ranker import (
+    CHOSEN,
+    EACH,
+    KEYWORD_SCORED,
+    Candidate,
+    Ranker,
+    Searches,
+    second_signals,
+    signals,
+)
 from physrag.registry.models import Source
 
 SCHEMA_VERSION: Final = 1
@@ -171,6 +185,10 @@ class Lookup:
         self._spans = spans
         self._names = names
 
+    def exact(self, query: str) -> bool:
+        """Whether the query is the full name of a declaration, so a lookup answers it at once."""
+        return query in self._names
+
     def spans(self, library: str) -> tuple[Span, ...]:
         """The ranges of rows that the library with this ID serves, in order."""
         return tuple(self._spans[library])
@@ -195,6 +213,9 @@ class Lookup:
         expand: Expand | None = None,
         keyword: Mapping[str, KeywordIndex] | None = None,
         descriptions: Mapping[int, str] | None = None,
+        ranker: Ranker | None = None,
+        large: Callable[[str], Vectors] | None = None,
+        uses: Any = None,
     ) -> Answer:
         """Answer the query. ``embed`` turns it into a query vector, and is called only for
         a search in words, as is ``rerank``. ``per_library`` defaults to the order's.
@@ -202,7 +223,11 @@ class Lookup:
         says; an exact name is answered without it. ``expand`` may add candidates and lifts
         to each library's ranking, from the library's first rows in this order. ``keyword``,
         an index for each library, joins a search by keyword to the search by meaning.
-        ``descriptions``, by row, are read by the reranker before the row's text."""
+        ``descriptions``, by row, are read by the reranker before the row's text. ``ranker``,
+        with ``rerank`` and ``keyword``, chooses and orders each library's candidates from
+        every search: ``large`` embeds the query for the larger model's vectors, if the index
+        holds them, and ``uses`` gives each row's use signals
+        (:func:`physrag.dense.uses.log_uses`)."""
         query = text.strip()
         if not query:
             raise QueryInvalid("the query is empty")
@@ -227,6 +252,29 @@ class Lookup:
                 "again with this version"
             )
         vector = embed(query)
+        if ranker is not None:
+            if rerank is None or keyword is None:
+                raise LookupFailed("the ranker needs the reranker and the keyword search")
+            wide = None if large is None or self.index.large is None else large(query)
+            groups = tuple(
+                self._group(
+                    library,
+                    self.ranked(
+                        query,
+                        library,
+                        vector,
+                        wide,
+                        keyword[library.id],
+                        ranker,
+                        rerank,
+                        descriptions or {},
+                        uses,
+                        prior,
+                    )[:k],
+                )
+                for library in libraries
+            )
+            return Answer(query, "words", mathematics, k, groups, rerank.model.id)
         rerank_depth = RERANK_DEPTH if keyword is None else COMBINED_RERANK_DEPTH
         depth = k if rerank is None else max(k, rerank_depth)
         if keyword is not None:
@@ -271,6 +319,85 @@ class Lookup:
         groups = tuple(self._group(library, best(library)) for library in libraries)
         reranker = None if rerank is None else rerank.model.id
         return Answer(query, "words", mathematics, k, groups, reranker)
+
+    def searches(
+        self,
+        query: str,
+        library: Library,
+        vector: Vectors,
+        wide: Vectors | None,
+        keyword: KeywordIndex,
+        prior: Mapping[int, float] | None = None,
+    ) -> Searches:
+        """Each search's ranking of the library's rows, for the ranker."""
+        spans = self._spans[library.id]
+        near = self.index.search_spans(vector, CANDIDATES, spans)[0]
+        meaning = [
+            found.row
+            for found in namespace_first(near, lambda r: str(self.index.rows[r][4]), EACH, prior)
+        ]
+        words = keyword.scored(query, KEYWORD_SCORED)
+        fused = fuse(meaning[:DEPTH], [row for row, _ in words[:DEPTH]])
+        large: list[tuple[int, float]] = []
+        if wide is not None:
+            large = [(hit.row, hit.score) for hit in self.index.search_large(wide, EACH, spans)]
+        found = Searches(meaning, words, large, fused, {}, {})
+        pool = found.pool()
+        cosine = dict(zip(pool, (self.index.vectors[pool] @ vector[0]).tolist(), strict=True))
+        wide_cosine: dict[int, float] = {}
+        if wide is not None and self.index.large is not None:
+            scores = np.asarray(self.index.large[pool], dtype=np.float32) @ wide[0]
+            wide_cosine = dict(zip(pool, scores.tolist(), strict=True))
+        return Searches(meaning, words, large, fused, cosine, wide_cosine)
+
+    def candidates(
+        self, rows: Sequence[int], descriptions: Mapping[int, str], uses: Any
+    ) -> list[Candidate]:
+        """What the ranker reads of each row."""
+        return [
+            Candidate(
+                row,
+                str(self.index.rows[row][4]),
+                str(self.index.rows[row][3]),
+                self.index.text(row),
+                descriptions.get(row),
+                (0.0, 0.0) if uses is None else (float(uses[row, 0]), float(uses[row, 1])),
+            )
+            for row in rows
+        ]
+
+    def ranked(
+        self,
+        query: str,
+        library: Library,
+        vector: Vectors,
+        wide: Vectors | None,
+        keyword: KeywordIndex,
+        ranker: Ranker,
+        rerank: Rerank,
+        descriptions: Mapping[int, str],
+        uses: Any,
+        prior: Mapping[int, float] | None = None,
+    ) -> list[Found]:
+        """The library's candidates in the ranker's order: the :data:`CHOSEN` the first trees
+        put first, reordered by the second trees with the reranker's scores, then the rest."""
+        found = self.searches(query, library, vector, wide, keyword, prior)
+        pool = found.pool()
+        if not pool:
+            return []
+        candidates = self.candidates(pool, descriptions, uses)
+        first = signals(query, found, candidates)
+        scores = ranker.first(first)
+        order = np.argsort(-scores, kind="stable")
+        chosen = order[:CHOSEN]
+        texts = [described(pool[i], candidates[i].text, descriptions) for i in chosen]
+        read = rerank.scores(query, texts)
+        if len(read) != len(chosen) or not all(map(math.isfinite, read)):
+            raise LookupFailed("the reranker did not give one finite score per hit")
+        second = second_signals({k: v[chosen] for k, v in first.items()}, scores[chosen], read)
+        final = chosen[np.argsort(-ranker.last(second), kind="stable")]
+        rows = [pool[i] for i in [*final, *order[CHOSEN:]]]
+        return [Found(row, found.cosine[row]) for row in rows]
 
 
 def namespace_first(

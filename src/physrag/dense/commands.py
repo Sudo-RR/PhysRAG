@@ -15,13 +15,18 @@ from collections.abc import Callable, Collection, Mapping, Sequence
 from pathlib import Path
 from typing import Any, Final, TextIO
 
+import numpy as np
+from numpy.typing import NDArray
+
 from physrag.benchmark.common import canonical_json, clean, digest
 from physrag.benchmark.queries import QuerySet
 from physrag.dense import embed, rerank
 from physrag.dense.download import DownloadError, download, find_release
 from physrag.dense.embed import Embedder
-from physrag.dense.index import DenseIndex, DenseIndexError, build, measurements
+from physrag.dense.index import DenseIndex, DenseIndexError, Large, build, measurements
 from physrag.dense.models import (
+    DESCRIPTIONS,
+    LARGE_MODEL,
     MODELS,
     RERANK_MODEL,
     RERANKERS,
@@ -38,6 +43,7 @@ from physrag.dense.release import PackageError, package
 from physrag.dense.rerank import Reranker
 from physrag.dense.store import IndexStore, StoreError, live_index
 from physrag.dense.update import update
+from physrag.lookup.descriptions import descriptions_by_name
 from physrag.lookup.engine import Lookup, LookupFailed
 from physrag.lookup.order import LookupOrder
 from physrag.registry.models import Source
@@ -191,6 +197,29 @@ def _now() -> datetime.datetime:
     return datetime.datetime.now(datetime.UTC)
 
 
+def large_spec(cache_dir: Path, threads: int | None, seed: Path | None) -> Large:
+    """The larger model, one text at a time, Mathlib's descriptions and the seed, if any.
+    One at a time, because the 8-bit model scales activations over a whole batch, so a
+    vector would depend on what it was batched with."""
+    model = MODELS[LARGE_MODEL]
+    embedder = load_embedder(model, cache_dir / MODELS_CACHE, model.max_tokens, 1, threads)
+    (file,) = DESCRIPTIONS.files
+    known: dict[bytes, NDArray[np.float16]] = {}
+    for path in sorted(seed.rglob("*.npz")) if seed is not None else ():
+        with np.load(path, allow_pickle=False) as part:
+            digests, vectors = part["digests"], part["vectors"]
+            if digests.shape != (len(vectors), 32) or vectors.shape[1:] != (model.dimensions,):
+                raise DenseIndexError(f"{path.as_posix()}: not a seed of {model.id}'s vectors")
+            for digest_row, vector in zip(digests, vectors.astype(np.float16), strict=True):
+                known[digest_row.tobytes()] = vector
+    return Large(
+        embedder,
+        descriptions_by_name(cache_dir / MODELS_CACHE),
+        f"{DESCRIPTIONS.id} sha256:{file.sha256}",
+        known,
+    )
+
+
 def update_store(
     model_id: str,
     sources: Sequence[Source],
@@ -209,6 +238,8 @@ def update_store(
     now: Callable[[], datetime.datetime] = _now,
     protocols: tuple[str, ...] = ("https",),
     url_map: Mapping[str, str] | None = None,
+    large: bool = False,
+    large_seed: Path | None = None,
 ) -> int:
     """Bring the store's live index up to date with the sources (ADR 0005, decision 4).
     A new index goes live only if every row fits the lookup order of the ``registered``
@@ -216,7 +247,8 @@ def update_store(
     model = MODELS[model_id]
     try:
         embedder = load_embedder(model, cache_dir / MODELS_CACHE, max_tokens, batch_size, threads)
-    except ModelError as error:
+        wide = None if not large else large_spec(cache_dir, threads, large_seed)
+    except (ModelError, DenseIndexError) as error:
         out.write(f"error: {error}\n")
         return 1
     cache = RemoteCache(
@@ -237,6 +269,7 @@ def update_store(
             check=_fits(order, registered),
             now=now,
             progress=_progress(out),
+            large=wide,
         )
     except (GitError, DenseIndexError, ModelError, StoreError) as error:
         out.write(f"error: {error}\n")

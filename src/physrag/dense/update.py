@@ -24,7 +24,7 @@ from pathlib import Path
 from typing import Any, Literal
 
 from physrag.dense.embed import Embedder
-from physrag.dense.index import DenseIndex, build, reusable
+from physrag.dense.index import DenseIndex, Large, build, reusable
 from physrag.dense.records import EXTRACTION
 from physrag.dense.store import IndexStore
 from physrag.registry.models import Source
@@ -116,10 +116,12 @@ def update(
     check: Callable[[DenseIndex], None],
     now: Callable[[], datetime.datetime],
     progress: Callable[[int, int], None] | None = None,
+    large: Large | None = None,
 ) -> UpdateResult:
     """Bring the store's live index up to date with the sources, as the module describes.
     ``pins`` reads some sources at a fixed commit instead of their tracked ref. ``check``
-    raises to refuse a new index before it goes live."""
+    raises to refuse a new index before it goes live. With ``large``, an index without the
+    larger model's vectors, or with another model's or descriptions, is not current."""
     started = time.perf_counter()
     with store.locked():
         commits = {
@@ -130,7 +132,12 @@ def update(
         live = None if live_path is None else DenseIndex(live_path, verify=True)
         held = [] if live is None else _corpus_key(live.manifest)
         before = {source_id: commit for source_id, _, commit, _, _ in held}
-        if live is not None and is_current(live, embedder, sources, commits):
+        wide_current = large is None or (
+            live is not None
+            and live.large is not None
+            and live.manifest.get("large") == large.spec()
+        )
+        if live is not None and wide_current and is_current(live, embedder, sources, commits):
             return UpdateResult(
                 "current",
                 live.path,
@@ -145,7 +152,14 @@ def update(
         name = store.new_name(now())
         path = store.root / name
         manifest = build(
-            embedder, sources, cache, path, commits=commits, progress=progress, previous=live
+            embedder,
+            sources,
+            cache,
+            path,
+            commits=commits,
+            progress=progress,
+            previous=live,
+            large=large,
         )
         # An index's files stay memory-mapped while it is open, and Windows cannot delete
         # a mapped file: let go of each index before its directory may be removed.

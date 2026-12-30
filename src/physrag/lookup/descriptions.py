@@ -22,6 +22,24 @@ LIBRARY: Final = "mathlib"
 """The library described."""
 
 
+def descriptions_by_name(models_dir: Path) -> dict[str, str]:
+    """Each described declaration's description, by full name, from the checked file."""
+    (file,) = DESCRIPTIONS.files
+    path = local_path(models_dir, DESCRIPTIONS, file)
+    if not path.exists():
+        raise ModelError(
+            f"{path.as_posix()} is missing; run physrag dense fetch --model {DESCRIPTIONS.id}"
+        )
+    found: dict[str, str] = {}
+    for line in read_verified(path, file).splitlines():
+        entry = json.loads(line)
+        parts = (entry["informal_name"], entry["informal_description"])
+        text = "\n".join(part for part in parts if part)
+        if text:
+            found.setdefault(".".join(map(str, entry["name"])), text)
+    return found
+
+
 def load_descriptions(lookup: Lookup, models_dir: Path) -> Mapping[int, str]:
     """The description of each row of :data:`LIBRARY` that has one. An index without that
     library needs no file."""
@@ -33,18 +51,5 @@ def load_descriptions(lookup: Lookup, models_dir: Path) -> Mapping[int, str]:
             rows.setdefault(str(lookup.index.rows[row][4]), []).append(row)
     if not rows:
         return {}
-    (file,) = DESCRIPTIONS.files
-    path = local_path(models_dir, DESCRIPTIONS, file)
-    if not path.exists():
-        raise ModelError(
-            f"{path.as_posix()} is missing; run physrag dense fetch --model {DESCRIPTIONS.id}"
-        )
-    found: dict[int, str] = {}
-    for line in read_verified(path, file).splitlines():
-        entry = json.loads(line)
-        parts = (entry["informal_name"], entry["informal_description"])
-        text = "\n".join(part for part in parts if part)
-        if text:
-            for row in rows.get(".".join(map(str, entry["name"])), ()):
-                found.setdefault(row, text)
-    return found
+    by_name = descriptions_by_name(models_dir)
+    return {row: by_name[name] for name, held in rows.items() if name in by_name for row in held}

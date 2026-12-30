@@ -336,6 +336,13 @@ def _add_rerank(parser: argparse.ArgumentParser) -> None:
         "library's best hits than --rerank does: the best answers and the slowest; for Mathlib "
         f"it also needs {DESCRIPTIONS.id} fetched",
     )
+    parser.add_argument(
+        "--ranked",
+        type=Path,
+        metavar="DIR",
+        help="choose and order each library's candidates from every search with the trees in "
+        "DIR, as --combined does and more (experimental; needs the dense extra's LightGBM)",
+    )
 
 
 def _add_quality_sets(commands: argparse._SubParsersAction[argparse.ArgumentParser]) -> None:
@@ -618,6 +625,17 @@ def _add_dense(commands: argparse._SubParsersAction[argparse.ArgumentParser]) ->
         help="indexes kept: 1 keeps only the live one, 2 also the previous (default: %(default)s)",
     )
     update.add_argument("--report", type=Path, help="also write the outcome as JSON here")
+    update.add_argument(
+        "--large",
+        action="store_true",
+        help="also keep the larger model's vectors of each text, after Mathlib's description, "
+        "which the ranked lookup reads (needs both fetched; slow the first time)",
+    )
+    update.add_argument(
+        "--large-seed",
+        type=Path,
+        help="a folder of .npz files of digests and vectors already made, copied, not embedded",
+    )
     for command in (index, update):
         command.add_argument(
             "--source",
@@ -1218,6 +1236,8 @@ def dense_command(
             out=out,
             protocols=protocols,
             url_map=url_map,
+            large=args.large,
+            large_seed=args.large_seed,
         )
     if args.text is not None:
         if args.out is not None:
@@ -1284,6 +1304,7 @@ def lookup_command(args: argparse.Namespace, out: TextIO) -> int:
         out=out,
         rerank=args.rerank,
         combined=args.combined,
+        ranked=args.ranked,
     )
 
 
@@ -1329,6 +1350,7 @@ def _start_service(args: argparse.Namespace, err: TextIO, command: str) -> Looku
             cache_dir=args.cache_dir,
             rerank=args.rerank,
             combined=args.combined,
+            ranked=args.ranked,
             overlay=None if overlay_path is None else load_overlay(overlay_path),
             graph=graph,
         )

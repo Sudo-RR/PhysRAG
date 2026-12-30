@@ -70,8 +70,8 @@ def test_every_model_is_pinned_to_checked_files(model: EmbeddingModel) -> None:
         assert model.url(file) == (
             f"https://huggingface.co/{model.repository}/resolve/{model.revision}/{file.path}"
         )
-    assert model.pooling in {"cls", "mean"}
-    assert model.dimensions in {384, 768}
+    assert model.pooling in {"cls", "mean", "last"}
+    assert model.dimensions in {384, 768, 1024}
 
 
 def test_the_fingerprint_names_everything_that_shapes_a_vector() -> None:
