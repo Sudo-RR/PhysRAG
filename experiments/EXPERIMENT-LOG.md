@@ -31,15 +31,20 @@ the entry says so. See [Errors and corrections](#errors-and-corrections).
 
 ## Where PhysRAG stands
 
-*Filled in at the end of phase 7; see that section for the final, frozen evaluation.*
+Final, frozen evaluations of 30 December 2026 (7.7). Strict MRR@10 out of 100; in brackets, the 95% paired interval of
+the ranked lookup's gain over `--combined` on the same queries.
 
-| System, Mathlib, strict | LeanExplore Bench development (640) | Second set of new queries (1,000) |
-|---|---|---|
-| PhysRAG `--combined`, shipped on `main` | 66.1 | 63.4 |
-| PhysRAG ranked lookup, trees of run 52556828562 | 70.0 | 68.0 |
-| LeanExplore, live service, 29 December 2026 | not run on all 640 (85.0 on 20) | 74.2 |
+| System, strict | Bench test split (2,560) | Third Mathlib set, unseen (1,000) | Physlib set, unseen (932) |
+|---|---|---|---|
+| PhysRAG `--combined`, shipped on `main` | 63.8 | 60.7 | 70.9 |
+| **PhysRAG ranked lookup, frozen** | **71.4** (+7.7, 6.7 to 8.7) | **67.7** (+7.0, 5.3 to 8.6) | **76.6** (+5.6, 4.1 to 7.2) |
+| LeanExplore, live service | not run | not run: site down (HTTP 530) | not run: site down |
 
-Published development scores, from the benchmark's own runs, which were graded and so are not strictly comparable with
+Earlier, not final: development (640) `--combined` 66.1, ranked 70.0 (trees of run 52556828562); second set (1,000)
+`--combined` 63.4, ranked 68.0, LeanExplore 74.2.
+
+Published test-split scores, graded: Lumen 92.8, Lean Finder 83.9, LeanSearch 74.4, Octo Search 67.7, LeanExplore
+(November) 49.0. Published development scores, from the benchmark's own runs, which were graded and so are not strictly comparable with
 the rows above: Lumen 92.6, Lean Finder 84.2, LeanSearch 73.7, Octo Search 68.8, LeanExplore (November) 50.6, BM25 31.7.
 
 ## Query sets and what each has been used for
@@ -263,7 +268,30 @@ sets (development 68.2, second set 63.1) and dropped answers from the 30 (88% ag
 
 **7.7 The final evaluation.** Plan and criteria fixed before the third set existed: see
 [ranked-lookup, "Final evaluation"](ranked-lookup/README.md#final-evaluation-plan-fixed-on-30-december-2026-before-the-third-set-existed).
-*Result to be added.*
+All three runs used the same frozen trees: `choose.txt` a4ca9045…, `order.txt` 8c0d6b8e…, `ranker.json` c05bc093…
+(sha256, printed by each run). LeanExplore's site returned HTTP 530 on every address from before 04:55 to at least 14:33
+on 30 December, so its "Ask LeanExplore" jobs on the third and Physlib sets ran into their 3-hour limit (runs
+52646757430 and 52655295290) and the evaluations were scored without it (branch `fix/final-without-leanexplore`).
+
+| Run | Queries | `--combined` | ranked | Gain (95%) | S@1 | R@10 | R@50 |
+|---|---|---|---|---|---|---|---|
+| 52737330527, third Mathlib set | 1,000 | 60.7 | **67.7** | +7.0 (5.3 to 8.6) | 51.2 → 57.9 | 77.1 → 84.6 | 82.2 → 89.4 |
+| 52737337655, Physlib set | 932 | 70.9 | **76.6** | +5.6 (4.1 to 7.2) | 63.2 → 68.6 | 84.4 → 90.4 | 88.0 → 94.3 |
+| 52748703816, bench test split (second use) | 2,560 | 63.8 | **71.4** | +7.7 (6.7 to 8.7) | 55.7 → 63.7 | 78.0 → 85.3 | 83.4 → 89.9 |
+
+By kind, `--combined` → ranked:
+- Third set: statement 67.6 → 83.4, need 66.8 → 73.0, name 62.0 → 64.7, words 46.5 → 49.7.
+- Physlib: statement 81.5 → 92.3, need 68.1 → 75.3, name 73.3 → 75.1, words 60.9 → 63.6 (250, 214, 250, 218 queries;
+  Physlib has only 319 declarations used in another file, and too few words and need queries passed the check).
+- Test split: formal 62.8 → 78.5, names and keywords 79.7 → 83.3, natural language 73.6 → 78.2, real questions 38.9 → 45.7.
+  2,470 of 2,560 answers are in the index; `--combined` scored 63.8 here and 63.9 (ungraded) on 28 December.
+
+**Against the criteria fixed beforehand:** 1, the gain's interval lies above zero, met on all three; 2, no material loss
+on statements, met (+15.8 Mathlib, +10.8 Physlib); 3, plain English improves, met (+3.2, +2.7), though the gain is small.
+4, LeanExplore: not measured. **The 74–75 target is not met on Mathlib** (67.7 unseen, 71.4 test split); Physlib's 76.6 is
+a different, smaller library, with no competitor measured on it. The test-split score is strict, while the published
+scores beside it were graded, which favours them. The remaining gap is mostly plain English and real questions.
+
 
 ## The other systems, and what PhysRAG took from them
 
