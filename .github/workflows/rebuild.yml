@@ -18,11 +18,10 @@ run-name: >-
 #
 # Two more things it does on Hugging Face (ADR 0009), each instead of a rebuild:
 # - started by hand with publish_index, it commits an index already made to the dataset's main
-#   branch and tags it: a GitHub release's index, or, to roll back (decision 7), the files of
-#   an earlier Hugging Face tag;
+#   branch: a GitHub release's index (index-NAME), or, to roll back (decision 7), the files of
+#   an earlier commit of the dataset (its full SHA);
 # - once a day (the 03:41 schedule, or by hand with maintain, which the watcher also starts),
-#   it checks the newest index on Hugging Face (decision 8) and marks it stable-YYYYMMDD
-#   (decision 6); on the 1st of the month it then squashes the dataset's history.
+#   it checks the newest index on Hugging Face (decision 8).
 #
 # Git fetches objects; nothing from the repositories is checked out or run. The model's
 # files are fetched over HTTPS and checked against the digests pinned in
@@ -35,11 +34,11 @@ on:
   workflow_dispatch:
     inputs:
       publish_index:
-        description: "Instead of rebuilding, publish this index on Hugging Face (index-NAME): a release, or an earlier Hugging Face tag to roll back to"
+        description: "Instead of rebuilding, publish on Hugging Face a release's index (index-NAME), or roll back to an earlier commit of the dataset (its full SHA)"
         type: string
         default: ""
       maintain:
-        description: "Instead of rebuilding, check the newest index on Hugging Face and mark it stable"
+        description: "Instead of rebuilding, check the newest index on Hugging Face"
         type: boolean
         default: false
       sources:
@@ -233,7 +232,8 @@ jobs:
     name: Publish the new index on Hugging Face
     needs: rebuild
     # Alongside the GitHub release, under the same conditions, during the changeover
-    # (ADR 0009, decision 9). One commit holds the whole index, tagged like the release.
+    # (ADR 0009, decision 9). One commit holds the whole index, titled "Index NAME" after the
+    # release's tag, which is how downloads name it (ADR 0010).
     # No stored token: the locked hf client exchanges this job's GitHub identity token for a
     # Hugging Face token that lasts an hour and can write only to the dataset whose Trusted
     # Publisher names this repository, main and rebuild.yml. It runs only the hf client,
@@ -260,7 +260,7 @@ jobs:
         with:
           name: lookup-release
           path: ${{ runner.temp }}/release
-      - name: Commit it, and tag the commit
+      - name: Commit it
         working-directory: ${{ runner.temp }}/release
         env:
           # DEFAULT_INDEX_DATASET in src/physrag/api/cli.py (a test checks they match).
@@ -292,17 +292,17 @@ jobs:
             echo "the upload printed no commit" >&2
             exit 1
           fi
-          "$hf" repos tag create "$DATASET" "$tag" --repo-type dataset --revision "$commit" \
-            -m "Lookup index ${tag#index-}"
-          echo "Published https://huggingface.co/datasets/$DATASET/tree/$commit as $tag" >> "$GITHUB_STEP_SUMMARY"
+          # The commit's title names the index; its token can't make tags (ADR 0010).
+          echo "Published $tag as https://huggingface.co/datasets/$DATASET/tree/$commit" >> "$GITHUB_STEP_SUMMARY"
 
   republish-hf:
     name: Publish an index already made on Hugging Face
-    # Started by hand with publish_index (ADR 0009, decisions 3 and 7). The index comes from
-    # its GitHub release if there is one, otherwise from its earlier Hugging Face tag, which is
-    # a rollback: Hugging Face copies those files without uploading them again. Every file is
-    # checked against the index's manifest before the commit. The same identity token, client
-    # and dataset as publish-hf; the input reaches the script only through the environment.
+    # Started by hand with publish_index (ADR 0009, decisions 3 and 7; ADR 0010). Given an
+    # index-NAME, it takes that GitHub release's files; given a full commit SHA of the dataset,
+    # it takes that earlier commit's files, which is a rollback: Hugging Face copies them
+    # without uploading them again. Every file is checked against the index's manifest, then
+    # committed to main titled "Index NAME". The same identity token, client and dataset as
+    # publish-hf; the input reaches the script only through the environment.
     if: >-
       (inputs.publish_index || '') != '' && github.ref == 'refs/heads/main'
       && vars.PUBLISH_INDEX == 'true'
@@ -320,7 +320,7 @@ jobs:
           version: "0.13.12"
       - name: The locked hf client
         run: uv sync --locked --no-dev --extra dense --no-install-project
-      - name: Fetch and check the index, commit it, and tag the commit
+      - name: Fetch and check the index, and commit it
         env:
           INDEX: ${{ inputs.publish_index }}
           DATASET: RithwikR/physrag-index
@@ -329,29 +329,42 @@ jobs:
           GH_REPO: ${{ github.repository }}
         run: |
           set -euo pipefail
-          if [[ ! "$INDEX" =~ ^index-[0-9]{8}T[0-9]{12}Z$ ]]; then
-            echo "not an index tag: $INDEX" >&2
-            exit 1
-          fi
           hf="$GITHUB_WORKSPACE/.venv/bin/hf"
           api="https://huggingface.co/api/datasets/$DATASET"
+          # The index a commit holds, as its title names it.
+          named() {
+            curl -fsS "$api/commits/$1?limit=1" | jq -r --arg id "$1" \
+              '.[0] | select(.id == $id) | .title | capture("^Index (?<name>[0-9]{8}T[0-9]{12}Z)( |$)").name // empty'
+          }
           head="$(curl -fsS "$api/revision/main" | jq -r .sha)"
-          if curl -fsS "$api/refs" | jq -e --arg tag "$INDEX" --arg head "$head" \
-              '.tags[] | select(.name == $tag and .targetCommit == $head)' > /dev/null; then
-            echo "$INDEX is already the newest commit, $head: nothing to do" | tee -a "$GITHUB_STEP_SUMMARY"
-            exit 0
-          fi
           cd "$RUNNER_TEMP"
           mkdir assets
-          if gh release view "$INDEX" > /dev/null 2>&1; then
+          if [[ "$INDEX" =~ ^index-[0-9]{8}T[0-9]{12}Z$ ]]; then
+            name="${INDEX#index-}"
+            if [ "$(named "$head")" = "$name" ]; then
+              echo "$INDEX is already the newest commit, $head: nothing to do" | tee -a "$GITHUB_STEP_SUMMARY"
+              exit 0
+            fi
             gh release download "$INDEX" --dir assets
             from="the release"
-          else
+          elif [[ "$INDEX" =~ ^[0-9a-f]{40}$ ]]; then
+            if [ "$INDEX" = "$head" ]; then
+              echo "$INDEX is already the newest commit: nothing to do" | tee -a "$GITHUB_STEP_SUMMARY"
+              exit 0
+            fi
+            name="$(named "$INDEX")"
+            if [ -z "$name" ]; then
+              echo "commit $INDEX names no index in its title" >&2
+              exit 1
+            fi
             "$hf" download "$DATASET" --repo-type dataset --revision "$INDEX" --local-dir fetched
             for path in fetched/*; do
               case "${path#fetched/}" in README.md) ;; *) mv "$path" assets/ ;; esac
             done
-            from="its earlier commit"
+            from="commit ${INDEX:0:12}"
+          else
+            echo "neither an index tag nor a commit: $INDEX" >&2
+            exit 1
           fi
           for path in assets/*; do
             case "${path#assets/}" in
@@ -366,20 +379,10 @@ jobs:
           (cd assets && sha256sum -c --quiet ../sums)
           cp "$GITHUB_WORKSPACE/docs/huggingface/index-card.md" assets/README.md
           "$hf" upload "$DATASET" assets . --repo-type dataset \
-            --commit-message "Index ${INDEX#index-} again, from $from" \
+            --commit-message "Index $name again, from $from" \
             --delete "*.npy" --delete "*.json" --delete "*.bin" | tee upload.log
           commit="$(grep -oE 'commit/[0-9a-f]{40}' upload.log | tail -n 1 | cut -d/ -f2)"
-          if [ -z "$commit" ]; then
-            echo "the upload printed no commit" >&2
-            exit 1
-          fi
-          # A rollback moves the index's tag to the new commit, which holds the same files.
-          if curl -fsS "$api/refs" | jq -e --arg tag "$INDEX" '.tags[] | select(.name == $tag)' > /dev/null; then
-            "$hf" repos tag delete "$DATASET" "$INDEX" --repo-type dataset --yes
-          fi
-          "$hf" repos tag create "$DATASET" "$INDEX" --repo-type dataset --revision "$commit" \
-            -m "Lookup index ${INDEX#index-}"
-          echo "Published $INDEX, from $from, as https://huggingface.co/datasets/$DATASET/tree/$commit" >> "$GITHUB_STEP_SUMMARY"
+          echo "Published index-$name, from $from, as https://huggingface.co/datasets/$DATASET/tree/$commit" >> "$GITHUB_STEP_SUMMARY"
 
   health-hf:
     name: Check the newest index on Hugging Face
@@ -387,15 +390,12 @@ jobs:
     # dataset's newest commit has no index, a file doesn't match its manifest, the index is over
     # a day old while Frontier has moved, or the ranked lookup scores below the combined search
     # on the known-answer queries (the trees were trained on the index of 28 December 2026).
-    # It can only read.
+    # It can only read. Its summary names the commit it checked, which a user can pin.
     if: github.event.schedule == '41 3 * * *' || inputs.maintain
     runs-on: ubuntu-latest
     timeout-minutes: 150
     permissions:
       contents: read
-    outputs:
-      commit: ${{ steps.download.outputs.commit }}
-      tag: ${{ steps.download.outputs.tag }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -469,63 +469,3 @@ jobs:
             echo "::error::the ranked lookup scored $ranked, below the combined search's $combined"
             exit 1
           fi
-
-  stable-hf:
-    name: Mark the checked index stable, and squash monthly
-    # ADR 0009, decision 6. Only after the check passed, on the default branch. On the 1st of
-    # the month it squashes the dataset's history to one commit, then moves the newest index's
-    # tag and today's stable tag onto it; tags of older commits may stop working, as the card
-    # says. The same identity token, client and dataset as publish-hf.
-    needs: health-hf
-    if: >-
-      needs.health-hf.result == 'success' && github.ref == 'refs/heads/main'
-      && vars.PUBLISH_INDEX == 'true'
-    runs-on: ubuntu-latest
-    timeout-minutes: 20
-    permissions:
-      contents: read
-      id-token: write  # exchanged for a Hugging Face token for the one dataset
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
-      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
-        with:
-          version: "0.13.12"
-      - name: The locked hf client
-        run: uv sync --locked --no-dev --extra dense --no-install-project
-      - name: Tag it, and squash on the 1st
-        env:
-          DATASET: RithwikR/physrag-index
-          HF_OIDC_RESOURCE: datasets/RithwikR/physrag-index
-          TAG: ${{ needs.health-hf.outputs.tag }}
-          COMMIT: ${{ needs.health-hf.outputs.commit }}
-        # Only the locked huggingface_hub, isolated from the checkout (-I).
-        run: |
-          "$GITHUB_WORKSPACE/.venv/bin/python" -I - >> "$GITHUB_STEP_SUMMARY" <<'PY'
-          import datetime, os, re
-          from huggingface_hub import HfApi
-
-          dataset, tag, commit = os.environ["DATASET"], os.environ["TAG"], os.environ["COMMIT"]
-          assert re.fullmatch(r"index-[0-9]{8}T[0-9]{12}Z", tag) and re.fullmatch(r"[0-9a-f]{40}", commit)
-          api, today = HfApi(), datetime.datetime.now(datetime.UTC)
-          stable = f"stable-{today:%Y%m%d}"
-
-          def tags() -> set[str]:
-              return {ref.name for ref in api.list_repo_refs(dataset, repo_type="dataset").tags}
-
-          if stable not in tags():
-              api.create_tag(dataset, tag=stable, revision=commit, repo_type="dataset", tag_message=f"{tag}, checked {today:%Y-%m-%d}")
-          print(f"Marked {tag} ({commit}) as {stable}")
-          if today.day == 1:
-              if api.dataset_info(dataset).sha != commit:
-                  print("A newer index came out after the check, so the squash waits for next month")
-              else:
-                  api.super_squash_history(dataset, repo_type="dataset", commit_message=f"{tag}, history squashed {today:%Y-%m-%d}")
-                  squashed = api.dataset_info(dataset).sha
-                  for name in (tag, stable):
-                      if name in tags():
-                          api.delete_tag(dataset, tag=name, repo_type="dataset")
-                      api.create_tag(dataset, tag=name, revision=squashed, repo_type="dataset", tag_message=tag)
-                  print(f"Squashed the history to {squashed}, and moved {tag} and {stable} onto it")
-          PY

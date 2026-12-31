@@ -59,7 +59,6 @@ class Hub:
         self.listing: list[Any] = []
         self.files: dict[str, bytes] = {}
         self.opened: list[str] = []
-        self.tags: list[dict[str, str]] = []
 
     def url(self, tag: str, name: str) -> str:
         return f"https://github.com/{self.repository}/releases/download/{tag}/{name}"
@@ -89,9 +88,9 @@ class Hub:
         self.listing.insert(0, {**entry, **release})
         return tag
 
-    def commit(self, index: Path, name: str, *, tagged: bool = True) -> str:
-        """Commit ``index`` to the Hugging Face dataset as its newest commit, on ``main``, and
-        tag it ``index-<name>`` unless not ``tagged``."""
+    def commit(self, index: Path, name: str, *, title: str | None = None) -> str:
+        """Commit ``index`` to the Hugging Face dataset as its newest commit, on ``main``,
+        titled ``Index <name>`` unless ``title`` says otherwise."""
         commit = hashlib.sha256(name.encode()).hexdigest()[:40]  # a commit-shaped ID
         tree = []
         for path in sorted(index.iterdir()):
@@ -102,11 +101,12 @@ class Hub:
             tree.append({"type": "file", "path": path.name, "size": len(data)})
         tree.append({"type": "file", "path": "README.md", "size": 10})
         tree.append({"type": "directory", "path": "notes", "size": 0})
-        for revision in ("main", commit, f"index-{name}"):
+        for revision in ("main", commit):
             self.files[f"{API}/revision/{revision}"] = json.dumps({"sha": commit}).encode()
-        if tagged:
-            self.tags.append({"name": f"index-{name}", "targetCommit": commit})
-        self.files[f"{API}/refs"] = json.dumps({"tags": self.tags, "branches": []}).encode()
+        heading = f"Index {name} again, from the release" if title is None else title
+        self.files[f"{API}/commits/{commit}?limit=1"] = json.dumps(
+            [{"id": commit, "title": heading, "message": ""}]
+        ).encode()
         self.files[f"{API}/tree/{commit}"] = json.dumps(tree).encode()
         return commit
 
@@ -517,7 +517,7 @@ def test_the_command_reports_a_bad_registry_or_order(
     assert broken.as_posix() in output
 
 
-def test_the_dataset_is_read_at_one_commit_named_by_its_tag(world: World, tmp_path: Path) -> None:
+def test_the_dataset_is_read_at_one_commit_named_by_its_title(world: World, tmp_path: Path) -> None:
     hub = Hub()
     commit = hub.commit(world.index, OLDER)
     release = find_hub_index(DATASET, revision=None, opener=hub.open)
@@ -530,7 +530,7 @@ def test_the_dataset_is_read_at_one_commit_named_by_its_tag(world: World, tmp_pa
         opener=hub.open,
     )  # fmt: skip
     assert (result.status, result.index.name) == ("downloaded", OLDER)
-    assert find_hub_index(DATASET, revision=f"index-{OLDER}", opener=hub.open).commit == commit
+    assert find_hub_index(DATASET, revision=commit, opener=hub.open).commit == commit
 
 
 @pytest.mark.parametrize(
@@ -550,10 +550,13 @@ def test_a_bad_dataset_or_revision_is_refused(
         find_hub_index(dataset, revision=revision, opener=hub.open)
 
 
-def test_a_commit_without_an_index_tag_is_refused(world: World) -> None:
+@pytest.mark.parametrize(
+    "title", ["Upload folder", "Index", "Index ../x", "index 20261209T041700123456Z"]
+)
+def test_a_commit_whose_title_names_no_index_is_refused(world: World, title: str) -> None:
     hub = Hub()
-    commit = hub.commit(world.index, OLDER, tagged=False)
-    with pytest.raises(DownloadError, match=f"commit {commit[:12]} has no index-<name> tag"):
+    commit = hub.commit(world.index, OLDER, title=title)
+    with pytest.raises(DownloadError, match=f"commit {commit[:12]} names no index in its title"):
         find_hub_index(DATASET, revision=None, opener=hub.open)
 
 

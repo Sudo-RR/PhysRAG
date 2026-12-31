@@ -23,8 +23,6 @@ WRITERS = {
     ("rebuild.yml", "publish-hf"): {"contents": "read", "id-token": "write"},
     # Publishes an index already made, or rolls back to one, by hand (ADR 0009, decision 7).
     ("rebuild.yml", "republish-hf"): {"contents": "read", "id-token": "write"},
-    # Tags the index the daily check passed, and squashes monthly (ADR 0009, decision 6).
-    ("rebuild.yml", "stable-hf"): {"contents": "read", "id-token": "write"},
 }
 
 
@@ -171,9 +169,7 @@ def test_the_hugging_face_publish_runs_only_the_locked_client_on_the_checked_ind
     assert env["HF_OIDC_RESOURCE"] == f"datasets/{DEFAULT_INDEX_DATASET}"
 
 
-def test_the_hugging_face_maintenance_runs_only_by_hand_or_daily_and_writes_only_after_checks() -> (
-    None
-):
+def test_the_hugging_face_maintenance_runs_only_by_hand_or_daily() -> None:
     from physrag.api.cli import DEFAULT_INDEX_DATASET
 
     workflow = load(WORKFLOWS[[path.name for path in WORKFLOWS].index("rebuild.yml")])
@@ -185,25 +181,27 @@ def test_the_hugging_face_maintenance_runs_only_by_hand_or_daily_and_writes_only
     assert "!inputs.maintain" in jobs["rebuild"]["if"]
     assert "(inputs.publish_index || '') == ''" in jobs["rebuild"]["if"]
     assert jobs["health-hf"]["if"] == f"github.event.schedule == '{daily}' || inputs.maintain"
+    # A Trusted Publisher's token can commit but not tag (ADR 0010): no job tries.
+    assert "stable-hf" not in jobs
+    assert "tag create" not in str(workflow)
 
-    republish, health, stable = jobs["republish-hf"], jobs["health-hf"], jobs["stable-hf"]
-    for job in (republish, stable):
-        assert "github.ref == 'refs/heads/main'" in job["if"]
-        assert "vars.PUBLISH_INDEX == 'true'" in job["if"]
-        actions = [step["uses"].split("@")[0] for step in job["steps"] if "uses" in step]
-        assert actions == ["actions/checkout", "astral-sh/setup-uv"]
-        scripts = "\n".join(step.get("run", "") for step in job["steps"])
-        assert "--no-install-project" in scripts
-        for word in ("physrag ", "uv run", "pip ", "${{"):
-            assert word not in scripts
-        env = job["steps"][-1]["env"]
-        assert env["DATASET"] == DEFAULT_INDEX_DATASET
-        assert env["HF_OIDC_RESOURCE"] == f"datasets/{DEFAULT_INDEX_DATASET}"
-
-    # The input reaches the script only through the environment, and must name an index.
+    republish, health = jobs["republish-hf"], jobs["health-hf"]
+    assert "github.ref == 'refs/heads/main'" in republish["if"]
+    assert "vars.PUBLISH_INDEX == 'true'" in republish["if"]
+    actions = [step["uses"].split("@")[0] for step in republish["steps"] if "uses" in step]
+    assert actions == ["actions/checkout", "astral-sh/setup-uv"]
+    scripts = "\n".join(step.get("run", "") for step in republish["steps"])
+    assert "--no-install-project" in scripts
+    for word in ("physrag ", "uv run", "pip ", "python", "${{"):
+        assert word not in scripts
     step = republish["steps"][-1]
+    assert step["env"]["DATASET"] == DEFAULT_INDEX_DATASET
+    assert step["env"]["HF_OIDC_RESOURCE"] == f"datasets/{DEFAULT_INDEX_DATASET}"
+    # The input reaches the script only through the environment, and must name an index
+    # tag or a full commit SHA.
     assert step["env"]["INDEX"] == "${{ inputs.publish_index }}"
-    assert "^index-[0-9]{8}T[0-9]{12}Z$" in step["run"]
+    assert '"$INDEX" =~ ^index-[0-9]{8}T[0-9]{12}Z$' in step["run"]
+    assert '"$INDEX" =~ ^[0-9a-f]{40}$' in step["run"]
     assert "not an index file" in step["run"]
     assert "sha256sum -c" in step["run"]
 
@@ -213,10 +211,6 @@ def test_the_hugging_face_maintenance_runs_only_by_hand_or_daily_and_writes_only
     assert "--revision main" in checked
     assert "--ranked " in checked
     assert "--combined" in checked
-    # The stable tag only after the check passed; the client runs isolated from the checkout.
-    assert stable["needs"] == "health-hf"
-    assert "needs.health-hf.result == 'success'" in stable["if"]
-    assert '.venv/bin/python" -I' in stable["steps"][-1]["run"]
 
 
 def test_the_watcher_starts_the_daily_check_by_the_name_the_rebuild_gives_it() -> None:

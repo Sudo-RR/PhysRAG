@@ -17,7 +17,7 @@ name: Watch PhyslibFrontier
 # minutes. Cancelling a run stops the loop until the schedule restarts it.
 #
 # Once a day, after 05:00 UTC, it also starts the rebuild's daily check of the index on Hugging
-# Face (ADR 0009, decisions 6 and 8) if neither the 03:41 schedule nor this has run it that day.
+# Face (ADR 0009, decision 8) if neither the 03:41 schedule nor this has run it that day.
 #
 # The job checks out nothing and runs no PhysRAG code, only git ls-remote, gh and jq. Its
 # token can start workflows (actions: write) and read the repository; nothing else.
