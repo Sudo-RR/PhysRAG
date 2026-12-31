@@ -21,6 +21,10 @@ WRITERS = {
     ("hf-upload-measure.yml", "measure"): {"contents": "read", "id-token": "write"},
     # Publishes the rebuild's index on Hugging Face the same way (ADR 0009).
     ("rebuild.yml", "publish-hf"): {"contents": "read", "id-token": "write"},
+    # Publishes an index already made, or rolls back to one, by hand (ADR 0009, decision 7).
+    ("rebuild.yml", "republish-hf"): {"contents": "read", "id-token": "write"},
+    # Tags the index the daily check passed, and squashes monthly (ADR 0009, decision 6).
+    ("rebuild.yml", "stable-hf"): {"contents": "read", "id-token": "write"},
 }
 
 
@@ -165,3 +169,60 @@ def test_the_hugging_face_publish_runs_only_the_locked_client_on_the_checked_ind
     env = publish["steps"][-1]["env"]
     assert env["DATASET"] == DEFAULT_INDEX_DATASET
     assert env["HF_OIDC_RESOURCE"] == f"datasets/{DEFAULT_INDEX_DATASET}"
+
+
+def test_the_hugging_face_maintenance_runs_only_by_hand_or_daily_and_writes_only_after_checks() -> (
+    None
+):
+    from physrag.api.cli import DEFAULT_INDEX_DATASET
+
+    workflow = load(WORKFLOWS[[path.name for path in WORKFLOWS].index("rebuild.yml")])
+    jobs = workflow["jobs"]
+    daily = "41 3 * * *"
+    assert {"cron": daily} in workflow[True]["schedule"]
+    # The daily schedule and the hand-started options replace the rebuild, never join it.
+    assert f"github.event.schedule != '{daily}'" in jobs["rebuild"]["if"]
+    assert "!inputs.maintain" in jobs["rebuild"]["if"]
+    assert "(inputs.publish_index || '') == ''" in jobs["rebuild"]["if"]
+    assert jobs["health-hf"]["if"] == f"github.event.schedule == '{daily}' || inputs.maintain"
+
+    republish, health, stable = jobs["republish-hf"], jobs["health-hf"], jobs["stable-hf"]
+    for job in (republish, stable):
+        assert "github.ref == 'refs/heads/main'" in job["if"]
+        assert "vars.PUBLISH_INDEX == 'true'" in job["if"]
+        actions = [step["uses"].split("@")[0] for step in job["steps"] if "uses" in step]
+        assert actions == ["actions/checkout", "astral-sh/setup-uv"]
+        scripts = "\n".join(step.get("run", "") for step in job["steps"])
+        assert "--no-install-project" in scripts
+        for word in ("physrag ", "uv run", "pip ", "${{"):
+            assert word not in scripts
+        env = job["steps"][-1]["env"]
+        assert env["DATASET"] == DEFAULT_INDEX_DATASET
+        assert env["HF_OIDC_RESOURCE"] == f"datasets/{DEFAULT_INDEX_DATASET}"
+
+    # The input reaches the script only through the environment, and must name an index.
+    step = republish["steps"][-1]
+    assert step["env"]["INDEX"] == "${{ inputs.publish_index }}"
+    assert "^index-[0-9]{8}T[0-9]{12}Z$" in step["run"]
+    assert "not an index file" in step["run"]
+    assert "sha256sum -c" in step["run"]
+
+    # The check can only read, and reads Hugging Face with no fallback to GitHub releases.
+    assert health["permissions"] == {"contents": "read"}
+    checked = "\n".join(step.get("run", "") for step in health["steps"])
+    assert "--revision main" in checked
+    assert "--ranked " in checked
+    assert "--combined" in checked
+    # The stable tag only after the check passed; the client runs isolated from the checkout.
+    assert stable["needs"] == "health-hf"
+    assert "needs.health-hf.result == 'success'" in stable["if"]
+    assert '.venv/bin/python" -I' in stable["steps"][-1]["run"]
+
+
+def test_the_watcher_starts_the_daily_check_by_the_name_the_rebuild_gives_it() -> None:
+    root = Path(__file__).resolve().parents[2] / ".github" / "workflows"
+    loop = load(root / "watch-frontier.yml")["jobs"]["watch"]["steps"][0]["run"]
+    assert 'gh workflow run rebuild.yml --ref "$BRANCH" -f maintain=true' in loop
+    title = "Maintain the published index"
+    assert title in loop
+    assert f"'{title}'" in load(root / "rebuild.yml")["run-name"]

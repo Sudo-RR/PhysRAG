@@ -50,10 +50,12 @@ def test_the_reranker_is_pinned_to_checked_files() -> None:
             f"https://huggingface.co/{model.repository}/resolve/{model.revision}/{file.path}"
         )
     assert pinned() == {**MODELS, **RERANKERS, DESCRIPTIONS.id: DESCRIPTIONS, TREES.id: TREES}
+    assert TREES.repository == "RithwikR/physrag-ranked-trees"
+    assert re.fullmatch(r"[0-9a-f]{40}", TREES.revision)
     for file in TREES.files:
         assert re.fullmatch(r"[0-9a-f]{64}", file.sha256)
         assert TREES.url(file) == (
-            f"https://github.com/Sudo-RR/PhysRAG/releases/download/trees-20261230/{file.path}"
+            f"https://huggingface.co/{TREES.repository}/resolve/{TREES.revision}/{file.path}"
         )
     assert not set(MODELS) & set(RERANKERS)
 
