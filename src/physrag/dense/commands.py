@@ -21,7 +21,7 @@ from numpy.typing import NDArray
 from physrag.benchmark.common import canonical_json, clean, digest
 from physrag.benchmark.queries import QuerySet
 from physrag.dense import embed, rerank
-from physrag.dense.download import DownloadError, download, find_release
+from physrag.dense.download import DownloadError, download, find_hub_index, find_release
 from physrag.dense.embed import Embedder
 from physrag.dense.index import DenseIndex, DenseIndexError, Large, build, measurements
 from physrag.dense.models import (
@@ -319,13 +319,17 @@ def download_store(
     registered: Sequence[Source],
     keep: int,
     out: TextIO,
+    dataset: str | None = None,
+    revision: str | None = None,
     now: Callable[[], datetime.datetime] = _now,
     opener: Opener | None = None,
 ) -> int:
-    """Make the newest index the scheduled rebuild published, or the ``release`` named, the
-    store's live index (ADR 0005, decision 4). It goes live only if this version pins its
-    model and every row fits the lookup order of the ``registered`` sources. ``now`` and
-    ``opener`` are for tests."""
+    """Make the newest index the scheduled rebuild published the store's live index: from the
+    Hugging Face ``dataset`` at ``revision`` (ADR 0009), or, if it can't be found there and no
+    revision was asked for, the newest GitHub release; the ``release`` named skips Hugging
+    Face (ADR 0005, decision 4). It goes live only if this version pins its model and every
+    row fits the lookup order of the ``registered`` sources. ``now`` and ``opener`` are for
+    tests."""
     fits = _fits(order, registered)
 
     def check(index: DenseIndex) -> None:
@@ -337,8 +341,20 @@ def download_store(
 
     chosen = open_https if opener is None else opener
     try:
-        found = find_release(repository, tag=release, opener=chosen)
-        out.write(f"Downloading {found.tag} from {repository} into {store_dir.as_posix()}.\n")
+        found = None
+        if release is None and dataset:
+            try:
+                found = find_hub_index(dataset, revision=revision, opener=chosen)
+            except DownloadError as error:
+                if revision is not None:
+                    raise
+                out.write(f"Not on Hugging Face ({error}); reading GitHub releases.\n")
+        if found is None:
+            found = find_release(repository, tag=release, opener=chosen)
+            where = repository
+        else:
+            where = f"{dataset} at {found.commit}"
+        out.write(f"Downloading {found.tag} from {where} into {store_dir.as_posix()}.\n")
         result = download(
             IndexStore(store_dir),
             found,

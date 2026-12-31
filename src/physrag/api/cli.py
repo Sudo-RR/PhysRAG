@@ -64,6 +64,7 @@ DEFAULT_LABELS: Final = Path("benchmarks/labels/external-reuse.yaml")
 DEFAULT_KNOWN_ANSWERS: Final = Path("benchmarks/known-answers.yaml")
 DEFAULT_QUERY_SETS: Final = Path("benchmarks/query-sets")
 DEFAULT_INDEX_REPOSITORY: Final = "Sudo-RR/PhysRAG"
+DEFAULT_INDEX_DATASET: Final = "RithwikR/physrag-index"
 """Where the scheduled rebuild publishes the lookup's index, as releases."""
 LEDGER_FILE: Final = "tag-ledger.json"
 HISTORY_CACHE: Final = "history"
@@ -679,8 +680,20 @@ def _add_dense(commands: argparse._SubParsersAction[argparse.ArgumentParser]) ->
         )
     download = dense_commands.add_parser(
         "download",
-        help="make the newest index the scheduled rebuild published as a GitHub release the "
-        "store's live index, checking every file's SHA-256",
+        help="make the newest index the scheduled rebuild published, on Hugging Face or as a "
+        "GitHub release, the store's live index, checking every file's SHA-256",
+    )
+    download.add_argument(
+        "--dataset",
+        default=DEFAULT_INDEX_DATASET,
+        metavar="OWNER/NAME",
+        help="Hugging Face dataset read first; if the index isn't found there, GitHub releases "
+        "are read; '' reads only GitHub releases (default: %(default)s)",
+    )
+    download.add_argument(
+        "--revision",
+        metavar="REV",
+        help="the dataset's branch, tag or full commit SHA instead of main; no fallback",
     )
     download.add_argument(
         "--store", type=Path, required=True, help="store directory (created if missing)"
@@ -694,7 +707,8 @@ def _add_dense(commands: argparse._SubParsersAction[argparse.ArgumentParser]) ->
     download.add_argument(
         "--release",
         metavar="TAG",
-        help="this release instead of the newest, such as index-20261209T041700000000Z",
+        help="this GitHub release instead of the newest, such as "
+        "index-20261209T041700000000Z; skips Hugging Face",
     )
     download.add_argument(
         "--order",
@@ -1204,6 +1218,8 @@ def dense_command(
             registered=registry.sources,
             keep=args.keep,
             out=out,
+            dataset=args.dataset,
+            revision=args.revision,
         )
     if args.dense_command in {"index", "update"}:
         inputs = _index_inputs(args, out)

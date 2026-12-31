@@ -11,8 +11,8 @@ name: Watch PhyslibFrontier
 #
 # Each check compares the newest commit of Frontier's mirror with the Frontier commit of the
 # newest published index, and starts the rebuild when they differ, unless a rebuild is
-# already queued or running, or the newest index is under 30 minutes old: a download then has
-# time to finish before its release is removed (2 are kept). It starts at most one rebuild
+# already queued or running, or the newest index is under an hour old (ADR 0009, decision 5): a
+# download then has time to finish before its release is removed (2 are kept). It starts at most one rebuild
 # per Frontier commit, so one that fails or makes no new index isn't restarted every 5
 # minutes. Cancelling a run stops the loop until the schedule restarts it.
 #
@@ -49,7 +49,7 @@ jobs:
           URL: https://github.com/physlib-community/PhyslibFrontier_mirror.git
           REF: refs/heads/main
           MINUTES: 330
-          GAP_SECONDS: 1800
+          GAP_SECONDS: 3600  # at most one publish an hour (ADR 0009, decision 5)
         run: |
           set -uo pipefail
           last=""

@@ -206,3 +206,70 @@ jobs:
                 gh release delete "$tag" --cleanup-tag --yes
                 echo "Removed $tag" >> "$GITHUB_STEP_SUMMARY"
               done
+
+  publish-hf:
+    name: Publish the new index on Hugging Face
+    needs: rebuild
+    # Alongside the GitHub release, under the same conditions, during the changeover
+    # (ADR 0009, decision 9). One commit holds the whole index, tagged like the release.
+    # No stored token: the locked hf client exchanges this job's GitHub identity token for a
+    # Hugging Face token that lasts an hour and can write only to the dataset whose Trusted
+    # Publisher names this repository, main and rebuild.yml. It runs only the hf client,
+    # from uv.lock, on the files the rebuild job packaged and checked: no PhysRAG code.
+    if: >-
+      needs.rebuild.outputs.status == 'updated' && github.ref == 'refs/heads/main'
+      && vars.PUBLISH_INDEX == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: read
+      id-token: write  # exchanged for a Hugging Face token for the one dataset
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          version: "0.13.12"
+      - name: The locked hf client
+        run: uv sync --locked --no-dev --extra dense --no-install-project
+      - name: The packaged index
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: lookup-release
+          path: ${{ runner.temp }}/release
+      - name: Commit it, and tag the commit
+        working-directory: ${{ runner.temp }}/release
+        env:
+          # DEFAULT_INDEX_DATASET in src/physrag/api/cli.py (a test checks they match).
+          DATASET: RithwikR/physrag-index
+          HF_OIDC_RESOURCE: datasets/RithwikR/physrag-index
+        run: |
+          set -euo pipefail
+          tag="$(cat tag)"
+          if [[ ! "$tag" =~ ^index-[0-9]{8}T[0-9]{12}Z$ ]]; then
+            echo "not an index tag: $tag" >&2
+            exit 1
+          fi
+          for path in assets/*; do
+            case "${path#assets/}" in
+              manifest.json | records.json | vectors.npy) ;;
+              text-digests.npy | texts.bin | text-offsets.npy | uses.npy) ;;
+              large-vectors.npy | large-digests.npy) ;;
+              *) echo "not an index file: $path" >&2; exit 1 ;;
+            esac
+          done
+          cp "$GITHUB_WORKSPACE/docs/huggingface/index-card.md" assets/README.md
+          hf="$GITHUB_WORKSPACE/.venv/bin/hf"
+          # Index files the new index lacks are removed in the same commit.
+          "$hf" upload "$DATASET" assets . --repo-type dataset \
+            --commit-message "Index ${tag#index-}" \
+            --delete "*.npy" --delete "*.json" --delete "*.bin" | tee upload.log
+          commit="$(grep -oE 'commit/[0-9a-f]{40}' upload.log | tail -n 1 | cut -d/ -f2)"
+          if [ -z "$commit" ]; then
+            echo "the upload printed no commit" >&2
+            exit 1
+          fi
+          "$hf" repos tag create "$DATASET" "$tag" --repo-type dataset --revision "$commit" \
+            -m "Lookup index ${tag#index-}"
+          echo "Published https://huggingface.co/datasets/$DATASET/tree/$commit as $tag" >> "$GITHUB_STEP_SUMMARY"
