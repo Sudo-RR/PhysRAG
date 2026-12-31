@@ -23,9 +23,20 @@
   - describes free public storage as "best-effort", and old versions count; says the experience "starts to degrade after a few thousand commits", and offers squashing the history, which deletes it permanently;
   - publishes no free-plan download (egress) allowance.
 
+- **Measured on 31 December 2026** ([run 53016504738](https://github.com/Sudo-RR/PhysRAG/actions/runs/53016504738), `hf-upload-measure.yml`, to the test dataset `RithwikR/physrag-index-test`, with Trusted Publishers and no stored token):
+
+  | Upload | Index | Index bytes | Bytes sent | Seconds |
+  | --- | --- | ---: | ---: | ---: |
+  | 1, first | `index-20261231T154216916703Z` | 1,178,557,424 | 2,177,754,320 | 11 |
+  | 2, the next rebuild | `index-20261231T175223544448Z` | 1,178,638,887 | 3,817,538 | 4 |
+
+  - The second upload sent **0.32%** of its index's size: only the chunks that changed, plus the client's requests.
+  - The first sent 1.85 times its index's size. Bytes sent count every interface but loopback, so they include protocol overhead and anything else the runner sent; why the first upload sent so much more than the data is not known.
+  - Afterwards the dataset reported `usedStorage` 2,357,186,880 bytes, the two indexes' full sizes added together. Storage seems to count each version in full, although the chunks are shared. Not confirmed with Hugging Face.
+
 ## Decision
 
-Accept this only after the measurement in `hf-upload-measure.yml` shows the second of two consecutive indexes uploads well under its full size. Until then GitHub releases stay as they are.
+The measurement above showed a second index uploads at 0.32% of its size, the condition this decision was drafted to wait for.
 
 1. **Two repositories on Hugging Face:**
    - a **dataset** for the index, with a dataset card: sources and their commits, extraction version, models and their checksums, licences (Mathlib, Physlib and PhyslibFrontier are Apache-2.0), how to reproduce, and how to pin a version;
@@ -53,5 +64,6 @@ Accept this only after the measurement in `hf-upload-measure.yml` shows the seco
 - **The publish job installs the `hf` client** from `uv.lock` (huggingface-hub and hf-xet, already locked through tokenizers), so it runs locked Python where today it runs only `gh`.
 - **The publish job asks GitHub for an identity token** (`id-token: write`) instead of `contents: write`.
 - **Users still download whole files:** Hugging Face's client "no longer uses a local chunk cache for downloads", so each update is about 1.2 GB for them. Only publishing gets cheaper.
+- **Storage may count each version in full:** after two indexes the test dataset reported their full sizes added together, about 1.2 GB per published index, so the hourly cap and monthly squash matter for the quota, not only for the commit count.
 - **Unknowns remain:** the free download allowance, whether downloads by anonymous users count against it, and whether squashing keeps older tags. These are to be asked of Hugging Face or checked before the changeover ends.
 - **The maintainer** creates the two repositories and adds the Trusted Publishers, and owns their settings (§9.2).
