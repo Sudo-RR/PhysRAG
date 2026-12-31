@@ -17,8 +17,6 @@ WRITERS = {
     ("rebuild.yml", "publish"): {"contents": "write"},
     # Starts the rebuild when PhyslibFrontier moves; it checks out and runs nothing.
     ("watch-frontier.yml", "watch"): {"contents": "read", "actions": "write"},
-    # Starts the rebuild again after a publish, if Frontier moved; it checks out nothing.
-    ("rebuild.yml", "chain"): {"contents": "read", "actions": "write"},
 }
 
 
@@ -58,7 +56,8 @@ def test_the_token_is_read_only(path: Path) -> None:
 @pytest.mark.parametrize("path", WORKFLOWS, ids=lambda path: path.name)
 def test_actions_are_pinned_by_commit(path: Path) -> None:
     actions = [step["uses"] for step in steps(load(path)) if "uses" in step]
-    assert actions
+    # The watcher uses no actions at all, only the runner's git, gh and jq.
+    assert actions or path.name == "watch-frontier.yml"
     assert [action for action in actions if not PINNED.fullmatch(action)] == []
 
 
@@ -108,28 +107,14 @@ def test_the_watcher_watches_the_registered_frontier_and_runs_nothing() -> None:
     watch = load(root / ".github" / "workflows" / "watch-frontier.yml")["jobs"]["watch"]
     env = watch["steps"][0]["env"]
     assert (env["URL"], env["REF"]) == (frontier["url"], frontier["ref"])
-    actions = [step["uses"].split("@")[0] for step in watch["steps"] if "uses" in step]
-    assert actions == ["actions/cache/restore", "actions/cache/save"]
+    assert not [step for step in watch["steps"] if "uses" in step]
     started = [step["run"] for step in watch["steps"] if "gh workflow run" in step.get("run", "")]
-    assert len(started) == 1
+    # The loop starts the rebuild; the last step starts the watcher's next run.
+    assert len(started) == 2
     assert "gh workflow run rebuild.yml " in started[0]
-
-
-def test_the_chain_waits_after_a_publish_and_runs_nothing() -> None:
-    root = Path(__file__).resolve().parents[2]
-    sources = yaml.safe_load((root / "config" / "sources.yaml").read_text(encoding="utf-8"))
-    frontier = next(s for s in sources["sources"] if s["id"] == "frontier")
-    chain = load(root / ".github" / "workflows" / "rebuild.yml")["jobs"]["chain"]
-    # Only after a successful publish, so a failed or unchanged rebuild ends the chain.
-    assert chain["needs"] == "publish"
-    assert chain["if"] == "needs.publish.result == 'success'"
-    env = chain["steps"][0]["env"]
-    assert (env["URL"], env["REF"]) == (frontier["url"], frontier["ref"])
-    assert chain["steps"][0]["run"].splitlines()[1] == "sleep 1800"
-    assert not [step for step in chain["steps"] if "uses" in step]
-    started = [step["run"] for step in chain["steps"] if "gh workflow run" in step.get("run", "")]
-    assert len(started) == 1
-    assert "gh workflow run rebuild.yml " in started[0]
+    assert started[1].startswith("gh workflow run watch-frontier.yml ")
+    # The next run starts after a failure too, but not after a cancel.
+    assert watch["steps"][1]["if"] == "success() || failure()"
 
 
 def test_the_job_that_publishes_runs_nothing_from_the_repository() -> None:

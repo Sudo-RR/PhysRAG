@@ -1,23 +1,27 @@
 name: Watch PhyslibFrontier
 
-# Starts the rebuild soon after PhyslibFrontier changes, instead of waiting for its six-hourly
-# schedule, which GitHub often starts hours late (docs/lookup.md, "The scheduled rebuild").
-# Every merged Frontier change, including a version bump that moves its Physlib and Mathlib
-# pins, moves its newest commit; the rebuild then reads all three again (ADR 0008).
+# Starts the rebuild soon after PhyslibFrontier changes. Every merged Frontier change,
+# including a version bump that moves its Physlib and Mathlib pins, moves its newest commit;
+# the rebuild then reads all three again (ADR 0008).
 #
-# Every 15 minutes it compares the newest commit of Frontier's mirror with the Frontier commit
-# of the newest published index, and starts the rebuild on the default branch when they
-# differ. It starts at most one rebuild per Frontier commit, so a rebuild that fails or makes
-# no new index isn't started again every 15 minutes: the six-hourly schedule retries it.
+# GitHub's schedule drops most runs (on 31 December 2026 a 15-minute schedule ran once in
+# 11 hours), so the watcher doesn't rely on it. One run checks every 5 minutes for about 5.5
+# hours, then starts the next run itself. The schedule only restarts the loop if a run was
+# lost; runs queue, so at most one runs and one waits.
 #
-# The job checks out nothing and runs no PhysRAG code, only git ls-remote and the runner's
-# gh. Its token can start workflows (actions: write) and read the repository; nothing else.
+# Each check compares the newest commit of Frontier's mirror with the Frontier commit of the
+# newest published index, and starts the rebuild when they differ, unless a rebuild is
+# already queued or running, or the newest index is under 30 minutes old: a download then has
+# time to finish before its release is removed (2 are kept). It starts at most one rebuild
+# per Frontier commit, so one that fails or makes no new index isn't restarted every 5
+# minutes. Cancelling a run stops the loop until the schedule restarts it.
+#
+# The job checks out nothing and runs no PhysRAG code, only git ls-remote, gh and jq. Its
+# token can start workflows (actions: write) and read the repository; nothing else.
 
 on:
   schedule:
-    # Off the quarter hours: GitHub drops scheduled runs when it is busy, most at the top of
-    # the hour. At */15 it ran once in 11 hours on 30 and 31 December 2026.
-    - cron: "7,22,37,52 * * * *"
+    - cron: "7 * * * *"
   workflow_dispatch:
 
 permissions:
@@ -29,64 +33,61 @@ concurrency:
 
 jobs:
   watch:
-    name: Start the rebuild if Frontier moved
+    name: Start the rebuild whenever Frontier moves
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 350
     permissions:
       contents: read
-      actions: write  # to start rebuild.yml
+      actions: write  # to start rebuild.yml, and the next run of this workflow
     steps:
-      - name: Frontier's newest commit, and the published index's
-        id: compare
+      - name: Check every 5 minutes for 5.5 hours
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
+          BRANCH: ${{ github.event.repository.default_branch }}
           # The frontier source's url and ref in config/sources.yaml (a test checks they match).
           URL: https://github.com/physlib-community/PhyslibFrontier_mirror.git
           REF: refs/heads/main
+          MINUTES: 330
+          GAP_SECONDS: 1800
         run: |
-          set -euo pipefail
-          head="$(timeout 60 git ls-remote "$URL" "$REF" | cut -f1)"
-          if [[ ! "$head" =~ ^[0-9a-f]{40}$ ]]; then
-            echo "no commit for $REF at $URL: '$head'" >&2
-            exit 1
-          fi
-          # The newest index release, chosen as physrag dense download chooses it: by tag name.
-          tag="$(gh release list --limit 1000 --json tagName \
-            --jq '.[].tagName | select(test("^index-[0-9]{8}T[0-9]{12}Z$"))' | sort -r | head -n 1)"
-          live=""
-          if [ -n "$tag" ]; then
-            gh release download "$tag" --pattern manifest.json --dir "$RUNNER_TEMP/live"
-            live="$(jq -r '[.corpus[] | select(.source == "frontier") | .commit][0] // ""' \
-              "$RUNNER_TEMP/live/manifest.json")"
-          fi
-          echo "Frontier: $head; published index ${tag:-none}: ${live:-no Frontier}" >> "$GITHUB_STEP_SUMMARY"
-          echo "head=$head" >> "$GITHUB_OUTPUT"
-          if [ "$head" = "$live" ]; then echo "moved=false" >> "$GITHUB_OUTPUT"
-          else echo "moved=true" >> "$GITHUB_OUTPUT"; fi
-      - name: Whether a rebuild was already started for this commit
-        id: seen
-        if: steps.compare.outputs.moved == 'true'
-        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
-        with:
-          path: ${{ runner.temp }}/seen
-          key: watch-frontier-${{ steps.compare.outputs.head }}
-          lookup-only: true
-      - name: Start the rebuild
-        if: steps.compare.outputs.moved == 'true' && steps.seen.outputs.cache-hit != 'true'
+          set -uo pipefail
+          last=""
+          check() {
+            local head tag created live busy
+            head="$(timeout 60 git ls-remote "$URL" "$REF" | cut -f1)"
+            [[ "$head" =~ ^[0-9a-f]{40}$ ]] || { echo "no commit for $REF at $URL: '$head'"; return 1; }
+            [ "$head" = "$last" ] && return 0
+            read -r tag created < <(gh release list --limit 1000 --json tagName,createdAt \
+              --jq '.[] | select(.tagName | test("^index-[0-9]{8}T[0-9]{12}Z$")) | "\(.tagName) \(.createdAt)"' \
+              | sort -r | head -n 1) || true
+            live=""
+            if [ -n "${tag:-}" ]; then
+              rm -rf "$RUNNER_TEMP/live"
+              gh release download "$tag" --pattern manifest.json --dir "$RUNNER_TEMP/live" || return 1
+              live="$(jq -r '[.corpus[] | select(.source == "frontier") | .commit][0] // ""' \
+                "$RUNNER_TEMP/live/manifest.json")" || return 1
+              [ "$head" = "$live" ] && return 0
+              (( $(date +%s) - $(date -d "$created" +%s) >= GAP_SECONDS )) || return 0
+            fi
+            busy="$(gh run list --workflow rebuild.yml --limit 20 --json status \
+              --jq '[.[] | select(.status != "completed")] | length')" || return 1
+            [ "$busy" -eq 0 ] || return 0
+            gh workflow run rebuild.yml --ref "$BRANCH" || return 1
+            last="$head"
+            echo "$(date -u +%H:%M) started the rebuild for Frontier $head (index ${tag:-none}: ${live:-no Frontier})" \
+              | tee -a "$GITHUB_STEP_SUMMARY"
+          }
+          end=$(( $(date +%s) + MINUTES * 60 ))
+          while [ "$(date +%s)" -lt "$end" ]; do
+            check || echo "$(date -u +%H:%M) check failed; trying again in 5 minutes"
+            sleep 300
+          done
+      - name: Start the next run
+        # Not after a cancel, so cancelling stops the loop.
+        if: success() || failure()
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
-          HEAD_COMMIT: ${{ steps.compare.outputs.head }}
           BRANCH: ${{ github.event.repository.default_branch }}
-        run: |
-          set -euo pipefail
-          gh workflow run rebuild.yml --ref "$BRANCH"
-          mkdir -p "$RUNNER_TEMP/seen" && echo "$HEAD_COMMIT" > "$RUNNER_TEMP/seen/commit"
-          echo "Started the rebuild for Frontier $HEAD_COMMIT" >> "$GITHUB_STEP_SUMMARY"
-      - name: Remember the commit
-        if: steps.compare.outputs.moved == 'true' && steps.seen.outputs.cache-hit != 'true'
-        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
-        with:
-          path: ${{ runner.temp }}/seen
-          key: watch-frontier-${{ steps.compare.outputs.head }}
+        run: gh workflow run watch-frontier.yml --ref "$BRANCH"
