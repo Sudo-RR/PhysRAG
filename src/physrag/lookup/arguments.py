@@ -15,6 +15,10 @@ from physrag.lookup.engine import MAX_QUERY_CHARS
 from physrag.lookup.order import MAX_PER_LIBRARY, LookupOrder
 
 _MAX_PROBLEM_CHARS: Final = 200
+# Agents ask through the tool: in the agent test of 28 December 2026 a small model asked for the
+# command line's 50 in 26 of 140 calls, about 150 hits with their statements. The ranked lookup
+# orders 30 candidates a library, so beyond 20 more hits mostly cost context.
+MAX_AGENT_PER_LIBRARY: Final = 20
 
 
 class ArgumentsInvalid(ValueError):
@@ -60,8 +64,12 @@ class Arguments:
                 "per_library": {
                     "type": "integer",
                     "minimum": 1,
-                    "maximum": MAX_PER_LIBRARY,
-                    "description": f"Hits per library (default {order.per_library}).",
+                    "maximum": min(MAX_AGENT_PER_LIBRARY, MAX_PER_LIBRARY),
+                    "description": (
+                        f"Hits per library (default {order.per_library}). Each hit carries its "
+                        "statement, so more hits make a longer answer: ask for more only when "
+                        "the first hits hold nothing close."
+                    ),
                 },
             },
             "required": ["query"],

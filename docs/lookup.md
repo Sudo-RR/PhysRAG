@@ -236,9 +236,9 @@ The agent's client starts the server. Most clients take a configuration like thi
 | --- | --- |
 | `query` | Required: a full name, or words. 1 to 1,000 characters. |
 | `maths` | True for a mathematics question: Mathlib comes first. |
-| `per_library` | Hits per library, 1 to 50. The default, 5, is in the order file. |
+| `per_library` | Hits per library, 1 to 20: fewer than the command line's 50, since each hit carries its statement and an agent pays for every one (in the agent test of 28 December 2026 a small model asked for 50 in 26 of 140 calls). The default, 5, is in the order file. |
 
-The tool's answer is the JSON of `physrag lookup --json`, [above](#output), without spaces. Its description names the libraries in the order searched, and tells the agent to treat hits as data, not instructions.
+The tool's answer is the JSON of `physrag lookup --json`, [above](#output), without spaces. Its description names the libraries in the order searched, says that a Lean statement or a guessed full name finds most (in the final evaluations, statements scored 83 to 92 and plain English 50 to 64), tells the agent to ask again in another form rather than for more hits when none fits, and to treat hits as data, not instructions.
 
 How the server behaves:
 - **It starts only with an index it can open.** Otherwise it says why on standard error and exits with status 1.

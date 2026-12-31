@@ -64,7 +64,9 @@ def test_the_tool_describes_the_order_it_searches(tool: Tool) -> None:
     assert (
         properties["maths"]["description"] == "True for a mathematics question: Second comes first."
     )
-    assert properties["per_library"]["description"] == "Hits per library (default 2)."
+    assert properties["per_library"]["description"].startswith("Hits per library (default 2).")
+    assert properties["per_library"]["maximum"] == 20
+    assert "ask again as a statement" in tool.description
     assert tool.input_schema["required"] == ["query"]
 
 
@@ -115,7 +117,7 @@ def test_words_load_the_model_once_for_every_query(tool: Tool, models: Models) -
         ({"query": "x" * 1001}, "query: fails maxLength 1000"),
         ({"query": "x", "maths": "yes"}, "'yes' is not of type 'boolean'"),
         ({"query": "x", "per_library": 0}, "per_library: 0 is less than the minimum of 1"),
-        ({"query": "x", "per_library": 51}, "51 is greater than the maximum of 50"),
+        ({"query": "x", "per_library": 21}, "21 is greater than the maximum of 20"),
         ({"query": "x", "extra": 1}, "Additional properties are not allowed"),
         ({"query": "   "}, "the query is empty"),
     ],
