@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import datetime
+import hashlib
 import io
 import json
 import shutil
@@ -16,7 +17,13 @@ import pytest
 from physrag.api.cli import build_parser, dense_command
 from physrag.benchmark.common import canonical_json, digest
 from physrag.dense import commands, download
-from physrag.dense.download import DownloadError, DownloadResult, find_release, releases_url
+from physrag.dense.download import (
+    DownloadError,
+    DownloadResult,
+    find_hub_index,
+    find_release,
+    releases_url,
+)
 from physrag.dense.index import MANIFEST, RECORDS, TEXTS, VECTORS, DenseIndex, DenseIndexError
 from physrag.dense.models import MODELS
 from physrag.dense.release import ASSETS, package
@@ -25,6 +32,8 @@ from physrag.registry.loader import load_registry
 from support.lookup import World, make_world
 
 REPOSITORY = "Sudo-RR/PhysRAG"
+DATASET = "RithwikR/physrag-index"
+API = f"https://huggingface.co/api/datasets/{DATASET}"
 OLDER = "20261208T041700000000Z"
 NEWER = "20261209T041700000000Z"
 LATER = "20261210T041700000000Z"
@@ -50,6 +59,7 @@ class Hub:
         self.listing: list[Any] = []
         self.files: dict[str, bytes] = {}
         self.opened: list[str] = []
+        self.tags: list[dict[str, str]] = []
 
     def url(self, tag: str, name: str) -> str:
         return f"https://github.com/{self.repository}/releases/download/{tag}/{name}"
@@ -78,6 +88,27 @@ class Hub:
         entry = {"tag_name": tag, "draft": False, "prerelease": False, "assets": assets}
         self.listing.insert(0, {**entry, **release})
         return tag
+
+    def commit(self, index: Path, name: str, *, tagged: bool = True) -> str:
+        """Commit ``index`` to the Hugging Face dataset as its newest commit, on ``main``, and
+        tag it ``index-<name>`` unless not ``tagged``."""
+        commit = hashlib.sha256(name.encode()).hexdigest()[:40]  # a commit-shaped ID
+        tree = []
+        for path in sorted(index.iterdir()):
+            data = path.read_bytes()
+            self.files[
+                f"https://huggingface.co/datasets/{DATASET}/resolve/{commit}/{path.name}"
+            ] = data
+            tree.append({"type": "file", "path": path.name, "size": len(data)})
+        tree.append({"type": "file", "path": "README.md", "size": 10})
+        tree.append({"type": "directory", "path": "notes", "size": 0})
+        for revision in ("main", commit, f"index-{name}"):
+            self.files[f"{API}/revision/{revision}"] = json.dumps({"sha": commit}).encode()
+        if tagged:
+            self.tags.append({"name": f"index-{name}", "targetCommit": commit})
+        self.files[f"{API}/refs"] = json.dumps({"tags": self.tags, "branches": []}).encode()
+        self.files[f"{API}/tree/{commit}"] = json.dumps(tree).encode()
+        return commit
 
     def open(self, url: str) -> io.BytesIO:
         self.opened.append(url)
@@ -437,9 +468,12 @@ def test_the_command_downloads_reports_and_prunes(
     code, output = cli.run(store)
     assert code == 0, output
     lines = output.splitlines()
-    assert lines[0] == (f"Downloading index-{OLDER} from {REPOSITORY} into {store.as_posix()}.")
-    assert lines[1].startswith(f"  {RECORDS}: ")
-    assert lines[1].endswith(" MB")
+    # Nothing is on Hugging Face here, so the GitHub release is read.
+    assert lines[0].startswith("Not on Hugging Face (")
+    assert lines[0].endswith("); reading GitHub releases.")
+    assert lines[1] == (f"Downloading index-{OLDER} from {REPOSITORY} into {store.as_posix()}.")
+    assert lines[2].startswith(f"  {RECORDS}: ")
+    assert lines[2].endswith(" MB")
     assert lines[-1].startswith(f"Downloaded: {OLDER} is live, with ")
 
     assert cli.run(store)[1].splitlines()[-1].startswith(f"Up to date: {OLDER} is live")
@@ -481,3 +515,73 @@ def test_the_command_reports_a_bad_registry_or_order(
     code, output = cli.run(tmp_path / "store", "--order", str(broken))
     assert code != 0
     assert broken.as_posix() in output
+
+
+def test_the_dataset_is_read_at_one_commit_named_by_its_tag(world: World, tmp_path: Path) -> None:
+    hub = Hub()
+    commit = hub.commit(world.index, OLDER)
+    release = find_hub_index(DATASET, revision=None, opener=hub.open)
+    assert (release.tag, release.commit) == (f"index-{OLDER}", commit)
+    # Only index files, each from that one commit; the card and folders are left out.
+    assert set(release.assets) == {path.name for path in world.index.iterdir()}
+    assert all(f"/resolve/{commit}/" in asset.url for asset in release.assets.values())
+    result = download.download(
+        IndexStore(tmp_path / "store"), release, check=never, keep=2, now=lambda: MOMENT,
+        opener=hub.open,
+    )  # fmt: skip
+    assert (result.status, result.index.name) == ("downloaded", OLDER)
+    assert find_hub_index(DATASET, revision=f"index-{OLDER}", opener=hub.open).commit == commit
+
+
+@pytest.mark.parametrize(
+    ("dataset", "revision", "message"),
+    [
+        ("not-a-dataset", None, "is not a Hugging Face dataset as OWNER/NAME"),
+        ("a/../b", None, "is not a Hugging Face dataset as OWNER/NAME"),
+        (DATASET, "../main", "is not a revision"),
+        (DATASET, "nope", "HTTP Error 404"),
+    ],
+)
+def test_a_bad_dataset_or_revision_is_refused(
+    dataset: str, revision: str | None, message: str
+) -> None:
+    hub = Hub()
+    with pytest.raises(DownloadError, match=message.replace("(", r"\(")):
+        find_hub_index(dataset, revision=revision, opener=hub.open)
+
+
+def test_a_commit_without_an_index_tag_is_refused(world: World) -> None:
+    hub = Hub()
+    commit = hub.commit(world.index, OLDER, tagged=False)
+    with pytest.raises(DownloadError, match=f"commit {commit[:12]} has no index-<name> tag"):
+        find_hub_index(DATASET, revision=None, opener=hub.open)
+
+
+def test_the_command_reads_hugging_face_first_and_never_falls_back_from_a_revision(
+    world: World, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    hub = Hub()
+    hub.publish(world.index, OLDER)
+    commit = hub.commit(world.index, NEWER)
+    cli = Cli(world, hub, monkeypatch)
+    monkeypatch.setitem(MODELS, world.model.id, world.model)
+    store = tmp_path / "store"
+
+    code, output = cli.run(store)
+    assert code == 0, output
+    assert output.splitlines()[0] == (
+        f"Downloading index-{NEWER} from {DATASET} at {commit} into {store.as_posix()}."
+    )
+    assert not [url for url in hub.opened if url.startswith("https://api.github.com")]
+
+    # A revision asked for and not found is an error, not a quiet fall back to GitHub.
+    hub.opened.clear()
+    code, output = cli.run(tmp_path / "other", "--revision", "nope")
+    assert code == 1
+    assert output.startswith("error: ")
+    assert not [url for url in hub.opened if url.startswith("https://api.github.com")]
+
+    # '' reads only GitHub releases.
+    code, output = cli.run(tmp_path / "third", "--dataset", "")
+    assert code == 0, output
+    assert output.splitlines()[0].startswith(f"Downloading index-{OLDER} from {REPOSITORY} ")

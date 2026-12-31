@@ -1,6 +1,6 @@
 # ADR 0009: The index and the trees published on Hugging Face
 
-- **Status:** Proposed
+- **Status:** Accepted
 - **Date:** 2026-12-31
 - **Deciders:** PhysRAG maintainers
 - **Drafted by:** Claude (agent), for maintainer review, from the maintainer's request of 31 December 2026 to use Hugging Face for models and data and GitHub Actions for building, following other retrieval projects' practices

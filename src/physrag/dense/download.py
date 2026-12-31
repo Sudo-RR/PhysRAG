@@ -1,4 +1,8 @@
-"""Fetch the lookup's index from a release of the PhysRAG repository (ADR 0005, decision 4).
+"""Fetch the lookup's index from the Hugging Face dataset the rebuild publishes to (ADR 0009),
+or from a release of the PhysRAG repository (ADR 0005, decision 4).
+
+:func:`find_hub_index` reads the dataset at a revision, ``main`` by default, resolved to a full
+commit SHA whose ``index-<name>`` tag names the index; its files are fetched from that commit.
 
 The scheduled rebuild publishes each new index as a GitHub release tagged ``index-<name>``,
 ``<name>`` being the index's name in the rebuild's store. The release's assets are the
@@ -15,8 +19,8 @@ release, or a named one, and :func:`download`:
    makes it live, keeping the previous one, as ``physrag dense update`` does.
 
 What is fetched is data: JSON parsed under size caps, NumPy arrays loaded without pickle.
-Nothing from the release runs. HTTPS and the repository's own releases are what make it
-the index the rebuild published (threat model T25).
+Nothing from the release runs. HTTPS, and the dataset's commit or the repository's own
+releases, are what make it the index the rebuild published (threat model T25).
 """
 
 from __future__ import annotations
@@ -51,6 +55,7 @@ from physrag.dense.store import NAME, PARTIAL, IndexStore
 from physrag.documents import DocumentInvalid, parse_json, read_text
 
 API: Final = "https://api.github.com"
+HUB: Final = "https://huggingface.co"
 TAG_PREFIX: Final = "index-"
 INDEX_FILES: Final = frozenset(
     {RECORDS, VECTORS, DIGESTS, TEXTS, OFFSETS, USES, LARGE, LARGE_DIGESTS}
@@ -64,6 +69,8 @@ MAX_FILE_BYTES: Final = 2 * 1024 * 1024 * 1024
 MAX_INDEX_BYTES: Final = 4 * 1024 * 1024 * 1024
 _REPOSITORY: Final = re.compile(r"[A-Za-z0-9][A-Za-z0-9-]{0,38}/[A-Za-z0-9_.-]{1,100}")
 _SHA256: Final = re.compile(r"sha256:[0-9a-f]{64}")
+_COMMIT: Final = re.compile(r"[0-9a-f]{40}")
+_REVISION: Final = re.compile(r"[A-Za-z0-9][A-Za-z0-9._-]{0,99}")
 _CHUNK: Final = 1024 * 1024
 
 
@@ -84,6 +91,8 @@ class Release:
 
     tag: str
     assets: Mapping[str, Asset]
+    commit: str | None = None
+    """The Hugging Face dataset commit it was read from; None for a GitHub release."""
 
     @property
     def name(self) -> str:
@@ -183,6 +192,57 @@ def find_release(repository: str, *, tag: str | None, opener: Opener) -> Release
         wanted = f"release {tag[:100]!r}" if tag else f"release tagged {TAG_PREFIX}<name>"
         raise DownloadError(f"{repository} has no published {wanted} holding an index")
     return max(found, key=lambda release: release.tag)
+
+
+def _tagged(refs: object, commit: str, dataset: str) -> str:
+    """The commit's ``index-<name>`` tag; the greatest if it has several."""
+    tags = refs.get("tags") if isinstance(refs, dict) else None
+    if not isinstance(tags, list):
+        raise DownloadError(f"{dataset}: its refs are not readable")
+    names = [
+        name
+        for tag in tags
+        if isinstance(tag, dict)
+        and tag.get("targetCommit") == commit
+        and isinstance(name := tag.get("name"), str)
+        and name.startswith(TAG_PREFIX)
+        and NAME.fullmatch(name.removeprefix(TAG_PREFIX)) is not None
+    ]
+    if not names:
+        raise DownloadError(f"{dataset}: commit {commit[:12]} has no {TAG_PREFIX}<name> tag")
+    return max(names)
+
+
+def find_hub_index(dataset: str, *, revision: str | None, opener: Opener) -> Release:
+    """The index in the Hugging Face dataset ``dataset`` at ``revision`` (a branch, tag or
+    full commit SHA; ``main`` if None), its files served from that one commit."""
+    if not _REPOSITORY.fullmatch(dataset) or ".." in dataset:
+        raise DownloadError(f"{dataset[:100]!r} is not a Hugging Face dataset as OWNER/NAME")
+    wanted = revision or "main"
+    if not _REVISION.fullmatch(wanted) or ".." in wanted:
+        raise DownloadError(f"{wanted[:100]!r} is not a revision")
+    api = f"{HUB}/api/datasets/{dataset}"
+    info = _json(_read(opener, f"{api}/revision/{wanted}", MAX_LISTING_BYTES), "dataset revision")
+    commit = info.get("sha") if isinstance(info, dict) else None
+    if not isinstance(commit, str) or _COMMIT.fullmatch(commit) is None:
+        raise DownloadError(f"{dataset}: revision {wanted!r} has no commit")
+    tag = _tagged(
+        _json(_read(opener, f"{api}/refs", MAX_LISTING_BYTES), "dataset refs"), commit, dataset
+    )
+    tree = _json(_read(opener, f"{api}/tree/{commit}", MAX_LISTING_BYTES), "dataset files")
+    if not isinstance(tree, list):
+        raise DownloadError(f"{dataset}: its files are not a list")
+    assets: dict[str, Asset] = {}
+    for item in tree:
+        if not isinstance(item, dict) or item.get("type") != "file":
+            continue
+        path, size = item.get("path"), item.get("size")
+        if not isinstance(path, str) or path not in INDEX_FILES | {MANIFEST}:
+            continue
+        if not isinstance(size, int) or isinstance(size, bool) or size < 0:
+            raise DownloadError(f"{dataset}: {path} has no size")
+        assets[path] = Asset(path, f"{HUB}/datasets/{dataset}/resolve/{commit}/{path}", size)
+    return Release(tag, assets, commit)
 
 
 def _manifest(document: object, release: Release) -> dict[str, Any]:

@@ -19,6 +19,8 @@ WRITERS = {
     ("watch-frontier.yml", "watch"): {"contents": "read", "actions": "write"},
     # Asks GitHub for an identity token, exchanged for a Hugging Face token for one dataset.
     ("hf-upload-measure.yml", "measure"): {"contents": "read", "id-token": "write"},
+    # Publishes the rebuild's index on Hugging Face the same way (ADR 0009).
+    ("rebuild.yml", "publish-hf"): {"contents": "read", "id-token": "write"},
 }
 
 
@@ -141,3 +143,25 @@ def test_the_job_that_publishes_runs_nothing_from_the_repository() -> None:
     # The tag and the files it uploads are checked before anything is published.
     assert "^index-[0-9]{8}T[0-9]{12}Z$" in scripts
     assert "not an index file" in scripts
+
+
+def test_the_hugging_face_publish_runs_only_the_locked_client_on_the_checked_index() -> None:
+    from physrag.api.cli import DEFAULT_INDEX_DATASET
+
+    jobs = load(WORKFLOWS[[path.name for path in WORKFLOWS].index("rebuild.yml")])["jobs"]
+    publish = jobs["publish-hf"]
+    # Under exactly the GitHub release's conditions, after the same rebuild.
+    assert publish["needs"] == "rebuild"
+    assert publish["if"] == jobs["publish"]["if"]
+    actions = [step["uses"].split("@")[0] for step in publish["steps"] if "uses" in step]
+    assert actions == ["actions/checkout", "astral-sh/setup-uv", "actions/download-artifact"]
+    scripts = "\n".join(step.get("run", "") for step in publish["steps"])
+    for word in ("python", "pip ", "physrag ", "curl ", "wget ", "source ", "uv run"):
+        assert word not in scripts
+    assert "--no-install-project" in scripts
+    assert "inputs." not in str(publish)
+    assert "^index-[0-9]{8}T[0-9]{12}Z$" in scripts
+    assert "not an index file" in scripts
+    env = publish["steps"][-1]["env"]
+    assert env["DATASET"] == DEFAULT_INDEX_DATASET
+    assert env["HF_OIDC_RESOURCE"] == f"datasets/{DEFAULT_INDEX_DATASET}"
