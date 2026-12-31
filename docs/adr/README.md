@@ -24,6 +24,7 @@ Until an ADR is accepted, code may follow it, but nothing irreversible may depen
 | [0006](0006-mathlib-at-physlib-pin.md) | Mathlib at Physlib's pin, and two releases kept | Accepted |
 | [0007](0007-ranked-lookup.md) | A ranked lookup, with a larger model and trained trees | Accepted |
 | [0008](0008-frontier-and-its-pins.md) | PhyslibFrontier indexed, Physlib and Mathlib at its pins, Physlib Alpha off | Accepted |
+| [0009](0009-hugging-face-publishing.md) | The index and the trees published on Hugging Face | Proposed |
 
 `tests/unit/test_adrs.py` checks that this table matches the files.
 
