@@ -15,7 +15,9 @@ name: Watch PhyslibFrontier
 
 on:
   schedule:
-    - cron: "*/15 * * * *"
+    # Off the quarter hours: GitHub drops scheduled runs when it is busy, most at the top of
+    # the hour. At */15 it ran once in 11 hours on 30 and 31 December 2026.
+    - cron: "7,22,37,52 * * * *"
   workflow_dispatch:
 
 permissions:
