@@ -206,3 +206,55 @@ jobs:
                 gh release delete "$tag" --cleanup-tag --yes
                 echo "Removed $tag" >> "$GITHUB_STEP_SUMMARY"
               done
+
+  chain:
+    name: Rebuild again if Frontier moved meanwhile
+    needs: publish
+    # After a new index is published, waits 30 minutes, then starts another rebuild if
+    # Frontier's mirror moved past the published commit. While Frontier is busy, the index
+    # then follows it without relying on GitHub's schedule, which drops many runs, and is
+    # published at most about every 30 minutes, so a download has time to finish before its
+    # release is removed (2 are kept). A run that fails or makes no new index ends the chain;
+    # the watcher and the schedule take over. The job checks out nothing and runs no PhysRAG
+    # code, only git ls-remote, gh and jq. Other rebuilds queue behind it while it waits.
+    if: needs.publish.result == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    permissions:
+      contents: read
+      actions: write  # to start this workflow again
+    steps:
+      - name: Wait, then compare Frontier with the published index
+        id: compare
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          # The frontier source's url and ref in config/sources.yaml (a test checks they match).
+          URL: https://github.com/physlib-community/PhyslibFrontier_mirror.git
+          REF: refs/heads/main
+        run: |
+          set -euo pipefail
+          sleep 1800
+          head="$(timeout 60 git ls-remote "$URL" "$REF" | cut -f1)"
+          if [[ ! "$head" =~ ^[0-9a-f]{40}$ ]]; then
+            echo "no commit for $REF at $URL: '$head'" >&2
+            exit 1
+          fi
+          tag="$(gh release list --limit 1000 --json tagName \
+            --jq '.[].tagName | select(test("^index-[0-9]{8}T[0-9]{12}Z$"))' | sort -r | head -n 1)"
+          gh release download "$tag" --pattern manifest.json --dir "$RUNNER_TEMP/live"
+          live="$(jq -r '[.corpus[] | select(.source == "frontier") | .commit][0] // ""' \
+            "$RUNNER_TEMP/live/manifest.json")"
+          echo "Frontier: $head; published index $tag: ${live:-no Frontier}" >> "$GITHUB_STEP_SUMMARY"
+          if [ "$head" = "$live" ]; then echo "moved=false" >> "$GITHUB_OUTPUT"
+          else echo "moved=true" >> "$GITHUB_OUTPUT"; fi
+      - name: Start the rebuild
+        if: steps.compare.outputs.moved == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          BRANCH: ${{ github.event.repository.default_branch }}
+        run: |
+          set -euo pipefail
+          gh workflow run rebuild.yml --ref "$BRANCH"
+          echo "Started the next rebuild" >> "$GITHUB_STEP_SUMMARY"
