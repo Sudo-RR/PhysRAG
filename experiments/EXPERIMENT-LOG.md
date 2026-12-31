@@ -336,6 +336,7 @@ Each was measured and is not worth repeating without a new reason.
 - `exact?` as a hint to the Writer (phase 2).
 - An automatic duplicate check by `exact?` (phase 2).
 - The small-model agent test as run on 28 December (phase 4).
+- ONNX Runtime's memory arena and memory patterns off: the ranked lookup's peak falls 168 MB (4%), answers identical, speed unchanged (run 53034385362, [ranked-lookup/README.md](ranked-lookup/README.md)).
 
 ## Errors and corrections
 

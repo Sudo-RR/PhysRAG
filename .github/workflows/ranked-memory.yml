@@ -7,7 +7,7 @@ name: Ranked lookup, memory
 on:
   workflow_dispatch:
   push:  # a hand-started workflow must be on main, so the push that changes this file starts it
-    branches: [experiment/ranked-memory]
+    branches: [experiment/ort-arena]
     paths: [.github/workflows/ranked-memory.yml, experiments/ranked-lookup/memory.py]
 
 permissions:
@@ -26,7 +26,7 @@ jobs:
   run:
     name: Memory
     runs-on: ubuntu-latest
-    timeout-minutes: 90
+    timeout-minutes: 150
     permissions:
       contents: read
       actions: read  # the index is an artifact of an earlier run of this repository

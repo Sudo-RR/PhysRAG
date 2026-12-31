@@ -11,6 +11,7 @@ the system can drop and read again; and VmHWM, the peak of the two together. Lin
 
 from __future__ import annotations
 
+import hashlib
 import json
 import subprocess
 import sys
@@ -20,6 +21,9 @@ from pathlib import Path
 from typing import Any
 
 SEARCHES = ("plain", "rerank", "combined", "ranked")
+# "-lean": the same search with ONNX Runtime's memory arena and memory patterns off, so it
+# keeps less memory between calls (31 December 2026).
+SEARCHES += ("combined-lean", "ranked-lean")
 
 
 def status() -> dict[str, float]:
@@ -54,6 +58,25 @@ class Peaks:
 def one(search: str, store: str, cache: str, trees: str, bench: str, count: str) -> None:
     peaks = Peaks()
     stages: dict[str, Any] = {"started": peaks.read()}
+    lean = search.endswith("-lean")
+    search = search.removesuffix("-lean")
+    if lean:
+        from physrag.dense import embed, rerank
+
+        def session(graph: bytes, threads: int | None) -> Any:
+            runtime = embed._onnxruntime()
+            options = runtime.SessionOptions()
+            options.graph_optimization_level = runtime.GraphOptimizationLevel.ORT_ENABLE_ALL
+            options.enable_cpu_mem_arena = False
+            options.enable_mem_pattern = False
+            if threads is not None:
+                options.intra_op_num_threads = threads
+            return runtime.InferenceSession(
+                graph, sess_options=options, providers=["CPUExecutionProvider"]
+            )
+
+        embed.cpu_session = session
+        rerank.cpu_session = session
     from physrag.lookup.order import load_order
     from physrag.lookup.service import LookupService
     from physrag.registry.loader import load_registry
@@ -75,17 +98,20 @@ def one(search: str, store: str, cache: str, trees: str, bench: str, count: str)
     stages["opened"] = {**peaks.read(), "seconds": round(time.perf_counter() - started, 1)}
     rows = [json.loads(line) for line in Path(bench).read_text(encoding="utf-8").splitlines()]
     queries = [row["query"].strip() for row in rows][: int(count)]
+    answers = hashlib.sha256()
     started = time.perf_counter()
-    service.answer(queries[0], mathematics=False, per_library=None)
+    answers.update(repr(service.answer(queries[0], mathematics=False, per_library=None)).encode())
     stages["first answer"] = {**peaks.read(), "seconds": round(time.perf_counter() - started, 1)}
     started = time.perf_counter()
     for query in queries[1:]:
-        service.answer(query, mathematics=False, per_library=None)
+        answers.update(repr(service.answer(query, mathematics=False, per_library=None)).encode())
     stages[f"after {len(queries)} answers"] = {
         **peaks.read(),
         "seconds a query": round((time.perf_counter() - started) / max(1, len(queries) - 1), 1),
     }
-    print(json.dumps({"search": search, "stages": stages}))  # noqa: T201
+    # The same digest for a search and its -lean twin means the same answers, scores included.
+    stages["answers sha256"] = answers.hexdigest()
+    print(json.dumps({"search": search + ("-lean" if lean else ""), "stages": stages}))  # noqa: T201
 
 
 def main(store: str, cache: str, trees: str, bench: str, count: str, out: str) -> None:

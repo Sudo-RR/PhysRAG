@@ -203,5 +203,25 @@ file pages, mostly the memory-mapped vectors, which the system can drop and read
 
 Read by difference: the cross-encoder adds about 1.6 GB once loaded; Mathlib's descriptions and the keyword index about
 0.5 GB (and the 18 s to open); Qwen about 1.8 GB, and its vectors about 0.55 GB of file pages. Most of the ranked
-lookup's memory is the two ONNX models at run time, not the index. Not yet tried: ONNX Runtime's options that keep less
-memory between calls (`enable_cpu_mem_arena`, `enable_mem_pattern`).
+lookup's memory is the two ONNX models at run time, not the index. Tried on 31 December 2026, below: ONNX Runtime's options that keep less memory between calls save little.
+
+## Memory with ONNX Runtime's arena off, 31 December 2026 (run 53034385362, `memory.py`)
+
+The same script, index, trees and 15 development queries as above, plus `combined` and `ranked` with
+`enable_cpu_mem_arena` and `enable_mem_pattern` off in every ONNX session (`-lean`). Another 4-CPU, 16 GB runner, so
+times differ from run 52781870698's; compare within this run. Peak MB after 15 answers.
+
+| Search | RssAnon | RssFile | VmHWM | Open | Seconds a query | Answers (SHA-256 of all 15) |
+|---|---|---|---|---|---|---|
+| plain | 494 | 447 | 941 | 0.5 s | 0.0 | `22b08d2f92d0` |
+| rerank | 2,097 | 451 | 2,368 | 0.5 s | 2.4 | `f5a14ee6345c` |
+| combined | 2,374 | 518 | 2,777 | 16.6 s | 9.2 | `6a7f2c9e84b2` |
+| combined-lean | 2,382 | 518 | 2,714 | 16.3 s | 9.2 | `6a7f2c9e84b2` |
+| ranked | 4,235 | 1,044 | 5,289 | 16.7 s | 10.1 | `ce61da6b6a5b` |
+| ranked-lean | 4,067 | 1,044 | 5,121 | 16.6 s | 10.3 | `ce61da6b6a5b` |
+
+- **The answers are identical,** scores included: each `-lean` digest matches its search's.
+- **The saving is small:** the ranked lookup's peak falls by 168 MB (4%), combined's not at all. Speed is unchanged
+  within noise.
+- **Decision:** not worth a change to the defaults. The ranked lookup's memory is the models' own, so only a smaller
+  or quantised model would bring it down much, which would need a new evaluation.
