@@ -249,33 +249,29 @@ DESCRIPTIONS: Final = DescriptionSet(
 @dataclass(frozen=True, slots=True)
 class TreeSet:
     """The ranked lookup's trees (ADR 0007): LightGBM text, numbers only, published as a
-    release of this repository and fetched and checked like a model."""
+    Hugging Face model (ADR 0009) and fetched and checked like a model."""
 
     id: str
     repository: str
-    tag: str
+    revision: str
     licence: str
     choose: ModelFile
     order: ModelFile
     about: ModelFile
 
     @property
-    def revision(self) -> str:
-        """The release tag, which names the trees as a commit names a model."""
-        return self.tag
-
-    @property
     def files(self) -> tuple[ModelFile, ModelFile, ModelFile]:
         return (self.choose, self.order, self.about)
 
     def url(self, file: ModelFile) -> str:
-        return f"https://github.com/{self.repository}/releases/download/{self.tag}/{file.path}"
+        return f"{HUB}/{self.repository}/resolve/{self.revision}/{file.path}"
 
 
 TREES: Final = TreeSet(
     id="ranked-trees",
-    repository="Sudo-RR/PhysRAG",
-    tag="trees-20261230",
+    # The same three files as the release trees-20261230, scored in all three final evaluations.
+    repository="RithwikR/physrag-ranked-trees",
+    revision="b86cae9b050f41309bff72153d7c7141ec6cc462",
     licence="Apache-2.0",
     choose=ModelFile(
         "choose.txt", 365_147, "a4ca904569686894618b847d9283228de08eec8d6c1dca6125f06a51bf22e8c5"

@@ -16,6 +16,9 @@ name: Watch PhyslibFrontier
 # per Frontier commit, so one that fails or makes no new index isn't restarted every 5
 # minutes. Cancelling a run stops the loop until the schedule restarts it.
 #
+# Once a day, after 05:00 UTC, it also starts the rebuild's daily check of the index on Hugging
+# Face (ADR 0009, decisions 6 and 8) if neither the 03:41 schedule nor this has run it that day.
+#
 # The job checks out nothing and runs no PhysRAG code, only git ls-remote, gh and jq. Its
 # token can start workflows (actions: write) and read the repository; nothing else.
 
@@ -78,9 +81,25 @@ jobs:
             echo "$(date -u +%H:%M) started the rebuild for Frontier $head (index ${tag:-none}: ${live:-no Frontier})" \
               | tee -a "$GITHUB_STEP_SUMMARY"
           }
+          maintained=""
+          maintain() {
+            local today runs
+            today="$(date -u +%F)"
+            [ "$maintained" = "$today" ] && return 0
+            [ "$(date -u +%H)" -ge 5 ] || return 0
+            runs="$(gh run list --workflow rebuild.yml --limit 100 --json displayTitle,createdAt \
+              --jq "[.[] | select(.displayTitle == \"Maintain the published index\" and (.createdAt | startswith(\"$today\")))] | length")" \
+              || return 1
+            if [ "$runs" -eq 0 ]; then
+              gh workflow run rebuild.yml --ref "$BRANCH" -f maintain=true || return 1
+              echo "$(date -u +%H:%M) started the daily check of the published index" | tee -a "$GITHUB_STEP_SUMMARY"
+            fi
+            maintained="$today"
+          }
           end=$(( $(date +%s) + MINUTES * 60 ))
           while [ "$(date +%s)" -lt "$end" ]; do
             check || echo "$(date -u +%H:%M) check failed; trying again in 5 minutes"
+            maintain || echo "$(date -u +%H:%M) could not start the daily check; trying again in 5 minutes"
             sleep 300
           done
       - name: Start the next run

@@ -32,8 +32,15 @@ that commit and checks each against the SHA-256 in `manifest.json` before using 
 - **Each commit is one whole index**, tagged `index-<time>`, the UTC time the rebuild started.
 - **A commit's `manifest.json`** records each source's URL and commit, the extraction version,
   the models with their files' SHA-256, and every index file's SHA-256.
-- At most one index is published an hour. The history may be squashed now and then to keep the
-  repository small, so a pin older than about a month may stop working.
+- **`stable-YYYYMMDD`** marks, once a day, the newest index that passed a daily check: it
+  downloaded whole, matched its manifest, was under a day old or as new as PhyslibFrontier, and
+  its ranked lookup scored no lower than the combined search on PhysRAG's known-answer queries.
+  Pin a `stable-` tag for the index least likely to surprise you.
+- At most one index is published an hour. On the 1st of each month the history is squashed to
+  one commit, and the newest index's tags are moved onto it, so a pin older than about a month
+  may stop working.
+- **A rollback** commits an earlier index's files again, as a new commit on `main`, and moves
+  that index's tag onto it.
 
 ## Files
 
