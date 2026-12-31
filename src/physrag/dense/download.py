@@ -194,28 +194,20 @@ def find_release(repository: str, *, tag: str | None, opener: Opener) -> Release
     return max(found, key=lambda release: release.tag)
 
 
-def _tagged(refs: object, commit: str, dataset: str) -> str:
-    """The commit's ``index-<name>`` tag; the greatest if it has several."""
-    tags = refs.get("tags") if isinstance(refs, dict) else None
-    if not isinstance(tags, list):
-        raise DownloadError(f"{dataset}: its refs are not readable")
-    names = [
-        name
-        for tag in tags
-        if isinstance(tag, dict)
-        and tag.get("targetCommit") == commit
-        and isinstance(name := tag.get("name"), str)
-        and name.startswith(TAG_PREFIX)
-        and NAME.fullmatch(name.removeprefix(TAG_PREFIX)) is not None
-    ]
-    if not names:
-        raise DownloadError(f"{dataset}: commit {commit[:12]} has no {TAG_PREFIX}<name> tag")
-    return max(names)
+def _named(commits: object, commit: str, dataset: str) -> str:
+    """The index the commit holds, as its title names it: ``Index <name>`` first. A Trusted
+    Publisher's token can commit but not tag (ADR 0010), so the title is what names it."""
+    first = commits[0] if isinstance(commits, list) and commits else None
+    title = first.get("title") if isinstance(first, dict) and first.get("id") == commit else None
+    words = title.split() if isinstance(title, str) else []
+    if len(words) < 2 or words[0] != "Index" or NAME.fullmatch(words[1]) is None:
+        raise DownloadError(f"{dataset}: commit {commit[:12]} names no index in its title")
+    return TAG_PREFIX + words[1]
 
 
 def find_hub_index(dataset: str, *, revision: str | None, opener: Opener) -> Release:
-    """The index in the Hugging Face dataset ``dataset`` at ``revision`` (a branch, tag or
-    full commit SHA; ``main`` if None), its files served from that one commit."""
+    """The index in the Hugging Face dataset ``dataset`` at ``revision`` (a full commit SHA,
+    or a branch or tag; ``main`` if None), its files served from that one commit."""
     if not _REPOSITORY.fullmatch(dataset) or ".." in dataset:
         raise DownloadError(f"{dataset[:100]!r} is not a Hugging Face dataset as OWNER/NAME")
     wanted = revision or "main"
@@ -226,9 +218,8 @@ def find_hub_index(dataset: str, *, revision: str | None, opener: Opener) -> Rel
     commit = info.get("sha") if isinstance(info, dict) else None
     if not isinstance(commit, str) or _COMMIT.fullmatch(commit) is None:
         raise DownloadError(f"{dataset}: revision {wanted!r} has no commit")
-    tag = _tagged(
-        _json(_read(opener, f"{api}/refs", MAX_LISTING_BYTES), "dataset refs"), commit, dataset
-    )
+    commits = _read(opener, f"{api}/commits/{commit}?limit=1", MAX_LISTING_BYTES)
+    tag = _named(_json(commits, "dataset commit"), commit, dataset)
     tree = _json(_read(opener, f"{api}/tree/{commit}", MAX_LISTING_BYTES), "dataset files")
     if not isinstance(tree, list):
         raise DownloadError(f"{dataset}: its files are not a list")

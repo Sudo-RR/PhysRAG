@@ -29,18 +29,17 @@ that commit and checks each against the SHA-256 in `manifest.json` before using 
 ## Versions
 
 - **`main`** is always the newest index.
-- **Each commit is one whole index**, tagged `index-<time>`, the UTC time the rebuild started.
+- **Each commit is one whole index**, titled `Index <time>`, the UTC time the rebuild started:
+  that title is how `physrag dense download` names it. Pin a version by its full commit SHA.
 - **A commit's `manifest.json`** records each source's URL and commit, the extraction version,
   the models with their files' SHA-256, and every index file's SHA-256.
-- **`stable-YYYYMMDD`** marks, once a day, the newest index that passed a daily check: it
-  downloaded whole, matched its manifest, was under a day old or as new as PhyslibFrontier, and
-  its ranked lookup scored no lower than the combined search on PhysRAG's known-answer queries.
-  Pin a `stable-` tag for the index least likely to surprise you.
-- At most one index is published an hour. On the 1st of each month the history is squashed to
-  one commit, and the newest index's tags are moved onto it, so a pin older than about a month
-  may stop working.
-- **A rollback** commits an earlier index's files again, as a new commit on `main`, and moves
-  that index's tag onto it.
+- **A daily check** downloads `main`, checks every file against its manifest, and checks that
+  the index is under a day old or as new as PhyslibFrontier, and that its ranked lookup scores
+  no lower than the combined search on PhysRAG's known-answer queries. A failure is reported to
+  the maintainer.
+- At most one index is published an hour. The history may be squashed by the maintainer to keep
+  the repository small, so a pin may stop working after that.
+- **A rollback** commits an earlier commit's files again, as a new commit on `main`.
 
 ## Files
 
