@@ -1,0 +1,105 @@
+name: Measure Hugging Face uploads
+
+# How many bytes a second, consecutive index costs to upload to a Hugging Face dataset, with
+# Hugging Face's chunk deduplication (Xet), before deciding whether to publish there
+# (ADR 0009, proposed). Started by hand only.
+#
+# It downloads two consecutive index releases of this repository, checks every file against
+# the SHA-256 in its manifest, uploads the older one to the dataset as one commit and then
+# the newer one as a second commit, and reports the bytes the runner sent for each.
+#
+# No secret: the `hf` CLI exchanges this job's GitHub identity token for a Hugging Face token
+# that lasts an hour and can write only to the one dataset whose Trusted Publisher names this
+# repository, branch and workflow file (https://huggingface.co/docs/hub/trusted-publishers).
+# The maintainer creates the dataset and adds that publisher first. `hf` comes from uv.lock
+# (huggingface-hub and hf-xet, already locked through tokenizers).
+
+on:
+  workflow_dispatch:
+    inputs:
+      dataset:
+        description: "Hugging Face dataset to upload to, as owner/name (created beforehand)"
+        type: string
+        required: true
+      older:
+        description: "Older index release tag (default: the second newest)"
+        type: string
+        default: ""
+      newer:
+        description: "Newer index release tag (default: the newest)"
+        type: string
+        default: ""
+
+permissions:
+  contents: read
+
+concurrency:
+  group: hf-upload-measure
+  cancel-in-progress: false
+
+jobs:
+  measure:
+    name: Upload two consecutive indexes and measure the second
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    permissions:
+      contents: read
+      id-token: write  # exchanged for a Hugging Face token for the one dataset
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          version: "0.13.12"
+      - name: Install locked dependencies
+        run: uv sync --locked --no-dev --extra dense
+      - name: The two indexes, checked against their manifests
+        id: indexes
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          OLDER: ${{ inputs.older }}
+          NEWER: ${{ inputs.newer }}
+        run: |
+          set -euo pipefail
+          tags="$(gh release list --limit 1000 --json tagName \
+            --jq '.[].tagName | select(test("^index-[0-9]{8}T[0-9]{12}Z$"))' | sort -r)"
+          newer="${NEWER:-$(sed -n 1p <<< "$tags")}"
+          older="${OLDER:-$(sed -n 2p <<< "$tags")}"
+          for tag in "$older" "$newer"; do
+            [[ "$tag" =~ ^index-[0-9]{8}T[0-9]{12}Z$ ]] || { echo "not an index tag: '$tag'" >&2; exit 1; }
+            dir="$RUNNER_TEMP/$tag"
+            gh release download "$tag" --dir "$dir"
+            jq -r '.files | to_entries[] | "\(.value | sub("^sha256:"; ""))  \(.key)"' \
+              "$dir/manifest.json" > "$RUNNER_TEMP/$tag.sha256"
+            (cd "$dir" && sha256sum -c --quiet "$RUNNER_TEMP/$tag.sha256")
+            echo "$tag: $(du -sb "$dir" | cut -f1) bytes, checked"
+          done
+          echo "older=$older" >> "$GITHUB_OUTPUT"
+          echo "newer=$newer" >> "$GITHUB_OUTPUT"
+      - name: Upload both, measuring the bytes sent
+        env:
+          DATASET: ${{ inputs.dataset }}
+          HF_OIDC_RESOURCE: datasets/${{ inputs.dataset }}
+          OLDER: ${{ steps.indexes.outputs.older }}
+          NEWER: ${{ steps.indexes.outputs.newer }}
+        run: |
+          set -euo pipefail
+          [[ "$DATASET" =~ ^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$ ]] || { echo "not owner/name: '$DATASET'" >&2; exit 1; }
+          # Bytes sent by every interface but loopback: the 9th counter after the name.
+          sent() { awk 'NR > 2 { sub(/^ +/, ""); split($0, a, /[: ]+/); if (a[1] != "lo") s += a[10] } END { print s }' /proc/net/dev; }
+          {
+            echo "| Upload | Index | Index bytes | Bytes sent | Seconds |"
+            echo "| --- | --- | ---: | ---: | ---: |"
+          } >> "$GITHUB_STEP_SUMMARY"
+          n=0
+          for tag in "$OLDER" "$NEWER"; do
+            n=$((n + 1))
+            dir="$RUNNER_TEMP/$tag"
+            before="$(sent)"; start="$(date +%s)"
+            uv run --no-sync hf upload "$DATASET" "$dir" . --repo-type dataset \
+              --commit-message "Measure: $tag"
+            after="$(sent)"; seconds=$(( $(date +%s) - start ))
+            echo "| $n | $tag | $(du -sb "$dir" | cut -f1) | $((after - before)) | $seconds |" >> "$GITHUB_STEP_SUMMARY"
+          done

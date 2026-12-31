@@ -17,6 +17,8 @@ WRITERS = {
     ("rebuild.yml", "publish"): {"contents": "write"},
     # Starts the rebuild when PhyslibFrontier moves; it checks out and runs nothing.
     ("watch-frontier.yml", "watch"): {"contents": "read", "actions": "write"},
+    # Asks GitHub for an identity token, exchanged for a Hugging Face token for one dataset.
+    ("hf-upload-measure.yml", "measure"): {"contents": "read", "id-token": "write"},
 }
 
 
