@@ -61,8 +61,9 @@ jobs:
             head="$(timeout 60 git ls-remote "$URL" "$REF" | cut -f1)"
             [[ "$head" =~ ^[0-9a-f]{40}$ ]] || { echo "no commit for $REF at $URL: '$head'"; return 1; }
             [ "$head" = "$last" ] && return 0
-            read -r tag created < <(gh release list --limit 1000 --json tagName,createdAt \
-              --jq '.[] | select(.tagName | test("^index-[0-9]{8}T[0-9]{12}Z$")) | "\(.tagName) \(.createdAt)"' \
+            # publishedAt, not createdAt: a release's createdAt is its tagged commit's date
+            read -r tag created < <(gh release list --limit 1000 --json tagName,publishedAt \
+              --jq '.[] | select(.tagName | test("^index-[0-9]{8}T[0-9]{12}Z$")) | "\(.tagName) \(.publishedAt)"' \
               | sort -r | head -n 1) || true
             live=""
             if [ -n "${tag:-}" ]; then

@@ -121,6 +121,10 @@ def test_the_watcher_watches_the_registered_frontier_and_runs_nothing() -> None:
     assert started[1].startswith("gh workflow run watch-frontier.yml ")
     # The next run starts after a failure too, but not after a cancel.
     assert watch["steps"][1]["if"] == "success() || failure()"
+    # The hour gap counts from when a release was published: its createdAt is its
+    # tagged commit's date, which let the watcher publish every ten minutes.
+    assert "tagName,publishedAt" in started[0]
+    assert "tagName,createdAt" not in started[0]
 
 
 def test_the_job_that_publishes_runs_nothing_from_the_repository() -> None:
